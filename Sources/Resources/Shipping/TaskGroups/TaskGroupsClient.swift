@@ -42,6 +42,16 @@ public final class TaskGroupsClient: Sendable {
         )
     }
 
+    public func addMessageV2(taskGroupId: String, request: Requests.AddMessageV2Req, requestOptions: RequestOptions? = nil) async throws -> TaskGroupMessage1 {
+        return try await httpClient.performRequest(
+            method: .post,
+            path: "/shipping/task_groups/add_message/v2/\(taskGroupId)",
+            body: request,
+            requestOptions: requestOptions,
+            responseType: TaskGroupMessage1.self
+        )
+    }
+
     /// Starts a task group by transitioning it from STAGED to IN_PROGRESS and syncing related order state. | authz_personas=[driver_for_executor, executor_org_operators, coordinator_org_operators] | () -> (bool)
     ///
     /// ```swift

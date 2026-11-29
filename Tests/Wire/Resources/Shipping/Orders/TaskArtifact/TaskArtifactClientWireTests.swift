@@ -3,6 +3,16 @@ import Testing
 import Chrt
 
 @Suite("TaskArtifactClient Wire Tests") struct TaskArtifactClientWireTests {
+    @Test func proofCreationKeyIsTopLevelAndOptional() throws {
+        let artifact = TaskArtifactClientCreate1(schemaVersion: 1, type: .image)
+        let key = UUID().uuidString
+        for value in [key, nil] {
+            let data = try JSONEncoder().encode(Requests.OrdersAddTaskArtifactReq(taskArtifact: artifact, idempotencyKey: value))
+            let object = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
+            #expect(object["idempotency_key"] as? String == value)
+        }
+    }
+
     @Test func addV11() async throws -> Void {
         let stub = HTTPStub()
         stub.setResponse(
