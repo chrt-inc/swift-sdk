@@ -7,7 +7,7 @@ public final class OrderTemplatesNewTaskArtifactsClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Moves a task artifact to the end of another task. | authz: min_org_role=operator | (OrderTemplateNewTaskArtifactMoveReq1) -> (OrderTemplateNew1)
+    /// Moves a task artifact to the end of another task. | (OrderTemplateNewTaskArtifactMoveReq1) -> (OrderTemplateNew1)
     ///
     /// ```swift
     /// import Foundation
@@ -37,7 +37,7 @@ public final class OrderTemplatesNewTaskArtifactsClient: Sendable {
         )
     }
 
-    /// Reorders artifacts within one task. | authz: min_org_role=operator | (OrderTemplateNewTaskArtifactReorderReq1) -> (OrderTemplateNew1)
+    /// Reorders artifacts within one task. | (OrderTemplateNewTaskArtifactReorderReq1) -> (OrderTemplateNew1)
     ///
     /// ```swift
     /// import Foundation
@@ -67,7 +67,7 @@ public final class OrderTemplatesNewTaskArtifactsClient: Sendable {
         )
     }
 
-    /// Deletes a task artifact from an active order template. | authz: min_org_role=operator | () -> (OrderTemplateNew1)
+    /// Deletes a task artifact from an active order template. | () -> (OrderTemplateNew1)
     ///
     /// ```swift
     /// import Foundation
@@ -95,7 +95,7 @@ public final class OrderTemplatesNewTaskArtifactsClient: Sendable {
         )
     }
 
-    /// Updates a task artifact in an active order template. | authz: min_org_role=operator | (OrderTemplateNewTaskArtifactClientUpdate1) -> (OrderTemplateNew1)
+    /// Updates a task artifact in an active order template. | (OrderTemplateNewTaskArtifactClientUpdate1) -> (OrderTemplateNew1)
     ///
     /// ```swift
     /// import Foundation
@@ -125,7 +125,7 @@ public final class OrderTemplatesNewTaskArtifactsClient: Sendable {
         )
     }
 
-    /// Adds an artifact to a task in an active order template. | authz: min_org_role=operator | (OrderTemplateNewTaskArtifactClientCreate1) -> (OrderTemplateNew1)
+    /// Adds an artifact to a task in an active order template. | (OrderTemplateNewTaskArtifactClientCreate1) -> (OrderTemplateNew1)
     ///
     /// ```swift
     /// import Foundation

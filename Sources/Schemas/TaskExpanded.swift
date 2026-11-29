@@ -1,7 +1,9 @@
 import Foundation
 
 public struct TaskExpanded: Codable, Hashable, Sendable {
-    public let cargos: [Cargo1]?
+    /// Cedar actions the caller may take on this task, for showing or hiding controls. Set by the order and task group detail routes; None elsewhere. The route behind each action still checks.
+    public let allowedActions: [TaskExpandedAllowedActionsItem]?
+    public let cargos: [CargoExpanded]?
     public let contacts: [Contact1]?
     public let providedBy: CustodyPartyExpanded?
     public let receivedBy: CustodyPartyExpanded?
@@ -11,7 +13,8 @@ public struct TaskExpanded: Codable, Hashable, Sendable {
     public let additionalProperties: [String: JSONValue]
 
     public init(
-        cargos: [Cargo1]? = nil,
+        allowedActions: [TaskExpandedAllowedActionsItem]? = nil,
+        cargos: [CargoExpanded]? = nil,
         contacts: [Contact1]? = nil,
         providedBy: CustodyPartyExpanded? = nil,
         receivedBy: CustodyPartyExpanded? = nil,
@@ -19,6 +22,7 @@ public struct TaskExpanded: Codable, Hashable, Sendable {
         taskArtifacts: [TaskArtifact1]? = nil,
         additionalProperties: [String: JSONValue] = .init()
     ) {
+        self.allowedActions = allowedActions
         self.cargos = cargos
         self.contacts = contacts
         self.providedBy = providedBy
@@ -30,7 +34,8 @@ public struct TaskExpanded: Codable, Hashable, Sendable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cargos = try container.decodeIfPresent([Cargo1].self, forKey: .cargos)
+        self.allowedActions = try container.decodeIfPresent([TaskExpandedAllowedActionsItem].self, forKey: .allowedActions)
+        self.cargos = try container.decodeIfPresent([CargoExpanded].self, forKey: .cargos)
         self.contacts = try container.decodeIfPresent([Contact1].self, forKey: .contacts)
         self.providedBy = try container.decodeIfPresent(CustodyPartyExpanded.self, forKey: .providedBy)
         self.receivedBy = try container.decodeIfPresent(CustodyPartyExpanded.self, forKey: .receivedBy)
@@ -42,6 +47,7 @@ public struct TaskExpanded: Codable, Hashable, Sendable {
     public func encode(to encoder: Encoder) throws -> Void {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try encoder.encodeAdditionalProperties(self.additionalProperties)
+        try container.encodeIfPresent(self.allowedActions, forKey: .allowedActions)
         try container.encodeIfPresent(self.cargos, forKey: .cargos)
         try container.encodeIfPresent(self.contacts, forKey: .contacts)
         try container.encodeIfPresent(self.providedBy, forKey: .providedBy)
@@ -52,6 +58,7 @@ public struct TaskExpanded: Codable, Hashable, Sendable {
 
     /// Keys for encoding/decoding struct properties.
     enum CodingKeys: String, CodingKey, CaseIterable {
+        case allowedActions = "allowed_actions"
         case cargos
         case contacts
         case providedBy = "provided_by"

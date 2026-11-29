@@ -7,7 +7,7 @@ public final class ShipmentsClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Retrieves a single Tive shipment by its ID. Scoped to the caller's organization. | auth: api_key | authz: min_org_role=operator | () -> (TiveShipment1)
+    /// Retrieves a single Tive shipment by its ID. Scoped to the caller's organization. | auth: api_key | () -> (TiveShipment1)
     ///
     /// ```swift
     /// import Foundation
@@ -35,7 +35,7 @@ public final class ShipmentsClient: Sendable {
         )
     }
 
-    /// Lists Tive shipments with filtering, sorting, and pagination. Scoped to the caller's organization. | auth: api_key | authz: min_org_role=operator | () -> (TiveShipmentListRes)
+    /// Lists Tive shipments with filtering, sorting, and pagination. Scoped to the caller's organization. | auth: api_key | () -> (TiveShipmentListRes)
     ///
     /// ```swift
     /// import Foundation

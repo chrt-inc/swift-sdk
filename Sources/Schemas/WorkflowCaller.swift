@@ -6,6 +6,7 @@ public struct WorkflowCaller: Codable, Hashable, Sendable {
     public let orgRole: OrgRoleEnum?
     public let orgSubscription: Bool?
     public let orgType: OrgTypeEnum
+    public let system: InternalDelegationSystemActorEnum?
     public let userEmail: String?
     /// Must be a string starting with `user_`
     public let userId: String
@@ -17,6 +18,7 @@ public struct WorkflowCaller: Codable, Hashable, Sendable {
         orgRole: OrgRoleEnum? = nil,
         orgSubscription: Bool? = nil,
         orgType: OrgTypeEnum,
+        system: InternalDelegationSystemActorEnum? = nil,
         userEmail: String? = nil,
         userId: String,
         additionalProperties: [String: JSONValue] = .init()
@@ -25,6 +27,7 @@ public struct WorkflowCaller: Codable, Hashable, Sendable {
         self.orgRole = orgRole
         self.orgSubscription = orgSubscription
         self.orgType = orgType
+        self.system = system
         self.userEmail = userEmail
         self.userId = userId
         self.additionalProperties = additionalProperties
@@ -36,6 +39,7 @@ public struct WorkflowCaller: Codable, Hashable, Sendable {
         self.orgRole = try container.decodeIfPresent(OrgRoleEnum.self, forKey: .orgRole)
         self.orgSubscription = try container.decodeIfPresent(Bool.self, forKey: .orgSubscription)
         self.orgType = try container.decode(OrgTypeEnum.self, forKey: .orgType)
+        self.system = try container.decodeIfPresent(InternalDelegationSystemActorEnum.self, forKey: .system)
         self.userEmail = try container.decodeIfPresent(String.self, forKey: .userEmail)
         self.userId = try container.decode(String.self, forKey: .userId)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
@@ -48,6 +52,7 @@ public struct WorkflowCaller: Codable, Hashable, Sendable {
         try container.encodeIfPresent(self.orgRole, forKey: .orgRole)
         try container.encodeIfPresent(self.orgSubscription, forKey: .orgSubscription)
         try container.encode(self.orgType, forKey: .orgType)
+        try container.encodeIfPresent(self.system, forKey: .system)
         try container.encodeIfPresent(self.userEmail, forKey: .userEmail)
         try container.encode(self.userId, forKey: .userId)
     }
@@ -58,6 +63,7 @@ public struct WorkflowCaller: Codable, Hashable, Sendable {
         case orgRole = "org_role"
         case orgSubscription = "org_subscription"
         case orgType = "org_type"
+        case system
         case userEmail = "user_email"
         case userId = "user_id"
     }

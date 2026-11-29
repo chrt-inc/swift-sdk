@@ -7,7 +7,7 @@ public final class AssetsClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Creates and links a labeled Reelables asset for the caller's organization. | authz: min_org_role=operator | (ReelablesAssetClientCreate1) -> (ReelablesAsset1)
+    /// Creates and links a labeled Reelables asset for the caller's organization. | (ReelablesAssetClientCreate1) -> (ReelablesAsset1)
     ///
     /// ```swift
     /// import Foundation
@@ -37,7 +37,7 @@ public final class AssetsClient: Sendable {
         )
     }
 
-    /// Retrieves a Reelables asset owned by the caller's organization from CHRT. | auth: api_key | authz: min_org_role=operator | () -> (ReelablesAsset1)
+    /// Retrieves a Reelables asset owned by the caller's organization from CHRT. | auth: api_key | () -> (ReelablesAsset1)
     ///
     /// ```swift
     /// import Foundation
@@ -62,7 +62,7 @@ public final class AssetsClient: Sendable {
         )
     }
 
-    /// Links a label to an unlinked Reelables asset and starts tracking. Existing labels must be unlinked first. | authz: min_org_role=operator | (ReelablesAssetLabelLinkReq) -> (ReelablesAsset1)
+    /// Links a label to an unlinked Reelables asset and starts tracking. Existing labels must be unlinked first. | (ReelablesAssetLabelLinkReq) -> (ReelablesAsset1)
     ///
     /// ```swift
     /// import Foundation
@@ -91,7 +91,7 @@ public final class AssetsClient: Sendable {
         )
     }
 
-    /// Unlinks the current label from a Reelables asset and stops tracking while retaining the asset and its history. | authz: min_org_role=operator | (None) -> (ReelablesAsset1)
+    /// Unlinks the current label from a Reelables asset and stops tracking while retaining the asset and its history. | (None) -> (ReelablesAsset1)
     ///
     /// ```swift
     /// import Foundation
@@ -116,7 +116,7 @@ public final class AssetsClient: Sendable {
         )
     }
 
-    /// Lists Reelables assets owned by the caller's organization. | auth: api_key | authz: min_org_role=operator | () -> (ReelablesAssetListRes)
+    /// Lists Reelables assets owned by the caller's organization. | auth: api_key | () -> (ReelablesAssetListRes)
     ///
     /// ```swift
     /// import Foundation
@@ -154,7 +154,7 @@ public final class AssetsClient: Sendable {
         )
     }
 
-    /// Pauses a Reelables asset and opens a new pause time window. | authz: min_org_role=operator | () -> (bool)
+    /// Pauses a Reelables asset and opens a new pause time window. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -179,7 +179,7 @@ public final class AssetsClient: Sendable {
         )
     }
 
-    /// Unpauses a Reelables asset and closes the open pause time window. | authz: min_org_role=operator | () -> (bool)
+    /// Unpauses a Reelables asset and closes the open pause time window. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -204,7 +204,7 @@ public final class AssetsClient: Sendable {
         )
     }
 
-    /// Updates a Reelables asset, applying name changes upstream before updating CHRT. | authz: min_org_role=operator | (ReelablesAssetClientUpdate1) -> (ReelablesAsset1)
+    /// Updates a Reelables asset, applying name changes upstream before updating CHRT. | (ReelablesAssetClientUpdate1) -> (ReelablesAsset1)
     ///
     /// ```swift
     /// import Foundation

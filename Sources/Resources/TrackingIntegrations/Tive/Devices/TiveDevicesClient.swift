@@ -7,7 +7,7 @@ public final class TiveDevicesClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Retrieves a single Tive device by its ID. Scoped to the caller's organization. | auth: api_key | authz: min_org_role=operator | () -> (TiveDevice1)
+    /// Retrieves a single Tive device by its ID. Scoped to the caller's organization. | auth: api_key | () -> (TiveDevice1)
     ///
     /// ```swift
     /// import Foundation
@@ -35,7 +35,7 @@ public final class TiveDevicesClient: Sendable {
         )
     }
 
-    /// Lists Tive devices with filtering, sorting, and pagination. Scoped to the caller's organization. | auth: api_key | authz: min_org_role=operator | () -> (TiveDeviceListRes)
+    /// Lists Tive devices with filtering, sorting, and pagination. Scoped to the caller's organization. | auth: api_key | () -> (TiveDeviceListRes)
     ///
     /// ```swift
     /// import Foundation

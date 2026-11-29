@@ -7,7 +7,7 @@ public final class TaskGroupsS3ObjectClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Uploads a file (image, PDF, etc.) to a task group. Retains uploaded files; previews require a clean malware scan. | authz_personas=[driver_for_executor, executor_org_operators, coordinator_org_operators, shipper_org_operators] | (UploadFile) -> (TaskGroupS3ObjectMetadata1)
+    /// Uploads a file (image, PDF, etc.) to a task group. Retains uploaded files; previews require a clean malware scan. | (UploadFile) -> (TaskGroupS3ObjectMetadata1)
     ///
     /// ```swift
     /// import Foundation
@@ -62,7 +62,7 @@ public final class TaskGroupsS3ObjectClient: Sendable {
         )
     }
 
-    /// Retrieves the metadata for a task group S3 object, including blurhash for placeholder loading. | authz_personas=[driver_for_executor, executor_org_operators, shipper_org_operators, coordinator_org_operators] | () -> (TaskGroupS3ObjectMetadata1)
+    /// Retrieves the metadata for a task group S3 object, including blurhash for placeholder loading. | () -> (TaskGroupS3ObjectMetadata1)
     ///
     /// ```swift
     /// import Foundation
@@ -87,7 +87,7 @@ public final class TaskGroupsS3ObjectClient: Sendable {
         )
     }
 
-    /// Streams a task group S3 object file from storage. | authz_personas=[driver_for_executor, executor_org_operators, shipper_org_operators, coordinator_org_operators] | () -> (binary)
+    /// Streams a task group S3 object file from storage. | () -> (binary)
     ///
     /// ```swift
     /// import Foundation

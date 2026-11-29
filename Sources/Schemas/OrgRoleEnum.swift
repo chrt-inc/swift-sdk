@@ -8,7 +8,7 @@ import Foundation
 /// Role availability by org type:
 ///     {owner, admin, operator, member}  → PROVIDER | SHIPPER
 ///
-/// Note: Hierarchical enforcement depends on utils_shipping_authz helper functions.
+/// Note: access is enforced by Cedar (app/library/cedar); a WorkOS role only seeds a user's first CHRT-managed roles.
 ///
 /// WorkOS role slugs match these enum values.
 public enum OrgRoleEnum: String, Codable, Hashable, CaseIterable, Sendable {

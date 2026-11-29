@@ -7,7 +7,7 @@ public final class AdHocClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Creates or returns an existing ad-hoc notification intent for an order. | authz: min_org_role=operator | (NotificationIntentAdHocClientCreate1) -> (PydanticObjectId)
+    /// Creates or returns an existing ad-hoc notification intent for an order. | (NotificationIntentAdHocClientCreate1) -> (PydanticObjectId)
     ///
     /// ```swift
     /// import Foundation
@@ -39,7 +39,7 @@ public final class AdHocClient: Sendable {
         )
     }
 
-    /// Creates a new ad-hoc notification intent for a tracking session. | authz: min_org_role=operator | (NotificationIntentAdHocClientCreate1) -> (PydanticObjectId)
+    /// Creates a new ad-hoc notification intent for a tracking session. | (NotificationIntentAdHocClientCreate1) -> (PydanticObjectId)
     ///
     /// ```swift
     /// import Foundation
@@ -71,7 +71,7 @@ public final class AdHocClient: Sendable {
         )
     }
 
-    /// Deletes an ad-hoc notification intent. | authz: min_org_role=operator | () -> (bool)
+    /// Deletes an ad-hoc notification intent. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -96,7 +96,7 @@ public final class AdHocClient: Sendable {
         )
     }
 
-    /// Lists all ad-hoc notification intents for an order. | authz: min_org_role=operator | () -> (NotificationAdHocListRes)
+    /// Lists all ad-hoc notification intents for an order. | () -> (NotificationAdHocListRes)
     ///
     /// ```swift
     /// import Foundation
@@ -129,7 +129,7 @@ public final class AdHocClient: Sendable {
         )
     }
 
-    /// Lists all ad-hoc notification intents for a tracking session. | authz: min_org_role=operator | () -> (NotificationAdHocListRes)
+    /// Lists all ad-hoc notification intents for a tracking session. | () -> (NotificationAdHocListRes)
     ///
     /// ```swift
     /// import Foundation

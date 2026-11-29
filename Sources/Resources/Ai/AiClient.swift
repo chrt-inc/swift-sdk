@@ -7,7 +7,7 @@ public final class AiClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Drafts a rewrite of the caller's text in the requested tone and length, for them to review. | authz: allowed_org_types=[shipper, provider], min_org_role=operator | (AIRewriteReq) -> (AIRewriteRes)
+    /// Drafts a rewrite of the caller's text in the requested tone and length, for them to review. | (AIRewriteReq) -> (AIRewriteRes)
     ///
     /// ```swift
     /// import Foundation

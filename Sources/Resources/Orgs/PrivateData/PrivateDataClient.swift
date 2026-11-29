@@ -7,7 +7,7 @@ public final class PrivateDataClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Retrieves private organization data for the caller's organization. | authz: min_org_role=operator | () -> (OrgPrivateData1)
+    /// Retrieves private organization data for the caller's organization. | () -> (OrgPrivateData1)
     ///
     /// ```swift
     /// import Foundation
@@ -32,7 +32,7 @@ public final class PrivateDataClient: Sendable {
         )
     }
 
-    /// Updates the IAC legal name and TSA assigned number printed on the caller's tender security forms. | authz: allowed_org_types=[provider], min_org_role=admin | (OrgPrivateDataClientUpdate1) -> (OrgPrivateData1)
+    /// Updates the IAC legal name and TSA assigned number printed on the caller's tender security forms. | (OrgPrivateDataClientUpdate1) -> (OrgPrivateData1)
     ///
     /// ```swift
     /// import Foundation

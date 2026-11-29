@@ -7,7 +7,7 @@ public final class PublicDataS3ObjectClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Uploads a file, such as a logo, to the caller's organization public data. Retains uploaded files; previews require a clean malware scan. | authz: min_org_role=operator | (UploadFile) -> (OrgPublicDataS3ObjectMetadata1)
+    /// Uploads a file, such as a logo, to the caller's organization public data. Retains uploaded files; previews require a clean malware scan. | (UploadFile) -> (OrgPublicDataS3ObjectMetadata1)
     ///
     /// ```swift
     /// import Foundation
@@ -34,7 +34,7 @@ public final class PublicDataS3ObjectClient: Sendable {
         )
     }
 
-    /// Deletes an S3 object and its metadata from the caller's organization public data. | authz: min_org_role=operator | () -> (bool)
+    /// Deletes an S3 object and its metadata from the caller's organization public data. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation

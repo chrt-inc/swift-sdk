@@ -7,7 +7,7 @@ public final class DraftsClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Creates a draft Order through one of three paths: (1) provide only order_template_new_id to load the saved template's core and record that template as the Order's provenance; (2) provide only order_template_new_core to materialize an ad hoc submitted core without template provenance; (3) provide both to record and validate the saved template as provenance while materializing the submitted core, without modifying the saved template. | authz: min_org_role=operator | (OrdersCreateDraftFromOrderTemplateNewReq) -> (OrdersOpenDraftRes)
+    /// Creates a draft Order through one of three paths: (1) provide only order_template_new_id to load the saved template's core and record that template as the Order's provenance; (2) provide only order_template_new_core to materialize an ad hoc submitted core without template provenance; (3) provide both to record and validate the saved template as provenance while materializing the submitted core, without modifying the saved template. | (OrdersCreateDraftFromOrderTemplateNewReq) -> (OrdersOpenDraftRes)
     ///
     /// ```swift
     /// import Foundation
@@ -33,7 +33,7 @@ public final class DraftsClient: Sendable {
         )
     }
 
-    /// Opens a new draft order shell with org assignments based on caller's organization type. | authz: min_org_role=operator | (OrdersOpenDraftReq) -> (OrdersOpenDraftRes)
+    /// Opens a new draft order shell with org assignments based on caller's organization type. | (OrdersOpenDraftReq) -> (OrdersOpenDraftRes)
     ///
     /// ```swift
     /// import Foundation

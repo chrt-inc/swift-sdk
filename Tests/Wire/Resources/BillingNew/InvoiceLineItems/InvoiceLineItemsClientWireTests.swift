@@ -399,6 +399,9 @@ import Chrt
                 {
                   "billing_periods": [
                     {
+                      "allowed_actions": [
+                        "readOrderForShipper"
+                      ],
                       "billing_period": {
                         "_id": "_id",
                         "amount": 1.1,
@@ -650,6 +653,11 @@ import Chrt
         let expectedResponse = InvoiceLineItemsByOrderExpandedRes(
             billingPeriods: [
                 BillingPeriodExpanded1(
+                    allowedActions: Optional([
+                        BillingPeriodExpanded1AllowedActionsItem.shippingActionEnum(
+                            ShippingActionEnum.readOrderForShipper
+                        )
+                    ]),
                     billingPeriod: BillingPeriod1(
                         id: "_id",
                         amount: 1.1,

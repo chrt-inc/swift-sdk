@@ -7,7 +7,7 @@ public final class BillingPeriodsClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Closes an open billing period and creates one approved line item without assigning an invoice. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (BillingPeriodCloseRes)
+    /// Closes an open billing period and creates one approved line item without assigning an invoice. | () -> (BillingPeriodCloseRes)
     ///
     /// ```swift
     /// import Foundation
@@ -32,7 +32,7 @@ public final class BillingPeriodsClient: Sendable {
         )
     }
 
-    /// Creates an open owner-scoped billing period. | authz: allowed_org_types=[provider], min_org_role=operator | (BillingPeriodClientCreate1) -> (BillingPeriod1)
+    /// Creates an open owner-scoped billing period. | (BillingPeriodClientCreate1) -> (BillingPeriod1)
     ///
     /// ```swift
     /// import Foundation
@@ -67,7 +67,7 @@ public final class BillingPeriodsClient: Sendable {
         )
     }
 
-    /// Deletes an open owner-scoped billing period. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (bool)
+    /// Deletes an open owner-scoped billing period. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -92,7 +92,7 @@ public final class BillingPeriodsClient: Sendable {
         )
     }
 
-    /// Gets an owner-scoped billing period with its generated line item and invoice when present. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (BillingPeriodExpanded1)
+    /// Gets an owner-scoped billing period with its generated line item and invoice when present. | () -> (BillingPeriodExpanded1)
     ///
     /// ```swift
     /// import Foundation
@@ -117,7 +117,7 @@ public final class BillingPeriodsClient: Sendable {
         )
     }
 
-    /// Lists owner-scoped billing periods with generated line items and invoices. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (BillingPeriodListRes)
+    /// Lists owner-scoped billing periods with generated line items and invoices. | () -> (BillingPeriodListRes)
     ///
     /// ```swift
     /// import Foundation
@@ -197,7 +197,7 @@ public final class BillingPeriodsClient: Sendable {
         )
     }
 
-    /// Adds visible TaskGroups to an open owner-scoped billing period. | authz: allowed_org_types=[provider], min_org_role=operator | (BillingPeriodTaskGroupsReq) -> (BillingPeriod1)
+    /// Adds visible TaskGroups to an open owner-scoped billing period. | (BillingPeriodTaskGroupsReq) -> (BillingPeriod1)
     ///
     /// ```swift
     /// import Foundation
@@ -230,7 +230,7 @@ public final class BillingPeriodsClient: Sendable {
         )
     }
 
-    /// Removes linked TaskGroups from an open owner-scoped billing period. | authz: allowed_org_types=[provider], min_org_role=operator | (BillingPeriodTaskGroupsReq) -> (BillingPeriod1)
+    /// Removes linked TaskGroups from an open owner-scoped billing period. | (BillingPeriodTaskGroupsReq) -> (BillingPeriod1)
     ///
     /// ```swift
     /// import Foundation
@@ -263,7 +263,7 @@ public final class BillingPeriodsClient: Sendable {
         )
     }
 
-    /// Updates an open owner-scoped billing period. | authz: allowed_org_types=[provider], min_org_role=operator | (BillingPeriodClientUpdate1) -> (BillingPeriod1)
+    /// Updates an open owner-scoped billing period. | (BillingPeriodClientUpdate1) -> (BillingPeriod1)
     ///
     /// ```swift
     /// import Foundation

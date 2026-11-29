@@ -7,7 +7,7 @@ public final class WebhookSetupClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Returns a 1-day magic link URL to access the Svix App Portal. The link contains a one-time token - request a fresh link for each portal session. Admins/owners get full access, operators get read-only. | authz: min_org_role=operator | () -> (WebhookAppPortalAccessRes)
+    /// Returns a 1-day magic link URL to access the Svix App Portal. The link contains a one-time token - request a fresh link for each portal session. Callers get full portal access. | () -> (WebhookAppPortalAccessRes)
     ///
     /// ```swift
     /// import Foundation
@@ -32,7 +32,7 @@ public final class WebhookSetupClient: Sendable {
         )
     }
 
-    /// Creates a Svix consumer application for the organization. Each org needs one app, then endpoints can be added and configured via the app portal. Idempotent - returns True if already created. | authz: min_org_role=administrator | () -> (bool)
+    /// Creates a Svix consumer application for the organization. Each org needs one app, then endpoints can be added and configured via the app portal. Idempotent - returns True if already created. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -57,7 +57,7 @@ public final class WebhookSetupClient: Sendable {
         )
     }
 
-    /// Disables webhook notifications for the organization. Idempotent. | authz: min_org_role=administrator | () -> (bool)
+    /// Disables webhook notifications for the organization. Idempotent. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -82,7 +82,7 @@ public final class WebhookSetupClient: Sendable {
         )
     }
 
-    /// Enables webhook notifications for the organization. Idempotent. | authz: min_org_role=administrator | () -> (bool)
+    /// Enables webhook notifications for the organization. Idempotent. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation

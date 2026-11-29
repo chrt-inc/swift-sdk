@@ -478,6 +478,9 @@ import Chrt
             body: Foundation.Data(
                 #"""
                 {
+                  "allowed_actions": [
+                    "readOrderForShipper"
+                  ],
                   "counterparty_accounts": [
                     {
                       "_id": "_id",
@@ -762,6 +765,11 @@ import Chrt
             urlSession: stub.urlSession
         )
         let expectedResponse = InvoiceExpandedRes(
+            allowedActions: [
+                InvoiceExpandedResAllowedActionsItem.shippingActionEnum(
+                    ShippingActionEnum.readOrderForShipper
+                )
+            ],
             counterpartyAccounts: Optional([
                 Account1(
                     id: "_id",

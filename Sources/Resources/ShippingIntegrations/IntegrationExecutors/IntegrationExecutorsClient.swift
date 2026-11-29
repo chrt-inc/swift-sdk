@@ -7,7 +7,7 @@ public final class IntegrationExecutorsClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Lists all distinct integration executor organizations that have credentials configured across any shipping integration, with public organization data expanded. | authz: min_org_role=operator | () -> (ShippingIntegrationIntegrationExecutorListRes)
+    /// Lists all distinct integration executor organizations that have credentials configured across any shipping integration, with public organization data expanded. | () -> (ShippingIntegrationIntegrationExecutorListRes)
     ///
     /// ```swift
     /// import Foundation

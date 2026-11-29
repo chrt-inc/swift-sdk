@@ -359,25 +359,27 @@ import Chrt
             body: Foundation.Data(
                 #"""
                 {
-                  "_id": "_id",
-                  "archived": true,
-                  "created_at_timestamp": "2024-01-15T09:30:00Z",
-                  "created_by_user_id": "created_by_user_id",
-                  "description": "description",
-                  "entries": [
-                    {
-                      "deadline_anchor": "from_first_task",
-                      "deadline_offset_seconds": 1,
-                      "description": "description",
-                      "task_type": "review_order_details",
-                      "title": "title",
-                      "uuid": "uuid"
-                    }
+                  "allowed_actions": [
+                    "readOrderForShipper"
                   ],
-                  "name": "name",
-                  "org_id": "org_id",
-                  "schema_version": 1,
-                  "updated_at_timestamp": "2024-01-15T09:30:00Z"
+                  "operations_task_list": {
+                    "_id": "_id",
+                    "archived": true,
+                    "created_at_timestamp": "2024-01-15T09:30:00Z",
+                    "created_by_user_id": "created_by_user_id",
+                    "description": "description",
+                    "entries": [
+                      {
+                        "description": "description",
+                        "task_type": "review_order_details",
+                        "title": "title"
+                      }
+                    ],
+                    "name": "name",
+                    "org_id": "org_id",
+                    "schema_version": 1,
+                    "updated_at_timestamp": "2024-01-15T09:30:00Z"
+                  }
                 }
                 """#.utf8
             )
@@ -387,26 +389,30 @@ import Chrt
             token: "<token>",
             urlSession: stub.urlSession
         )
-        let expectedResponse = OperationsTaskList1(
-            id: "_id",
-            archived: Optional(true),
-            createdAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
-            createdByUserId: "created_by_user_id",
-            description: Optional("description"),
-            entries: Optional([
-                OperationsTaskListEntry1(
-                    deadlineAnchor: Optional(DeadlineAnchorEnum.fromFirstTask),
-                    deadlineOffsetSeconds: Optional(1),
-                    description: "description",
-                    taskType: OperationsTaskTypeEnum.reviewOrderDetails,
-                    title: "title",
-                    uuid: Optional("uuid")
+        let expectedResponse = OperationsTaskListExpandedRes(
+            allowedActions: [
+                OperationsTaskListExpandedResAllowedActionsItem.shippingActionEnum(
+                    ShippingActionEnum.readOrderForShipper
                 )
-            ]),
-            name: "name",
-            orgId: "org_id",
-            schemaVersion: 1,
-            updatedAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)
+            ],
+            operationsTaskList: OperationsTaskList1(
+                id: "_id",
+                archived: Optional(true),
+                createdAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+                createdByUserId: "created_by_user_id",
+                description: Optional("description"),
+                entries: Optional([
+                    OperationsTaskListEntry1(
+                        description: "description",
+                        taskType: OperationsTaskTypeEnum.reviewOrderDetails,
+                        title: "title"
+                    )
+                ]),
+                name: "name",
+                orgId: "org_id",
+                schemaVersion: 1,
+                updatedAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)
+            )
         )
         let response = try await client.operations.operationsTaskLists.getV1(
             taskListId: "task_list_id",

@@ -7,7 +7,7 @@ public final class OrgBiddingGroupsClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Adds an on-chrt provider org to a bidding group. The provider must have a live provider -> provider connection to the caller's org. Duplicate adds are idempotent ($addToSet). | authz: allowed_org_types=[provider], min_org_role=operator | () -> (bool)
+    /// Adds an on-chrt provider org to a bidding group. The provider must have a live provider -> provider connection to the caller's org. Duplicate adds are idempotent ($addToSet). | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -36,7 +36,7 @@ public final class OrgBiddingGroupsClient: Sendable {
         )
     }
 
-    /// Fetches an org bidding group by id. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (OrgBiddingGroup1)
+    /// Fetches an org bidding group by id. | () -> (OrgBiddingGroup1)
     ///
     /// ```swift
     /// import Foundation
@@ -61,7 +61,7 @@ public final class OrgBiddingGroupsClient: Sendable {
         )
     }
 
-    /// Creates an org bidding group owned by the caller's org. The group starts empty — add members via /add_provider_member. | authz: allowed_org_types=[provider], min_org_role=operator | (OrgBiddingGroupClientCreate1) -> (PydanticObjectId)
+    /// Creates an org bidding group owned by the caller's org. The group starts empty — add members via /add_provider_member. | (OrgBiddingGroupClientCreate1) -> (PydanticObjectId)
     ///
     /// ```swift
     /// import Foundation
@@ -90,7 +90,7 @@ public final class OrgBiddingGroupsClient: Sendable {
         )
     }
 
-    /// Hard-deletes an org bidding group. Live Listings that used this group as a source are unaffected — they hold their own snapshotted `participant_provider_org_ids`. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (bool)
+    /// Hard-deletes an org bidding group. Live Listings that used this group as a source are unaffected — they hold their own snapshotted `participant_provider_org_ids`. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -115,7 +115,7 @@ public final class OrgBiddingGroupsClient: Sendable {
         )
     }
 
-    /// Lists org bidding groups owned by the caller's org with filtering, sorting, pagination, and member organization public data. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (OrgBiddingGroupListRes)
+    /// Lists org bidding groups owned by the caller's org with filtering, sorting, pagination, and member organization public data. | () -> (OrgBiddingGroupListRes)
     ///
     /// ```swift
     /// import Foundation
@@ -171,7 +171,7 @@ public final class OrgBiddingGroupsClient: Sendable {
         )
     }
 
-    /// Removes an on-chrt provider org from a bidding group. No-op if not a member. Live Listings retain their snapshotted members. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (bool)
+    /// Removes an on-chrt provider org from a bidding group. No-op if not a member. Live Listings retain their snapshotted members. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -200,7 +200,7 @@ public final class OrgBiddingGroupsClient: Sendable {
         )
     }
 
-    /// Updates the name of an org bidding group. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (bool)
+    /// Updates the name of an org bidding group. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation

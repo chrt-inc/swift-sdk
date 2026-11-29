@@ -58,7 +58,7 @@ public final class XceleratorCredsClient: Sendable {
         )
     }
 
-    /// Confirms the caller's stored Xcelerator credentials for one provider can still obtain an access token, and best-effort refreshes the provider's own account label for the caller to eyeball. | authz: min_org_role=operator | () -> (XceleratorCredsTestRes)
+    /// Confirms the caller's stored Xcelerator credentials for one provider can still obtain an access token, and best-effort refreshes the provider's own account label for the caller to eyeball. | () -> (XceleratorCredsTestRes)
     ///
     /// ```swift
     /// import Foundation
@@ -84,7 +84,7 @@ public final class XceleratorCredsClient: Sendable {
         )
     }
 
-    /// Stores Xcelerator credentials for one provider on behalf of the caller's organization. | authz: min_org_role=administrator | (XceleratorCredsClientCreate1) -> (PydanticObjectId)
+    /// Stores Xcelerator credentials for one provider on behalf of the caller's organization. | (XceleratorCredsClientCreate1) -> (PydanticObjectId)
     ///
     /// ```swift
     /// import Foundation
@@ -119,7 +119,7 @@ public final class XceleratorCredsClient: Sendable {
         )
     }
 
-    /// Deletes the caller's Xcelerator credentials for one provider, stopping future syncs. | authz: min_org_role=administrator | () -> (bool)
+    /// Deletes the caller's Xcelerator credentials for one provider, stopping future syncs. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -145,7 +145,7 @@ public final class XceleratorCredsClient: Sendable {
         )
     }
 
-    /// Updates the caller's Xcelerator credentials for one provider. | authz: min_org_role=administrator | (XceleratorCredsClientUpdate1) -> (bool)
+    /// Updates the caller's Xcelerator credentials for one provider. | (XceleratorCredsClientUpdate1) -> (bool)
     ///
     /// ```swift
     /// import Foundation

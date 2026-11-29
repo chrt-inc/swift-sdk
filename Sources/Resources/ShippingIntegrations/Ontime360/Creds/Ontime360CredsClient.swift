@@ -58,7 +58,7 @@ public final class Ontime360CredsClient: Sendable {
         )
     }
 
-    /// Confirms the caller's stored OnTime360 credentials for one provider can still perform a scoped read, best-effort refreshes the provider's own account label for the caller to eyeball, and reports the provider's own reported time zones beside the stored one. | authz: min_org_role=operator | () -> (OnTime360CredsTestRes)
+    /// Confirms the caller's stored OnTime360 credentials for one provider can still perform a scoped read, best-effort refreshes the provider's own account label for the caller to eyeball, and reports the provider's own reported time zones beside the stored one. | () -> (OnTime360CredsTestRes)
     ///
     /// ```swift
     /// import Foundation
@@ -84,7 +84,7 @@ public final class Ontime360CredsClient: Sendable {
         )
     }
 
-    /// Stores OnTime360 credentials for one provider on behalf of the caller's organization. | authz: min_org_role=administrator | (OnTime360CredsClientCreate1) -> (PydanticObjectId)
+    /// Stores OnTime360 credentials for one provider on behalf of the caller's organization. | (OnTime360CredsClientCreate1) -> (PydanticObjectId)
     ///
     /// ```swift
     /// import Foundation
@@ -119,7 +119,7 @@ public final class Ontime360CredsClient: Sendable {
         )
     }
 
-    /// Deletes the caller's OnTime360 credentials for one provider, stopping future syncs. | authz: min_org_role=administrator | () -> (bool)
+    /// Deletes the caller's OnTime360 credentials for one provider, stopping future syncs. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -145,7 +145,7 @@ public final class Ontime360CredsClient: Sendable {
         )
     }
 
-    /// Updates the caller's OnTime360 credentials for one provider. | authz: min_org_role=administrator | (OnTime360CredsClientUpdate1) -> (bool)
+    /// Updates the caller's OnTime360 credentials for one provider. | (OnTime360CredsClientUpdate1) -> (bool)
     ///
     /// ```swift
     /// import Foundation

@@ -55,6 +55,147 @@ import Chrt
             body: Foundation.Data(
                 #"""
                 {
+                  "allowed_actions": [
+                    "readOrderForShipper"
+                  ],
+                  "listing_for_bidder": {
+                    "listing": {
+                      "_id": "_id",
+                      "accepted_bid_thread_id": "accepted_bid_thread_id",
+                      "audience": "providers",
+                      "auto_award_first_accept": true,
+                      "auto_open_priced_bid_threads": true,
+                      "created_at_timestamp": "2024-01-15T09:30:00Z",
+                      "created_by_org_id": "created_by_org_id",
+                      "created_by_user_id": "created_by_user_id",
+                      "driver_bidding_group_ids": [
+                        "driver_bidding_group_ids"
+                      ],
+                      "last_edited_at_timestamp": "2024-01-15T09:30:00Z",
+                      "listing_description": "listing_description",
+                      "order_id": "order_id",
+                      "order_off_chrt_reference_id": "order_off_chrt_reference_id",
+                      "order_short_id": "1234-5678",
+                      "org_bidding_group_ids": [
+                        "org_bidding_group_ids"
+                      ],
+                      "participant_driver_ids": [
+                        "participant_driver_ids"
+                      ],
+                      "participant_provider_org_ids": [
+                        "participant_provider_org_ids"
+                      ],
+                      "pro_forma_line_items": [
+                        {
+                          "currency_code": "USD",
+                          "description": "description",
+                          "line_item_type": "base_rate",
+                          "provenance": "rate_sheet",
+                          "quantity": 1.1,
+                          "unit_price": 1.1
+                        }
+                      ],
+                      "schema_version": 1,
+                      "share_pro_forma_line_items": true,
+                      "status": "open",
+                      "task_group_id": "task_group_id",
+                      "task_group_summary_for_bidders": "task_group_summary_for_bidders",
+                      "type": "dispatch"
+                    },
+                    "task_group": {
+                      "mileage_estimated": 1.1,
+                      "tasks": [
+                        {
+                          "task_id": "task_id"
+                        }
+                      ]
+                    }
+                  }
+                }
+                """#.utf8
+            )
+        )
+        let client = ChrtClient(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = ListingForBidderExpandedRes(
+            allowedActions: [
+                ListingForBidderExpandedResAllowedActionsItem.shippingActionEnum(
+                    ShippingActionEnum.readOrderForShipper
+                )
+            ],
+            listingForBidder: ListingForBidder1(
+                listing: ListingLimitedForBidder1(
+                    id: "_id",
+                    acceptedBidThreadId: Optional("accepted_bid_thread_id"),
+                    audience: ListingAudienceEnum.providers,
+                    autoAwardFirstAccept: Optional(true),
+                    autoOpenPricedBidThreads: Optional(true),
+                    createdAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+                    createdByOrgId: "created_by_org_id",
+                    createdByUserId: "created_by_user_id",
+                    driverBiddingGroupIds: Optional([
+                        "driver_bidding_group_ids"
+                    ]),
+                    lastEditedAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+                    listingDescription: "listing_description",
+                    orderId: "order_id",
+                    orderOffChrtReferenceId: Optional("order_off_chrt_reference_id"),
+                    orderShortId: "1234-5678",
+                    orgBiddingGroupIds: Optional([
+                        "org_bidding_group_ids"
+                    ]),
+                    participantDriverIds: Optional([
+                        "participant_driver_ids"
+                    ]),
+                    participantProviderOrgIds: Optional([
+                        "participant_provider_org_ids"
+                    ]),
+                    proFormaLineItems: Optional([
+                        ProFormaLineItem1(
+                            currencyCode: BillingCurrencyCodeEnum1.usd,
+                            description: "description",
+                            lineItemType: InvoiceLineItemTypeEnum1.baseRate,
+                            provenance: ProFormaLineItemProvenanceEnum1.rateSheet,
+                            quantity: 1.1,
+                            unitPrice: 1.1
+                        )
+                    ]),
+                    schemaVersion: Optional(1),
+                    shareProFormaLineItems: Optional(true),
+                    status: ListingStatusEnum.open,
+                    taskGroupId: "task_group_id",
+                    taskGroupSummaryForBidders: "task_group_summary_for_bidders",
+                    type: Optional(ListingTypeEnum.dispatch)
+                ),
+                taskGroup: ListingTaskGroupForBidder1(
+                    mileageEstimated: Optional(1.1),
+                    tasks: Optional([
+                        ListingTaskForBidder1(
+                            taskId: "task_id"
+                        )
+                    ])
+                )
+            )
+        )
+        let response = try await client.listing.listings.byIdV1(
+            listingId: "listing_id",
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
+    @Test func byIdForListerV11() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Foundation.Data(
+                #"""
+                {
+                  "allowed_actions": [
+                    "readOrderForShipper"
+                  ],
                   "listing": {
                     "_id": "_id",
                     "accepted_bid_thread_id": "accepted_bid_thread_id",
@@ -67,6 +208,7 @@ import Chrt
                     "driver_bidding_group_ids": [
                       "driver_bidding_group_ids"
                     ],
+                    "internal_notes": "internal_notes",
                     "last_edited_at_timestamp": "2024-01-15T09:30:00Z",
                     "listing_description": "listing_description",
                     "order_id": "order_id",
@@ -97,14 +239,6 @@ import Chrt
                     "task_group_id": "task_group_id",
                     "task_group_summary_for_bidders": "task_group_summary_for_bidders",
                     "type": "dispatch"
-                  },
-                  "task_group": {
-                    "mileage_estimated": 1.1,
-                    "tasks": [
-                      {
-                        "task_id": "task_id"
-                      }
-                    ]
                   }
                 }
                 """#.utf8
@@ -115,8 +249,13 @@ import Chrt
             token: "<token>",
             urlSession: stub.urlSession
         )
-        let expectedResponse = ListingForBidder1(
-            listing: ListingLimitedForBidder1(
+        let expectedResponse = ListingExpandedRes(
+            allowedActions: [
+                ListingExpandedResAllowedActionsItem.shippingActionEnum(
+                    ShippingActionEnum.readOrderForShipper
+                )
+            ],
+            listing: Listing1(
                 id: "_id",
                 acceptedBidThreadId: Optional("accepted_bid_thread_id"),
                 audience: ListingAudienceEnum.providers,
@@ -128,6 +267,7 @@ import Chrt
                 driverBiddingGroupIds: Optional([
                     "driver_bidding_group_ids"
                 ]),
+                internalNotes: Optional("internal_notes"),
                 lastEditedAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
                 listingDescription: "listing_description",
                 orderId: "order_id",
@@ -158,135 +298,7 @@ import Chrt
                 taskGroupId: "task_group_id",
                 taskGroupSummaryForBidders: "task_group_summary_for_bidders",
                 type: Optional(ListingTypeEnum.dispatch)
-            ),
-            taskGroup: ListingTaskGroupForBidder1(
-                mileageEstimated: Optional(1.1),
-                tasks: Optional([
-                    ListingTaskForBidder1(
-                        taskId: "task_id"
-                    )
-                ])
             )
-        )
-        let response = try await client.listing.listings.byIdV1(
-            listingId: "listing_id",
-            requestOptions: RequestOptions(additionalHeaders: stub.headers)
-        )
-        try #require(response == expectedResponse)
-    }
-
-    @Test func byIdForListerV11() async throws -> Void {
-        let stub = HTTPStub()
-        stub.setResponse(
-            body: Foundation.Data(
-                #"""
-                {
-                  "_id": "_id",
-                  "accepted_bid_thread_id": "accepted_bid_thread_id",
-                  "audience": "providers",
-                  "auto_award_first_accept": true,
-                  "auto_open_priced_bid_threads": true,
-                  "created_at_timestamp": "2024-01-15T09:30:00Z",
-                  "created_by_org_id": "created_by_org_id",
-                  "created_by_user_id": "created_by_user_id",
-                  "driver_bidding_group_ids": [
-                    "driver_bidding_group_ids"
-                  ],
-                  "internal_notes": "internal_notes",
-                  "last_edited_at_timestamp": "2024-01-15T09:30:00Z",
-                  "listing_description": "listing_description",
-                  "order_id": "order_id",
-                  "order_off_chrt_reference_id": "order_off_chrt_reference_id",
-                  "order_short_id": "1234-5678",
-                  "org_bidding_group_ids": [
-                    "org_bidding_group_ids"
-                  ],
-                  "participant_driver_ids": [
-                    "participant_driver_ids"
-                  ],
-                  "participant_provider_org_ids": [
-                    "participant_provider_org_ids"
-                  ],
-                  "pro_forma_line_items": [
-                    {
-                      "awb_number": "awb_number",
-                      "created_at_timestamp": "2024-01-15T09:30:00Z",
-                      "currency_code": "USD",
-                      "description": "description",
-                      "line_item_type": "base_rate",
-                      "provenance": "rate_sheet",
-                      "quantity": 1.1,
-                      "rate_sheet_id": "rate_sheet_id",
-                      "schema_version": 1,
-                      "tax_percentage": 1.1,
-                      "unit": "each",
-                      "unit_price": 1.1
-                    }
-                  ],
-                  "schema_version": 1,
-                  "share_pro_forma_line_items": true,
-                  "status": "open",
-                  "task_group_id": "task_group_id",
-                  "task_group_summary_for_bidders": "task_group_summary_for_bidders",
-                  "type": "dispatch"
-                }
-                """#.utf8
-            )
-        )
-        let client = ChrtClient(
-            baseURL: "https://api.fern.com",
-            token: "<token>",
-            urlSession: stub.urlSession
-        )
-        let expectedResponse = Listing1(
-            id: "_id",
-            acceptedBidThreadId: Optional("accepted_bid_thread_id"),
-            audience: ListingAudienceEnum.providers,
-            autoAwardFirstAccept: Optional(true),
-            autoOpenPricedBidThreads: Optional(true),
-            createdAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
-            createdByOrgId: "created_by_org_id",
-            createdByUserId: "created_by_user_id",
-            driverBiddingGroupIds: Optional([
-                "driver_bidding_group_ids"
-            ]),
-            internalNotes: Optional("internal_notes"),
-            lastEditedAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
-            listingDescription: "listing_description",
-            orderId: "order_id",
-            orderOffChrtReferenceId: Optional("order_off_chrt_reference_id"),
-            orderShortId: "1234-5678",
-            orgBiddingGroupIds: Optional([
-                "org_bidding_group_ids"
-            ]),
-            participantDriverIds: Optional([
-                "participant_driver_ids"
-            ]),
-            participantProviderOrgIds: Optional([
-                "participant_provider_org_ids"
-            ]),
-            proFormaLineItems: Optional([
-                ProFormaLineItem1(
-                    awbNumber: Optional("awb_number"),
-                    createdAtTimestamp: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
-                    currencyCode: BillingCurrencyCodeEnum1.usd,
-                    description: "description",
-                    lineItemType: InvoiceLineItemTypeEnum1.baseRate,
-                    provenance: ProFormaLineItemProvenanceEnum1.rateSheet,
-                    quantity: 1.1,
-                    rateSheetId: Optional("rate_sheet_id"),
-                    schemaVersion: Optional(1),
-                    taxPercentage: Optional(1.1),
-                    unit: Optional(InvoiceLineItemUnitEnum1.each),
-                    unitPrice: 1.1
-                )
-            ]),
-            schemaVersion: Optional(1),
-            shareProFormaLineItems: Optional(true),
-            status: ListingStatusEnum.open,
-            taskGroupId: "task_group_id",
-            taskGroupSummaryForBidders: "task_group_summary_for_bidders",
-            type: Optional(ListingTypeEnum.dispatch)
         )
         let response = try await client.listing.listings.byIdForListerV1(
             listingId: "listing_id",

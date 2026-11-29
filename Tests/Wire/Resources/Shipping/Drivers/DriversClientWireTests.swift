@@ -105,6 +105,9 @@ import Chrt
                   "active_task_group_ids": [
                     "active_task_group_ids"
                   ],
+                  "allowed_actions": [
+                    "readOrderForShipper"
+                  ],
                   "archived_at_timestamp": "2024-01-15T09:30:00Z",
                   "auto_assign_enabled": true,
                   "available_according_to_driver": true,
@@ -165,6 +168,11 @@ import Chrt
             id: "_id",
             activeTaskGroupIds: Optional([
                 "active_task_group_ids"
+            ]),
+            allowedActions: Optional([
+                DriverWithActiveTaskGroupIds1AllowedActionsItem.shippingActionEnum(
+                    ShippingActionEnum.readOrderForShipper
+                )
             ]),
             archivedAtTimestamp: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
             autoAssignEnabled: Optional(true),
@@ -263,6 +271,9 @@ import Chrt
                       "active_task_group_ids": [
                         "active_task_group_ids"
                       ],
+                      "allowed_actions": [
+                        "readOrderForShipper"
+                      ],
                       "archived_at_timestamp": "2024-01-15T09:30:00Z",
                       "auto_assign_enabled": true,
                       "available_according_to_driver": true,
@@ -316,6 +327,11 @@ import Chrt
                     id: "_id",
                     activeTaskGroupIds: Optional([
                         "active_task_group_ids"
+                    ]),
+                    allowedActions: Optional([
+                        DriverWithActiveTaskGroupIds1AllowedActionsItem.shippingActionEnum(
+                            ShippingActionEnum.readOrderForShipper
+                        )
                     ]),
                     archivedAtTimestamp: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
                     autoAssignEnabled: Optional(true),
@@ -1006,6 +1022,9 @@ import Chrt
                   "active_task_group_ids": [
                     "active_task_group_ids"
                   ],
+                  "allowed_actions": [
+                    "readOrderForShipper"
+                  ],
                   "archived_at_timestamp": "2024-01-15T09:30:00Z",
                   "auto_assign_enabled": true,
                   "available_according_to_driver": true,
@@ -1066,6 +1085,11 @@ import Chrt
             id: "_id",
             activeTaskGroupIds: Optional([
                 "active_task_group_ids"
+            ]),
+            allowedActions: Optional([
+                DriverWithActiveTaskGroupIds1AllowedActionsItem.shippingActionEnum(
+                    ShippingActionEnum.readOrderForShipper
+                )
             ]),
             archivedAtTimestamp: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
             autoAssignEnabled: Optional(true),

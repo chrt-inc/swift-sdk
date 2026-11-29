@@ -7,7 +7,7 @@ public final class RateSheetsClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Archives a rate sheet so it can no longer be chosen; orders already priced with it keep it. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (RateSheet1)
+    /// Archives a rate sheet so it can no longer be chosen; orders already priced with it keep it. | () -> (RateSheet1)
     ///
     /// ```swift
     /// import Foundation
@@ -32,7 +32,7 @@ public final class RateSheetsClient: Sendable {
         )
     }
 
-    /// Creates a rate sheet that prices one segment type for one counterparty. | authz: allowed_org_types=[provider], min_org_role=operator | (RateSheetClientCreate1) -> (RateSheet1)
+    /// Creates a rate sheet that prices one segment type for one counterparty. | (RateSheetClientCreate1) -> (RateSheet1)
     ///
     /// ```swift
     /// import Foundation
@@ -72,7 +72,7 @@ public final class RateSheetsClient: Sendable {
         )
     }
 
-    /// Lists the caller organization's rate sheets like the plain list, with each counterparty org, off-chrt org and driver the sheets name, so a list can show counterparty names without a lookup per sheet. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (RateSheetsExpandedListRes)
+    /// Lists the caller organization's rate sheets like the plain list, with each counterparty org, off-chrt org and driver the sheets name, so a list can show counterparty names without a lookup per sheet. | () -> (RateSheetsExpandedListRes)
     ///
     /// ```swift
     /// import Foundation
@@ -106,7 +106,7 @@ public final class RateSheetsClient: Sendable {
         )
     }
 
-    /// Retrieves an active or archived rate sheet owned by the caller's organization. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (RateSheet1)
+    /// Retrieves an active or archived rate sheet owned by the caller's organization. | () -> (RateSheet1)
     ///
     /// ```swift
     /// import Foundation
@@ -131,7 +131,7 @@ public final class RateSheetsClient: Sendable {
         )
     }
 
-    /// Lists the caller organization's rate sheets by name, optionally for one direction or segment type, active only unless archived ones are requested. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (list[RateSheet1])
+    /// Lists the caller organization's rate sheets by name, optionally for one direction or segment type, active only unless archived ones are requested. | () -> (list[RateSheet1])
     ///
     /// ```swift
     /// import Foundation
@@ -165,7 +165,7 @@ public final class RateSheetsClient: Sendable {
         )
     }
 
-    /// Prices one of the caller's orders with a rate sheet as written, saved or not, and returns the lines it would charge without writing anything. | authz: allowed_org_types=[provider], min_org_role=operator | authz_personas=[coordinator_org_operators, order_executor_org_operators] | (RateSheetPreviewReq) -> (RateSheetPreviewRes)
+    /// Prices one of the caller's orders with a rate sheet as written, saved or not, and returns the lines it would charge without writing anything. | (RateSheetPreviewReq) -> (RateSheetPreviewRes)
     ///
     /// ```swift
     /// import Foundation
@@ -208,7 +208,7 @@ public final class RateSheetsClient: Sendable {
         )
     }
 
-    /// Replaces an active rate sheet's fields and rules; orders priced later use the new rules. | authz: allowed_org_types=[provider], min_org_role=operator | (RateSheetUpdateReq) -> (RateSheet1)
+    /// Replaces an active rate sheet's fields and rules; orders priced later use the new rules. | (RateSheetUpdateReq) -> (RateSheet1)
     ///
     /// ```swift
     /// import Foundation
@@ -254,7 +254,7 @@ public final class RateSheetsClient: Sendable {
         )
     }
 
-    /// Counts the caller organization's orders priced with a rate sheet and the defaults and order templates (archived ones included) that name it, so an operator knows what an edit affects and what blocks archiving it. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (RateSheetUsageRes)
+    /// Counts the caller organization's orders priced with a rate sheet and the defaults and order templates (archived ones included) that name it, so an operator knows what an edit affects and what blocks archiving it. | () -> (RateSheetUsageRes)
     ///
     /// ```swift
     /// import Foundation

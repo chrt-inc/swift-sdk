@@ -7,7 +7,7 @@ public final class ListingsClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Expands the audience of an OPEN DRIVERS listing. Ad-hoc driver picks are unioned with expanded driver bidding groups, then `$addToSet` onto the listing. Rejected for PROVIDERS listings. | authz: allowed_org_types=[provider], min_org_role=operator | (ListingAddDriverParticipantsReq) -> (bool)
+    /// Expands the audience of an OPEN DRIVERS listing. Ad-hoc driver picks are unioned with expanded driver bidding groups, then `$addToSet` onto the listing. Rejected for PROVIDERS listings. | (ListingAddDriverParticipantsReq) -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -36,7 +36,7 @@ public final class ListingsClient: Sendable {
         )
     }
 
-    /// Expands the audience of an OPEN PROVIDERS listing. Ad-hoc provider picks are unioned with expanded org bidding groups, then `$addToSet` onto the listing. Rejected for DRIVERS listings. | authz: allowed_org_types=[provider], min_org_role=operator | (ListingAddProviderParticipantsReq) -> (bool)
+    /// Expands the audience of an OPEN PROVIDERS listing. Ad-hoc provider picks are unioned with expanded org bidding groups, then `$addToSet` onto the listing. Rejected for DRIVERS listings. | (ListingAddProviderParticipantsReq) -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -65,7 +65,7 @@ public final class ListingsClient: Sendable {
         )
     }
 
-    /// Fetches a listing by id in the bidder-facing shape with tasks and mileage. Visible to the lister and to snapshot participants (as bidder — provider org or driver). Listers wanting the full record call `by_id_for_lister/v1`. | authz: allowed_org_types=[provider], min_org_role=driver | () -> (ListingForBidder1)
+    /// Fetches a listing by id in the bidder-facing shape with tasks and mileage. Visible to the lister and to snapshot participants (as bidder — provider org or driver). Listers wanting the full record call `by_id_for_lister/v1`. | () -> (ListingForBidderExpandedRes)
     ///
     /// ```swift
     /// import Foundation
@@ -81,16 +81,16 @@ public final class ListingsClient: Sendable {
     /// ```
     ///
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func byIdV1(listingId: String, requestOptions: RequestOptions? = nil) async throws -> ListingForBidder1 {
+    public func byIdV1(listingId: String, requestOptions: RequestOptions? = nil) async throws -> ListingForBidderExpandedRes {
         return try await httpClient.performRequest(
             method: .get,
             path: "/listing/listings/by_id/v1/\(listingId)",
             requestOptions: requestOptions,
-            responseType: ListingForBidder1.self
+            responseType: ListingForBidderExpandedRes.self
         )
     }
 
-    /// Fetches the full listing record (including `internal_notes`). Restricted to the lister org — bidders use `by_id/v1`. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (Listing1)
+    /// Fetches the full listing record (including `internal_notes`). Restricted to the lister org — bidders use `by_id/v1`. | () -> (ListingExpandedRes)
     ///
     /// ```swift
     /// import Foundation
@@ -106,16 +106,16 @@ public final class ListingsClient: Sendable {
     /// ```
     ///
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func byIdForListerV1(listingId: String, requestOptions: RequestOptions? = nil) async throws -> Listing1 {
+    public func byIdForListerV1(listingId: String, requestOptions: RequestOptions? = nil) async throws -> ListingExpandedRes {
         return try await httpClient.performRequest(
             method: .get,
             path: "/listing/listings/by_id_for_lister/v1/\(listingId)",
             requestOptions: requestOptions,
-            responseType: Listing1.self
+            responseType: ListingExpandedRes.self
         )
     }
 
-    /// Fetches all listings for a single task group. Typically returns one or two (dual-audience siblings) OPEN listings during active bidding plus any terminal history. Visible only to the task group's coordinator. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (list[Listing1])
+    /// Fetches all listings for a single task group. Typically returns one or two (dual-audience siblings) OPEN listings during active bidding plus any terminal history. Visible only to the task group's coordinator. | () -> (list[Listing1])
     ///
     /// ```swift
     /// import Foundation
@@ -140,7 +140,7 @@ public final class ListingsClient: Sendable {
         )
     }
 
-    /// Cancels an OPEN listing. All OPEN BidThreads on this listing are system-rejected. No shipping side-effects. Idempotent: no-op on an already-terminal listing. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (bool)
+    /// Cancels an OPEN listing. All OPEN BidThreads on this listing are system-rejected. No shipping side-effects. Idempotent: no-op on an already-terminal listing. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -165,7 +165,7 @@ public final class ListingsClient: Sendable {
         )
     }
 
-    /// Creates a driver listing for a task group that the caller's org executes. The request audience must be drivers. | authz: allowed_org_types=[provider], min_org_role=operator | (ListingClientCreate1) -> (PydanticObjectId)
+    /// Creates a driver listing for a task group that the caller's org executes. The request audience must be drivers. | (ListingClientCreate1) -> (PydanticObjectId)
     ///
     /// ```swift
     /// import Foundation
@@ -196,7 +196,7 @@ public final class ListingsClient: Sendable {
         )
     }
 
-    /// Creates a provider listing for a task group on an order that the caller's org coordinates. The request audience must be providers. | authz: allowed_org_types=[provider], min_org_role=operator | (ListingClientCreate1) -> (PydanticObjectId)
+    /// Creates a provider listing for a task group on an order that the caller's org coordinates. The request audience must be providers. | (ListingClientCreate1) -> (PydanticObjectId)
     ///
     /// ```swift
     /// import Foundation
@@ -227,7 +227,7 @@ public final class ListingsClient: Sendable {
         )
     }
 
-    /// (DEPRECATED) Use the provider or driver listing create route. Creates a listing for a task group that the caller's org coordinates or executes. Snapshots participants by unioning ad-hoc picks with expanded bidding groups. When `auto_open_priced_bid_threads` is True, also auto-opens one BidThread per resolved participant with a lister-side seed Bid carrying default-rate-sheet-derived pricing (falling back to the listing's `pro_forma_line_items` when no rate sheet is configured for a participant) — listing insert and thread inserts are atomic. | authz: allowed_org_types=[provider], min_org_role=operator | (ListingClientCreate1) -> (PydanticObjectId)
+    /// (DEPRECATED) Use the provider or driver listing create route. Creates a listing for a task group that the caller's org coordinates or executes. Snapshots participants by unioning ad-hoc picks with expanded bidding groups. When `auto_open_priced_bid_threads` is True, also auto-opens one BidThread per resolved participant with a lister-side seed Bid carrying default-rate-sheet-derived pricing (falling back to the listing's `pro_forma_line_items` when no rate sheet is configured for a participant) — listing insert and thread inserts are atomic. | (ListingClientCreate1) -> (PydanticObjectId)
     ///
     /// ```swift
     /// import Foundation
@@ -258,7 +258,7 @@ public final class ListingsClient: Sendable {
         )
     }
 
-    /// Lists listings owned (created) by the caller's org with filtering, sorting, and pagination. Lister view. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (ListingListRes)
+    /// Lists listings owned (created) by the caller's org with filtering, sorting, and pagination. Lister view. | () -> (ListingListRes)
     ///
     /// ```swift
     /// import Foundation
@@ -333,7 +333,7 @@ public final class ListingsClient: Sendable {
         )
     }
 
-    /// Lists DRIVERS-audience listings where the caller (resolved to a Driver of their org) is a snapshot participant. Driver-side bidder view with filtering, sorting, and pagination. Returns the bidder shape with tasks and mileage (no `internal_notes`). | authz: allowed_org_types=[provider], min_org_role=driver | () -> (ListingForBidderListRes)
+    /// Lists DRIVERS-audience listings where the caller (resolved to a Driver of their org) is a snapshot participant. Driver-side bidder view with filtering, sorting, and pagination. Returns the bidder shape with tasks and mileage (no `internal_notes`). | () -> (ListingForBidderListRes)
     ///
     /// ```swift
     /// import Foundation
@@ -405,7 +405,7 @@ public final class ListingsClient: Sendable {
         )
     }
 
-    /// Lists PROVIDERS-audience listings where the caller's org is a snapshot participant. Provider-side bidder view with filtering, sorting, and pagination. Returns the bidder shape with tasks and mileage (no `internal_notes`). | authz: allowed_org_types=[provider], min_org_role=operator | () -> (ListingForBidderListRes)
+    /// Lists PROVIDERS-audience listings where the caller's org is a snapshot participant. Provider-side bidder view with filtering, sorting, and pagination. Returns the bidder shape with tasks and mileage (no `internal_notes`). | () -> (ListingForBidderListRes)
     ///
     /// ```swift
     /// import Foundation
@@ -477,7 +477,7 @@ public final class ListingsClient: Sendable {
         )
     }
 
-    /// Narrows the audience of an OPEN DRIVERS listing. Rejected for any driver with a live (OPEN) BidThread. Rejected for PROVIDERS listings. | authz: allowed_org_types=[provider], min_org_role=operator | (ListingRemoveDriverParticipantsReq) -> (bool)
+    /// Narrows the audience of an OPEN DRIVERS listing. Rejected for any driver with a live (OPEN) BidThread. Rejected for PROVIDERS listings. | (ListingRemoveDriverParticipantsReq) -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -506,7 +506,7 @@ public final class ListingsClient: Sendable {
         )
     }
 
-    /// Narrows the audience of an OPEN PROVIDERS listing. Rejected for any participant with a live (OPEN) BidThread. Rejected for DRIVERS listings. | authz: allowed_org_types=[provider], min_org_role=operator | (ListingRemoveProviderParticipantsReq) -> (bool)
+    /// Narrows the audience of an OPEN PROVIDERS listing. Rejected for any participant with a live (OPEN) BidThread. Rejected for DRIVERS listings. | (ListingRemoveProviderParticipantsReq) -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -535,7 +535,7 @@ public final class ListingsClient: Sendable {
         )
     }
 
-    /// Partial update of a Listing. Allowed only while `status == OPEN`. Audience participant lists are NOT editable here — use add_participants / remove_participants. | authz: allowed_org_types=[provider], min_org_role=operator | (ListingClientUpdate1) -> (bool)
+    /// Partial update of a Listing. Allowed only while `status == OPEN`. Audience participant lists are NOT editable here — use add_participants / remove_participants. | (ListingClientUpdate1) -> (bool)
     ///
     /// ```swift
     /// import Foundation

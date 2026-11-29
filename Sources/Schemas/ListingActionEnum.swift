@@ -1,0 +1,42 @@
+import Foundation
+
+public enum ListingActionEnum: String, Codable, Hashable, CaseIterable, Sendable {
+    case listListingsByOrg
+    case listListingsForProviderBidder
+    case listBidThreadsForProviderBidder
+    case listDriverBiddingGroups
+    case createDriverBiddingGroup
+    case listOrgBiddingGroups
+    case createOrgBiddingGroup
+    case createProviderListing
+    case createDriverListing
+    case listListingsByTaskGroup
+    case listListingsForDriverBidder
+    case listBidThreadsForDriverBidder
+    case readListingForLister
+    case listBidThreadsForListing
+    case updateListing
+    case addProviderParticipants
+    case addDriverParticipants
+    case removeProviderParticipants
+    case removeDriverParticipants
+    case cancelListing
+    case readListingForBidder
+    case createBidThread
+    case readBidThread
+    case counterBidThread
+    case acceptBidThread
+    case denyBidThread
+    case withdrawBidThread
+    case confirmBidThreadAccept
+    case readOrgBiddingGroup
+    case updateOrgBiddingGroupName
+    case addOrgBiddingGroupProvider
+    case removeOrgBiddingGroupProvider
+    case deleteOrgBiddingGroup
+    case readDriverBiddingGroup
+    case updateDriverBiddingGroupName
+    case addDriverBiddingGroupMember
+    case removeDriverBiddingGroupMember
+    case deleteDriverBiddingGroup
+}

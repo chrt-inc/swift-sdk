@@ -7,7 +7,7 @@ public final class S3ObjectsClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Uploads an image, PDF, document, presentation, spreadsheet, or audio file into one of the caller's ChrtGPT conversations, creating it if needed, once it passes a malware scan, and adds the file's description to the conversation for ChrtGPT's next reply. | authz: allowed_org_types=[shipper, provider], min_org_role=operator | (UploadFile) -> (ChrtGPTConversationS3ObjectMetadata1)
+    /// Uploads an image, PDF, document, presentation, spreadsheet, or audio file into one of the caller's ChrtGPT conversations, creating it if needed, once it passes a malware scan, and adds the file's description to the conversation for ChrtGPT's next reply. | (UploadFile) -> (ChrtGPTConversationS3ObjectMetadata1)
     ///
     /// ```swift
     /// import Foundation
@@ -37,7 +37,7 @@ public final class S3ObjectsClient: Sendable {
         )
     }
 
-    /// Gets a file the caller uploaded into one of their ChrtGPT conversations: what it is, its description, and its preview. | authz: allowed_org_types=[shipper, provider], min_org_role=operator | () -> (ChrtGPTConversationS3ObjectMetadata1)
+    /// Gets a file the caller uploaded into one of their ChrtGPT conversations: what it is, its description, and its preview. | () -> (ChrtGPTConversationS3ObjectMetadata1)
     ///
     /// ```swift
     /// import Foundation
@@ -62,7 +62,7 @@ public final class S3ObjectsClient: Sendable {
         )
     }
 
-    /// Streams a file the caller uploaded into one of their ChrtGPT conversations. | authz: allowed_org_types=[shipper, provider], min_org_role=operator | () -> (binary)
+    /// Streams a file the caller uploaded into one of their ChrtGPT conversations. | () -> (binary)
     ///
     /// ```swift
     /// import Foundation

@@ -7,7 +7,7 @@ public final class DepartmentsClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Adds an operator to a department. | authz: min_org_role=administrator | () -> (bool)
+    /// Adds an operator to a department. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -36,7 +36,7 @@ public final class DepartmentsClient: Sendable {
         )
     }
 
-    /// Lists department configurations for the caller's organization with filtering, sorting, pagination, and Atlas Search. | authz: min_org_role=operator | () -> (DepartmentListRes)
+    /// Lists department configurations for the caller's organization with filtering, sorting, pagination, and Atlas Search. | () -> (DepartmentListRes)
     ///
     /// ```swift
     /// import Foundation
@@ -87,7 +87,7 @@ public final class DepartmentsClient: Sendable {
         )
     }
 
-    /// Removes an operator from a department. | authz: min_org_role=administrator | () -> (bool)
+    /// Removes an operator from a department. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -116,7 +116,7 @@ public final class DepartmentsClient: Sendable {
         )
     }
 
-    /// Returns matching name, short_id values and their IDs within the caller's organization. | authz: min_org_role=operator | () -> (list[DepartmentTypeaheadResult])
+    /// Returns matching name, short_id values and their IDs within the caller's organization. | () -> (list[DepartmentTypeaheadResult])
     ///
     /// ```swift
     /// import Foundation
@@ -150,7 +150,7 @@ public final class DepartmentsClient: Sendable {
         )
     }
 
-    /// Creates a new department configuration for the caller's organization. | authz: min_org_role=administrator | (DepartmentClientCreate1) -> (PydanticObjectId)
+    /// Creates a new department configuration for the caller's organization. | (DepartmentClientCreate1) -> (PydanticObjectId)
     ///
     /// ```swift
     /// import Foundation
@@ -180,7 +180,7 @@ public final class DepartmentsClient: Sendable {
         )
     }
 
-    /// Retrieves a single department configuration. | authz: min_org_role=operator | () -> (Department1)
+    /// Retrieves a single department configuration. | () -> (Department1)
     ///
     /// ```swift
     /// import Foundation
@@ -205,7 +205,7 @@ public final class DepartmentsClient: Sendable {
         )
     }
 
-    /// Deletes a department configuration. | authz: min_org_role=administrator | () -> (bool)
+    /// Deletes a department configuration. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -230,7 +230,7 @@ public final class DepartmentsClient: Sendable {
         )
     }
 
-    /// Updates a department configuration. | authz: min_org_role=administrator | (DepartmentClientUpdate1) -> (bool)
+    /// Updates a department configuration. | (DepartmentClientUpdate1) -> (bool)
     ///
     /// ```swift
     /// import Foundation

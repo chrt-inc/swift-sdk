@@ -7,7 +7,7 @@ public final class TaxConfigurationsClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Archives a tax configuration so future resolution falls back to the next applicable scope. Repeated archival is unchanged. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (TaxConfiguration1)
+    /// Archives a tax configuration so future resolution falls back to the next applicable scope. Repeated archival is unchanged. | () -> (TaxConfiguration1)
     ///
     /// ```swift
     /// import Foundation
@@ -32,7 +32,7 @@ public final class TaxConfigurationsClient: Sendable {
         )
     }
 
-    /// Creates a counterparty tax default or account override. Empty rules mean no tax. | authz: allowed_org_types=[provider], min_org_role=operator | (TaxConfigurationClientCreate1) -> (TaxConfiguration1)
+    /// Creates a counterparty tax default or account override. Empty rules mean no tax. | (TaxConfigurationClientCreate1) -> (TaxConfiguration1)
     ///
     /// ```swift
     /// import Foundation
@@ -61,7 +61,7 @@ public final class TaxConfigurationsClient: Sendable {
         )
     }
 
-    /// Retrieves an active or archived tax configuration owned by the caller's organization. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (TaxConfiguration1)
+    /// Retrieves an active or archived tax configuration owned by the caller's organization. | () -> (TaxConfiguration1)
     ///
     /// ```swift
     /// import Foundation
@@ -86,7 +86,7 @@ public final class TaxConfigurationsClient: Sendable {
         )
     }
 
-    /// Lists owner-scoped tax configurations with counterparty, account, archive, date, sorting, and pagination filters. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (TaxConfigurationListRes)
+    /// Lists owner-scoped tax configurations with counterparty, account, archive, date, sorting, and pagination filters. | () -> (TaxConfigurationListRes)
     ///
     /// ```swift
     /// import Foundation
@@ -136,7 +136,7 @@ public final class TaxConfigurationsClient: Sendable {
         )
     }
 
-    /// Resolves account taxes or the counterparty default; returns null when neither exists. Empty rules explicitly mean no tax. | authz: allowed_org_types=[provider], min_org_role=operator | (TaxConfigurationResolveReq) -> (TaxConfiguration1 | None)
+    /// Resolves account taxes or the counterparty default; returns null when neither exists. Empty rules explicitly mean no tax. | (TaxConfigurationResolveReq) -> (TaxConfiguration1 | None)
     ///
     /// ```swift
     /// import Foundation
@@ -162,7 +162,7 @@ public final class TaxConfigurationsClient: Sendable {
         )
     }
 
-    /// Updates an active tax configuration's name or rules. Empty rules explicitly mean no tax. | authz: allowed_org_types=[provider], min_org_role=operator | (TaxConfigurationClientUpdate1) -> (TaxConfiguration1)
+    /// Updates an active tax configuration's name or rules. Empty rules explicitly mean no tax. | (TaxConfigurationClientUpdate1) -> (TaxConfiguration1)
     ///
     /// ```swift
     /// import Foundation

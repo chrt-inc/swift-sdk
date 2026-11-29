@@ -7,7 +7,7 @@ public final class TaskGroupByDriverClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Returns sampled driver location data points and the unique drivers for a task group. Excludes outliers. | auth: api_key | authz_personas=[coordinator_org_operators, shipper_org_operators, executor_org_operators, driver_for_executor] | () -> (TaskGroupByDriverDataPointsRes)
+    /// Returns sampled driver location data points and the unique drivers for a task group. Excludes outliers. | auth: api_key | () -> (TaskGroupByDriverDataPointsRes)
     ///
     /// ```swift
     /// import Foundation
@@ -39,7 +39,7 @@ public final class TaskGroupByDriverClient: Sendable {
         )
     }
 
-    /// Returns the most recent driver location data point and driver for a task group. | auth: api_key | authz_personas=[coordinator_org_operators, shipper_org_operators, executor_org_operators, driver_for_executor] | () -> (TaskGroupByDriverLastSeenRes | None)
+    /// Returns the most recent driver location data point and driver for a task group. | auth: api_key | () -> (TaskGroupByDriverLastSeenRes | None)
     ///
     /// ```swift
     /// import Foundation

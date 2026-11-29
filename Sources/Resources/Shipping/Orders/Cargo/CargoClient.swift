@@ -69,7 +69,7 @@ public final class CargoClient: Sendable {
         )
     }
 
-    /// Deletes cargo in any lifecycle state, removes task associations, and resynchronizes the order AWB cache. | authz_personas=[draft_creator_org_operator, coordinator_org_operators] | () -> (bool)
+    /// Deletes cargo in any lifecycle state, removes task associations, and resynchronizes the order AWB cache. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -178,7 +178,7 @@ public final class CargoClient: Sendable {
         )
     }
 
-    /// Sets or clears the cargo's air waybill number and synchronizes the parent order's AWB list. | authz_personas=[draft_creator_org_operator, task_group_operating_org_operators] | (CargoClientUpdateAwbNumber1) -> (PydanticObjectId)
+    /// Sets or clears the cargo's air waybill number and synchronizes the parent order's AWB list. | (CargoClientUpdateAwbNumber1) -> (PydanticObjectId)
     ///
     /// ```swift
     /// import Foundation
@@ -207,7 +207,7 @@ public final class CargoClient: Sendable {
         )
     }
 
-    /// Updates cargo type, quantity, weight, dimensions, handling flags, description, and special handling codes. | authz_personas=[draft_creator_org_operator, task_group_operating_org_operators] | (CargoClientUpdateDetails1) -> (PydanticObjectId)
+    /// Updates cargo type, quantity, weight, dimensions, handling flags, description, and special handling codes. | (CargoClientUpdateDetails1) -> (PydanticObjectId)
     ///
     /// ```swift
     /// import Foundation

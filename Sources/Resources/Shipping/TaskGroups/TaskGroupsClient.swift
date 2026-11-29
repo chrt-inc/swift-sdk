@@ -13,7 +13,7 @@ public final class TaskGroupsClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Adds a message to a task group's message log. | authz_personas=[driver_for_executor, executor_org_operators, coordinator_org_operators, shipper_org_operators] | (AddMessageReq) -> (bool)
+    /// Adds a message to a task group's message log. | (AddMessageReq) -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -42,7 +42,7 @@ public final class TaskGroupsClient: Sendable {
         )
     }
 
-    /// Starts a task group by transitioning it from STAGED to IN_PROGRESS and syncing related order state. | authz_personas=[driver_for_executor, executor_org_operators, coordinator_org_operators] | () -> (bool)
+    /// Starts a task group by transitioning it from STAGED to IN_PROGRESS and syncing related order state. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -67,7 +67,7 @@ public final class TaskGroupsClient: Sendable {
         )
     }
 
-    /// Returns matching task group short IDs, order short IDs, and off-CHRT order references. Searches non-draft task groups where the caller's provider org is the executor, or, for operators and above, the coordinator. | authz: allowed_org_types=[provider], min_org_role=member | () -> (list[TaskGroupTypeaheadResult])
+    /// Returns matching task group short IDs, order short IDs, and off-CHRT order references. Searches non-draft task groups where the caller's provider org is the executor or the coordinator. | () -> (list[TaskGroupTypeaheadResult])
     ///
     /// ```swift
     /// import Foundation

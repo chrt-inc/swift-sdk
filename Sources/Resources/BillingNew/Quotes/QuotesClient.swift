@@ -7,7 +7,7 @@ public final class QuotesClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Accepts a draft quote, supersedes the customer's previously accepted quote on the order and re-prices the order. | authz: allowed_org_types=[provider], min_org_role=operator | authz_personas=[coordinator_org_operators] | () -> (OrderBillingQuote1)
+    /// Accepts a draft quote, supersedes the customer's previously accepted quote on the order and re-prices the order. | () -> (OrderBillingQuote1)
     ///
     /// ```swift
     /// import Foundation
@@ -32,7 +32,7 @@ public final class QuotesClient: Sendable {
         )
     }
 
-    /// Creates a draft non-binding or fixed-price quote for an order's customer. | authz: allowed_org_types=[provider], min_org_role=operator | authz_personas=[coordinator_org_operators] | (OrderBillingQuoteClientCreate1) -> (OrderBillingQuote1)
+    /// Creates a draft non-binding or fixed-price quote for an order's customer. | (OrderBillingQuoteClientCreate1) -> (OrderBillingQuote1)
     ///
     /// ```swift
     /// import Foundation
@@ -63,7 +63,7 @@ public final class QuotesClient: Sendable {
         )
     }
 
-    /// Hard-deletes a draft quote the operator no longer wants; other quotes are kept as history. | authz: allowed_org_types=[provider], min_org_role=operator | authz_personas=[coordinator_org_operators] | () -> (bool)
+    /// Hard-deletes a draft quote the operator no longer wants; other quotes are kept as history. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -88,7 +88,7 @@ public final class QuotesClient: Sendable {
         )
     }
 
-    /// Retrieves a quote owned by the caller's organization. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (OrderBillingQuote1)
+    /// Retrieves a quote owned by the caller's organization. | () -> (OrderBillingQuoteExpandedRes)
     ///
     /// ```swift
     /// import Foundation
@@ -104,16 +104,16 @@ public final class QuotesClient: Sendable {
     /// ```
     ///
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func getV1(quoteId: String, requestOptions: RequestOptions? = nil) async throws -> OrderBillingQuote1 {
+    public func getV1(quoteId: String, requestOptions: RequestOptions? = nil) async throws -> OrderBillingQuoteExpandedRes {
         return try await httpClient.performRequest(
             method: .get,
             path: "/billing_new/quotes/get/v1/\(quoteId)",
             requestOptions: requestOptions,
-            responseType: OrderBillingQuote1.self
+            responseType: OrderBillingQuoteExpandedRes.self
         )
     }
 
-    /// Lists the caller organization's quotes on an order, newest first. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (list[OrderBillingQuote1])
+    /// Lists the caller organization's quotes on an order, newest first. | () -> (list[OrderBillingQuote1])
     ///
     /// ```swift
     /// import Foundation
@@ -141,7 +141,7 @@ public final class QuotesClient: Sendable {
         )
     }
 
-    /// Updates a draft quote's type, currency, store account or lines; lines sent replace the old ones. | authz: allowed_org_types=[provider], min_org_role=operator | authz_personas=[coordinator_org_operators] | (OrderBillingQuoteClientUpdate1) -> (OrderBillingQuote1)
+    /// Updates a draft quote's type, currency, store account or lines; lines sent replace the old ones. | (OrderBillingQuoteClientUpdate1) -> (OrderBillingQuote1)
     ///
     /// ```swift
     /// import Foundation
@@ -170,7 +170,7 @@ public final class QuotesClient: Sendable {
         )
     }
 
-    /// Withdraws an accepted quote with no replacement and re-prices the order, so a fixed-price customer goes back to rate sheets. | authz: allowed_org_types=[provider], min_org_role=operator | authz_personas=[coordinator_org_operators] | () -> (OrderBillingQuote1)
+    /// Withdraws an accepted quote with no replacement and re-prices the order, so a fixed-price customer goes back to rate sheets. | () -> (OrderBillingQuote1)
     ///
     /// ```swift
     /// import Foundation

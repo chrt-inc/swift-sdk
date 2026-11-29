@@ -7,7 +7,7 @@ public final class TaskGroupsExpandedClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Retrieves an expanded task group with optional related data for its assigned driver. | authz_personas=[driver_for_executor] | (OrderAndTaskGroupExpandedReq) -> (TaskGroupExpanded)
+    /// Retrieves an expanded task group with optional related data for its assigned driver. | (OrderAndTaskGroupExpandedReq) -> (TaskGroupExpanded)
     ///
     /// ```swift
     /// import Foundation
@@ -38,7 +38,7 @@ public final class TaskGroupsExpandedClient: Sendable {
         )
     }
 
-    /// Retrieves an expanded task group when the caller's provider org is its coordinator, executor, or both. Coordinator-only callers receive empty executor_org_notes; executor-only callers receive empty coordinator_shipper_account_ids. Executor notes are limited to the caller's org. | authz_personas=[coordinator_org_operators, executor_org_operators] | (OrderAndTaskGroupExpandedReq) -> (TaskGroupExpanded)
+    /// Retrieves an expanded task group when the caller's provider org is its coordinator, executor, or both. Coordinator-only callers receive empty executor_org_notes; executor-only callers receive empty coordinator_shipper_account_ids. Executor notes are limited to the caller's org. | (OrderAndTaskGroupExpandedReq) -> (TaskGroupExpanded)
     ///
     /// ```swift
     /// import Foundation
@@ -69,7 +69,7 @@ public final class TaskGroupsExpandedClient: Sendable {
         )
     }
 
-    /// Retrieves an expanded task group with optional related data for shipper operators. | authz_personas=[shipper_org_operators] | (OrderAndTaskGroupExpandedReq) -> (TaskGroupExpanded)
+    /// Retrieves an expanded task group with optional related data for shipper operators. | (OrderAndTaskGroupExpandedReq) -> (TaskGroupExpanded)
     ///
     /// ```swift
     /// import Foundation
@@ -100,7 +100,7 @@ public final class TaskGroupsExpandedClient: Sendable {
         )
     }
 
-    /// Lists expanded task groups assigned to the caller (a driver of the executor provider) with filtering, sorting, pagination, and optional full-text search. | authz_personas=[driver_for_executor] | (OrderAndTaskGroupExpandedReq) -> (TaskGroupExpandedListRes)
+    /// Lists expanded task groups assigned to the caller (a driver of the executor provider) with filtering, sorting, pagination, and optional full-text search. | (OrderAndTaskGroupExpandedReq) -> (TaskGroupExpandedListRes)
     ///
     /// ```swift
     /// import Foundation
@@ -187,7 +187,7 @@ public final class TaskGroupsExpandedClient: Sendable {
         )
     }
 
-    /// Lists expanded task groups where the caller's provider org is the coordinator, executor, or both. Filtering, sorting, pagination, optional full-text search. | authz: allowed_org_types=[provider], min_org_role=operator | (OrderAndTaskGroupExpandedReq) -> (TaskGroupExpandedListRes)
+    /// Lists expanded task groups where the caller's provider org is the coordinator, executor, or both. Filtering, sorting, pagination, optional full-text search. | (OrderAndTaskGroupExpandedReq) -> (TaskGroupExpandedListRes)
     ///
     /// ```swift
     /// import Foundation

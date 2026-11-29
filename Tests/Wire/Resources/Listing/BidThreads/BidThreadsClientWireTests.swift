@@ -34,49 +34,37 @@ import Chrt
             body: Foundation.Data(
                 #"""
                 {
-                  "_id": "_id",
-                  "accepted_pro_forma_line_items": [
-                    {
-                      "awb_number": "awb_number",
-                      "created_at_timestamp": "2024-01-15T09:30:00Z",
-                      "currency_code": "USD",
-                      "description": "description",
-                      "line_item_type": "base_rate",
-                      "provenance": "rate_sheet",
-                      "quantity": 1.1,
-                      "rate_sheet_id": "rate_sheet_id",
-                      "schema_version": 1,
-                      "tax_percentage": 1.1,
-                      "unit": "each",
-                      "unit_price": 1.1
-                    }
+                  "allowed_actions": [
+                    "readOrderForShipper"
                   ],
-                  "bidder_driver_id": "bidder_driver_id",
-                  "bidder_provider_org_id": "bidder_provider_org_id",
-                  "bids": [
-                    {
-                      "acted_by_user_id": "acted_by_user_id",
-                      "action": "submit",
-                      "comment": "comment",
-                      "created_at_timestamp": "2024-01-15T09:30:00Z",
-                      "from_lister": true,
-                      "pro_forma_line_items": [
-                        {
-                          "currency_code": "USD",
-                          "description": "description",
-                          "line_item_type": "base_rate",
-                          "provenance": "rate_sheet",
-                          "quantity": 1.1,
-                          "unit_price": 1.1
-                        }
-                      ]
-                    }
-                  ],
-                  "created_at_timestamp": "2024-01-15T09:30:00Z",
-                  "listing_id": "listing_id",
-                  "schema_version": 1,
-                  "status": "open",
-                  "status_changed_at_timestamp": "2024-01-15T09:30:00Z"
+                  "bid_thread": {
+                    "_id": "_id",
+                    "accepted_pro_forma_line_items": [
+                      {
+                        "currency_code": "USD",
+                        "description": "description",
+                        "line_item_type": "base_rate",
+                        "provenance": "rate_sheet",
+                        "quantity": 1.1,
+                        "unit_price": 1.1
+                      }
+                    ],
+                    "bidder_driver_id": "bidder_driver_id",
+                    "bidder_provider_org_id": "bidder_provider_org_id",
+                    "bids": [
+                      {
+                        "acted_by_user_id": "acted_by_user_id",
+                        "action": "submit",
+                        "created_at_timestamp": "2024-01-15T09:30:00Z",
+                        "from_lister": true
+                      }
+                    ],
+                    "created_at_timestamp": "2024-01-15T09:30:00Z",
+                    "listing_id": "listing_id",
+                    "schema_version": 1,
+                    "status": "open",
+                    "status_changed_at_timestamp": "2024-01-15T09:30:00Z"
+                  }
                 }
                 """#.utf8
             )
@@ -86,50 +74,40 @@ import Chrt
             token: "<token>",
             urlSession: stub.urlSession
         )
-        let expectedResponse = BidThread1(
-            id: "_id",
-            acceptedProFormaLineItems: Optional([
-                ProFormaLineItem1(
-                    awbNumber: Optional("awb_number"),
-                    createdAtTimestamp: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
-                    currencyCode: BillingCurrencyCodeEnum1.usd,
-                    description: "description",
-                    lineItemType: InvoiceLineItemTypeEnum1.baseRate,
-                    provenance: ProFormaLineItemProvenanceEnum1.rateSheet,
-                    quantity: 1.1,
-                    rateSheetId: Optional("rate_sheet_id"),
-                    schemaVersion: Optional(1),
-                    taxPercentage: Optional(1.1),
-                    unit: Optional(InvoiceLineItemUnitEnum1.each),
-                    unitPrice: 1.1
-                )
-            ]),
-            bidderDriverId: Optional("bidder_driver_id"),
-            bidderProviderOrgId: Optional("bidder_provider_org_id"),
-            bids: [
-                Bid(
-                    actedByUserId: "acted_by_user_id",
-                    action: BidActionEnum.submit,
-                    comment: Optional("comment"),
-                    createdAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
-                    fromLister: true,
-                    proFormaLineItems: Optional([
-                        ProFormaLineItem1(
-                            currencyCode: BillingCurrencyCodeEnum1.usd,
-                            description: "description",
-                            lineItemType: InvoiceLineItemTypeEnum1.baseRate,
-                            provenance: ProFormaLineItemProvenanceEnum1.rateSheet,
-                            quantity: 1.1,
-                            unitPrice: 1.1
-                        )
-                    ])
+        let expectedResponse = BidThreadExpandedRes(
+            allowedActions: [
+                BidThreadExpandedResAllowedActionsItem.shippingActionEnum(
+                    ShippingActionEnum.readOrderForShipper
                 )
             ],
-            createdAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
-            listingId: "listing_id",
-            schemaVersion: Optional(1),
-            status: BidThreadStatusEnum.open,
-            statusChangedAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)
+            bidThread: BidThread1(
+                id: "_id",
+                acceptedProFormaLineItems: Optional([
+                    ProFormaLineItem1(
+                        currencyCode: BillingCurrencyCodeEnum1.usd,
+                        description: "description",
+                        lineItemType: InvoiceLineItemTypeEnum1.baseRate,
+                        provenance: ProFormaLineItemProvenanceEnum1.rateSheet,
+                        quantity: 1.1,
+                        unitPrice: 1.1
+                    )
+                ]),
+                bidderDriverId: Optional("bidder_driver_id"),
+                bidderProviderOrgId: Optional("bidder_provider_org_id"),
+                bids: [
+                    Bid(
+                        actedByUserId: "acted_by_user_id",
+                        action: BidActionEnum.submit,
+                        createdAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+                        fromLister: true
+                    )
+                ],
+                createdAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+                listingId: "listing_id",
+                schemaVersion: Optional(1),
+                status: BidThreadStatusEnum.open,
+                statusChangedAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)
+            )
         )
         let response = try await client.listing.bidThreads.byIdV1(
             bidThreadId: "bid_thread_id",

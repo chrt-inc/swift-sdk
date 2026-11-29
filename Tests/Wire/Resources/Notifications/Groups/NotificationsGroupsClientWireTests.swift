@@ -103,27 +103,32 @@ import Chrt
             body: Foundation.Data(
                 #"""
                 {
-                  "_id": "_id",
-                  "created_at_timestamp": "2024-01-15T09:30:00Z",
-                  "email_events": [
-                    "shipping.order.staged"
+                  "allowed_actions": [
+                    "readOrderForShipper"
                   ],
-                  "group_name": "group_name",
-                  "last_edited_at_timestamp": "2024-01-15T09:30:00Z",
-                  "org_id": "org_id",
-                  "push_events": [
-                    "shipping.order.staged"
-                  ],
-                  "schema_version": 1,
-                  "sms_events": [
-                    "shipping.order.staged"
-                  ],
-                  "user_ids": [
-                    "user_ids"
-                  ],
-                  "user_ids_opted_out": [
-                    "user_ids_opted_out"
-                  ]
+                  "notification_group": {
+                    "_id": "_id",
+                    "created_at_timestamp": "2024-01-15T09:30:00Z",
+                    "email_events": [
+                      "shipping.order.staged"
+                    ],
+                    "group_name": "group_name",
+                    "last_edited_at_timestamp": "2024-01-15T09:30:00Z",
+                    "org_id": "org_id",
+                    "push_events": [
+                      "shipping.order.staged"
+                    ],
+                    "schema_version": 1,
+                    "sms_events": [
+                      "shipping.order.staged"
+                    ],
+                    "user_ids": [
+                      "user_ids"
+                    ],
+                    "user_ids_opted_out": [
+                      "user_ids_opted_out"
+                    ]
+                  }
                 }
                 """#.utf8
             )
@@ -133,28 +138,35 @@ import Chrt
             token: "<token>",
             urlSession: stub.urlSession
         )
-        let expectedResponse = NotificationGroup1(
-            id: "_id",
-            createdAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
-            emailEvents: Optional([
-                NotificationEventsForOrgsEnum.shippingOrderStaged
-            ]),
-            groupName: "group_name",
-            lastEditedAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
-            orgId: "org_id",
-            pushEvents: Optional([
-                NotificationEventsForOrgsEnum.shippingOrderStaged
-            ]),
-            schemaVersion: 1,
-            smsEvents: Optional([
-                NotificationEventsForOrgsEnum.shippingOrderStaged
-            ]),
-            userIds: Optional([
-                "user_ids"
-            ]),
-            userIdsOptedOut: Optional([
-                "user_ids_opted_out"
-            ])
+        let expectedResponse = NotificationGroupExpandedRes(
+            allowedActions: [
+                NotificationGroupExpandedResAllowedActionsItem.shippingActionEnum(
+                    ShippingActionEnum.readOrderForShipper
+                )
+            ],
+            notificationGroup: NotificationGroup1(
+                id: "_id",
+                createdAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+                emailEvents: Optional([
+                    NotificationEventsForOrgsEnum.shippingOrderStaged
+                ]),
+                groupName: "group_name",
+                lastEditedAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+                orgId: "org_id",
+                pushEvents: Optional([
+                    NotificationEventsForOrgsEnum.shippingOrderStaged
+                ]),
+                schemaVersion: 1,
+                smsEvents: Optional([
+                    NotificationEventsForOrgsEnum.shippingOrderStaged
+                ]),
+                userIds: Optional([
+                    "user_ids"
+                ]),
+                userIdsOptedOut: Optional([
+                    "user_ids_opted_out"
+                ])
+            )
         )
         let response = try await client.notifications.groups.getForAdministratorV1(
             groupId: "group_id",

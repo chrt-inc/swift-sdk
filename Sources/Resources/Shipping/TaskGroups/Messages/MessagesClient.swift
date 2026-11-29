@@ -7,7 +7,7 @@ public final class MessagesClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Lists the caller's org drivers with the newest message across their task group threads, most recently messaged first. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (TaskGroupMessageDriverListRes)
+    /// Lists the caller's org drivers with the newest message across their task group threads, most recently messaged first. | () -> (TaskGroupMessageDriverListRes)
     ///
     /// ```swift
     /// import Foundation
@@ -63,7 +63,7 @@ public final class MessagesClient: Sendable {
         )
     }
 
-    /// Marks the caller's messages on a task group as read up to the given message timestamp; clients should batch calls (e.g. every few seconds). | authz_personas=[driver_for_executor, executor_org_operators, coordinator_org_operators, shipper_org_operators] | (TaskGroupMessagesMarkReadReq) -> (TaskGroupMessageReadState1)
+    /// Marks the caller's messages on a task group as read up to the given message timestamp; clients should batch calls (e.g. every few seconds). | (TaskGroupMessagesMarkReadReq) -> (TaskGroupMessageReadState1)
     ///
     /// ```swift
     /// import Foundation
@@ -92,7 +92,7 @@ public final class MessagesClient: Sendable {
         )
     }
 
-    /// Lists every participant's read marker on a task group's messages; a message is seen by a user when their last_read_message_timestamp is at or after it. | authz_personas=[driver_for_executor, executor_org_operators, coordinator_org_operators, shipper_org_operators] | () -> (TaskGroupMessageReadStateListRes)
+    /// Lists every participant's read marker on a task group's messages; a message is seen by a user when their last_read_message_timestamp is at or after it. | () -> (TaskGroupMessageReadStateListRes)
     ///
     /// ```swift
     /// import Foundation
@@ -117,7 +117,7 @@ public final class MessagesClient: Sendable {
         )
     }
 
-    /// Lists message threads on task groups assigned to the caller (a driver), newest message first, each with its last message and the caller's unread count. | authz: allowed_org_types=[provider], min_org_role=member | () -> (TaskGroupMessageThreadListRes)
+    /// Lists message threads on task groups assigned to the caller (a driver), newest message first, each with its last message and the caller's unread count. | () -> (TaskGroupMessageThreadListRes)
     ///
     /// ```swift
     /// import Foundation
@@ -166,7 +166,7 @@ public final class MessagesClient: Sendable {
         )
     }
 
-    /// Lists message threads on task groups the caller's provider org coordinates or executes, newest message first, each with its last message. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (TaskGroupMessageThreadListRes)
+    /// Lists message threads on task groups the caller's provider org coordinates or executes, newest message first, each with its last message. | () -> (TaskGroupMessageThreadListRes)
     ///
     /// ```swift
     /// import Foundation

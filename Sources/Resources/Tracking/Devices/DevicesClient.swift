@@ -35,7 +35,7 @@ public final class DevicesClient: Sendable {
         )
     }
 
-    /// Lists devices currently or previously linked to a cargo, ordered by MAC address. Access follows the cargo's order. | authz_personas=[coordinator_org_operators, shipper_org_operators, executor_org_operators, driver_for_executor] | () -> (list[DeviceForCargoRes])
+    /// Lists devices currently or previously linked to a cargo, ordered by MAC address. Access follows the cargo's order. | () -> (list[DeviceForCargoRes])
     ///
     /// ```swift
     /// import Foundation
@@ -63,7 +63,7 @@ public final class DevicesClient: Sendable {
         )
     }
 
-    /// Retrieves a single device by its ID with expanded sessions and cargos. Access restricted to the caller's organization or shared organizations. | auth: api_key | authz: min_org_role=operator | () -> (DeviceExpandedRes)
+    /// Retrieves a single device by its ID with expanded sessions and cargos. Access restricted to the caller's organization or shared organizations. | auth: api_key | () -> (DeviceExpandedRes)
     ///
     /// ```swift
     /// import Foundation
@@ -91,7 +91,7 @@ public final class DevicesClient: Sendable {
         )
     }
 
-    /// Links an owned device to cargo and activates its tracker. Relinking the same cargo reactivates a stopped tracker. | authz: min_org_role=operator | authz_personas=[coordinator_org_operators, shipper_org_operators, executor_org_operators] | () -> (bool)
+    /// Links an owned device to cargo and activates its tracker. Relinking the same cargo reactivates a stopped tracker. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -123,7 +123,7 @@ public final class DevicesClient: Sendable {
         )
     }
 
-    /// Lists devices with filtering, sorting, and pagination. Use org_scope to restrict to owned, shared, or both (default). | auth: api_key | authz: min_org_role=operator | () -> (DeviceListRes)
+    /// Lists devices with filtering, sorting, and pagination. Use org_scope to restrict to owned, shared, or both (default). | auth: api_key | () -> (DeviceListRes)
     ///
     /// ```swift
     /// import Foundation
@@ -271,7 +271,7 @@ public final class DevicesClient: Sendable {
         )
     }
 
-    /// Returns distinct device_mac_address and off_chrt_reference_id values matching the query via case-insensitive regex, searching devices. Use org_scope to restrict to owned, shared, or both (default). | auth: api_key | authz: min_org_role=operator | () -> (list[DeviceTypeaheadResult])
+    /// Returns distinct device_mac_address and off_chrt_reference_id values matching the query via case-insensitive regex, searching devices. Use org_scope to restrict to owned, shared, or both (default). | auth: api_key | () -> (list[DeviceTypeaheadResult])
     ///
     /// ```swift
     /// import Foundation
@@ -308,7 +308,7 @@ public final class DevicesClient: Sendable {
         )
     }
 
-    /// Unlinks an owned device from its cargo and deactivates its tracker. Returns false when the device is not linked to cargo. | authz: min_org_role=operator | () -> (bool)
+    /// Unlinks an owned device from its cargo and deactivates its tracker. Returns false when the device is not linked to cargo. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation

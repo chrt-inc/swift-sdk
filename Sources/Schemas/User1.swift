@@ -2,6 +2,7 @@ import Foundation
 
 public struct User1: Codable, Hashable, Sendable {
     public let id: String
+    public let apiKeyIds: [String]?
     public let chrtManagedRoles: [ChrtManagedRoleEnum1]?
     public let createdAtTimestamp: Date
     /// Must be a string starting with `user_`
@@ -22,6 +23,7 @@ public struct User1: Codable, Hashable, Sendable {
 
     public init(
         id: String,
+        apiKeyIds: [String]? = nil,
         chrtManagedRoles: [ChrtManagedRoleEnum1]? = nil,
         createdAtTimestamp: Date,
         createdByUserId: String? = nil,
@@ -37,6 +39,7 @@ public struct User1: Codable, Hashable, Sendable {
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.id = id
+        self.apiKeyIds = apiKeyIds
         self.chrtManagedRoles = chrtManagedRoles
         self.createdAtTimestamp = createdAtTimestamp
         self.createdByUserId = createdByUserId
@@ -55,6 +58,7 @@ public struct User1: Codable, Hashable, Sendable {
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.id = try container.decode(String.self, forKey: .id)
+        self.apiKeyIds = try container.decodeIfPresent([String].self, forKey: .apiKeyIds)
         self.chrtManagedRoles = try container.decodeIfPresent([ChrtManagedRoleEnum1].self, forKey: .chrtManagedRoles)
         self.createdAtTimestamp = try container.decode(Date.self, forKey: .createdAtTimestamp)
         self.createdByUserId = try container.decodeIfPresent(String.self, forKey: .createdByUserId)
@@ -74,6 +78,7 @@ public struct User1: Codable, Hashable, Sendable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try encoder.encodeAdditionalProperties(self.additionalProperties)
         try container.encode(self.id, forKey: .id)
+        try container.encodeIfPresent(self.apiKeyIds, forKey: .apiKeyIds)
         try container.encodeIfPresent(self.chrtManagedRoles, forKey: .chrtManagedRoles)
         try container.encode(self.createdAtTimestamp, forKey: .createdAtTimestamp)
         try container.encodeIfPresent(self.createdByUserId, forKey: .createdByUserId)
@@ -91,6 +96,7 @@ public struct User1: Codable, Hashable, Sendable {
     /// Keys for encoding/decoding struct properties.
     enum CodingKeys: String, CodingKey, CaseIterable {
         case id = "_id"
+        case apiKeyIds = "api_key_ids"
         case chrtManagedRoles = "chrt_managed_roles"
         case createdAtTimestamp = "created_at_timestamp"
         case createdByUserId = "created_by_user_id"

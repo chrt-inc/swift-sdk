@@ -58,7 +58,7 @@ public final class CxtCredsClient: Sendable {
         )
     }
 
-    /// Tests whether stored CXT credentials can authenticate against the provider. | authz: min_org_role=operator | () -> (CxtCredsTestRes)
+    /// Tests whether stored CXT credentials can authenticate against the provider. | () -> (CxtCredsTestRes)
     ///
     /// ```swift
     /// import Foundation
@@ -84,7 +84,7 @@ public final class CxtCredsClient: Sendable {
         )
     }
 
-    /// Stores CXT credentials for one provider on behalf of the caller's organization. | authz: min_org_role=administrator | (CxtCredsClientCreate1) -> (PydanticObjectId)
+    /// Stores CXT credentials for one provider on behalf of the caller's organization. | (CxtCredsClientCreate1) -> (PydanticObjectId)
     ///
     /// ```swift
     /// import Foundation
@@ -120,7 +120,7 @@ public final class CxtCredsClient: Sendable {
         )
     }
 
-    /// Deletes stored CXT credentials for one provider. | authz: min_org_role=administrator | () -> (bool)
+    /// Deletes stored CXT credentials for one provider. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -146,7 +146,7 @@ public final class CxtCredsClient: Sendable {
         )
     }
 
-    /// Updates stored CXT credentials for one provider. | authz: min_org_role=administrator | (CxtCredsClientUpdate1) -> (bool)
+    /// Updates stored CXT credentials for one provider. | (CxtCredsClientUpdate1) -> (bool)
     ///
     /// ```swift
     /// import Foundation

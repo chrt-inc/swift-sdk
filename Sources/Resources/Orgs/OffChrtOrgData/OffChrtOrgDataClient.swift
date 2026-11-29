@@ -7,7 +7,7 @@ public final class OffChrtOrgDataClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Creates owner-scoped off-CHRT organization data and, for shippers or providers, its required connection. | authz: allowed_org_types=[provider] | (CreateOffChrtOrgReq) -> (CreateOffChrtOrgRes)
+    /// Creates owner-scoped off-CHRT organization data and, for shippers or providers, its required connection. | (CreateOffChrtOrgReq) -> (CreateOffChrtOrgRes)
     ///
     /// ```swift
     /// import Foundation
@@ -37,7 +37,7 @@ public final class OffChrtOrgDataClient: Sendable {
         )
     }
 
-    /// Lists off-CHRT organization data owned by the caller with optional organization-type filtering, identity search, sorting, and pagination. | authz: allowed_org_types=[provider] | () -> (OffChrtOrgDataListRes)
+    /// Lists off-CHRT organization data owned by the caller with optional organization-type filtering, identity search, sorting, and pagination. | () -> (OffChrtOrgDataListRes)
     ///
     /// ```swift
     /// import Foundation
@@ -85,7 +85,7 @@ public final class OffChrtOrgDataClient: Sendable {
         )
     }
 
-    /// Returns matching name values and their IDs within the caller's organization, optionally filtered by org_type. | authz: allowed_org_types=[provider] | () -> (list[OffChrtOrgDataTypeaheadResult])
+    /// Returns matching name values and their IDs within the caller's organization, optionally filtered by org_type. | () -> (list[OffChrtOrgDataTypeaheadResult])
     ///
     /// ```swift
     /// import Foundation
@@ -122,7 +122,7 @@ public final class OffChrtOrgDataClient: Sendable {
         )
     }
 
-    /// Gets owner-scoped off-CHRT organization data by ID. | authz: allowed_org_types=[provider] | () -> (OffChrtOrgData1)
+    /// Gets owner-scoped off-CHRT organization data by ID. | () -> (OffChrtOrgData1)
     ///
     /// ```swift
     /// import Foundation
@@ -147,7 +147,7 @@ public final class OffChrtOrgDataClient: Sendable {
         )
     }
 
-    /// Updates canonical identity fields for owner-scoped off-CHRT organization data. | authz: allowed_org_types=[provider] | (OffChrtOrgDataClientUpdate1) -> (bool)
+    /// Updates canonical identity fields for owner-scoped off-CHRT organization data. | (OffChrtOrgDataClientUpdate1) -> (bool)
     ///
     /// ```swift
     /// import Foundation

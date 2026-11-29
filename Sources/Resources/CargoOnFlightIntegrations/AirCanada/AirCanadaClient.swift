@@ -7,7 +7,7 @@ public final class AirCanadaClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Books a draft booking on Air Canada with one result and rate of one of its searches, with the user's Air Canada AWB or one Air Canada assigns. | authz_personas=[task_group_coordinator_operators] | (CargoOnFlightIntegrationsAirCanadaBookReq) -> (CargoOnFlightBooking1)
+    /// Books a draft booking on Air Canada with one result and rate of one of its searches, with the user's Air Canada AWB or one Air Canada assigns. | (CargoOnFlightIntegrationsAirCanadaBookReq) -> (CargoOnFlightBooking1)
     ///
     /// ```swift
     /// import Foundation
@@ -40,7 +40,7 @@ public final class AirCanadaClient: Sendable {
         )
     }
 
-    /// Deletes a booking on Air Canada and cancels it: a confirmed or requested one with an AWB, Air Canada's or else the requested one. | authz_personas=[task_group_coordinator_operators] | (CargoOnFlightIntegrationsAirCanadaCancelReq) -> (CargoOnFlightBooking1)
+    /// Deletes a booking on Air Canada and cancels it: a confirmed or requested one with an AWB, Air Canada's or else the requested one. | (CargoOnFlightIntegrationsAirCanadaCancelReq) -> (CargoOnFlightBooking1)
     ///
     /// ```swift
     /// import Foundation
@@ -69,7 +69,7 @@ public final class AirCanadaClient: Sendable {
         )
     }
 
-    /// Quotes Air Canada flights with space and rates for a draft booking's cargos on a route and dates, as the chosen Air Canada product or the one its special handling codes imply, and stores the search. | authz_personas=[task_group_coordinator_operators] | (CargoOnFlightBookingSearchClientCreate1) -> (CargoOnFlightBookingSearch1)
+    /// Quotes Air Canada flights with space and rates for a draft booking's cargos on a route and dates, as the chosen Air Canada product or the one its special handling codes imply, and stores the search. | (CargoOnFlightBookingSearchClientCreate1) -> (CargoOnFlightBookingSearch1)
     ///
     /// ```swift
     /// import Foundation

@@ -7,7 +7,7 @@ public final class OperationsTaskListsClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Materializes each entry of an OperationsTaskList into an OperationsTask on the Order (status=not_started, source_task_list_id set). Deadlines resolve per-entry from its anchor+offset; initial_deadline_timestamp, if set, pins the first entry and the chain follows. department_id explicitly assigns the materialized tasks; omitted leaves them unassigned. No dedup — applying twice creates duplicate tasks. | authz_personas=[coordinator_org_operators, order_executor_org_operators] | () -> (list[PydanticObjectId])
+    /// Materializes each entry of an OperationsTaskList into an OperationsTask on the Order (status=not_started, source_task_list_id set). Deadlines resolve per-entry from its anchor+offset; initial_deadline_timestamp, if set, pins the first entry and the chain follows. department_id explicitly assigns the materialized tasks; omitted leaves them unassigned. No dedup — applying twice creates duplicate tasks. | () -> (list[PydanticObjectId])
     ///
     /// ```swift
     /// import Foundation
@@ -46,7 +46,7 @@ public final class OperationsTaskListsClient: Sendable {
         )
     }
 
-    /// Soft-deletes an OperationsTaskList by setting `archived=True`. Tasks already applied to Orders are unaffected; templates, task-list defaults and pending staging lists keep referencing it but skip it until it's unarchived. | authz: min_org_role=operator | () -> (bool)
+    /// Soft-deletes an OperationsTaskList by setting `archived=True`. Tasks already applied to Orders are unaffected; templates, task-list defaults and pending staging lists keep referencing it but skip it until it's unarchived. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -71,7 +71,7 @@ public final class OperationsTaskListsClient: Sendable {
         )
     }
 
-    /// Appends a new entry to an OperationsTaskList's `entries` array. The server assigns a fresh UUID and returns it. Order is load-bearing for from_previous_task-anchored deadlines. | authz: min_org_role=operator | (OperationsTaskListEntryClientCreate1) -> (str)
+    /// Appends a new entry to an OperationsTaskList's `entries` array. The server assigns a fresh UUID and returns it. Order is load-bearing for from_previous_task-anchored deadlines. | (OperationsTaskListEntryClientCreate1) -> (str)
     ///
     /// ```swift
     /// import Foundation
@@ -104,7 +104,7 @@ public final class OperationsTaskListsClient: Sendable {
         )
     }
 
-    /// Replaces the entry with the given uuid in an OperationsTaskList's `entries` array. The stored uuid is preserved regardless of the request body. 404 if no entry matches. | authz: min_org_role=operator | (OperationsTaskListEntryClientCreate1) -> (bool)
+    /// Replaces the entry with the given uuid in an OperationsTaskList's `entries` array. The stored uuid is preserved regardless of the request body. 404 if no entry matches. | (OperationsTaskListEntryClientCreate1) -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -138,7 +138,7 @@ public final class OperationsTaskListsClient: Sendable {
         )
     }
 
-    /// Removes the entry with the given uuid from an OperationsTaskList's `entries` array, closing the gap in order. 404 if no entry matches. | authz: min_org_role=operator | () -> (bool)
+    /// Removes the entry with the given uuid from an OperationsTaskList's `entries` array, closing the gap in order. 404 if no entry matches. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -166,7 +166,7 @@ public final class OperationsTaskListsClient: Sendable {
         )
     }
 
-    /// Reorders an OperationsTaskList's existing entries. `entry_uuids` must be an exact permutation of the list's current entry uuids (every uuid present, no extras, no duplicates), so a reorder can never drop, add, or mutate an entry. | authz: min_org_role=operator | (OperationsTaskListReorderEntries1) -> (bool)
+    /// Reorders an OperationsTaskList's existing entries. `entry_uuids` must be an exact permutation of the list's current entry uuids (every uuid present, no extras, no duplicates), so a reorder can never drop, add, or mutate an entry. | (OperationsTaskListReorderEntries1) -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -195,7 +195,7 @@ public final class OperationsTaskListsClient: Sendable {
         )
     }
 
-    /// Lists OperationsTaskLists for the caller's organization with filtering, sorting, pagination, and Atlas Search. | authz: min_org_role=operator | () -> (OperationsTaskListListRes)
+    /// Lists OperationsTaskLists for the caller's organization with filtering, sorting, pagination, and Atlas Search. | () -> (OperationsTaskListListRes)
     ///
     /// ```swift
     /// import Foundation
@@ -244,7 +244,7 @@ public final class OperationsTaskListsClient: Sendable {
         )
     }
 
-    /// Removes the OperationsTasks this OperationsTaskList added to the Order (matched by source_task_list_id). Only untouched (not_started) tasks are deleted; started/completed/skipped/cancelled tasks are kept. Returns deleted and kept counts. | authz_personas=[coordinator_org_operators, order_executor_org_operators] | () -> (OperationsTaskListRemoveFromOrderRes1)
+    /// Removes the OperationsTasks this OperationsTaskList added to the Order (matched by source_task_list_id). Only untouched (not_started) tasks are deleted; started/completed/skipped/cancelled tasks are kept. Returns deleted and kept counts. | () -> (OperationsTaskListRemoveFromOrderRes1)
     ///
     /// ```swift
     /// import Foundation
@@ -272,7 +272,7 @@ public final class OperationsTaskListsClient: Sendable {
         )
     }
 
-    /// Returns matching name values and their IDs within the caller's organization. | authz: min_org_role=operator | () -> (list[OperationsTaskListTypeaheadResult])
+    /// Returns matching name values and their IDs within the caller's organization. | () -> (list[OperationsTaskListTypeaheadResult])
     ///
     /// ```swift
     /// import Foundation
@@ -306,7 +306,7 @@ public final class OperationsTaskListsClient: Sendable {
         )
     }
 
-    /// Restores an archived OperationsTaskList by setting `archived=False`. | authz: min_org_role=operator | () -> (bool)
+    /// Restores an archived OperationsTaskList by setting `archived=False`. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -331,7 +331,7 @@ public final class OperationsTaskListsClient: Sendable {
         )
     }
 
-    /// Creates a new OperationsTaskList for the caller's organization. | authz: min_org_role=operator | (OperationsTaskListClientCreate1) -> (PydanticObjectId)
+    /// Creates a new OperationsTaskList for the caller's organization. | (OperationsTaskListClientCreate1) -> (PydanticObjectId)
     ///
     /// ```swift
     /// import Foundation
@@ -360,7 +360,7 @@ public final class OperationsTaskListsClient: Sendable {
         )
     }
 
-    /// Retrieves a single OperationsTaskList by id. | authz: min_org_role=operator | () -> (OperationsTaskList1)
+    /// Retrieves a single OperationsTaskList by id. | () -> (OperationsTaskListExpandedRes)
     ///
     /// ```swift
     /// import Foundation
@@ -376,16 +376,16 @@ public final class OperationsTaskListsClient: Sendable {
     /// ```
     ///
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func getV1(taskListId: String, requestOptions: RequestOptions? = nil) async throws -> OperationsTaskList1 {
+    public func getV1(taskListId: String, requestOptions: RequestOptions? = nil) async throws -> OperationsTaskListExpandedRes {
         return try await httpClient.performRequest(
             method: .get,
             path: "/operations/operations_task_lists/v1/\(taskListId)",
             requestOptions: requestOptions,
-            responseType: OperationsTaskList1.self
+            responseType: OperationsTaskListExpandedRes.self
         )
     }
 
-    /// Updates scalar fields (name, description) on an OperationsTaskList. | authz: min_org_role=operator | (OperationsTaskListClientUpdate1) -> (bool)
+    /// Updates scalar fields (name, description) on an OperationsTaskList. | (OperationsTaskListClientUpdate1) -> (bool)
     ///
     /// ```swift
     /// import Foundation

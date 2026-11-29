@@ -7,7 +7,7 @@ public final class InvoicesClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Approves a draft invoice owned by the caller's organization. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (Invoice1)
+    /// Approves a draft invoice owned by the caller's organization. | () -> (Invoice1)
     ///
     /// ```swift
     /// import Foundation
@@ -32,7 +32,7 @@ public final class InvoicesClient: Sendable {
         )
     }
 
-    /// Creates a new draft invoice, optionally attaching selected uninvoiced charges atomically. Omitted dates derive from completed or attempted deliveries; empty drafts and charges without a delivery date require explicit bounds. | authz: allowed_org_types=[provider], min_org_role=operator | (InvoiceCreateReq) -> (PydanticObjectId)
+    /// Creates a new draft invoice, optionally attaching selected uninvoiced charges atomically. Omitted dates derive from completed or attempted deliveries; empty drafts and charges without a delivery date require explicit bounds. | (InvoiceCreateReq) -> (PydanticObjectId)
     ///
     /// ```swift
     /// import Foundation
@@ -62,7 +62,7 @@ public final class InvoicesClient: Sendable {
         )
     }
 
-    /// Creates one draft from matching order charges and reports skipped items. Billing period dates do not filter charges. | authz: allowed_org_types=[provider], min_org_role=operator | (InvoiceCreateFromOrdersReq) -> (InvoiceCreateFromOrdersRes)
+    /// Creates one draft from matching order charges and reports skipped items. Billing period dates do not filter charges. | (InvoiceCreateFromOrdersReq) -> (InvoiceCreateFromOrdersRes)
     ///
     /// ```swift
     /// import Foundation
@@ -95,7 +95,7 @@ public final class InvoicesClient: Sendable {
         )
     }
 
-    /// Hard-deletes a draft invoice and detaches its line items. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (bool)
+    /// Hard-deletes a draft invoice and detaches its line items. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -120,7 +120,7 @@ public final class InvoicesClient: Sendable {
         )
     }
 
-    /// Retrieves an owner-scoped invoice with line-item orders (live and voided copies), counterparties, and accounts expanded. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (InvoiceExpandedRes)
+    /// Retrieves an owner-scoped invoice with line-item orders (live and voided copies), counterparties, and accounts expanded. | () -> (InvoiceExpandedRes)
     ///
     /// ```swift
     /// import Foundation
@@ -145,7 +145,7 @@ public final class InvoicesClient: Sendable {
         )
     }
 
-    /// Attaches uninvoiced line items to a draft invoice and refreshes its totals and accounts. | authz: allowed_org_types=[provider], min_org_role=operator | (InvoiceLineItemsAddReq) -> (Invoice1)
+    /// Attaches uninvoiced line items to a draft invoice and refreshes its totals and accounts. | (InvoiceLineItemsAddReq) -> (Invoice1)
     ///
     /// ```swift
     /// import Foundation
@@ -176,7 +176,7 @@ public final class InvoicesClient: Sendable {
         )
     }
 
-    /// Detaches existing line items from a draft invoice and synchronizes derived invoice fields. | authz: allowed_org_types=[provider], min_org_role=operator | (InvoiceLineItemsRemoveReq) -> (Invoice1)
+    /// Detaches existing line items from a draft invoice and synchronizes derived invoice fields. | (InvoiceLineItemsRemoveReq) -> (Invoice1)
     ///
     /// ```swift
     /// import Foundation
@@ -207,7 +207,7 @@ public final class InvoicesClient: Sendable {
         )
     }
 
-    /// Lists owner-scoped invoices with related orders, counterparties, and accounts expanded. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (InvoiceListRes)
+    /// Lists owner-scoped invoices with related orders, counterparties, and accounts expanded. | () -> (InvoiceListRes)
     ///
     /// ```swift
     /// import Foundation
@@ -292,7 +292,7 @@ public final class InvoicesClient: Sendable {
         )
     }
 
-    /// Previews exact uninvoiced charges, current resolved taxes, and explicit or derived billing dates without saving. | authz: allowed_org_types=[provider], min_org_role=operator | (InvoiceCreateReq) -> (InvoicePreviewRes)
+    /// Previews exact uninvoiced charges, current resolved taxes, and explicit or derived billing dates without saving. | (InvoiceCreateReq) -> (InvoicePreviewRes)
     ///
     /// ```swift
     /// import Foundation
@@ -322,7 +322,7 @@ public final class InvoicesClient: Sendable {
         )
     }
 
-    /// Selects matching uninvoiced ordinary charges, reports omitted items, and previews current taxes and billing dates without saving. Period dates do not filter charges. | authz: allowed_org_types=[provider], min_org_role=operator | (InvoiceCreateFromOrdersReq) -> (InvoicePreviewFromOrdersRes)
+    /// Selects matching uninvoiced ordinary charges, reports omitted items, and previews current taxes and billing dates without saving. Period dates do not filter charges. | (InvoiceCreateFromOrdersReq) -> (InvoicePreviewFromOrdersRes)
     ///
     /// ```swift
     /// import Foundation
@@ -355,7 +355,7 @@ public final class InvoicesClient: Sendable {
         )
     }
 
-    /// Returns matching name values and their IDs within the caller's organization. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (list[InvoiceTypeaheadResult])
+    /// Returns matching name values and their IDs within the caller's organization. | () -> (list[InvoiceTypeaheadResult])
     ///
     /// ```swift
     /// import Foundation
@@ -389,7 +389,7 @@ public final class InvoicesClient: Sendable {
         )
     }
 
-    /// Updates the name or description of a draft invoice owned by the caller's organization. | authz: allowed_org_types=[provider], min_org_role=operator | (InvoiceClientUpdate1) -> (bool)
+    /// Updates the name or description of a draft invoice owned by the caller's organization. | (InvoiceClientUpdate1) -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -418,7 +418,7 @@ public final class InvoicesClient: Sendable {
         )
     }
 
-    /// Updates the period of a draft invoice without changing its attached line items. | authz: allowed_org_types=[provider], min_org_role=operator | (InvoicePeriodUpdateReq) -> (bool)
+    /// Updates the period of a draft invoice without changing its attached line items. | (InvoicePeriodUpdateReq) -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -450,7 +450,7 @@ public final class InvoicesClient: Sendable {
         )
     }
 
-    /// Retrieves an invoice owned by the caller's organization. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (Invoice1)
+    /// Retrieves an invoice owned by the caller's organization. | () -> (Invoice1)
     ///
     /// ```swift
     /// import Foundation
@@ -475,7 +475,7 @@ public final class InvoicesClient: Sendable {
         )
     }
 
-    /// Voids a draft or approved invoice owned by the caller's organization and releases its charges as they were before approval (finalized charges return approved) so they can be invoiced again; its tax rows are deleted, and the void invoice keeps a copy of every line item it held and its total. | authz: allowed_org_types=[provider], min_org_role=operator | (InvoiceVoidReq) -> (Invoice1)
+    /// Voids a draft or approved invoice owned by the caller's organization and releases its charges as they were before approval (finalized charges return approved) so they can be invoiced again; its tax rows are deleted, and the void invoice keeps a copy of every line item it held and its total. | (InvoiceVoidReq) -> (Invoice1)
     ///
     /// ```swift
     /// import Foundation

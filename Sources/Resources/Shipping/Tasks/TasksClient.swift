@@ -9,7 +9,7 @@ public final class TasksClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Marks a task as ATTEMPT at the supplied time or now, with an optional executor note; times more than five minutes ahead are rejected. | authz_personas=[driver_for_executor, coordinator_org_operators, executor_org_operators] (depending on type) | (AttemptTaskReq) -> (bool)
+    /// Marks a task as ATTEMPT at the supplied time or now, with an optional executor note; times more than five minutes ahead are rejected. | (AttemptTaskReq) -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -38,7 +38,7 @@ public final class TasksClient: Sendable {
         )
     }
 
-    /// Corrects when a task was attempted and restamps its submission time; times more than five minutes ahead are rejected. | authz_personas=[driver_for_executor, coordinator_org_operators, executor_org_operators] (depending on type) | (TaskAttemptTimestampUpdateReq) -> (bool)
+    /// Corrects when a task was attempted and restamps its submission time; times more than five minutes ahead are rejected. | (TaskAttemptTimestampUpdateReq) -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -67,7 +67,7 @@ public final class TasksClient: Sendable {
         )
     }
 
-    /// Marks a task as COMPLETED, optionally recording a client-supplied completion timestamp no more than five minutes in the future. | authz_personas=[driver_for_executor, coordinator_org_operators, executor_org_operators] (depending on type) | (TaskCompleteReq) -> (bool)
+    /// Marks a task as COMPLETED, optionally recording a client-supplied completion timestamp no more than five minutes in the future. | (TaskCompleteReq) -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -96,7 +96,7 @@ public final class TasksClient: Sendable {
         )
     }
 
-    /// Corrects a completed task's completion timestamp. The driver may correct only their own completion; authorized operators may override it. | authz_personas=[driver_for_executor, coordinator_org_operators, executor_org_operators] (depending on type) | (TaskCompletionTimestampUpdateReq) -> (bool)
+    /// Corrects a completed task's completion timestamp. The driver may correct only their own completion; authorized operators may override it. | (TaskCompletionTimestampUpdateReq) -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -125,7 +125,7 @@ public final class TasksClient: Sendable {
         )
     }
 
-    /// Updates or clears the parties that provided or received cargo for a task. Contact references must belong to the caller's organization. | authz_personas=[draft_creator_org_operator, driver_for_executor, executor_org_operators, coordinator_org_operators] (depending on status) | (TaskCustodyPartiesUpdateReq) -> (bool)
+    /// Updates or clears the parties that provided or received cargo for a task. Contact references must belong to the caller's organization. | (TaskCustodyPartiesUpdateReq) -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -154,7 +154,7 @@ public final class TasksClient: Sendable {
         )
     }
 
-    /// Overrides a draft or staged task location from one of the caller org's contacts and associates the contact. | authz_personas=[draft_creator_org_operator, order_creator_org_operators, task_group_operating_org_operators] | (TaskLocationFromContactReq) -> (PydanticObjectId)
+    /// Overrides a draft or staged task location from one of the caller org's contacts and associates the contact. | (TaskLocationFromContactReq) -> (PydanticObjectId)
     ///
     /// ```swift
     /// import Foundation
@@ -183,7 +183,7 @@ public final class TasksClient: Sendable {
         )
     }
 
-    /// Overrides a draft or staged task location from one of the coordinator's shipper accounts and associates the account. | authz_personas=[draft_creator_org_operator, coordinator_org_operators] | (TaskLocationFromCoordinatorShipperAccountReq) -> (PydanticObjectId)
+    /// Overrides a draft or staged task location from one of the coordinator's shipper accounts and associates the account. | (TaskLocationFromCoordinatorShipperAccountReq) -> (PydanticObjectId)
     ///
     /// ```swift
     /// import Foundation
@@ -241,7 +241,7 @@ public final class TasksClient: Sendable {
         )
     }
 
-    /// Marks a task as SKIPPED at the supplied time or now; times more than five minutes ahead are rejected. | authz_personas=[driver_for_executor, coordinator_org_operators, executor_org_operators] (depending on type) | (TaskSkipReq) -> (bool)
+    /// Marks a task as SKIPPED at the supplied time or now; times more than five minutes ahead are rejected. | (TaskSkipReq) -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -270,7 +270,7 @@ public final class TasksClient: Sendable {
         )
     }
 
-    /// Corrects when a task was skipped and restamps its submission time; times more than five minutes ahead are rejected. | authz_personas=[driver_for_executor, coordinator_org_operators, executor_org_operators] (depending on type) | (TaskSkipTimestampUpdateReq) -> (bool)
+    /// Corrects when a task was skipped and restamps its submission time; times more than five minutes ahead are rejected. | (TaskSkipTimestampUpdateReq) -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -299,7 +299,7 @@ public final class TasksClient: Sendable {
         )
     }
 
-    /// Returns a task to STAGED to correct an accidental completion, skip, or attempt. | authz_personas=[driver_for_executor, coordinator_org_operators, executor_org_operators] (depending on type) | () -> (bool)
+    /// Returns a task to STAGED to correct an accidental completion, skip, or attempt. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -324,7 +324,7 @@ public final class TasksClient: Sendable {
         )
     }
 
-    /// Ends an active wait-time session for a task. | authz_personas=[driver_for_executor, executor_org_operators] | () -> (bool)
+    /// Ends an active wait-time session for a task. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -349,7 +349,7 @@ public final class TasksClient: Sendable {
         )
     }
 
-    /// Checks whether the assigned driver's available location is inside the task wait-time geofence. | authz_personas=[driver_for_executor, executor_org_operators] | () -> (TaskWaitTimeGeofenceRes)
+    /// Checks whether the assigned driver's available location is inside the task wait-time geofence. | () -> (TaskWaitTimeGeofenceRes)
     ///
     /// ```swift
     /// import Foundation
@@ -374,7 +374,7 @@ public final class TasksClient: Sendable {
         )
     }
 
-    /// Overrides wait-time timestamps or geofence distance for a task. The task group needs no assigned driver. | authz_personas=[executor_org_operators, task_group_coordinator_operators (off-chrt executor only)] | (WaitTimeOverrideReq) -> (bool)
+    /// Overrides wait-time timestamps or geofence distance for a task. The task group needs no assigned driver. | (WaitTimeOverrideReq) -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -403,7 +403,7 @@ public final class TasksClient: Sendable {
         )
     }
 
-    /// Starts wait time for a task and records whether the assigned driver's available location is inside the geofence. | authz_personas=[driver_for_executor, executor_org_operators] | () -> (bool)
+    /// Starts wait time for a task and records whether the assigned driver's available location is inside the geofence. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -428,7 +428,7 @@ public final class TasksClient: Sendable {
         )
     }
 
-    /// Validates wait time for a task. | authz_personas=[executor_org_operators] | () -> (bool)
+    /// Validates wait time for a task. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation

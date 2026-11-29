@@ -11,7 +11,7 @@ public final class TaskArtifactsClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Marks a task artifact as COMPLETED. | authz_personas=[driver_for_executor, executor_org_operators, coordinator_org_operators] | () -> (bool)
+    /// Marks a task artifact as COMPLETED. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -36,7 +36,7 @@ public final class TaskArtifactsClient: Sendable {
         )
     }
 
-    /// Updates or clears the parties that provided or received cargo for a task artifact. Contact references must belong to the caller's organization. | authz_personas=[draft_creator_org_operator, driver_for_executor, executor_org_operators, coordinator_org_operators] (depending on status) | (TaskArtifactCustodyPartiesUpdateReq) -> (bool)
+    /// Updates or clears the parties that provided or received cargo for a task artifact. Contact references must belong to the caller's organization. | (TaskArtifactCustodyPartiesUpdateReq) -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -65,7 +65,7 @@ public final class TaskArtifactsClient: Sendable {
         )
     }
 
-    /// Marks a task artifact as SKIPPED. | authz_personas=[driver_for_executor, executor_org_operators, coordinator_org_operators] | () -> (bool)
+    /// Marks a task artifact as SKIPPED. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation

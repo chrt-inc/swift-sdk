@@ -7,7 +7,7 @@ public final class CargoOnFlightBookingSearchesClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Lists a cargo-on-flight booking's searches with their results. | authz_personas=[task_group_coordinator_operators] | () -> (CargoOnFlightBookingSearchListRes)
+    /// Lists a cargo-on-flight booking's searches with their results. | () -> (CargoOnFlightBookingSearchListRes)
     ///
     /// ```swift
     /// import Foundation
@@ -54,7 +54,7 @@ public final class CargoOnFlightBookingSearchesClient: Sendable {
         )
     }
 
-    /// Retrieves a cargo-on-flight booking search with its results, optionally filtered and sorted. | authz_personas=[task_group_coordinator_operators] | () -> (CargoOnFlightBookingSearch1)
+    /// Retrieves a cargo-on-flight booking search with its results, optionally filtered and sorted. | () -> (CargoOnFlightBookingSearch1)
     ///
     /// ```swift
     /// import Foundation

@@ -58,7 +58,7 @@ public final class EcourierCredsClient: Sendable {
         )
     }
 
-    /// Confirms the caller's stored e-Courier credentials for one provider can still log in, and reports which customer the credential is scoped to. | authz: min_org_role=operator | () -> (EcourierCredsTestRes)
+    /// Confirms the caller's stored e-Courier credentials for one provider can still log in, and reports which customer the credential is scoped to. | () -> (EcourierCredsTestRes)
     ///
     /// ```swift
     /// import Foundation
@@ -84,7 +84,7 @@ public final class EcourierCredsClient: Sendable {
         )
     }
 
-    /// Stores e-Courier credentials for one provider on behalf of the caller's organization. | authz: min_org_role=administrator | (EcourierCredsClientCreate1) -> (PydanticObjectId)
+    /// Stores e-Courier credentials for one provider on behalf of the caller's organization. | (EcourierCredsClientCreate1) -> (PydanticObjectId)
     ///
     /// ```swift
     /// import Foundation
@@ -122,7 +122,7 @@ public final class EcourierCredsClient: Sendable {
         )
     }
 
-    /// Deletes the caller's e-Courier credentials for one provider, stopping future syncs. | authz: min_org_role=administrator | () -> (bool)
+    /// Deletes the caller's e-Courier credentials for one provider, stopping future syncs. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -148,7 +148,7 @@ public final class EcourierCredsClient: Sendable {
         )
     }
 
-    /// Updates the caller's e-Courier credentials for one provider. | authz: min_org_role=administrator | (EcourierCredsClientUpdate1) -> (bool)
+    /// Updates the caller's e-Courier credentials for one provider. | (EcourierCredsClientUpdate1) -> (bool)
     ///
     /// ```swift
     /// import Foundation

@@ -12,7 +12,7 @@
 <dl>
 <dd>
 
-Drafts a rewrite of the caller's text in the requested tone and length, for them to review. | authz: allowed_org_types=[shipper, provider], min_org_role=operator | (AIRewriteReq) -> (AIRewriteRes)
+Drafts a rewrite of the caller's text in the requested tone and length, for them to review. | (AIRewriteReq) -> (AIRewriteRes)
 </dd>
 </dl>
 </dd>
@@ -84,7 +84,7 @@ try await main()
 <dl>
 <dd>
 
-Creates a voice call room with Charlie, CHRT's voice assistant, acting as the caller and returns a token to join it. | authz: allowed_org_types=[shipper, provider], min_org_role=operator | (CharlieStartReq) -> (CharlieStartRes)
+Creates a voice call room with Charlie, CHRT's voice assistant, acting as the caller and returns a token to join it. | (CharlieStartReq) -> (CharlieStartRes)
 </dd>
 </dl>
 </dd>
@@ -156,7 +156,7 @@ try await main()
 <dl>
 <dd>
 
-Sends a message to ChrtGPT and streams its reply, starting a new conversation when no conversation_id is given. In the background, retitles the conversation after each of its first 3 turns and updates its summary and order identifiers after every turn. | authz: allowed_org_types=[shipper, provider], min_org_role=operator | (ChrtGPTReq) -> (stream[ChrtGPTEvent])
+Sends a message to ChrtGPT and streams its reply, starting a new conversation when no conversation_id is given. In the background, retitles the conversation after each of its first 3 turns and updates its summary and order identifiers after every turn. | (ChrtGPTReq) -> (stream[ChrtGPTEvent])
 </dd>
 </dl>
 </dd>
@@ -865,7 +865,7 @@ try await main()
 <dl>
 <dd>
 
-Retrieves order counts bucketed by time period. | authz: min_org_role=operator | (AnalyticsTimePeriodReq) -> (AnalyticsTimeBucketRes)
+Retrieves order counts bucketed by time period. | (AnalyticsTimePeriodReq) -> (AnalyticsTimeBucketRes)
 </dd>
 </dl>
 </dd>
@@ -1860,6 +1860,387 @@ try await main()
 <dd>
 
 **request:** `Requests.AuthzPermissionsPreviewReq` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Authz ServiceAccounts
+<details><summary><code>client.authz.serviceAccounts.<a href="/Sources/Resources/Authz/ServiceAccounts/ServiceAccountsClient.swift">createApiKeyV1</a>(userId: String, request: Requests.AuthzServiceAccountApiKeyCreateReq, requestOptions: RequestOptions?) -> AuthzServiceAccountApiKeyCreateRes</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates an API key for a service account; the secret is returned only once. | authz: cedar=createServiceAccountApiKey | (AuthzServiceAccountApiKeyCreateReq) -> (AuthzServiceAccountApiKeyCreateRes)
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Chrt
+
+private func main() async throws {
+    let client = ChrtClient(token: "<token>")
+
+    _ = try await client.authz.serviceAccounts.createApiKeyV1(
+        userId: "user_id",
+        request: .init(name: "name")
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**userId:** `String` — Must be a string starting with `user_`
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Requests.AuthzServiceAccountApiKeyCreateReq` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.authz.serviceAccounts.<a href="/Sources/Resources/Authz/ServiceAccounts/ServiceAccountsClient.swift">listUnlinkedApiKeysV1</a>(requestOptions: RequestOptions?) -> [AuthzUnlinkedApiKeyRes]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists the caller's organization API keys that no service account holds yet; they can't act until linked. | authz: cedar=listUnlinkedApiKeys | () -> (list[AuthzUnlinkedApiKeyRes])
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Chrt
+
+private func main() async throws {
+    let client = ChrtClient(token: "<token>")
+
+    _ = try await client.authz.serviceAccounts.listUnlinkedApiKeysV1()
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.authz.serviceAccounts.<a href="/Sources/Resources/Authz/ServiceAccounts/ServiceAccountsClient.swift">linkApiKeyV1</a>(userId: String, apiKeyId: String, requestOptions: RequestOptions?) -> User1</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Links an existing API key of the caller's organization to a service account. | authz: cedar=linkServiceAccountApiKey | () -> (User1)
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Chrt
+
+private func main() async throws {
+    let client = ChrtClient(token: "<token>")
+
+    _ = try await client.authz.serviceAccounts.linkApiKeyV1(
+        userId: "user_id",
+        apiKeyId: "api_key_id"
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**userId:** `String` — Must be a string starting with `user_`
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**apiKeyId:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.authz.serviceAccounts.<a href="/Sources/Resources/Authz/ServiceAccounts/ServiceAccountsClient.swift">revokeApiKeyV1</a>(userId: String, apiKeyId: String, requestOptions: RequestOptions?) -> User1</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Revokes a service account's API key so it can no longer authenticate. | authz: cedar=revokeServiceAccountApiKey | () -> (User1)
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Chrt
+
+private func main() async throws {
+    let client = ChrtClient(token: "<token>")
+
+    _ = try await client.authz.serviceAccounts.revokeApiKeyV1(
+        userId: "user_id",
+        apiKeyId: "api_key_id"
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**userId:** `String` — Must be a string starting with `user_`
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**apiKeyId:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.authz.serviceAccounts.<a href="/Sources/Resources/Authz/ServiceAccounts/ServiceAccountsClient.swift">createV1</a>(request: Requests.AuthzServiceAccountCreateReq, requestOptions: RequestOptions?) -> User1</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates a service account in the caller's organization; API keys linked to it act with its roles. | authz: cedar=createServiceAccount | (AuthzServiceAccountCreateReq) -> (User1)
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Chrt
+
+private func main() async throws {
+    let client = ChrtClient(token: "<token>")
+
+    _ = try await client.authz.serviceAccounts.createV1(request: .init(displayName: "display_name"))
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Requests.AuthzServiceAccountCreateReq` 
     
 </dd>
 </dl>
@@ -2892,7 +3273,7 @@ try await main()
 <dl>
 <dd>
 
-Creates a Stripe checkout session for a subscription against the Stripe product+price chosen by the frontend. Stripe rejects unknown/archived/mode-mismatched price IDs. Returns 409 `use_create_customer_portal_session` if the org already has an active subscription in Stripe (source of truth -- bypasses any JWT staleness). FE should route those users to POST /billing/create-customer-portal-session/v1 to manage. authz: allowed_org_types=[provider] (shippers cannot subscribe -- they are never gated, paying would be a no-op), min_org_role=administrator (committing the company to recurring charges is a finance decision, not an operator one). | (CreateCheckoutSessionReq) -> (CreateCheckoutSessionRes)
+Creates a Stripe checkout session for a subscription against the Stripe product+price chosen by the frontend. Stripe rejects unknown/archived/mode-mismatched price IDs. Returns 409 `use_create_customer_portal_session` if the org already has an active subscription in Stripe (source of truth -- bypasses any JWT staleness). FE should route those users to POST /billing/create-customer-portal-session/v1 to manage. | (CreateCheckoutSessionReq) -> (CreateCheckoutSessionRes)
 </dd>
 </dl>
 </dd>
@@ -2966,7 +3347,7 @@ try await main()
 <dl>
 <dd>
 
-Creates a Stripe customer-portal session so the org's admin can self-serve update card / view invoices / cancel subscription. authz: allowed_org_types=[provider], min_org_role=administrator (same gate as create-checkout-session — cancelling/updating-card has the same financial weight as subscribing). Returns 404 `use_create_checkout_session` if the org has no Stripe customer. POST /billing/create-checkout-session/v1 first. | (no body) -> (CreateCustomerPortalSessionRes)
+Creates a Stripe customer-portal session so the org's admin can self-serve update card / view invoices / cancel subscription. Returns 404 `use_create_checkout_session` if the org has no Stripe customer. POST /billing/create-checkout-session/v1 first. | (no body) -> (CreateCustomerPortalSessionRes)
 </dd>
 </dl>
 </dd>
@@ -3030,7 +3411,7 @@ try await main()
 <dl>
 <dd>
 
-Creates an onboarding link for a Stripe Connect account. Used to complete or update account setup. | authz: allowed_org_types=[provider], min_org_role=administrator | () -> (StripeConnectAccountOnboardingLinkRes)
+Creates an onboarding link for a Stripe Connect account. Used to complete or update account setup. | () -> (StripeConnectAccountOnboardingLinkRes)
 </dd>
 </dl>
 </dd>
@@ -3093,7 +3474,7 @@ try await main()
 <dl>
 <dd>
 
-Creates a Stripe Connect account for the organization to receive payments. Idempotent - returns existing account if already created. | authz: allowed_org_types=[provider], min_org_role=administrator | () -> (CreateStripeConnectAccountRes)
+Creates a Stripe Connect account for the organization to receive payments. Idempotent - returns existing account if already created. | () -> (CreateStripeConnectAccountRes)
 </dd>
 </dl>
 </dd>
@@ -3157,7 +3538,7 @@ try await main()
 <dl>
 <dd>
 
-Closes an open billing period and creates one approved line item without assigning an invoice. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (BillingPeriodCloseRes)
+Closes an open billing period and creates one approved line item without assigning an invoice. | () -> (BillingPeriodCloseRes)
 </dd>
 </dl>
 </dd>
@@ -3228,7 +3609,7 @@ try await main()
 <dl>
 <dd>
 
-Creates an open owner-scoped billing period. | authz: allowed_org_types=[provider], min_org_role=operator | (BillingPeriodClientCreate1) -> (BillingPeriod1)
+Creates an open owner-scoped billing period. | (BillingPeriodClientCreate1) -> (BillingPeriod1)
 </dd>
 </dl>
 </dd>
@@ -3308,7 +3689,7 @@ try await main()
 <dl>
 <dd>
 
-Deletes an open owner-scoped billing period. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (bool)
+Deletes an open owner-scoped billing period. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -3379,7 +3760,7 @@ try await main()
 <dl>
 <dd>
 
-Gets an owner-scoped billing period with its generated line item and invoice when present. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (BillingPeriodExpanded1)
+Gets an owner-scoped billing period with its generated line item and invoice when present. | () -> (BillingPeriodExpanded1)
 </dd>
 </dl>
 </dd>
@@ -3450,7 +3831,7 @@ try await main()
 <dl>
 <dd>
 
-Lists owner-scoped billing periods with generated line items and invoices. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (BillingPeriodListRes)
+Lists owner-scoped billing periods with generated line items and invoices. | () -> (BillingPeriodListRes)
 </dd>
 </dl>
 </dd>
@@ -3664,7 +4045,7 @@ try await main()
 <dl>
 <dd>
 
-Adds visible TaskGroups to an open owner-scoped billing period. | authz: allowed_org_types=[provider], min_org_role=operator | (BillingPeriodTaskGroupsReq) -> (BillingPeriod1)
+Adds visible TaskGroups to an open owner-scoped billing period. | (BillingPeriodTaskGroupsReq) -> (BillingPeriod1)
 </dd>
 </dl>
 </dd>
@@ -3750,7 +4131,7 @@ try await main()
 <dl>
 <dd>
 
-Removes linked TaskGroups from an open owner-scoped billing period. | authz: allowed_org_types=[provider], min_org_role=operator | (BillingPeriodTaskGroupsReq) -> (BillingPeriod1)
+Removes linked TaskGroups from an open owner-scoped billing period. | (BillingPeriodTaskGroupsReq) -> (BillingPeriod1)
 </dd>
 </dl>
 </dd>
@@ -3836,7 +4217,7 @@ try await main()
 <dl>
 <dd>
 
-Updates an open owner-scoped billing period. | authz: allowed_org_types=[provider], min_org_role=operator | (BillingPeriodClientUpdate1) -> (BillingPeriod1)
+Updates an open owner-scoped billing period. | (BillingPeriodClientUpdate1) -> (BillingPeriod1)
 </dd>
 </dl>
 </dd>
@@ -3919,7 +4300,7 @@ try await main()
 <dl>
 <dd>
 
-Archives a fuel surcharge configuration so pricing falls back to the counterparty default, or reports fuel unpriced. Repeated archival is unchanged. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (FuelSurchargeConfiguration1)
+Archives a fuel surcharge configuration so pricing falls back to the counterparty default, or reports fuel unpriced. Repeated archival is unchanged. | () -> (FuelSurchargeConfiguration1)
 </dd>
 </dl>
 </dd>
@@ -3990,7 +4371,7 @@ try await main()
 <dl>
 <dd>
 
-Creates a counterparty fuel surcharge default or store (account) override with dated percentages. | authz: allowed_org_types=[provider], min_org_role=operator | (FuelSurchargeConfigurationClientCreate1) -> (FuelSurchargeConfiguration1)
+Creates a counterparty fuel surcharge default or store (account) override with dated percentages. | (FuelSurchargeConfigurationClientCreate1) -> (FuelSurchargeConfiguration1)
 </dd>
 </dl>
 </dd>
@@ -4074,7 +4455,7 @@ try await main()
 <dl>
 <dd>
 
-Retrieves an active or archived fuel surcharge configuration owned by the caller's organization. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (FuelSurchargeConfiguration1)
+Retrieves an active or archived fuel surcharge configuration owned by the caller's organization. | () -> (FuelSurchargeConfiguration1)
 </dd>
 </dl>
 </dd>
@@ -4145,7 +4526,7 @@ try await main()
 <dl>
 <dd>
 
-Lists owner-scoped fuel surcharge configurations with direction, counterparty, account and archive filters, sorting and pagination. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (FuelSurchargeConfigurationListRes)
+Lists owner-scoped fuel surcharge configurations with direction, counterparty, account and archive filters, sorting and pagination. | () -> (FuelSurchargeConfigurationListRes)
 </dd>
 </dl>
 </dd>
@@ -4299,7 +4680,7 @@ try await main()
 <dl>
 <dd>
 
-Updates an active fuel surcharge configuration's name, line item types or rates; given lists replace the stored ones in full. | authz: allowed_org_types=[provider], min_org_role=operator | (FuelSurchargeConfigurationClientUpdate1) -> (FuelSurchargeConfiguration1)
+Updates an active fuel surcharge configuration's name, line item types or rates; given lists replace the stored ones in full. | (FuelSurchargeConfigurationClientUpdate1) -> (FuelSurchargeConfiguration1)
 </dd>
 </dl>
 </dd>
@@ -4382,7 +4763,7 @@ try await main()
 <dl>
 <dd>
 
-Creates account-split ad-hoc line items without assigning invoices; a line for an AWB marked tracked only is refused (409); a line can name one stop on the task group, and a receivable with no accounts goes to that stop's store when it has exactly one. | authz: allowed_org_types=[provider], min_org_role=operator | (AdHocInvoiceLineItemsReq) -> (list[InvoiceLineItem1])
+Creates account-split ad-hoc line items without assigning invoices; a line for an AWB marked tracked only is refused (409); a line can name one stop on the task group, and a receivable with no accounts goes to that stop's store when it has exactly one. | (AdHocInvoiceLineItemsReq) -> (list[InvoiceLineItem1])
 </dd>
 </dl>
 </dd>
@@ -4468,7 +4849,7 @@ try await main()
 <dl>
 <dd>
 
-Previews account-split ad-hoc line items without persisting them; a line for an AWB marked tracked only is refused (409); a line can name one stop on the task group, and a receivable with no accounts goes to that stop's store when it has exactly one. | authz: allowed_org_types=[provider], min_org_role=operator | (AdHocInvoiceLineItemsReq) -> (list[InvoiceLineItemServerCreate1])
+Previews account-split ad-hoc line items without persisting them; a line for an AWB marked tracked only is refused (409); a line can name one stop on the task group, and a receivable with no accounts goes to that stop's store when it has exactly one. | (AdHocInvoiceLineItemsReq) -> (list[InvoiceLineItemServerCreate1])
 </dd>
 </dl>
 </dd>
@@ -4554,7 +4935,7 @@ try await main()
 <dl>
 <dd>
 
-Atomically approves draft line items owned by the caller's organization. | authz: allowed_org_types=[provider], min_org_role=operator | (InvoiceLineItemsApproveManyReq) -> (list[InvoiceLineItem1])
+Atomically approves draft line items owned by the caller's organization. | (InvoiceLineItemsApproveManyReq) -> (list[InvoiceLineItem1])
 </dd>
 </dl>
 </dd>
@@ -4627,7 +5008,7 @@ try await main()
 <dl>
 <dd>
 
-Lists owner-scoped line items and attributed billing periods for an order with counterparties and accounts expanded. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (InvoiceLineItemsByOrderExpandedRes)
+Lists owner-scoped line items and attributed billing periods for an order with counterparties and accounts expanded. | () -> (InvoiceLineItemsByOrderExpandedRes)
 </dd>
 </dl>
 </dd>
@@ -4698,7 +5079,7 @@ try await main()
 <dl>
 <dd>
 
-Creates account-scoped airline payables from AWB costs; receivables remain rate-sheet-driven. AWBs marked tracked only are rejected. | authz: allowed_org_types=[provider], min_org_role=operator | (CreateInvoiceLineItemsFromAwbCostsReq) -> (CreateInvoiceLineItemsFromAwbCostsRes)
+Creates account-scoped airline payables from AWB costs; receivables remain rate-sheet-driven. AWBs marked tracked only are rejected. | (CreateInvoiceLineItemsFromAwbCostsReq) -> (CreateInvoiceLineItemsFromAwbCostsRes)
 </dd>
 </dl>
 </dd>
@@ -4777,7 +5158,7 @@ try await main()
 <dl>
 <dd>
 
-Deletes owner-scoped line items and rebuilds every affected draft invoice. Deleting a generated line not on an invoice resets it: the order is re-priced, so it comes back at the sheet's price if its charge still applies. | authz: allowed_org_types=[provider], min_org_role=operator | (InvoiceLineItemsDeleteManyReq) -> (InvoiceLineItemsDeleteManyRes)
+Deletes owner-scoped line items and rebuilds every affected draft invoice. Deleting a generated line not on an invoice resets it: the order is re-priced, so it comes back at the sheet's price if its charge still applies. | (InvoiceLineItemsDeleteManyReq) -> (InvoiceLineItemsDeleteManyRes)
 </dd>
 </dl>
 </dd>
@@ -4850,7 +5231,7 @@ try await main()
 <dl>
 <dd>
 
-Lists up to 1,000 accounts-receivable and accounts-payable line items for the selected Orders, with shipment context and optional estimated taxes for uninvoiced charges (included by default). | authz: allowed_org_types=[provider], min_org_role=operator | (InvoiceLineItemExportListReq) -> (InvoiceLineItemExportListRes)
+Lists up to 1,000 accounts-receivable and accounts-payable line items for the selected Orders, with shipment context and optional estimated taxes for uninvoiced charges (included by default). | (InvoiceLineItemExportListReq) -> (InvoiceLineItemExportListRes)
 </dd>
 </dl>
 </dd>
@@ -4943,7 +5324,7 @@ try await main()
 <dl>
 <dd>
 
-Lists owner-scoped invoice line items with attached invoices expanded. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (InvoiceLineItemListRes)
+Lists owner-scoped invoice line items with attached invoices expanded. | () -> (InvoiceLineItemListRes)
 </dd>
 </dl>
 </dd>
@@ -5195,7 +5576,7 @@ try await main()
 <dl>
 <dd>
 
-Restores each selected order's converted charges for one direction, counterparty, and source currency to their original amounts. | authz: allowed_org_types=[provider], min_org_role=operator | (InvoiceLineItemsCurrencyConversionRevertForOrdersReq) -> (list[InvoiceLineItemsCurrencyConversionForOrdersRes])
+Restores each selected order's converted charges for one direction, counterparty, and source currency to their original amounts. | (InvoiceLineItemsCurrencyConversionRevertForOrdersReq) -> (list[InvoiceLineItemsCurrencyConversionForOrdersRes])
 </dd>
 </dl>
 </dd>
@@ -5272,7 +5653,7 @@ try await main()
 <dl>
 <dd>
 
-Converts each selected order's charges for one direction, counterparty, and source currency at one rate. | authz: allowed_org_types=[provider], min_org_role=operator | (InvoiceLineItemsCurrencyConversionUpdateForOrdersReq) -> (list[InvoiceLineItemsCurrencyConversionForOrdersRes])
+Converts each selected order's charges for one direction, counterparty, and source currency at one rate. | (InvoiceLineItemsCurrencyConversionUpdateForOrdersReq) -> (list[InvoiceLineItemsCurrencyConversionForOrdersRes])
 </dd>
 </dl>
 </dd>
@@ -5351,7 +5732,7 @@ try await main()
 <dl>
 <dd>
 
-Converts uninvoiced charges or updates exchange rates within their draft invoice currency. | authz: allowed_org_types=[provider], min_org_role=operator | (InvoiceLineItemsCurrencyConversionUpdateManyReq) -> (list[InvoiceLineItem1])
+Converts uninvoiced charges or updates exchange rates within their draft invoice currency. | (InvoiceLineItemsCurrencyConversionUpdateManyReq) -> (list[InvoiceLineItem1])
 </dd>
 </dl>
 </dd>
@@ -5427,7 +5808,7 @@ try await main()
 <dl>
 <dd>
 
-Updates an owner-scoped line item's source fields, including its caller-owned shipper account when not rate-sheet-derived, and rebuilds its draft invoice when attached. | authz: allowed_org_types=[provider], min_org_role=operator | (InvoiceLineItemClientUpdate1) -> (InvoiceLineItem1)
+Updates an owner-scoped line item's source fields, including its caller-owned shipper account when not rate-sheet-derived, and rebuilds its draft invoice when attached. | (InvoiceLineItemClientUpdate1) -> (InvoiceLineItem1)
 </dd>
 </dl>
 </dd>
@@ -5510,7 +5891,7 @@ try await main()
 <dl>
 <dd>
 
-Approves a draft invoice owned by the caller's organization. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (Invoice1)
+Approves a draft invoice owned by the caller's organization. | () -> (Invoice1)
 </dd>
 </dl>
 </dd>
@@ -5581,7 +5962,7 @@ try await main()
 <dl>
 <dd>
 
-Creates a new draft invoice, optionally attaching selected uninvoiced charges atomically. Omitted dates derive from completed or attempted deliveries; empty drafts and charges without a delivery date require explicit bounds. | authz: allowed_org_types=[provider], min_org_role=operator | (InvoiceCreateReq) -> (PydanticObjectId)
+Creates a new draft invoice, optionally attaching selected uninvoiced charges atomically. Omitted dates derive from completed or attempted deliveries; empty drafts and charges without a delivery date require explicit bounds. | (InvoiceCreateReq) -> (PydanticObjectId)
 </dd>
 </dl>
 </dd>
@@ -5656,7 +6037,7 @@ try await main()
 <dl>
 <dd>
 
-Creates one draft from matching order charges and reports skipped items. Billing period dates do not filter charges. | authz: allowed_org_types=[provider], min_org_role=operator | (InvoiceCreateFromOrdersReq) -> (InvoiceCreateFromOrdersRes)
+Creates one draft from matching order charges and reports skipped items. Billing period dates do not filter charges. | (InvoiceCreateFromOrdersReq) -> (InvoiceCreateFromOrdersRes)
 </dd>
 </dl>
 </dd>
@@ -5734,7 +6115,7 @@ try await main()
 <dl>
 <dd>
 
-Hard-deletes a draft invoice and detaches its line items. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (bool)
+Hard-deletes a draft invoice and detaches its line items. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -5805,7 +6186,7 @@ try await main()
 <dl>
 <dd>
 
-Retrieves an owner-scoped invoice with line-item orders (live and voided copies), counterparties, and accounts expanded. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (InvoiceExpandedRes)
+Retrieves an owner-scoped invoice with line-item orders (live and voided copies), counterparties, and accounts expanded. | () -> (InvoiceExpandedRes)
 </dd>
 </dl>
 </dd>
@@ -5876,7 +6257,7 @@ try await main()
 <dl>
 <dd>
 
-Attaches uninvoiced line items to a draft invoice and refreshes its totals and accounts. | authz: allowed_org_types=[provider], min_org_role=operator | (InvoiceLineItemsAddReq) -> (Invoice1)
+Attaches uninvoiced line items to a draft invoice and refreshes its totals and accounts. | (InvoiceLineItemsAddReq) -> (Invoice1)
 </dd>
 </dl>
 </dd>
@@ -5960,7 +6341,7 @@ try await main()
 <dl>
 <dd>
 
-Detaches existing line items from a draft invoice and synchronizes derived invoice fields. | authz: allowed_org_types=[provider], min_org_role=operator | (InvoiceLineItemsRemoveReq) -> (Invoice1)
+Detaches existing line items from a draft invoice and synchronizes derived invoice fields. | (InvoiceLineItemsRemoveReq) -> (Invoice1)
 </dd>
 </dl>
 </dd>
@@ -6044,7 +6425,7 @@ try await main()
 <dl>
 <dd>
 
-Lists owner-scoped invoices with related orders, counterparties, and accounts expanded. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (InvoiceListRes)
+Lists owner-scoped invoices with related orders, counterparties, and accounts expanded. | () -> (InvoiceListRes)
 </dd>
 </dl>
 </dd>
@@ -6269,7 +6650,7 @@ try await main()
 <dl>
 <dd>
 
-Previews exact uninvoiced charges, current resolved taxes, and explicit or derived billing dates without saving. | authz: allowed_org_types=[provider], min_org_role=operator | (InvoiceCreateReq) -> (InvoicePreviewRes)
+Previews exact uninvoiced charges, current resolved taxes, and explicit or derived billing dates without saving. | (InvoiceCreateReq) -> (InvoicePreviewRes)
 </dd>
 </dl>
 </dd>
@@ -6344,7 +6725,7 @@ try await main()
 <dl>
 <dd>
 
-Selects matching uninvoiced ordinary charges, reports omitted items, and previews current taxes and billing dates without saving. Period dates do not filter charges. | authz: allowed_org_types=[provider], min_org_role=operator | (InvoiceCreateFromOrdersReq) -> (InvoicePreviewFromOrdersRes)
+Selects matching uninvoiced ordinary charges, reports omitted items, and previews current taxes and billing dates without saving. Period dates do not filter charges. | (InvoiceCreateFromOrdersReq) -> (InvoicePreviewFromOrdersRes)
 </dd>
 </dl>
 </dd>
@@ -6422,7 +6803,7 @@ try await main()
 <dl>
 <dd>
 
-Returns matching name values and their IDs within the caller's organization. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (list[InvoiceTypeaheadResult])
+Returns matching name values and their IDs within the caller's organization. | () -> (list[InvoiceTypeaheadResult])
 </dd>
 </dl>
 </dd>
@@ -6504,7 +6885,7 @@ try await main()
 <dl>
 <dd>
 
-Updates the name or description of a draft invoice owned by the caller's organization. | authz: allowed_org_types=[provider], min_org_role=operator | (InvoiceClientUpdate1) -> (bool)
+Updates the name or description of a draft invoice owned by the caller's organization. | (InvoiceClientUpdate1) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -6586,7 +6967,7 @@ try await main()
 <dl>
 <dd>
 
-Updates the period of a draft invoice without changing its attached line items. | authz: allowed_org_types=[provider], min_org_role=operator | (InvoicePeriodUpdateReq) -> (bool)
+Updates the period of a draft invoice without changing its attached line items. | (InvoicePeriodUpdateReq) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -6671,7 +7052,7 @@ try await main()
 <dl>
 <dd>
 
-Retrieves an invoice owned by the caller's organization. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (Invoice1)
+Retrieves an invoice owned by the caller's organization. | () -> (Invoice1)
 </dd>
 </dl>
 </dd>
@@ -6742,7 +7123,7 @@ try await main()
 <dl>
 <dd>
 
-Voids a draft or approved invoice owned by the caller's organization and releases its charges as they were before approval (finalized charges return approved) so they can be invoiced again; its tax rows are deleted, and the void invoice keeps a copy of every line item it held and its total. | authz: allowed_org_types=[provider], min_org_role=operator | (InvoiceVoidReq) -> (Invoice1)
+Voids a draft or approved invoice owned by the caller's organization and releases its charges as they were before approval (finalized charges return approved) so they can be invoiced again; its tax rows are deleted, and the void invoice keeps a copy of every line item it held and its total. | (InvoiceVoidReq) -> (Invoice1)
 </dd>
 </dl>
 </dd>
@@ -6825,7 +7206,7 @@ try await main()
 <dl>
 <dd>
 
-Lists completed, unbilled AWBs with delivery account allocations, leaving out AWBs marked tracked only. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (OrderAwbBillingListRes)
+Lists completed, unbilled AWBs with delivery account allocations, leaving out AWBs marked tracked only. | () -> (OrderAwbBillingListRes)
 </dd>
 </dl>
 </dd>
@@ -6907,7 +7288,7 @@ try await main()
 <dl>
 <dd>
 
-Retrieves what the order was expected to cost the caller organization when it was staged; 404 when nothing was priced then. | authz: allowed_org_types=[provider], min_org_role=operator | authz_personas=[coordinator_org_operators, order_executor_org_operators] | () -> (OrderBillingEstimate1)
+Retrieves what the order was expected to cost the caller organization when it was staged; 404 when nothing was priced then. | () -> (OrderBillingEstimate1)
 </dd>
 </dl>
 </dd>
@@ -6978,7 +7359,7 @@ try await main()
 <dl>
 <dd>
 
-Lists coordinator orders with billing summaries and optional party-name expansion. | authz: allowed_org_types=[provider], min_org_role=operator | (OrderBillingExpandedListReq) -> (OrderBillingExpandedListRes)
+Lists coordinator orders with billing summaries and optional party-name expansion. | (OrderBillingExpandedListReq) -> (OrderBillingExpandedListRes)
 </dd>
 </dl>
 </dd>
@@ -7311,7 +7692,7 @@ try await main()
 <dl>
 <dd>
 
-Marks one AWB on an order billed or tracked only; tracked only deletes its uninvoiced charges, then re-prices. | authz: allowed_org_types=[provider], min_org_role=operator | authz_personas=[coordinator_org_operators] | (OrderAirWaybillBillingSelectionUpdateReq) -> (OrderPricingRes)
+Marks one AWB on an order billed or tracked only; tracked only deletes its uninvoiced charges, then re-prices. | (OrderAirWaybillBillingSelectionUpdateReq) -> (OrderPricingRes)
 </dd>
 </dl>
 </dd>
@@ -7396,7 +7777,7 @@ try await main()
 <dl>
 <dd>
 
-Chooses the rate sheet for one billing relationship on one segment of an order, overriding the default, or marks it not billed (billing_type not_billed, rate_sheet_id null), then re-prices. | authz: allowed_org_types=[provider], min_org_role=operator | authz_personas=[coordinator_org_operators, order_executor_org_operators] | (OrderRateSheetSelectionUpdateReq) -> (OrderPricingRes)
+Chooses the rate sheet for one billing relationship on one segment of an order, overriding the default, or marks it not billed (billing_type not_billed, rate_sheet_id null), then re-prices. | (OrderRateSheetSelectionUpdateReq) -> (OrderPricingRes)
 </dd>
 </dl>
 </dd>
@@ -7482,7 +7863,7 @@ try await main()
 <dl>
 <dd>
 
-Prices an order (drafts included) for the caller's organization from its rate sheets and syncs the generated line items. | authz: allowed_org_types=[provider], min_org_role=operator | authz_personas=[coordinator_org_operators, order_executor_org_operators] | () -> (OrderPricingRes)
+Prices an order (drafts included) for the caller's organization from its rate sheets and syncs the generated line items. | () -> (OrderPricingRes)
 </dd>
 </dl>
 </dd>
@@ -7553,7 +7934,7 @@ try await main()
 <dl>
 <dd>
 
-Sets the surcharges switched on for an order (dangerous goods, equipment, after hours, weekend, holiday), replacing the list, then re-prices. Each applies the rule of the same type on every sheet that prices the order. | authz: allowed_org_types=[provider], min_org_role=operator | authz_personas=[coordinator_org_operators, order_executor_org_operators] | (OrderSurchargesUpdateReq) -> (OrderPricingRes)
+Sets the surcharges switched on for an order (dangerous goods, equipment, after hours, weekend, holiday), replacing the list, then re-prices. Each applies the rule of the same type on every sheet that prices the order. | (OrderSurchargesUpdateReq) -> (OrderPricingRes)
 </dd>
 </dl>
 </dd>
@@ -7637,7 +8018,7 @@ try await main()
 <dl>
 <dd>
 
-Retrieves the caller organization's rate-sheet selections and generated line items for an order, as last priced. | authz: allowed_org_types=[provider], min_org_role=operator | authz_personas=[coordinator_org_operators, order_executor_org_operators] | () -> (OrderPricingRes)
+Retrieves the caller organization's rate-sheet selections and generated line items for an order, as last priced. | () -> (OrderPricingRes)
 </dd>
 </dl>
 </dd>
@@ -7708,7 +8089,7 @@ try await main()
 <dl>
 <dd>
 
-Estimates current taxes for uninvoiced ordinary charges grouped by counterparty, direction, and currency. Returns an empty list when no charges qualify. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (list[InvoicePreviewRes])
+Estimates current taxes for uninvoiced ordinary charges grouped by counterparty, direction, and currency. Returns an empty list when no charges qualify. | () -> (list[InvoicePreviewRes])
 </dd>
 </dl>
 </dd>
@@ -7780,7 +8161,7 @@ try await main()
 <dl>
 <dd>
 
-Archives a pricing zone so it can no longer be added to rate sheets; sheets already using it keep it. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (PricingZone1)
+Archives a pricing zone so it can no longer be added to rate sheets; sheets already using it keep it. | () -> (PricingZone1)
 </dd>
 </dl>
 </dd>
@@ -7851,7 +8232,7 @@ try await main()
 <dl>
 <dd>
 
-Creates a pricing zone from stores, postal codes or a map area for zone rate-sheet rules. | authz: allowed_org_types=[provider], min_org_role=operator | (PricingZoneClientCreate1) -> (PricingZone1)
+Creates a pricing zone from stores, postal codes or a map area for zone rate-sheet rules. | (PricingZoneClientCreate1) -> (PricingZone1)
 </dd>
 </dl>
 </dd>
@@ -7925,7 +8306,7 @@ try await main()
 <dl>
 <dd>
 
-Retrieves an active or archived pricing zone owned by the caller's organization. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (PricingZone1)
+Retrieves an active or archived pricing zone owned by the caller's organization. | () -> (PricingZone1)
 </dd>
 </dl>
 </dd>
@@ -7996,7 +8377,7 @@ try await main()
 <dl>
 <dd>
 
-Lists the caller organization's pricing zones by name, active zones only unless archived ones are requested. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (list[PricingZone1])
+Lists the caller organization's pricing zones by name, active zones only unless archived ones are requested. | () -> (list[PricingZone1])
 </dd>
 </dl>
 </dd>
@@ -8067,7 +8448,7 @@ try await main()
 <dl>
 <dd>
 
-Updates an active pricing zone's name or membership; every sheet using it prices with the new zone. | authz: allowed_org_types=[provider], min_org_role=operator | (PricingZoneClientUpdate1) -> (PricingZone1)
+Updates an active pricing zone's name or membership; every sheet using it prices with the new zone. | (PricingZoneClientUpdate1) -> (PricingZone1)
 </dd>
 </dl>
 </dd>
@@ -8150,7 +8531,7 @@ try await main()
 <dl>
 <dd>
 
-Accepts a draft quote, supersedes the customer's previously accepted quote on the order and re-prices the order. | authz: allowed_org_types=[provider], min_org_role=operator | authz_personas=[coordinator_org_operators] | () -> (OrderBillingQuote1)
+Accepts a draft quote, supersedes the customer's previously accepted quote on the order and re-prices the order. | () -> (OrderBillingQuote1)
 </dd>
 </dl>
 </dd>
@@ -8221,7 +8602,7 @@ try await main()
 <dl>
 <dd>
 
-Creates a draft non-binding or fixed-price quote for an order's customer. | authz: allowed_org_types=[provider], min_org_role=operator | authz_personas=[coordinator_org_operators] | (OrderBillingQuoteClientCreate1) -> (OrderBillingQuote1)
+Creates a draft non-binding or fixed-price quote for an order's customer. | (OrderBillingQuoteClientCreate1) -> (OrderBillingQuote1)
 </dd>
 </dl>
 </dd>
@@ -8297,7 +8678,7 @@ try await main()
 <dl>
 <dd>
 
-Hard-deletes a draft quote the operator no longer wants; other quotes are kept as history. | authz: allowed_org_types=[provider], min_org_role=operator | authz_personas=[coordinator_org_operators] | () -> (bool)
+Hard-deletes a draft quote the operator no longer wants; other quotes are kept as history. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -8356,7 +8737,7 @@ try await main()
 </dl>
 </details>
 
-<details><summary><code>client.billingNew.quotes.<a href="/Sources/Resources/BillingNew/Quotes/QuotesClient.swift">getV1</a>(quoteId: String, requestOptions: RequestOptions?) -> OrderBillingQuote1</code></summary>
+<details><summary><code>client.billingNew.quotes.<a href="/Sources/Resources/BillingNew/Quotes/QuotesClient.swift">getV1</a>(quoteId: String, requestOptions: RequestOptions?) -> OrderBillingQuoteExpandedRes</code></summary>
 <dl>
 <dd>
 
@@ -8368,7 +8749,7 @@ try await main()
 <dl>
 <dd>
 
-Retrieves a quote owned by the caller's organization. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (OrderBillingQuote1)
+Retrieves a quote owned by the caller's organization. | () -> (OrderBillingQuoteExpandedRes)
 </dd>
 </dl>
 </dd>
@@ -8439,7 +8820,7 @@ try await main()
 <dl>
 <dd>
 
-Lists the caller organization's quotes on an order, newest first. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (list[OrderBillingQuote1])
+Lists the caller organization's quotes on an order, newest first. | () -> (list[OrderBillingQuote1])
 </dd>
 </dl>
 </dd>
@@ -8510,7 +8891,7 @@ try await main()
 <dl>
 <dd>
 
-Updates a draft quote's type, currency, store account or lines; lines sent replace the old ones. | authz: allowed_org_types=[provider], min_org_role=operator | authz_personas=[coordinator_org_operators] | (OrderBillingQuoteClientUpdate1) -> (OrderBillingQuote1)
+Updates a draft quote's type, currency, store account or lines; lines sent replace the old ones. | (OrderBillingQuoteClientUpdate1) -> (OrderBillingQuote1)
 </dd>
 </dl>
 </dd>
@@ -8592,7 +8973,7 @@ try await main()
 <dl>
 <dd>
 
-Withdraws an accepted quote with no replacement and re-prices the order, so a fixed-price customer goes back to rate sheets. | authz: allowed_org_types=[provider], min_org_role=operator | authz_personas=[coordinator_org_operators] | () -> (OrderBillingQuote1)
+Withdraws an accepted quote with no replacement and re-prices the order, so a fixed-price customer goes back to rate sheets. | () -> (OrderBillingQuote1)
 </dd>
 </dl>
 </dd>
@@ -8664,7 +9045,7 @@ try await main()
 <dl>
 <dd>
 
-Deletes a rate-sheet default; orders already priced keep the sheet they were priced with. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (bool)
+Deletes a rate-sheet default; orders already priced keep the sheet they were priced with. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -8735,7 +9116,7 @@ try await main()
 <dl>
 <dd>
 
-Lists the caller organization's rate-sheet defaults. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (list[RateSheetDefault1])
+Lists the caller organization's rate-sheet defaults. | () -> (list[RateSheetDefault1])
 </dd>
 </dl>
 </dd>
@@ -8798,7 +9179,7 @@ try await main()
 <dl>
 <dd>
 
-Sets the rate sheet used for one counterparty, direction, service line and segment type when no sheet is chosen by hand; billing_type not_billed (rate_sheet_id null) marks those segments not billed. | authz: allowed_org_types=[provider], min_org_role=operator | (RateSheetDefaultClientCreate1) -> (RateSheetDefault1)
+Sets the rate sheet used for one counterparty, direction, service line and segment type when no sheet is chosen by hand; billing_type not_billed (rate_sheet_id null) marks those segments not billed. | (RateSheetDefaultClientCreate1) -> (RateSheetDefault1)
 </dd>
 </dl>
 </dd>
@@ -8876,7 +9257,7 @@ try await main()
 <dl>
 <dd>
 
-Archives a rate sheet so it can no longer be chosen; orders already priced with it keep it. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (RateSheet1)
+Archives a rate sheet so it can no longer be chosen; orders already priced with it keep it. | () -> (RateSheet1)
 </dd>
 </dl>
 </dd>
@@ -8947,7 +9328,7 @@ try await main()
 <dl>
 <dd>
 
-Creates a rate sheet that prices one segment type for one counterparty. | authz: allowed_org_types=[provider], min_org_role=operator | (RateSheetClientCreate1) -> (RateSheet1)
+Creates a rate sheet that prices one segment type for one counterparty. | (RateSheetClientCreate1) -> (RateSheet1)
 </dd>
 </dl>
 </dd>
@@ -9032,7 +9413,7 @@ try await main()
 <dl>
 <dd>
 
-Lists the caller organization's rate sheets like the plain list, with each counterparty org, off-chrt org and driver the sheets name, so a list can show counterparty names without a lookup per sheet. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (RateSheetsExpandedListRes)
+Lists the caller organization's rate sheets like the plain list, with each counterparty org, off-chrt org and driver the sheets name, so a list can show counterparty names without a lookup per sheet. | () -> (RateSheetsExpandedListRes)
 </dd>
 </dl>
 </dd>
@@ -9123,7 +9504,7 @@ try await main()
 <dl>
 <dd>
 
-Retrieves an active or archived rate sheet owned by the caller's organization. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (RateSheet1)
+Retrieves an active or archived rate sheet owned by the caller's organization. | () -> (RateSheet1)
 </dd>
 </dl>
 </dd>
@@ -9194,7 +9575,7 @@ try await main()
 <dl>
 <dd>
 
-Lists the caller organization's rate sheets by name, optionally for one direction or segment type, active only unless archived ones are requested. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (list[RateSheet1])
+Lists the caller organization's rate sheets by name, optionally for one direction or segment type, active only unless archived ones are requested. | () -> (list[RateSheet1])
 </dd>
 </dl>
 </dd>
@@ -9285,7 +9666,7 @@ try await main()
 <dl>
 <dd>
 
-Prices one of the caller's orders with a rate sheet as written, saved or not, and returns the lines it would charge without writing anything. | authz: allowed_org_types=[provider], min_org_role=operator | authz_personas=[coordinator_org_operators, order_executor_org_operators] | (RateSheetPreviewReq) -> (RateSheetPreviewRes)
+Prices one of the caller's orders with a rate sheet as written, saved or not, and returns the lines it would charge without writing anything. | (RateSheetPreviewReq) -> (RateSheetPreviewRes)
 </dd>
 </dl>
 </dd>
@@ -9373,7 +9754,7 @@ try await main()
 <dl>
 <dd>
 
-Replaces an active rate sheet's fields and rules; orders priced later use the new rules. | authz: allowed_org_types=[provider], min_org_role=operator | (RateSheetUpdateReq) -> (RateSheet1)
+Replaces an active rate sheet's fields and rules; orders priced later use the new rules. | (RateSheetUpdateReq) -> (RateSheet1)
 </dd>
 </dl>
 </dd>
@@ -9472,7 +9853,7 @@ try await main()
 <dl>
 <dd>
 
-Counts the caller organization's orders priced with a rate sheet and the defaults and order templates (archived ones included) that name it, so an operator knows what an edit affects and what blocks archiving it. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (RateSheetUsageRes)
+Counts the caller organization's orders priced with a rate sheet and the defaults and order templates (archived ones included) that name it, so an operator knows what an edit affects and what blocks archiving it. | () -> (RateSheetUsageRes)
 </dd>
 </dl>
 </dd>
@@ -9544,7 +9925,7 @@ try await main()
 <dl>
 <dd>
 
-Archives a tax configuration so future resolution falls back to the next applicable scope. Repeated archival is unchanged. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (TaxConfiguration1)
+Archives a tax configuration so future resolution falls back to the next applicable scope. Repeated archival is unchanged. | () -> (TaxConfiguration1)
 </dd>
 </dl>
 </dd>
@@ -9615,7 +9996,7 @@ try await main()
 <dl>
 <dd>
 
-Creates a counterparty tax default or account override. Empty rules mean no tax. | authz: allowed_org_types=[provider], min_org_role=operator | (TaxConfigurationClientCreate1) -> (TaxConfiguration1)
+Creates a counterparty tax default or account override. Empty rules mean no tax. | (TaxConfigurationClientCreate1) -> (TaxConfiguration1)
 </dd>
 </dl>
 </dd>
@@ -9689,7 +10070,7 @@ try await main()
 <dl>
 <dd>
 
-Retrieves an active or archived tax configuration owned by the caller's organization. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (TaxConfiguration1)
+Retrieves an active or archived tax configuration owned by the caller's organization. | () -> (TaxConfiguration1)
 </dd>
 </dl>
 </dd>
@@ -9760,7 +10141,7 @@ try await main()
 <dl>
 <dd>
 
-Lists owner-scoped tax configurations with counterparty, account, archive, date, sorting, and pagination filters. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (TaxConfigurationListRes)
+Lists owner-scoped tax configurations with counterparty, account, archive, date, sorting, and pagination filters. | () -> (TaxConfigurationListRes)
 </dd>
 </dl>
 </dd>
@@ -9923,7 +10304,7 @@ try await main()
 <dl>
 <dd>
 
-Resolves account taxes or the counterparty default; returns null when neither exists. Empty rules explicitly mean no tax. | authz: allowed_org_types=[provider], min_org_role=operator | (TaxConfigurationResolveReq) -> (TaxConfiguration1 | None)
+Resolves account taxes or the counterparty default; returns null when neither exists. Empty rules explicitly mean no tax. | (TaxConfigurationResolveReq) -> (TaxConfiguration1 | None)
 </dd>
 </dl>
 </dd>
@@ -9994,7 +10375,7 @@ try await main()
 <dl>
 <dd>
 
-Updates an active tax configuration's name or rules. Empty rules explicitly mean no tax. | authz: allowed_org_types=[provider], min_org_role=operator | (TaxConfigurationClientUpdate1) -> (TaxConfiguration1)
+Updates an active tax configuration's name or rules. Empty rules explicitly mean no tax. | (TaxConfigurationClientUpdate1) -> (TaxConfiguration1)
 </dd>
 </dl>
 </dd>
@@ -10077,7 +10458,7 @@ try await main()
 <dl>
 <dd>
 
-Books a draft booking on Air Canada with one result and rate of one of its searches, with the user's Air Canada AWB or one Air Canada assigns. | authz_personas=[task_group_coordinator_operators] | (CargoOnFlightIntegrationsAirCanadaBookReq) -> (CargoOnFlightBooking1)
+Books a draft booking on Air Canada with one result and rate of one of its searches, with the user's Air Canada AWB or one Air Canada assigns. | (CargoOnFlightIntegrationsAirCanadaBookReq) -> (CargoOnFlightBooking1)
 </dd>
 </dl>
 </dd>
@@ -10163,7 +10544,7 @@ try await main()
 <dl>
 <dd>
 
-Deletes a booking on Air Canada and cancels it: a confirmed or requested one with an AWB, Air Canada's or else the requested one. | authz_personas=[task_group_coordinator_operators] | (CargoOnFlightIntegrationsAirCanadaCancelReq) -> (CargoOnFlightBooking1)
+Deletes a booking on Air Canada and cancels it: a confirmed or requested one with an AWB, Air Canada's or else the requested one. | (CargoOnFlightIntegrationsAirCanadaCancelReq) -> (CargoOnFlightBooking1)
 </dd>
 </dl>
 </dd>
@@ -10245,7 +10626,7 @@ try await main()
 <dl>
 <dd>
 
-Quotes Air Canada flights with space and rates for a draft booking's cargos on a route and dates, as the chosen Air Canada product or the one its special handling codes imply, and stores the search. | authz_personas=[task_group_coordinator_operators] | (CargoOnFlightBookingSearchClientCreate1) -> (CargoOnFlightBookingSearch1)
+Quotes Air Canada flights with space and rates for a draft booking's cargos on a route and dates, as the chosen Air Canada product or the one its special handling codes imply, and stores the search. | (CargoOnFlightBookingSearchClientCreate1) -> (CargoOnFlightBookingSearch1)
 </dd>
 </dl>
 </dd>
@@ -10333,7 +10714,7 @@ try await main()
 <dl>
 <dd>
 
-Lists what was sent to CargoAi for an air waybill and every airline answer received for each send. | authz_personas=[task_group_coordinator_operators] | () -> (CargoOnFlightIntegrationsCargoAiAirWaybillMessageListRes)
+Lists what was sent to CargoAi for an air waybill and every airline answer received for each send. | () -> (CargoOnFlightIntegrationsCargoAiAirWaybillMessageListRes)
 </dd>
 </dl>
 </dd>
@@ -10460,7 +10841,7 @@ try await main()
 <dl>
 <dd>
 
-Sends an air waybill's FWB and/or the FHL for chosen house air waybills to the airline through CargoAi; the airline answers later. | authz_personas=[task_group_coordinator_operators] | (CargoOnFlightIntegrationsCargoAiSendAirWaybillReq) -> (CargoAiAirWaybillMessage1)
+Sends an air waybill's FWB and/or the FHL for chosen house air waybills to the airline through CargoAi; the airline answers later. | (CargoOnFlightIntegrationsCargoAiSendAirWaybillReq) -> (CargoAiAirWaybillMessage1)
 </dd>
 </dl>
 </dd>
@@ -10542,7 +10923,7 @@ try await main()
 <dl>
 <dd>
 
-For demos and testing: answers a sent FWB and/or the FHLs of chosen house air waybills as the airline would, accepted or rejected, for a demo AWB (prefix 000) whose Mock Airline never answers. | authz_personas=[task_group_coordinator_operators] | (CargoOnFlightIntegrationsCargoAiSimulateAirlineResponseReq) -> (CargoOnFlightIntegrationsCargoAiSimulateAirlineResponseRes)
+For demos and testing: answers a sent FWB and/or the FHLs of chosen house air waybills as the airline would, accepted or rejected, for a demo AWB (prefix 000) whose Mock Airline never answers. | (CargoOnFlightIntegrationsCargoAiSimulateAirlineResponseReq) -> (CargoOnFlightIntegrationsCargoAiSimulateAirlineResponseRes)
 </dd>
 </dl>
 </dd>
@@ -10624,7 +11005,7 @@ try await main()
 <dl>
 <dd>
 
-Books a draft booking on CargoAi with one result and rate of one of its searches, with the user's AWB or one from the airline's stock. | authz_personas=[task_group_coordinator_operators] | (CargoOnFlightIntegrationsCargoAiBookReq) -> (CargoOnFlightBooking1)
+Books a draft booking on CargoAi with one result and rate of one of its searches, with the user's AWB or one from the airline's stock. | (CargoOnFlightIntegrationsCargoAiBookReq) -> (CargoOnFlightBooking1)
 </dd>
 </dl>
 </dd>
@@ -10710,7 +11091,7 @@ try await main()
 <dl>
 <dd>
 
-Asks CargoAi to cancel a confirmed booking; it is CANCELLATION_REQUESTED until the airline answers. | authz_personas=[task_group_coordinator_operators] | (CargoOnFlightIntegrationsCargoAiCancelReq) -> (CargoOnFlightBooking1)
+Asks CargoAi to cancel a confirmed booking; it is CANCELLATION_REQUESTED until the airline answers. | (CargoOnFlightIntegrationsCargoAiCancelReq) -> (CargoOnFlightBooking1)
 </dd>
 </dl>
 </dd>
@@ -10792,7 +11173,7 @@ try await main()
 <dl>
 <dd>
 
-Asks CargoAi for an active booking's current status and AWB and applies them, e.g. when its book answer was lost. | authz_personas=[task_group_coordinator_operators] | () -> (CargoOnFlightBooking1)
+Asks CargoAi for an active booking's current status and AWB and applies them, e.g. when its book answer was lost. | () -> (CargoOnFlightBooking1)
 </dd>
 </dl>
 </dd>
@@ -10863,7 +11244,7 @@ try await main()
 <dl>
 <dd>
 
-Collects the remaining CargoAi results of an unfinished search and stores them; a completed search is returned as is. | authz_personas=[task_group_coordinator_operators] | () -> (CargoOnFlightBookingSearch1)
+Collects the remaining CargoAi results of an unfinished search and stores them; a completed search is returned as is. | () -> (CargoOnFlightBookingSearch1)
 </dd>
 </dl>
 </dd>
@@ -10934,7 +11315,7 @@ try await main()
 <dl>
 <dd>
 
-Starts a CargoAi search for flights with space and rates for a draft booking's cargos on a route and date, as the chosen CargoAi product or the one its special handling codes imply, and stores it. | authz_personas=[task_group_coordinator_operators] | (CargoOnFlightBookingSearchClientCreate1) -> (CargoOnFlightBookingSearch1)
+Starts a CargoAi search for flights with space and rates for a draft booking's cargos on a route and date, as the chosen CargoAi product or the one its special handling codes imply, and stores it. | (CargoOnFlightBookingSearchClientCreate1) -> (CargoOnFlightBookingSearch1)
 </dd>
 </dl>
 </dd>
@@ -11022,7 +11403,7 @@ try await main()
 <dl>
 <dd>
 
-Permanently deletes the caller's ChrtGPT conversations, their history, and the files uploaded into them, skipping IDs that don't exist or aren't the caller's. | authz: allowed_org_types=[shipper, provider], min_org_role=operator | (ChrtGPTConversationsDeleteManyReq) -> (ChrtGPTConversationsDeleteManyRes)
+Permanently deletes the caller's ChrtGPT conversations, their history, and the files uploaded into them, skipping IDs that don't exist or aren't the caller's. | (ChrtGPTConversationsDeleteManyReq) -> (ChrtGPTConversationsDeleteManyRes)
 </dd>
 </dl>
 </dd>
@@ -11095,7 +11476,7 @@ try await main()
 <dl>
 <dd>
 
-Lists the caller's ChrtGPT conversations, most recently active first by default, with optional search over summaries, titles, and order identifiers. | authz: allowed_org_types=[shipper, provider], min_org_role=operator | () -> (ChrtGPTConversationListRes)
+Lists the caller's ChrtGPT conversations, most recently active first by default, with optional search over summaries, titles, and order identifiers. | () -> (ChrtGPTConversationListRes)
 </dd>
 </dl>
 </dd>
@@ -11204,7 +11585,7 @@ try await main()
 <dl>
 <dd>
 
-Renames one of the caller's ChrtGPT conversations; ChrtGPT never retitles it after that. | authz: allowed_org_types=[shipper, provider], min_org_role=operator | (ChrtGPTConversationsUpdateTitleReq) -> (ChrtGPTConversation1)
+Renames one of the caller's ChrtGPT conversations; ChrtGPT never retitles it after that. | (ChrtGPTConversationsUpdateTitleReq) -> (ChrtGPTConversation1)
 </dd>
 </dl>
 </dd>
@@ -11286,7 +11667,7 @@ try await main()
 <dl>
 <dd>
 
-Gets one of the caller's ChrtGPT conversations with its history of messages, tool calls, and web searches. | authz: allowed_org_types=[shipper, provider], min_org_role=operator | () -> (ChrtGPTConversationRes)
+Gets one of the caller's ChrtGPT conversations with its history of messages, tool calls, and web searches. | () -> (ChrtGPTConversationRes)
 </dd>
 </dl>
 </dd>
@@ -11358,7 +11739,7 @@ try await main()
 <dl>
 <dd>
 
-Starts a live dictation room whose agent transcribes the caller's speech as they talk, and returns a token to join it. | authz: allowed_org_types=[shipper, provider], min_org_role=operator | () -> (ChrtGPTDictationStartRes)
+Starts a live dictation room whose agent transcribes the caller's speech as they talk, and returns a token to join it. | () -> (ChrtGPTDictationStartRes)
 </dd>
 </dl>
 </dd>
@@ -11422,7 +11803,7 @@ try await main()
 <dl>
 <dd>
 
-Uploads an image, PDF, document, presentation, spreadsheet, or audio file into one of the caller's ChrtGPT conversations, creating it if needed, once it passes a malware scan, and adds the file's description to the conversation for ChrtGPT's next reply. | authz: allowed_org_types=[shipper, provider], min_org_role=operator | (UploadFile) -> (ChrtGPTConversationS3ObjectMetadata1)
+Uploads an image, PDF, document, presentation, spreadsheet, or audio file into one of the caller's ChrtGPT conversations, creating it if needed, once it passes a malware scan, and adds the file's description to the conversation for ChrtGPT's next reply. | (UploadFile) -> (ChrtGPTConversationS3ObjectMetadata1)
 </dd>
 </dl>
 </dd>
@@ -11504,7 +11885,7 @@ try await main()
 <dl>
 <dd>
 
-Gets a file the caller uploaded into one of their ChrtGPT conversations: what it is, its description, and its preview. | authz: allowed_org_types=[shipper, provider], min_org_role=operator | () -> (ChrtGPTConversationS3ObjectMetadata1)
+Gets a file the caller uploaded into one of their ChrtGPT conversations: what it is, its description, and its preview. | () -> (ChrtGPTConversationS3ObjectMetadata1)
 </dd>
 </dl>
 </dd>
@@ -11575,7 +11956,7 @@ try await main()
 <dl>
 <dd>
 
-Streams a file the caller uploaded into one of their ChrtGPT conversations. | authz: allowed_org_types=[shipper, provider], min_org_role=operator | () -> (binary)
+Streams a file the caller uploaded into one of their ChrtGPT conversations. | () -> (binary)
 </dd>
 </dl>
 </dd>
@@ -12156,7 +12537,7 @@ try await main()
 <dl>
 <dd>
 
-Starts CargoAi Track & Trace URL + e-mail updates for an AWB (which must already be recorded on a flight leg). Idempotent: re-subscribing a still-live AWB returns the existing subscription without calling CargoAi again. | authz: order participant operator | (CargoAiTrackAndTraceSubscribeReq) -> (CargoAiTrackAndTraceSubscription1)
+Starts CargoAi Track & Trace URL + e-mail updates for an AWB (which must already be recorded on a flight leg). Idempotent: re-subscribing a still-live AWB returns the existing subscription without calling CargoAi again. | authz: order participant | (CargoAiTrackAndTraceSubscribeReq) -> (CargoAiTrackAndTraceSubscription1)
 </dd>
 </dl>
 </dd>
@@ -12672,7 +13053,7 @@ try await main()
 <dl>
 <dd>
 
-Accepts an offer; lister acceptance awards immediately, while bidder acceptance follows the listing's auto-award setting. | authz: allowed_org_types=[provider], min_org_role=member; lister min_org_role=operator | (BidAppendReq) -> (bool)
+Accepts an offer; lister acceptance awards immediately, while bidder acceptance follows the listing's auto-award setting. | (BidAppendReq) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -12744,7 +13125,7 @@ try await main()
 </dl>
 </details>
 
-<details><summary><code>client.listing.bidThreads.<a href="/Sources/Resources/Listing/BidThreads/BidThreadsClient.swift">byIdV1</a>(bidThreadId: String, requestOptions: RequestOptions?) -> BidThread1</code></summary>
+<details><summary><code>client.listing.bidThreads.<a href="/Sources/Resources/Listing/BidThreads/BidThreadsClient.swift">byIdV1</a>(bidThreadId: String, requestOptions: RequestOptions?) -> BidThreadExpandedRes</code></summary>
 <dl>
 <dd>
 
@@ -12756,7 +13137,7 @@ try await main()
 <dl>
 <dd>
 
-Fetches a bid thread by id. Visible to the lister, the bidder org (provider), and the bidder driver. | authz: allowed_org_types=[provider], min_org_role=member | () -> (BidThread1)
+Fetches a bid thread by id. Visible to the lister, the bidder org (provider), and the bidder driver. | () -> (BidThreadExpandedRes)
 </dd>
 </dl>
 </dd>
@@ -12827,7 +13208,7 @@ try await main()
 <dl>
 <dd>
 
-Confirms a pending bidder acceptance and awards at its recorded price. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (bool)
+Confirms a pending bidder acceptance and awards at its recorded price. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -12898,7 +13279,7 @@ try await main()
 <dl>
 <dd>
 
-Adds a counteroffer to an open negotiation. | authz: allowed_org_types=[provider], min_org_role=member | (BidAppendReq) -> (bool)
+Adds a counteroffer to an open negotiation. | (BidAppendReq) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -12982,7 +13363,7 @@ try await main()
 <dl>
 <dd>
 
-Opens a bid thread with an offer, acceptance, or denial. | authz: allowed_org_types=[provider], min_org_role=member | (BidThreadClientCreate1) -> (PydanticObjectId)
+Opens a bid thread with an offer, acceptance, or denial. | (BidThreadClientCreate1) -> (PydanticObjectId)
 </dd>
 </dl>
 </dd>
@@ -13056,7 +13437,7 @@ try await main()
 <dl>
 <dd>
 
-Declines an open negotiation and closes its thread. | authz: allowed_org_types=[provider], min_org_role=member | (BidAppendReq) -> (bool)
+Declines an open negotiation and closes its thread. | (BidAppendReq) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -13140,7 +13521,7 @@ try await main()
 <dl>
 <dd>
 
-(DEPRECATED) Lists bid threads for the caller as an org or driver bidder. Use the separate provider bidder and driver bidder routes. | authz: allowed_org_types=[provider], min_org_role=member | () -> (BidThreadListRes)
+(DEPRECATED) Lists bid threads for the caller as an org or driver bidder. Use the separate provider bidder and driver bidder routes. | () -> (BidThreadListRes)
 </dd>
 </dl>
 </dd>
@@ -13314,7 +13695,7 @@ try await main()
 <dl>
 <dd>
 
-Lists bid threads for the caller's driver record with filtering, sorting, and pagination. | authz: allowed_org_types=[provider], min_org_role=member | () -> (BidThreadListRes)
+Lists bid threads for the caller's driver record with filtering, sorting, and pagination. | () -> (BidThreadListRes)
 </dd>
 </dl>
 </dd>
@@ -13488,7 +13869,7 @@ try await main()
 <dl>
 <dd>
 
-Lists bid threads with bidder driver/provider profiles, filtering, sorting, and pagination for the listing's owner. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (BidThreadForListingListRes)
+Lists bid threads with bidder driver/provider profiles, filtering, sorting, and pagination for the listing's owner. | () -> (BidThreadForListingListRes)
 </dd>
 </dl>
 </dd>
@@ -13671,7 +14052,7 @@ try await main()
 <dl>
 <dd>
 
-Lists bid threads for the caller's provider organization with filtering, sorting, and pagination. | authz: allowed_org_types=[provider], min_org_role=member | () -> (BidThreadListRes)
+Lists bid threads for the caller's provider organization with filtering, sorting, and pagination. | () -> (BidThreadListRes)
 </dd>
 </dl>
 </dd>
@@ -13845,7 +14226,7 @@ try await main()
 <dl>
 <dd>
 
-Withdraws the bidder's offer and closes its thread. | authz: allowed_org_types=[provider], min_org_role=member | (BidAppendReq) -> (bool)
+Withdraws the bidder's offer and closes its thread. | (BidAppendReq) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -13930,7 +14311,7 @@ try await main()
 <dl>
 <dd>
 
-Adds a driver to a bidding group. Driver must be part of the caller's org. Duplicate adds are idempotent ($addToSet). | authz: allowed_org_types=[provider], min_org_role=operator | () -> (bool)
+Adds a driver to a bidding group. Driver must be part of the caller's org. Duplicate adds are idempotent ($addToSet). | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -14012,7 +14393,7 @@ try await main()
 <dl>
 <dd>
 
-Fetches a driver bidding group by id. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (DriverBiddingGroup1)
+Fetches a driver bidding group by id. | () -> (DriverBiddingGroup1)
 </dd>
 </dl>
 </dd>
@@ -14083,7 +14464,7 @@ try await main()
 <dl>
 <dd>
 
-Creates a driver bidding group owned by the caller's org. The group starts empty — add drivers via /add_member. | authz: allowed_org_types=[provider], min_org_role=operator | (DriverBiddingGroupClientCreate1) -> (PydanticObjectId)
+Creates a driver bidding group owned by the caller's org. The group starts empty — add drivers via /add_member. | (DriverBiddingGroupClientCreate1) -> (PydanticObjectId)
 </dd>
 </dl>
 </dd>
@@ -14157,7 +14538,7 @@ try await main()
 <dl>
 <dd>
 
-Hard-deletes a driver bidding group. Live Listings that reference this group as a source are unaffected — they hold their own snapshotted `participant_driver_ids`. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (bool)
+Hard-deletes a driver bidding group. Live Listings that reference this group as a source are unaffected — they hold their own snapshotted `participant_driver_ids`. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -14228,7 +14609,7 @@ try await main()
 <dl>
 <dd>
 
-Lists driver bidding groups owned by the caller's org with filtering, sorting, pagination, and member driver profiles. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (DriverBiddingGroupListRes)
+Lists driver bidding groups owned by the caller's org with filtering, sorting, pagination, and member driver profiles. | () -> (DriverBiddingGroupListRes)
 </dd>
 </dl>
 </dd>
@@ -14382,7 +14763,7 @@ try await main()
 <dl>
 <dd>
 
-Removes a driver from a bidding group. No-op if the driver is not a member. Live Listings retain their snapshotted members. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (bool)
+Removes a driver from a bidding group. No-op if the driver is not a member. Live Listings retain their snapshotted members. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -14464,7 +14845,7 @@ try await main()
 <dl>
 <dd>
 
-Updates the name of a driver bidding group. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (bool)
+Updates the name of a driver bidding group. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -14547,7 +14928,7 @@ try await main()
 <dl>
 <dd>
 
-Expands the audience of an OPEN DRIVERS listing. Ad-hoc driver picks are unioned with expanded driver bidding groups, then `$addToSet` onto the listing. Rejected for PROVIDERS listings. | authz: allowed_org_types=[provider], min_org_role=operator | (ListingAddDriverParticipantsReq) -> (bool)
+Expands the audience of an OPEN DRIVERS listing. Ad-hoc driver picks are unioned with expanded driver bidding groups, then `$addToSet` onto the listing. Rejected for PROVIDERS listings. | (ListingAddDriverParticipantsReq) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -14629,7 +15010,7 @@ try await main()
 <dl>
 <dd>
 
-Expands the audience of an OPEN PROVIDERS listing. Ad-hoc provider picks are unioned with expanded org bidding groups, then `$addToSet` onto the listing. Rejected for DRIVERS listings. | authz: allowed_org_types=[provider], min_org_role=operator | (ListingAddProviderParticipantsReq) -> (bool)
+Expands the audience of an OPEN PROVIDERS listing. Ad-hoc provider picks are unioned with expanded org bidding groups, then `$addToSet` onto the listing. Rejected for DRIVERS listings. | (ListingAddProviderParticipantsReq) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -14699,7 +15080,7 @@ try await main()
 </dl>
 </details>
 
-<details><summary><code>client.listing.listings.<a href="/Sources/Resources/Listing/Listings/ListingsClient.swift">byIdV1</a>(listingId: String, requestOptions: RequestOptions?) -> ListingForBidder1</code></summary>
+<details><summary><code>client.listing.listings.<a href="/Sources/Resources/Listing/Listings/ListingsClient.swift">byIdV1</a>(listingId: String, requestOptions: RequestOptions?) -> ListingForBidderExpandedRes</code></summary>
 <dl>
 <dd>
 
@@ -14711,7 +15092,7 @@ try await main()
 <dl>
 <dd>
 
-Fetches a listing by id in the bidder-facing shape with tasks and mileage. Visible to the lister and to snapshot participants (as bidder — provider org or driver). Listers wanting the full record call `by_id_for_lister/v1`. | authz: allowed_org_types=[provider], min_org_role=driver | () -> (ListingForBidder1)
+Fetches a listing by id in the bidder-facing shape with tasks and mileage. Visible to the lister and to snapshot participants (as bidder — provider org or driver). Listers wanting the full record call `by_id_for_lister/v1`. | () -> (ListingForBidderExpandedRes)
 </dd>
 </dl>
 </dd>
@@ -14770,7 +15151,7 @@ try await main()
 </dl>
 </details>
 
-<details><summary><code>client.listing.listings.<a href="/Sources/Resources/Listing/Listings/ListingsClient.swift">byIdForListerV1</a>(listingId: String, requestOptions: RequestOptions?) -> Listing1</code></summary>
+<details><summary><code>client.listing.listings.<a href="/Sources/Resources/Listing/Listings/ListingsClient.swift">byIdForListerV1</a>(listingId: String, requestOptions: RequestOptions?) -> ListingExpandedRes</code></summary>
 <dl>
 <dd>
 
@@ -14782,7 +15163,7 @@ try await main()
 <dl>
 <dd>
 
-Fetches the full listing record (including `internal_notes`). Restricted to the lister org — bidders use `by_id/v1`. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (Listing1)
+Fetches the full listing record (including `internal_notes`). Restricted to the lister org — bidders use `by_id/v1`. | () -> (ListingExpandedRes)
 </dd>
 </dl>
 </dd>
@@ -14853,7 +15234,7 @@ try await main()
 <dl>
 <dd>
 
-Fetches all listings for a single task group. Typically returns one or two (dual-audience siblings) OPEN listings during active bidding plus any terminal history. Visible only to the task group's coordinator. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (list[Listing1])
+Fetches all listings for a single task group. Typically returns one or two (dual-audience siblings) OPEN listings during active bidding plus any terminal history. Visible only to the task group's coordinator. | () -> (list[Listing1])
 </dd>
 </dl>
 </dd>
@@ -14924,7 +15305,7 @@ try await main()
 <dl>
 <dd>
 
-Cancels an OPEN listing. All OPEN BidThreads on this listing are system-rejected. No shipping side-effects. Idempotent: no-op on an already-terminal listing. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (bool)
+Cancels an OPEN listing. All OPEN BidThreads on this listing are system-rejected. No shipping side-effects. Idempotent: no-op on an already-terminal listing. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -14995,7 +15376,7 @@ try await main()
 <dl>
 <dd>
 
-Creates a driver listing for a task group that the caller's org executes. The request audience must be drivers. | authz: allowed_org_types=[provider], min_org_role=operator | (ListingClientCreate1) -> (PydanticObjectId)
+Creates a driver listing for a task group that the caller's org executes. The request audience must be drivers. | (ListingClientCreate1) -> (PydanticObjectId)
 </dd>
 </dl>
 </dd>
@@ -15071,7 +15452,7 @@ try await main()
 <dl>
 <dd>
 
-Creates a provider listing for a task group on an order that the caller's org coordinates. The request audience must be providers. | authz: allowed_org_types=[provider], min_org_role=operator | (ListingClientCreate1) -> (PydanticObjectId)
+Creates a provider listing for a task group on an order that the caller's org coordinates. The request audience must be providers. | (ListingClientCreate1) -> (PydanticObjectId)
 </dd>
 </dl>
 </dd>
@@ -15147,7 +15528,7 @@ try await main()
 <dl>
 <dd>
 
-(DEPRECATED) Use the provider or driver listing create route. Creates a listing for a task group that the caller's org coordinates or executes. Snapshots participants by unioning ad-hoc picks with expanded bidding groups. When `auto_open_priced_bid_threads` is True, also auto-opens one BidThread per resolved participant with a lister-side seed Bid carrying default-rate-sheet-derived pricing (falling back to the listing's `pro_forma_line_items` when no rate sheet is configured for a participant) — listing insert and thread inserts are atomic. | authz: allowed_org_types=[provider], min_org_role=operator | (ListingClientCreate1) -> (PydanticObjectId)
+(DEPRECATED) Use the provider or driver listing create route. Creates a listing for a task group that the caller's org coordinates or executes. Snapshots participants by unioning ad-hoc picks with expanded bidding groups. When `auto_open_priced_bid_threads` is True, also auto-opens one BidThread per resolved participant with a lister-side seed Bid carrying default-rate-sheet-derived pricing (falling back to the listing's `pro_forma_line_items` when no rate sheet is configured for a participant) — listing insert and thread inserts are atomic. | (ListingClientCreate1) -> (PydanticObjectId)
 </dd>
 </dl>
 </dd>
@@ -15223,7 +15604,7 @@ try await main()
 <dl>
 <dd>
 
-Lists listings owned (created) by the caller's org with filtering, sorting, and pagination. Lister view. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (ListingListRes)
+Lists listings owned (created) by the caller's org with filtering, sorting, and pagination. Lister view. | () -> (ListingListRes)
 </dd>
 </dl>
 </dd>
@@ -15426,7 +15807,7 @@ try await main()
 <dl>
 <dd>
 
-Lists DRIVERS-audience listings where the caller (resolved to a Driver of their org) is a snapshot participant. Driver-side bidder view with filtering, sorting, and pagination. Returns the bidder shape with tasks and mileage (no `internal_notes`). | authz: allowed_org_types=[provider], min_org_role=driver | () -> (ListingForBidderListRes)
+Lists DRIVERS-audience listings where the caller (resolved to a Driver of their org) is a snapshot participant. Driver-side bidder view with filtering, sorting, and pagination. Returns the bidder shape with tasks and mileage (no `internal_notes`). | () -> (ListingForBidderListRes)
 </dd>
 </dl>
 </dd>
@@ -15620,7 +16001,7 @@ try await main()
 <dl>
 <dd>
 
-Lists PROVIDERS-audience listings where the caller's org is a snapshot participant. Provider-side bidder view with filtering, sorting, and pagination. Returns the bidder shape with tasks and mileage (no `internal_notes`). | authz: allowed_org_types=[provider], min_org_role=operator | () -> (ListingForBidderListRes)
+Lists PROVIDERS-audience listings where the caller's org is a snapshot participant. Provider-side bidder view with filtering, sorting, and pagination. Returns the bidder shape with tasks and mileage (no `internal_notes`). | () -> (ListingForBidderListRes)
 </dd>
 </dl>
 </dd>
@@ -15814,7 +16195,7 @@ try await main()
 <dl>
 <dd>
 
-Narrows the audience of an OPEN DRIVERS listing. Rejected for any driver with a live (OPEN) BidThread. Rejected for PROVIDERS listings. | authz: allowed_org_types=[provider], min_org_role=operator | (ListingRemoveDriverParticipantsReq) -> (bool)
+Narrows the audience of an OPEN DRIVERS listing. Rejected for any driver with a live (OPEN) BidThread. Rejected for PROVIDERS listings. | (ListingRemoveDriverParticipantsReq) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -15896,7 +16277,7 @@ try await main()
 <dl>
 <dd>
 
-Narrows the audience of an OPEN PROVIDERS listing. Rejected for any participant with a live (OPEN) BidThread. Rejected for DRIVERS listings. | authz: allowed_org_types=[provider], min_org_role=operator | (ListingRemoveProviderParticipantsReq) -> (bool)
+Narrows the audience of an OPEN PROVIDERS listing. Rejected for any participant with a live (OPEN) BidThread. Rejected for DRIVERS listings. | (ListingRemoveProviderParticipantsReq) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -15978,7 +16359,7 @@ try await main()
 <dl>
 <dd>
 
-Partial update of a Listing. Allowed only while `status == OPEN`. Audience participant lists are NOT editable here — use add_participants / remove_participants. | authz: allowed_org_types=[provider], min_org_role=operator | (ListingClientUpdate1) -> (bool)
+Partial update of a Listing. Allowed only while `status == OPEN`. Audience participant lists are NOT editable here — use add_participants / remove_participants. | (ListingClientUpdate1) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -16061,7 +16442,7 @@ try await main()
 <dl>
 <dd>
 
-Adds an on-chrt provider org to a bidding group. The provider must have a live provider -> provider connection to the caller's org. Duplicate adds are idempotent ($addToSet). | authz: allowed_org_types=[provider], min_org_role=operator | () -> (bool)
+Adds an on-chrt provider org to a bidding group. The provider must have a live provider -> provider connection to the caller's org. Duplicate adds are idempotent ($addToSet). | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -16143,7 +16524,7 @@ try await main()
 <dl>
 <dd>
 
-Fetches an org bidding group by id. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (OrgBiddingGroup1)
+Fetches an org bidding group by id. | () -> (OrgBiddingGroup1)
 </dd>
 </dl>
 </dd>
@@ -16214,7 +16595,7 @@ try await main()
 <dl>
 <dd>
 
-Creates an org bidding group owned by the caller's org. The group starts empty — add members via /add_provider_member. | authz: allowed_org_types=[provider], min_org_role=operator | (OrgBiddingGroupClientCreate1) -> (PydanticObjectId)
+Creates an org bidding group owned by the caller's org. The group starts empty — add members via /add_provider_member. | (OrgBiddingGroupClientCreate1) -> (PydanticObjectId)
 </dd>
 </dl>
 </dd>
@@ -16288,7 +16669,7 @@ try await main()
 <dl>
 <dd>
 
-Hard-deletes an org bidding group. Live Listings that used this group as a source are unaffected — they hold their own snapshotted `participant_provider_org_ids`. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (bool)
+Hard-deletes an org bidding group. Live Listings that used this group as a source are unaffected — they hold their own snapshotted `participant_provider_org_ids`. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -16359,7 +16740,7 @@ try await main()
 <dl>
 <dd>
 
-Lists org bidding groups owned by the caller's org with filtering, sorting, pagination, and member organization public data. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (OrgBiddingGroupListRes)
+Lists org bidding groups owned by the caller's org with filtering, sorting, pagination, and member organization public data. | () -> (OrgBiddingGroupListRes)
 </dd>
 </dl>
 </dd>
@@ -16513,7 +16894,7 @@ try await main()
 <dl>
 <dd>
 
-Removes an on-chrt provider org from a bidding group. No-op if not a member. Live Listings retain their snapshotted members. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (bool)
+Removes an on-chrt provider org from a bidding group. No-op if not a member. Live Listings retain their snapshotted members. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -16595,7 +16976,7 @@ try await main()
 <dl>
 <dd>
 
-Updates the name of an org bidding group. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (bool)
+Updates the name of an org bidding group. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -16678,7 +17059,7 @@ try await main()
 <dl>
 <dd>
 
-Creates or returns an existing ad-hoc notification intent for an order. | authz: min_org_role=operator | (NotificationIntentAdHocClientCreate1) -> (PydanticObjectId)
+Creates or returns an existing ad-hoc notification intent for an order. | (NotificationIntentAdHocClientCreate1) -> (PydanticObjectId)
 </dd>
 </dl>
 </dd>
@@ -16763,7 +17144,7 @@ try await main()
 <dl>
 <dd>
 
-Creates a new ad-hoc notification intent for a tracking session. | authz: min_org_role=operator | (NotificationIntentAdHocClientCreate1) -> (PydanticObjectId)
+Creates a new ad-hoc notification intent for a tracking session. | (NotificationIntentAdHocClientCreate1) -> (PydanticObjectId)
 </dd>
 </dl>
 </dd>
@@ -16848,7 +17229,7 @@ try await main()
 <dl>
 <dd>
 
-Deletes an ad-hoc notification intent. | authz: min_org_role=operator | () -> (bool)
+Deletes an ad-hoc notification intent. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -16919,7 +17300,7 @@ try await main()
 <dl>
 <dd>
 
-Lists all ad-hoc notification intents for an order. | authz: min_org_role=operator | () -> (NotificationAdHocListRes)
+Lists all ad-hoc notification intents for an order. | () -> (NotificationAdHocListRes)
 </dd>
 </dl>
 </dd>
@@ -17010,7 +17391,7 @@ try await main()
 <dl>
 <dd>
 
-Lists all ad-hoc notification intents for a tracking session. | authz: min_org_role=operator | () -> (NotificationAdHocListRes)
+Lists all ad-hoc notification intents for a tracking session. | () -> (NotificationAdHocListRes)
 </dd>
 </dl>
 </dd>
@@ -17102,7 +17483,7 @@ try await main()
 <dl>
 <dd>
 
-Adds a notification event to a channel for a group. | authz: min_org_role=administrator | () -> (bool)
+Adds a notification event to a channel for a group. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -17193,7 +17574,7 @@ try await main()
 <dl>
 <dd>
 
-Adds a user to a notification group. | authz: min_org_role=administrator | () -> (bool)
+Adds a user to a notification group. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -17275,7 +17656,7 @@ try await main()
 <dl>
 <dd>
 
-Creates a new notification group for the organization. | authz: min_org_role=administrator | (NotificationGroupClientCreate1) -> (PydanticObjectId)
+Creates a new notification group for the organization. | (NotificationGroupClientCreate1) -> (PydanticObjectId)
 </dd>
 </dl>
 </dd>
@@ -17349,7 +17730,7 @@ try await main()
 <dl>
 <dd>
 
-Deletes a notification group. | authz: min_org_role=administrator | () -> (bool)
+Deletes a notification group. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -17408,7 +17789,7 @@ try await main()
 </dl>
 </details>
 
-<details><summary><code>client.notifications.groups.<a href="/Sources/Resources/Notifications/Groups/NotificationsGroupsClient.swift">getForAdministratorV1</a>(groupId: String, requestOptions: RequestOptions?) -> NotificationGroup1</code></summary>
+<details><summary><code>client.notifications.groups.<a href="/Sources/Resources/Notifications/Groups/NotificationsGroupsClient.swift">getForAdministratorV1</a>(groupId: String, requestOptions: RequestOptions?) -> NotificationGroupExpandedRes</code></summary>
 <dl>
 <dd>
 
@@ -17420,7 +17801,7 @@ try await main()
 <dl>
 <dd>
 
-Retrieves full notification group details including user membership. | authz: min_org_role=operator | () -> (NotificationGroup1)
+Retrieves full notification group details including user membership. | () -> (NotificationGroupExpandedRes)
 </dd>
 </dl>
 </dd>
@@ -17562,7 +17943,7 @@ try await main()
 <dl>
 <dd>
 
-Lists all notification groups for the caller's organization. | authz: min_org_role=operator | () -> (NotificationGroupListRes)
+Lists all notification groups for the caller's organization. | () -> (NotificationGroupListRes)
 </dd>
 </dl>
 </dd>
@@ -17726,7 +18107,7 @@ try await main()
 <dl>
 <dd>
 
-Removes a notification event from a channel for a group. | authz: min_org_role=administrator | () -> (bool)
+Removes a notification event from a channel for a group. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -17817,7 +18198,7 @@ try await main()
 <dl>
 <dd>
 
-Removes a user from a notification group. | authz: min_org_role=administrator | () -> (bool)
+Removes a user from a notification group. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -17899,7 +18280,7 @@ try await main()
 <dl>
 <dd>
 
-Updates the name of a notification group. | authz: min_org_role=administrator | () -> (bool)
+Updates the name of a notification group. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -18405,7 +18786,7 @@ try await main()
 <dl>
 <dd>
 
-Returns a 1-day magic link URL to access the Svix App Portal. The link contains a one-time token - request a fresh link for each portal session. Admins/owners get full access, operators get read-only. | authz: min_org_role=operator | () -> (WebhookAppPortalAccessRes)
+Returns a 1-day magic link URL to access the Svix App Portal. The link contains a one-time token - request a fresh link for each portal session. Callers get full portal access. | () -> (WebhookAppPortalAccessRes)
 </dd>
 </dl>
 </dd>
@@ -18468,7 +18849,7 @@ try await main()
 <dl>
 <dd>
 
-Creates a Svix consumer application for the organization. Each org needs one app, then endpoints can be added and configured via the app portal. Idempotent - returns True if already created. | authz: min_org_role=administrator | () -> (bool)
+Creates a Svix consumer application for the organization. Each org needs one app, then endpoints can be added and configured via the app portal. Idempotent - returns True if already created. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -18531,7 +18912,7 @@ try await main()
 <dl>
 <dd>
 
-Disables webhook notifications for the organization. Idempotent. | authz: min_org_role=administrator | () -> (bool)
+Disables webhook notifications for the organization. Idempotent. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -18594,7 +18975,7 @@ try await main()
 <dl>
 <dd>
 
-Enables webhook notifications for the organization. Idempotent. | authz: min_org_role=administrator | () -> (bool)
+Enables webhook notifications for the organization. Idempotent. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -18658,7 +19039,7 @@ try await main()
 <dl>
 <dd>
 
-Adds an operator to a department. | authz: min_org_role=administrator | () -> (bool)
+Adds an operator to a department. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -18740,7 +19121,7 @@ try await main()
 <dl>
 <dd>
 
-Lists department configurations for the caller's organization with filtering, sorting, pagination, and Atlas Search. | authz: min_org_role=operator | () -> (DepartmentListRes)
+Lists department configurations for the caller's organization with filtering, sorting, pagination, and Atlas Search. | () -> (DepartmentListRes)
 </dd>
 </dl>
 </dd>
@@ -18871,7 +19252,7 @@ try await main()
 <dl>
 <dd>
 
-Removes an operator from a department. | authz: min_org_role=administrator | () -> (bool)
+Removes an operator from a department. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -18953,7 +19334,7 @@ try await main()
 <dl>
 <dd>
 
-Returns matching name, short_id values and their IDs within the caller's organization. | authz: min_org_role=operator | () -> (list[DepartmentTypeaheadResult])
+Returns matching name, short_id values and their IDs within the caller's organization. | () -> (list[DepartmentTypeaheadResult])
 </dd>
 </dl>
 </dd>
@@ -19035,7 +19416,7 @@ try await main()
 <dl>
 <dd>
 
-Creates a new department configuration for the caller's organization. | authz: min_org_role=administrator | (DepartmentClientCreate1) -> (PydanticObjectId)
+Creates a new department configuration for the caller's organization. | (DepartmentClientCreate1) -> (PydanticObjectId)
 </dd>
 </dl>
 </dd>
@@ -19110,7 +19491,7 @@ try await main()
 <dl>
 <dd>
 
-Retrieves a single department configuration. | authz: min_org_role=operator | () -> (Department1)
+Retrieves a single department configuration. | () -> (Department1)
 </dd>
 </dl>
 </dd>
@@ -19181,7 +19562,7 @@ try await main()
 <dl>
 <dd>
 
-Deletes a department configuration. | authz: min_org_role=administrator | () -> (bool)
+Deletes a department configuration. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -19252,7 +19633,7 @@ try await main()
 <dl>
 <dd>
 
-Updates a department configuration. | authz: min_org_role=administrator | (DepartmentClientUpdate1) -> (bool)
+Updates a department configuration. | (DepartmentClientUpdate1) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -19335,7 +19716,7 @@ try await main()
 <dl>
 <dd>
 
-Deletes a task-list default; tasks it already put on orders are kept, and drafts staged afterwards no longer get its staging lists. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (bool)
+Deletes a task-list default; tasks it already put on orders are kept, and drafts staged afterwards no longer get its staging lists. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -19406,7 +19787,7 @@ try await main()
 <dl>
 <dd>
 
-Lists the caller organization's default task lists by shipper and service line. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (list[OperationsTaskListDefault1])
+Lists the caller organization's default task lists by shipper and service line. | () -> (list[OperationsTaskListDefault1])
 </dd>
 </dl>
 </dd>
@@ -19469,7 +19850,7 @@ try await main()
 <dl>
 <dd>
 
-Sets the task lists applied at order creation and at staging to every order with one shipper on one service line, added to any chosen on a template or by hand. | authz: allowed_org_types=[provider], min_org_role=operator | (OperationsTaskListDefaultClientCreate1) -> (OperationsTaskListDefault1)
+Sets the task lists applied at order creation and at staging to every order with one shipper on one service line, added to any chosen on a template or by hand. | (OperationsTaskListDefaultClientCreate1) -> (OperationsTaskListDefault1)
 </dd>
 </dl>
 </dd>
@@ -19544,7 +19925,7 @@ try await main()
 <dl>
 <dd>
 
-Materializes each entry of an OperationsTaskList into an OperationsTask on the Order (status=not_started, source_task_list_id set). Deadlines resolve per-entry from its anchor+offset; initial_deadline_timestamp, if set, pins the first entry and the chain follows. department_id explicitly assigns the materialized tasks; omitted leaves them unassigned. No dedup — applying twice creates duplicate tasks. | authz_personas=[coordinator_org_operators, order_executor_org_operators] | () -> (list[PydanticObjectId])
+Materializes each entry of an OperationsTaskList into an OperationsTask on the Order (status=not_started, source_task_list_id set). Deadlines resolve per-entry from its anchor+offset; initial_deadline_timestamp, if set, pins the first entry and the chain follows. department_id explicitly assigns the materialized tasks; omitted leaves them unassigned. No dedup — applying twice creates duplicate tasks. | () -> (list[PydanticObjectId])
 </dd>
 </dl>
 </dd>
@@ -19653,7 +20034,7 @@ try await main()
 <dl>
 <dd>
 
-Soft-deletes an OperationsTaskList by setting `archived=True`. Tasks already applied to Orders are unaffected; templates, task-list defaults and pending staging lists keep referencing it but skip it until it's unarchived. | authz: min_org_role=operator | () -> (bool)
+Soft-deletes an OperationsTaskList by setting `archived=True`. Tasks already applied to Orders are unaffected; templates, task-list defaults and pending staging lists keep referencing it but skip it until it's unarchived. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -19724,7 +20105,7 @@ try await main()
 <dl>
 <dd>
 
-Appends a new entry to an OperationsTaskList's `entries` array. The server assigns a fresh UUID and returns it. Order is load-bearing for from_previous_task-anchored deadlines. | authz: min_org_role=operator | (OperationsTaskListEntryClientCreate1) -> (str)
+Appends a new entry to an OperationsTaskList's `entries` array. The server assigns a fresh UUID and returns it. Order is load-bearing for from_previous_task-anchored deadlines. | (OperationsTaskListEntryClientCreate1) -> (str)
 </dd>
 </dl>
 </dd>
@@ -19810,7 +20191,7 @@ try await main()
 <dl>
 <dd>
 
-Replaces the entry with the given uuid in an OperationsTaskList's `entries` array. The stored uuid is preserved regardless of the request body. 404 if no entry matches. | authz: min_org_role=operator | (OperationsTaskListEntryClientCreate1) -> (bool)
+Replaces the entry with the given uuid in an OperationsTaskList's `entries` array. The stored uuid is preserved regardless of the request body. 404 if no entry matches. | (OperationsTaskListEntryClientCreate1) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -19905,7 +20286,7 @@ try await main()
 <dl>
 <dd>
 
-Removes the entry with the given uuid from an OperationsTaskList's `entries` array, closing the gap in order. 404 if no entry matches. | authz: min_org_role=operator | () -> (bool)
+Removes the entry with the given uuid from an OperationsTaskList's `entries` array, closing the gap in order. 404 if no entry matches. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -19987,7 +20368,7 @@ try await main()
 <dl>
 <dd>
 
-Reorders an OperationsTaskList's existing entries. `entry_uuids` must be an exact permutation of the list's current entry uuids (every uuid present, no extras, no duplicates), so a reorder can never drop, add, or mutate an entry. | authz: min_org_role=operator | (OperationsTaskListReorderEntries1) -> (bool)
+Reorders an OperationsTaskList's existing entries. `entry_uuids` must be an exact permutation of the list's current entry uuids (every uuid present, no extras, no duplicates), so a reorder can never drop, add, or mutate an entry. | (OperationsTaskListReorderEntries1) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -20069,7 +20450,7 @@ try await main()
 <dl>
 <dd>
 
-Lists OperationsTaskLists for the caller's organization with filtering, sorting, pagination, and Atlas Search. | authz: min_org_role=operator | () -> (OperationsTaskListListRes)
+Lists OperationsTaskLists for the caller's organization with filtering, sorting, pagination, and Atlas Search. | () -> (OperationsTaskListListRes)
 </dd>
 </dl>
 </dd>
@@ -20198,7 +20579,7 @@ try await main()
 <dl>
 <dd>
 
-Removes the OperationsTasks this OperationsTaskList added to the Order (matched by source_task_list_id). Only untouched (not_started) tasks are deleted; started/completed/skipped/cancelled tasks are kept. Returns deleted and kept counts. | authz_personas=[coordinator_org_operators, order_executor_org_operators] | () -> (OperationsTaskListRemoveFromOrderRes1)
+Removes the OperationsTasks this OperationsTaskList added to the Order (matched by source_task_list_id). Only untouched (not_started) tasks are deleted; started/completed/skipped/cancelled tasks are kept. Returns deleted and kept counts. | () -> (OperationsTaskListRemoveFromOrderRes1)
 </dd>
 </dl>
 </dd>
@@ -20280,7 +20661,7 @@ try await main()
 <dl>
 <dd>
 
-Returns matching name values and their IDs within the caller's organization. | authz: min_org_role=operator | () -> (list[OperationsTaskListTypeaheadResult])
+Returns matching name values and their IDs within the caller's organization. | () -> (list[OperationsTaskListTypeaheadResult])
 </dd>
 </dl>
 </dd>
@@ -20362,7 +20743,7 @@ try await main()
 <dl>
 <dd>
 
-Restores an archived OperationsTaskList by setting `archived=False`. | authz: min_org_role=operator | () -> (bool)
+Restores an archived OperationsTaskList by setting `archived=False`. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -20433,7 +20814,7 @@ try await main()
 <dl>
 <dd>
 
-Creates a new OperationsTaskList for the caller's organization. | authz: min_org_role=operator | (OperationsTaskListClientCreate1) -> (PydanticObjectId)
+Creates a new OperationsTaskList for the caller's organization. | (OperationsTaskListClientCreate1) -> (PydanticObjectId)
 </dd>
 </dl>
 </dd>
@@ -20495,7 +20876,7 @@ try await main()
 </dl>
 </details>
 
-<details><summary><code>client.operations.operationsTaskLists.<a href="/Sources/Resources/Operations/OperationsTaskLists/OperationsTaskListsClient.swift">getV1</a>(taskListId: String, requestOptions: RequestOptions?) -> OperationsTaskList1</code></summary>
+<details><summary><code>client.operations.operationsTaskLists.<a href="/Sources/Resources/Operations/OperationsTaskLists/OperationsTaskListsClient.swift">getV1</a>(taskListId: String, requestOptions: RequestOptions?) -> OperationsTaskListExpandedRes</code></summary>
 <dl>
 <dd>
 
@@ -20507,7 +20888,7 @@ try await main()
 <dl>
 <dd>
 
-Retrieves a single OperationsTaskList by id. | authz: min_org_role=operator | () -> (OperationsTaskList1)
+Retrieves a single OperationsTaskList by id. | () -> (OperationsTaskListExpandedRes)
 </dd>
 </dl>
 </dd>
@@ -20578,7 +20959,7 @@ try await main()
 <dl>
 <dd>
 
-Updates scalar fields (name, description) on an OperationsTaskList. | authz: min_org_role=operator | (OperationsTaskListClientUpdate1) -> (bool)
+Updates scalar fields (name, description) on an OperationsTaskList. | (OperationsTaskListClientUpdate1) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -20661,7 +21042,7 @@ try await main()
 <dl>
 <dd>
 
-Appends a comment to an OperationsTask's comment thread. Returns the new comment id. | authz: min_org_role=operator | (OperationsTaskAddCommentReq1) -> (str)
+Appends a comment to an OperationsTask's comment thread. Returns the new comment id. | (OperationsTaskAddCommentReq1) -> (str)
 </dd>
 </dl>
 </dd>
@@ -20743,7 +21124,7 @@ try await main()
 <dl>
 <dd>
 
-Adds the same ISO 8601 duration to every selected OperationsTask's deadline_timestamp. Missing or cross-org task ids are skipped and reported through updated_count. | authz: min_org_role=operator | (OperationsTasksApplyTimeDeltaToDeadlineTimestampsReq1) -> (OperationsTasksDeadlineTimestampsUpdateRes1)
+Adds the same ISO 8601 duration to every selected OperationsTask's deadline_timestamp. Missing or cross-org task ids are skipped and reported through updated_count. | (OperationsTasksApplyTimeDeltaToDeadlineTimestampsReq1) -> (OperationsTasksDeadlineTimestampsUpdateRes1)
 </dd>
 </dl>
 </dd>
@@ -20819,7 +21200,7 @@ try await main()
 <dl>
 <dd>
 
-Deletes a comment from an OperationsTask's comment thread. 404 if the comment isn't found. | authz: min_org_role=operator | () -> (bool)
+Deletes a comment from an OperationsTask's comment thread. 404 if the comment isn't found. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -20901,7 +21282,7 @@ try await main()
 <dl>
 <dd>
 
-Lists OperationsTasks with task-list, department, and assigned-user details. | authz: min_org_role=operator | () -> (OperationsTaskExpandedListRes)
+Lists OperationsTasks with task-list, department, and assigned-user details. | () -> (OperationsTaskExpandedListRes)
 </dd>
 </dl>
 </dd>
@@ -21128,7 +21509,7 @@ try await main()
 <dl>
 <dd>
 
-Lists OperationsTasks for the caller's organization, with order ids / order short id / order off-CHRT reference id / department / type / status / assignee / source task list / entry tag / deadline filtering, sorting, and pagination. | authz: min_org_role=operator | () -> (OperationsTaskListRes)
+Lists OperationsTasks for the caller's organization, with order ids / order short id / order off-CHRT reference id / department / type / status / assignee / source task list / entry tag / deadline filtering, sorting, and pagination. | () -> (OperationsTaskListRes)
 </dd>
 </dl>
 </dd>
@@ -21355,7 +21736,7 @@ try await main()
 <dl>
 <dd>
 
-Sets each selected OperationsTask's deadline_timestamp to its requested timestamp. Missing or cross-org task ids are skipped and reported through updated_count. | authz: min_org_role=operator | (OperationsTasksSetDeadlineTimestampsReq1) -> (OperationsTasksDeadlineTimestampsUpdateRes1)
+Sets each selected OperationsTask's deadline_timestamp to its requested timestamp. Missing or cross-org task ids are skipped and reported through updated_count. | (OperationsTasksSetDeadlineTimestampsReq1) -> (OperationsTasksDeadlineTimestampsUpdateRes1)
 </dd>
 </dl>
 </dd>
@@ -21431,7 +21812,7 @@ try await main()
 <dl>
 <dd>
 
-Sets the same status on each selected OperationsTask. Completing tasks stamps completed_at/by while other statuses clear them; missing or cross-org ids are skipped. | authz: min_org_role=operator | (OperationsTasksSetStatusReq1) -> (OperationsTasksStatusUpdateRes1)
+Sets the same status on each selected OperationsTask. Completing tasks stamps completed_at/by while other statuses clear them; missing or cross-org ids are skipped. | (OperationsTasksSetStatusReq1) -> (OperationsTasksStatusUpdateRes1)
 </dd>
 </dl>
 </dd>
@@ -21507,7 +21888,7 @@ try await main()
 <dl>
 <dd>
 
-Returns distinct entry_tag values matching the query via case-insensitive regex. Searches operations tasks within the caller's organization. | authz: min_org_role=operator | () -> (list[OperationsTaskTypeaheadResult])
+Returns distinct entry_tag values matching the query via case-insensitive regex. Searches operations tasks within the caller's organization. | () -> (list[OperationsTaskTypeaheadResult])
 </dd>
 </dl>
 </dd>
@@ -21589,7 +21970,7 @@ try await main()
 <dl>
 <dd>
 
-Assigns or clears one department on selected tasks across orders. Missing and other-org tasks are skipped. | authz: min_org_role=operator | (OperationsTasksUpdateDepartmentManyReq) -> (OperationsTasksUpdateDepartmentManyRes)
+Assigns or clears one department on selected tasks across orders. Missing and other-org tasks are skipped. | (OperationsTasksUpdateDepartmentManyReq) -> (OperationsTasksUpdateDepartmentManyRes)
 </dd>
 </dl>
 </dd>
@@ -21662,7 +22043,7 @@ try await main()
 <dl>
 <dd>
 
-Creates a new OperationsTask on an Order where the caller is coordinator or executor. Uses the explicit department_id or leaves the task unassigned. | authz_personas=[coordinator_org_operators, order_executor_org_operators] | (OperationsTaskClientCreate1) -> (PydanticObjectId)
+Creates a new OperationsTask on an Order where the caller is coordinator or executor. Uses the explicit department_id or leaves the task unassigned. | (OperationsTaskClientCreate1) -> (PydanticObjectId)
 </dd>
 </dl>
 </dd>
@@ -21727,7 +22108,7 @@ try await main()
 </dl>
 </details>
 
-<details><summary><code>client.operations.operationsTasks.<a href="/Sources/Resources/Operations/OperationsTasks/OperationsTasksClient.swift">getV1</a>(taskId: String, requestOptions: RequestOptions?) -> OperationsTask1</code></summary>
+<details><summary><code>client.operations.operationsTasks.<a href="/Sources/Resources/Operations/OperationsTasks/OperationsTasksClient.swift">getV1</a>(taskId: String, requestOptions: RequestOptions?) -> OperationsTaskExpandedRes</code></summary>
 <dl>
 <dd>
 
@@ -21739,7 +22120,7 @@ try await main()
 <dl>
 <dd>
 
-Retrieves a single OperationsTask by id. | authz: min_org_role=operator | () -> (OperationsTask1)
+Retrieves a single OperationsTask by id. | () -> (OperationsTaskExpandedRes)
 </dd>
 </dl>
 </dd>
@@ -21810,7 +22191,7 @@ try await main()
 <dl>
 <dd>
 
-Hard-deletes an OperationsTask. | authz: min_org_role=operator | () -> (bool)
+Hard-deletes an OperationsTask. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -21881,7 +22262,7 @@ try await main()
 <dl>
 <dd>
 
-Updates editable fields (task_type, title, description, entry_tag, deadline_timestamp, assigned_user_ids, department_id) on an OperationsTask. | authz: min_org_role=operator | (OperationsTaskClientUpdate1) -> (bool)
+Updates editable fields (task_type, title, description, entry_tag, deadline_timestamp, assigned_user_ids, department_id) on an OperationsTask. | (OperationsTaskClientUpdate1) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -21964,7 +22345,7 @@ try await main()
 <dl>
 <dd>
 
-Appends a message to the caller's OrderInternalMessages for this order (lazy-creates the messages doc). | authz_personas=[coordinator_org_operators, order_executor_org_operators] | (OrderInternalMessagesAddMessageReq) -> (bool)
+Appends a message to the caller's OrderInternalMessages for this order (lazy-creates the messages doc). | (OrderInternalMessagesAddMessageReq) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -22046,7 +22427,7 @@ try await main()
 <dl>
 <dd>
 
-Returns the caller's OrderInternalMessages for this order, or 404 if none exist yet. | authz_personas=[coordinator_org_operators, order_executor_org_operators] | () -> (OrderInternalMessages1)
+Returns the caller's OrderInternalMessages for this order, or 404 if none exist yet. | () -> (OrderInternalMessages1)
 </dd>
 </dl>
 </dd>
@@ -22117,7 +22498,7 @@ try await main()
 <dl>
 <dd>
 
-Deletes a message from the caller's OrderInternalMessages for this order. | authz_personas=[coordinator_org_operators, order_executor_org_operators] | () -> (bool)
+Deletes a message from the caller's OrderInternalMessages for this order. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -22199,7 +22580,7 @@ try await main()
 <dl>
 <dd>
 
-Marks the caller's org internal messages on this order as read by the caller up to the given message timestamp; clients should batch calls. | authz_personas=[coordinator_org_operators, order_executor_org_operators] | (OrderInternalMessagesMarkReadReq) -> (OrderInternalMessagesReadState1)
+Marks the caller's org internal messages on this order as read by the caller up to the given message timestamp; clients should batch calls. | (OrderInternalMessagesMarkReadReq) -> (OrderInternalMessagesReadState1)
 </dd>
 </dl>
 </dd>
@@ -22281,7 +22662,7 @@ try await main()
 <dl>
 <dd>
 
-Lists each of the caller's org users' read markers on the org's internal messages for this order; a message is seen by a user when their last_read_message_timestamp is at or after it. | authz_personas=[coordinator_org_operators, order_executor_org_operators] | () -> (OrderInternalMessagesReadStateListRes)
+Lists each of the caller's org users' read markers on the org's internal messages for this order; a message is seen by a user when their last_read_message_timestamp is at or after it. | () -> (OrderInternalMessagesReadStateListRes)
 </dd>
 </dl>
 </dd>
@@ -22352,7 +22733,7 @@ try await main()
 <dl>
 <dd>
 
-Lists the caller's org internal message threads across orders, newest message first, each with its last message and the caller's unread count. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (OrderInternalMessageThreadListRes)
+Lists the caller's org internal message threads across orders, newest message first, each with its last message and the caller's unread count. | () -> (OrderInternalMessageThreadListRes)
 </dd>
 </dl>
 </dd>
@@ -22484,7 +22865,7 @@ try await main()
 <dl>
 <dd>
 
-Uploads a file to the caller's OrderInternalMessages for this order (lazy-creates the messages doc). Retains uploaded files; previews require a clean malware scan. | authz_personas=[coordinator_org_operators, order_executor_org_operators] | (UploadFile) -> (OrderInternalMessageS3ObjectMetadata1)
+Uploads a file to the caller's OrderInternalMessages for this order (lazy-creates the messages doc). Retains uploaded files; previews require a clean malware scan. | (UploadFile) -> (OrderInternalMessageS3ObjectMetadata1)
 </dd>
 </dl>
 </dd>
@@ -22637,7 +23018,7 @@ try await main()
 <dl>
 <dd>
 
-Retrieves metadata for an order internal messages S3 object. | authz: min_org_role=operator | () -> (OrderInternalMessageS3ObjectMetadata1)
+Retrieves metadata for an order internal messages S3 object. | () -> (OrderInternalMessageS3ObjectMetadata1)
 </dd>
 </dl>
 </dd>
@@ -22708,7 +23089,7 @@ try await main()
 <dl>
 <dd>
 
-Streams an order internal messages S3 object file from storage. | authz: min_org_role=operator | () -> (binary)
+Streams an order internal messages S3 object file from storage. | () -> (binary)
 </dd>
 </dl>
 </dd>
@@ -22780,7 +23161,7 @@ try await main()
 <dl>
 <dd>
 
-Creates a coordinator-private account with a name unique to its associated shipper. Optional location may be set at creation. | authz: allowed_org_types=[provider], min_org_role=operator | (AccountClientCreate1) -> (PydanticObjectId)
+Creates a coordinator-private account with a name unique to its associated shipper. Optional location may be set at creation. | (AccountClientCreate1) -> (PydanticObjectId)
 </dd>
 </dl>
 </dd>
@@ -22854,7 +23235,7 @@ try await main()
 <dl>
 <dd>
 
-Lists coordinator-created shipper accounts with association filters, name search, sorting, and pagination. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (AccountListRes)
+Lists coordinator-created shipper accounts with association filters, name search, sorting, and pagination. | () -> (AccountListRes)
 </dd>
 </dl>
 </dd>
@@ -22992,7 +23373,7 @@ try await main()
 <dl>
 <dd>
 
-Returns distinct coordinator-created shipper account names matching the query, with matching account IDs. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (list[AccountTypeaheadResult])
+Returns distinct coordinator-created shipper account names matching the query, with matching account IDs. | () -> (list[AccountTypeaheadResult])
 </dd>
 </dl>
 </dd>
@@ -23074,7 +23455,7 @@ try await main()
 <dl>
 <dd>
 
-Updates a coordinator-created shipper account name and optional location while preserving per-shipper name uniqueness. | authz: allowed_org_types=[provider], min_org_role=operator | (AccountClientUpdate1) -> (bool)
+Updates a coordinator-created shipper account name and optional location while preserving per-shipper name uniqueness. | (AccountClientUpdate1) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -23156,7 +23537,7 @@ try await main()
 <dl>
 <dd>
 
-Retrieves a coordinator-created shipper account. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (Account1)
+Retrieves a coordinator-created shipper account. | () -> (Account1)
 </dd>
 </dl>
 </dd>
@@ -23228,7 +23609,7 @@ try await main()
 <dl>
 <dd>
 
-Adds AWB numbers an airline gave the caller's organization to its AWB stock, skipping numbers already in it. | authz: min_org_role=operator | (AirWaybillStockNumbersAddReq) -> (AirWaybillStockNumbersAddRes)
+Adds AWB numbers an airline gave the caller's organization to its AWB stock, skipping numbers already in it. | (AirWaybillStockNumbersAddReq) -> (AirWaybillStockNumbersAddRes)
 </dd>
 </dl>
 </dd>
@@ -23301,7 +23682,7 @@ try await main()
 <dl>
 <dd>
 
-Deletes an available AWB number from the caller's organization's AWB stock, e.g. one added by mistake. | authz: min_org_role=operator | () -> (bool)
+Deletes an available AWB number from the caller's organization's AWB stock, e.g. one added by mistake. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -23492,7 +23873,7 @@ try await main()
 <dl>
 <dd>
 
-Marks AWB numbers of the caller's organization's AWB stock as available, whatever their status, taking them off their booking. | authz: min_org_role=operator | (AirWaybillStockNumbersMarkAvailableReq) -> (list[AirWaybillStockNumber1])
+Marks AWB numbers of the caller's organization's AWB stock as available, whatever their status, taking them off their booking. | (AirWaybillStockNumbersMarkAvailableReq) -> (list[AirWaybillStockNumber1])
 </dd>
 </dl>
 </dd>
@@ -23565,7 +23946,7 @@ try await main()
 <dl>
 <dd>
 
-Marks AWB numbers of the caller's organization's AWB stock as used, whatever their status, e.g. booked outside CHRT. | authz: min_org_role=operator | (AirWaybillStockNumbersMarkUsedReq) -> (list[AirWaybillStockNumber1])
+Marks AWB numbers of the caller's organization's AWB stock as used, whatever their status, e.g. booked outside CHRT. | (AirWaybillStockNumbersMarkUsedReq) -> (list[AirWaybillStockNumber1])
 </dd>
 </dl>
 </dd>
@@ -23701,7 +24082,7 @@ try await main()
 <dl>
 <dd>
 
-Voids available AWB numbers of the caller's organization's AWB stock, e.g. spoiled or returned to the airline. | authz: min_org_role=operator | (AirWaybillStockNumbersVoidReq) -> (list[AirWaybillStockNumber1])
+Voids available AWB numbers of the caller's organization's AWB stock, e.g. spoiled or returned to the airline. | (AirWaybillStockNumbersVoidReq) -> (list[AirWaybillStockNumber1])
 </dd>
 </dl>
 </dd>
@@ -23775,7 +24156,7 @@ try await main()
 <dl>
 <dd>
 
-Archives an airline cargo account of the caller's organization so it can no longer be booked under. | authz: min_org_role=admin | () -> (bool)
+Archives an airline cargo account of the caller's organization so it can no longer be booked under. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -23955,7 +24336,7 @@ try await main()
 <dl>
 <dd>
 
-Updates the name of an airline cargo account of the caller's organization. | authz: min_org_role=admin | (AirlineCargoAccountClientUpdate1) -> (AirlineCargoAccount1)
+Updates the name of an airline cargo account of the caller's organization. | (AirlineCargoAccountClientUpdate1) -> (AirlineCargoAccount1)
 </dd>
 </dl>
 </dd>
@@ -24038,7 +24419,7 @@ try await main()
 <dl>
 <dd>
 
-Creates a compliance document record for the caller's provider organization. | authz: allowed_org_types=[provider], min_org_role=administrator | (OrgComplianceDocumentClientCreate1) -> (OrgComplianceDocument1)
+Creates a compliance document record for the caller's provider organization. | (OrgComplianceDocumentClientCreate1) -> (OrgComplianceDocument1)
 </dd>
 </dl>
 </dd>
@@ -24112,7 +24493,7 @@ try await main()
 <dl>
 <dd>
 
-Lists compliance documents for the caller's provider organization. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (list[OrgComplianceDocument1])
+Lists compliance documents for the caller's provider organization. | () -> (list[OrgComplianceDocument1])
 </dd>
 </dl>
 </dd>
@@ -24175,7 +24556,7 @@ try await main()
 <dl>
 <dd>
 
-Updates an organization compliance document for the caller's provider organization. | authz: allowed_org_types=[provider], min_org_role=administrator | (OrgComplianceDocumentClientUpdate1) -> (OrgComplianceDocument1)
+Updates an organization compliance document for the caller's provider organization. | (OrgComplianceDocumentClientUpdate1) -> (OrgComplianceDocument1)
 </dd>
 </dl>
 </dd>
@@ -24257,7 +24638,7 @@ try await main()
 <dl>
 <dd>
 
-Retrieves one compliance document for the caller's provider organization. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (OrgComplianceDocument1)
+Retrieves one compliance document for the caller's provider organization. | () -> (OrgComplianceDocument1)
 </dd>
 </dl>
 </dd>
@@ -24400,7 +24781,7 @@ try await main()
 <dl>
 <dd>
 
-Lists the caller's coordinator connections with filtering, pagination, and identity search. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (CoordinatorExecutorConnectionsForExecutorListRes)
+Lists the caller's coordinator connections with filtering, pagination, and identity search. | () -> (CoordinatorExecutorConnectionsForExecutorListRes)
 </dd>
 </dl>
 </dd>
@@ -24520,7 +24901,7 @@ try await main()
 <dl>
 <dd>
 
-Lists the caller's coordinator connections with filtering, pagination, and identity search. | authz: allowed_org_types=[shipper] | () -> (ShipperCoordinatorConnectionsForShipperListRes)
+Lists the caller's coordinator connections with filtering, pagination, and identity search. | () -> (ShipperCoordinatorConnectionsForShipperListRes)
 </dd>
 </dl>
 </dd>
@@ -24704,7 +25085,7 @@ try await main()
 <dl>
 <dd>
 
-Creates a shipper-coordinator connection to an on-CHRT shipper. | authz: allowed_org_types=[provider] | (CreateConnectionReq) -> (PydanticObjectId)
+Creates a shipper-coordinator connection to an on-CHRT shipper. | (CreateConnectionReq) -> (PydanticObjectId)
 </dd>
 </dl>
 </dd>
@@ -24777,7 +25158,7 @@ try await main()
 <dl>
 <dd>
 
-Lists the caller's executor connections nearest to a location, with filtering and pagination. Executors without registered addresses follow geocoded results. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (CoordinatorExecutorConnectionsForCoordinatorGeoSearchListRes)
+Lists the caller's executor connections nearest to a location, with filtering and pagination. Executors without registered addresses follow geocoded results. | () -> (CoordinatorExecutorConnectionsForCoordinatorGeoSearchListRes)
 </dd>
 </dl>
 </dd>
@@ -24906,7 +25287,7 @@ try await main()
 <dl>
 <dd>
 
-Lists the caller's executor connections with filtering, pagination, and identity search. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (CoordinatorExecutorConnectionsForCoordinatorListRes)
+Lists the caller's executor connections with filtering, pagination, and identity search. | () -> (CoordinatorExecutorConnectionsForCoordinatorListRes)
 </dd>
 </dl>
 </dd>
@@ -25026,7 +25407,7 @@ try await main()
 <dl>
 <dd>
 
-Sets an executor's consent to direct task-group assignment. | authz: allowed_org_types=[provider], min_org_role=administrator | (CoordinatorExecutorUpdateAutoAssignReq) -> (bool)
+Sets an executor's consent to direct task-group assignment. | (CoordinatorExecutorUpdateAutoAssignReq) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -25108,7 +25489,7 @@ try await main()
 <dl>
 <dd>
 
-Sets or clears the coordinator's default department for a shipper-coordinator connection. | authz: allowed_org_types=[provider], min_org_role=operator | (ShipperCoordinatorConnectionClientUpdate1) -> (bool)
+Sets or clears the coordinator's default department for a shipper-coordinator connection. | (ShipperCoordinatorConnectionClientUpdate1) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -25190,7 +25571,7 @@ try await main()
 <dl>
 <dd>
 
-Sets the coordinator's known-shipper designation for an on- or off-CHRT shipper and records who changed it and when. | authz: allowed_org_types=[provider], min_org_role=operator | (ShipperCoordinatorUpdateKnownShipperReq) -> (bool)
+Sets the coordinator's known-shipper designation for an on- or off-CHRT shipper and records who changed it and when. | (ShipperCoordinatorUpdateKnownShipperReq) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -25272,7 +25653,7 @@ try await main()
 <dl>
 <dd>
 
-Lists the caller's shipper connections with filtering, pagination, and identity search. | authz: allowed_org_types=[provider] | () -> (ShipperCoordinatorConnectionsForCoordinatorListRes)
+Lists the caller's shipper connections with filtering, pagination, and identity search. | () -> (ShipperCoordinatorConnectionsForCoordinatorListRes)
 </dd>
 </dl>
 </dd>
@@ -25393,7 +25774,7 @@ try await main()
 <dl>
 <dd>
 
-Associates an account from the contact's organization. | authz: min_org_role=operator | (ContactAccountAddReq) -> (bool)
+Associates an account from the contact's organization. | (ContactAccountAddReq) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -25475,7 +25856,7 @@ try await main()
 <dl>
 <dd>
 
-Removes an account association from an organization-created contact. | authz: min_org_role=operator | () -> (bool)
+Removes an account association from an organization-created contact. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -25557,7 +25938,7 @@ try await main()
 <dl>
 <dd>
 
-Creates an organization-created contact. | authz: min_org_role=operator | (ContactClientCreate1) -> (PydanticObjectId)
+Creates an organization-created contact. | (ContactClientCreate1) -> (PydanticObjectId)
 </dd>
 </dl>
 </dd>
@@ -25631,7 +26012,7 @@ try await main()
 <dl>
 <dd>
 
-Deletes an organization-created contact. | authz: min_org_role=operator | () -> (bool)
+Deletes an organization-created contact. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -25702,7 +26083,7 @@ try await main()
 <dl>
 <dd>
 
-Lists organization-created contacts with associated organizations and accounts expanded. | authz: min_org_role=operator | () -> (ContactListRes)
+Lists organization-created contacts with associated organizations and accounts expanded. | () -> (ContactListRes)
 </dd>
 </dl>
 </dd>
@@ -25849,7 +26230,7 @@ try await main()
 <dl>
 <dd>
 
-Returns matching name values and their IDs within the caller's organization. | authz: min_org_role=operator | () -> (list[ContactTypeaheadResult])
+Returns matching name values and their IDs within the caller's organization. | () -> (list[ContactTypeaheadResult])
 </dd>
 </dl>
 </dd>
@@ -25931,7 +26312,7 @@ try await main()
 <dl>
 <dd>
 
-Updates an organization-created contact. | authz: min_org_role=operator | (ContactClientUpdate1) -> (bool)
+Updates an organization-created contact. | (ContactClientUpdate1) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -26013,7 +26394,7 @@ try await main()
 <dl>
 <dd>
 
-Retrieves an organization-created contact. | authz: min_org_role=operator | () -> (Contact1)
+Retrieves an organization-created contact. | () -> (Contact1)
 </dd>
 </dl>
 </dd>
@@ -26085,7 +26466,7 @@ try await main()
 <dl>
 <dd>
 
-Creates the caller's record about another organization, on CHRT or off; one per counterparty. | authz: min_org_role=operator | (CounterpartyOrgDataClientCreate1) -> (CounterpartyOrgData1)
+Creates the caller's record about another organization, on CHRT or off; one per counterparty. | (CounterpartyOrgDataClientCreate1) -> (CounterpartyOrgData1)
 </dd>
 </dl>
 </dd>
@@ -26156,7 +26537,7 @@ try await main()
 <dl>
 <dd>
 
-Retrieves what the caller's organization keeps about another organization. | authz: min_org_role=operator | () -> (CounterpartyOrgData1)
+Retrieves what the caller's organization keeps about another organization. | () -> (CounterpartyOrgData1)
 </dd>
 </dl>
 </dd>
@@ -26227,7 +26608,7 @@ try await main()
 <dl>
 <dd>
 
-Lists what the caller's organization keeps about other organizations, filtered by counterparty or status, newest first. | authz: min_org_role=operator | () -> (CounterpartyOrgDataListRes)
+Lists what the caller's organization keeps about other organizations, filtered by counterparty or status, newest first. | () -> (CounterpartyOrgDataListRes)
 </dd>
 </dl>
 </dd>
@@ -26336,7 +26717,7 @@ try await main()
 <dl>
 <dd>
 
-Updates the caller's record about another organization; a sent list replaces the stored one. | authz: min_org_role=operator | (CounterpartyOrgDataClientUpdate1) -> (CounterpartyOrgData1)
+Updates the caller's record about another organization; a sent list replaces the stored one. | (CounterpartyOrgDataClientUpdate1) -> (CounterpartyOrgData1)
 </dd>
 </dl>
 </dd>
@@ -26419,7 +26800,7 @@ try await main()
 <dl>
 <dd>
 
-Archives an IATA CASS office of the caller's organization so it can no longer be booked under. | authz: min_org_role=admin | () -> (bool)
+Archives an IATA CASS office of the caller's organization so it can no longer be booked under. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -26599,7 +26980,7 @@ try await main()
 <dl>
 <dd>
 
-Updates the name or contact names of an IATA CASS office of the caller's organization. | authz: min_org_role=admin | (IataCassOfficeClientUpdate1) -> (IataCassOffice1)
+Updates the name or contact names of an IATA CASS office of the caller's organization. | (IataCassOfficeClientUpdate1) -> (IataCassOffice1)
 </dd>
 </dl>
 </dd>
@@ -26753,7 +27134,7 @@ try await main()
 <dl>
 <dd>
 
-Creates owner-scoped off-CHRT organization data and, for shippers or providers, its required connection. | authz: allowed_org_types=[provider] | (CreateOffChrtOrgReq) -> (CreateOffChrtOrgRes)
+Creates owner-scoped off-CHRT organization data and, for shippers or providers, its required connection. | (CreateOffChrtOrgReq) -> (CreateOffChrtOrgRes)
 </dd>
 </dl>
 </dd>
@@ -26828,7 +27209,7 @@ try await main()
 <dl>
 <dd>
 
-Lists off-CHRT organization data owned by the caller with optional organization-type filtering, identity search, sorting, and pagination. | authz: allowed_org_types=[provider] | () -> (OffChrtOrgDataListRes)
+Lists off-CHRT organization data owned by the caller with optional organization-type filtering, identity search, sorting, and pagination. | () -> (OffChrtOrgDataListRes)
 </dd>
 </dl>
 </dd>
@@ -26957,7 +27338,7 @@ try await main()
 <dl>
 <dd>
 
-Returns matching name values and their IDs within the caller's organization, optionally filtered by org_type. | authz: allowed_org_types=[provider] | () -> (list[OffChrtOrgDataTypeaheadResult])
+Returns matching name values and their IDs within the caller's organization, optionally filtered by org_type. | () -> (list[OffChrtOrgDataTypeaheadResult])
 </dd>
 </dl>
 </dd>
@@ -27048,7 +27429,7 @@ try await main()
 <dl>
 <dd>
 
-Gets owner-scoped off-CHRT organization data by ID. | authz: allowed_org_types=[provider] | () -> (OffChrtOrgData1)
+Gets owner-scoped off-CHRT organization data by ID. | () -> (OffChrtOrgData1)
 </dd>
 </dl>
 </dd>
@@ -27119,7 +27500,7 @@ try await main()
 <dl>
 <dd>
 
-Updates canonical identity fields for owner-scoped off-CHRT organization data. | authz: allowed_org_types=[provider] | (OffChrtOrgDataClientUpdate1) -> (bool)
+Updates canonical identity fields for owner-scoped off-CHRT organization data. | (OffChrtOrgDataClientUpdate1) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -27202,7 +27583,7 @@ try await main()
 <dl>
 <dd>
 
-Retrieves private organization data for the caller's organization. | authz: min_org_role=operator | () -> (OrgPrivateData1)
+Retrieves private organization data for the caller's organization. | () -> (OrgPrivateData1)
 </dd>
 </dl>
 </dd>
@@ -27265,7 +27646,7 @@ try await main()
 <dl>
 <dd>
 
-Updates the IAC legal name and TSA assigned number printed on the caller's tender security forms. | authz: allowed_org_types=[provider], min_org_role=admin | (OrgPrivateDataClientUpdate1) -> (OrgPrivateData1)
+Updates the IAC legal name and TSA assigned number printed on the caller's tender security forms. | (OrgPrivateDataClientUpdate1) -> (OrgPrivateData1)
 </dd>
 </dl>
 </dd>
@@ -27756,7 +28137,7 @@ try await main()
 <dl>
 <dd>
 
-Uploads a file to an organization compliance document. Retains uploaded files; previews require a clean malware scan. | authz: allowed_org_types=[provider], min_org_role=administrator | (UploadFile) -> (OrgComplianceDocumentS3ObjectMetadata1)
+Uploads a file to an organization compliance document. Retains uploaded files; previews require a clean malware scan. | (UploadFile) -> (OrgComplianceDocumentS3ObjectMetadata1)
 </dd>
 </dl>
 </dd>
@@ -27838,7 +28219,7 @@ try await main()
 <dl>
 <dd>
 
-Deletes an organization compliance document S3 object and metadata. | authz: allowed_org_types=[provider], min_org_role=administrator | () -> (bool)
+Deletes an organization compliance document S3 object and metadata. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -27909,7 +28290,7 @@ try await main()
 <dl>
 <dd>
 
-Retrieves metadata for an organization compliance document S3 object. | authz: allowed_org_types=[provider], min_org_role=administrator | () -> (OrgComplianceDocumentS3ObjectMetadata1)
+Retrieves metadata for an organization compliance document S3 object. | () -> (OrgComplianceDocumentS3ObjectMetadata1)
 </dd>
 </dl>
 </dd>
@@ -27980,7 +28361,7 @@ try await main()
 <dl>
 <dd>
 
-Streams an organization compliance document S3 object file from storage. | authz: allowed_org_types=[provider], min_org_role=administrator | () -> (binary)
+Streams an organization compliance document S3 object file from storage. | () -> (binary)
 </dd>
 </dl>
 </dd>
@@ -28052,7 +28433,7 @@ try await main()
 <dl>
 <dd>
 
-Returns distinct connected-coordinator names matching the query, with the matching connection IDs. Shippers see their coordinators; providers see coordinators for which they are executors. | authz: allowed_org_types=[provider, shipper], min_org_role=operator | () -> (list[ConnectionTypeaheadResult])
+Returns distinct connected-coordinator names matching the query, with the matching connection IDs. Shippers see their coordinators; providers see coordinators for which they are executors. | () -> (list[ConnectionTypeaheadResult])
 </dd>
 </dl>
 </dd>
@@ -28135,7 +28516,7 @@ try await main()
 <dl>
 <dd>
 
-Returns distinct connected-executor names matching the query, with the matching connection IDs. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (list[ConnectionTypeaheadResult])
+Returns distinct connected-executor names matching the query, with the matching connection IDs. | () -> (list[ConnectionTypeaheadResult])
 </dd>
 </dl>
 </dd>
@@ -28218,7 +28599,7 @@ try await main()
 <dl>
 <dd>
 
-Returns distinct connected-shipper names matching the query, with the matching connection IDs. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (list[ConnectionTypeaheadResult])
+Returns distinct connected-shipper names matching the query, with the matching connection IDs. | () -> (list[ConnectionTypeaheadResult])
 </dd>
 </dl>
 </dd>
@@ -28301,7 +28682,7 @@ try await main()
 <dl>
 <dd>
 
-Uploads a file, such as a logo, to the caller's organization public data. Retains uploaded files; previews require a clean malware scan. | authz: min_org_role=operator | (UploadFile) -> (OrgPublicDataS3ObjectMetadata1)
+Uploads a file, such as a logo, to the caller's organization public data. Retains uploaded files; previews require a clean malware scan. | (UploadFile) -> (OrgPublicDataS3ObjectMetadata1)
 </dd>
 </dl>
 </dd>
@@ -28372,7 +28753,7 @@ try await main()
 <dl>
 <dd>
 
-Deletes an S3 object and its metadata from the caller's organization public data. | authz: min_org_role=operator | () -> (bool)
+Deletes an S3 object and its metadata from the caller's organization public data. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -28586,7 +28967,7 @@ try await main()
 <dl>
 <dd>
 
-Creates the air waybill for a confirmed cargo-on-flight booking: the parties, rating, charges, and security declaration sent to the airline as an FWB. | authz_personas=[task_group_coordinator_operators] | (CargoOnFlightAirWaybillClientCreate1) -> (CargoOnFlightAirWaybill1)
+Creates the air waybill for a confirmed cargo-on-flight booking: the parties, rating, charges, and security declaration sent to the airline as an FWB. | (CargoOnFlightAirWaybillClientCreate1) -> (CargoOnFlightAirWaybill1)
 </dd>
 </dl>
 </dd>
@@ -28690,7 +29071,7 @@ try await main()
 <dl>
 <dd>
 
-Deletes an air waybill and its house air waybills, while none of them has been sent to the airline. | authz_personas=[task_group_coordinator_operators] | () -> (bool)
+Deletes an air waybill and its house air waybills, while none of them has been sent to the airline. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -28761,7 +29142,7 @@ try await main()
 <dl>
 <dd>
 
-Lists a flight task group's air waybills, one per cargo-on-flight booking. | authz_personas=[task_group_coordinator_operators] | () -> (CargoOnFlightAirWaybillListRes)
+Lists a flight task group's air waybills, one per cargo-on-flight booking. | () -> (CargoOnFlightAirWaybillListRes)
 </dd>
 </dl>
 </dd>
@@ -28879,7 +29260,7 @@ try await main()
 <dl>
 <dd>
 
-Marks a sent FWB and/or the FHLs of chosen house air waybills accepted, for an airline that never answered; a later airline answer replaces it. | authz_personas=[task_group_coordinator_operators] | (CargoOnFlightAirWaybillsMarkAcceptedReq) -> (CargoOnFlightAirWaybillsMarkAcceptedRes)
+Marks a sent FWB and/or the FHLs of chosen house air waybills accepted, for an airline that never answered; a later airline answer replaces it. | (CargoOnFlightAirWaybillsMarkAcceptedReq) -> (CargoOnFlightAirWaybillsMarkAcceptedRes)
 </dd>
 </dl>
 </dd>
@@ -28961,7 +29342,7 @@ try await main()
 <dl>
 <dd>
 
-Updates an air waybill; an FWB already sent is replaced at the airline only when it is sent again. | authz_personas=[task_group_coordinator_operators] | (CargoOnFlightAirWaybillClientUpdate1) -> (CargoOnFlightAirWaybill1)
+Updates an air waybill; an FWB already sent is replaced at the airline only when it is sent again. | (CargoOnFlightAirWaybillClientUpdate1) -> (CargoOnFlightAirWaybill1)
 </dd>
 </dl>
 </dd>
@@ -29043,7 +29424,7 @@ try await main()
 <dl>
 <dd>
 
-Retrieves an air waybill. | authz_personas=[task_group_coordinator_operators] | () -> (CargoOnFlightAirWaybill1)
+Retrieves an air waybill. | () -> (CargoOnFlightAirWaybill1)
 </dd>
 </dl>
 </dd>
@@ -29115,7 +29496,7 @@ try await main()
 <dl>
 <dd>
 
-Lists a cargo-on-flight booking's searches with their results. | authz_personas=[task_group_coordinator_operators] | () -> (CargoOnFlightBookingSearchListRes)
+Lists a cargo-on-flight booking's searches with their results. | () -> (CargoOnFlightBookingSearchListRes)
 </dd>
 </dl>
 </dd>
@@ -29242,7 +29623,7 @@ try await main()
 <dl>
 <dd>
 
-Retrieves a cargo-on-flight booking search with its results, optionally filtered and sorted. | authz_personas=[task_group_coordinator_operators] | () -> (CargoOnFlightBookingSearch1)
+Retrieves a cargo-on-flight booking search with its results, optionally filtered and sorted. | () -> (CargoOnFlightBookingSearch1)
 </dd>
 </dl>
 </dd>
@@ -29370,7 +29751,7 @@ try await main()
 <dl>
 <dd>
 
-Cancels a MANUAL booking, removing the flights it created from the task group and its AWB from its cargos; an integration booking is cancelled through its integration. | authz_personas=[task_group_coordinator_operators] | () -> (CargoOnFlightBooking1)
+Cancels a MANUAL booking, removing the flights it created from the task group and its AWB from its cargos; an integration booking is cancelled through its integration. | () -> (CargoOnFlightBooking1)
 </dd>
 </dl>
 </dd>
@@ -29441,7 +29822,7 @@ try await main()
 <dl>
 <dd>
 
-Creates a booking for a flight task group's cargos: a draft to search and book through an integration, or a MANUAL booking placed outside CHRT, confirmed with its AWB and itinerary, which sets the task group's flights and the cargos' AWB. | authz_personas=[task_group_coordinator_operators] | (CargoOnFlightBookingClientCreate1) -> (CargoOnFlightBooking1)
+Creates a booking for a flight task group's cargos: a draft to search and book through an integration, or a MANUAL booking placed outside CHRT, confirmed with its AWB and itinerary, which sets the task group's flights and the cargos' AWB. | (CargoOnFlightBookingClientCreate1) -> (CargoOnFlightBooking1)
 </dd>
 </dl>
 </dd>
@@ -29528,7 +29909,7 @@ try await main()
 <dl>
 <dd>
 
-Deletes a draft booking that was never booked, with its searches. | authz_personas=[task_group_coordinator_operators] | () -> (bool)
+Deletes a draft booking that was never booked, with its searches. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -29599,7 +29980,7 @@ try await main()
 <dl>
 <dd>
 
-Lists a flight task group's cargo-on-flight bookings, active and history. | authz_personas=[task_group_coordinator_operators] | () -> (CargoOnFlightBookingListRes)
+Lists a flight task group's cargo-on-flight bookings, active and history. | () -> (CargoOnFlightBookingListRes)
 </dd>
 </dl>
 </dd>
@@ -29725,7 +30106,7 @@ try await main()
 </dl>
 </details>
 
-<details><summary><code>client.shipping.cargoOnFlightBookings.<a href="/Sources/Resources/Shipping/CargoOnFlightBookings/CargoOnFlightBookingsClient.swift">getV1</a>(cargoOnFlightBookingId: String, requestOptions: RequestOptions?) -> CargoOnFlightBooking1</code></summary>
+<details><summary><code>client.shipping.cargoOnFlightBookings.<a href="/Sources/Resources/Shipping/CargoOnFlightBookings/CargoOnFlightBookingsClient.swift">getV1</a>(cargoOnFlightBookingId: String, requestOptions: RequestOptions?) -> CargoOnFlightBookingExpandedRes</code></summary>
 <dl>
 <dd>
 
@@ -29737,7 +30118,7 @@ try await main()
 <dl>
 <dd>
 
-Retrieves a cargo-on-flight booking. | authz_personas=[task_group_coordinator_operators] | () -> (CargoOnFlightBooking1)
+Retrieves a cargo-on-flight booking. | () -> (CargoOnFlightBookingExpandedRes)
 </dd>
 </dl>
 </dd>
@@ -29809,7 +30190,7 @@ try await main()
 <dl>
 <dd>
 
-Adds a house air waybill to an air waybill's consolidation, sent to the airline in its FHL. | authz_personas=[task_group_coordinator_operators] | (CargoOnFlightHouseAirWaybillClientCreate1) -> (CargoOnFlightHouseAirWaybill1)
+Adds a house air waybill to an air waybill's consolidation, sent to the airline in its FHL. | (CargoOnFlightHouseAirWaybillClientCreate1) -> (CargoOnFlightHouseAirWaybill1)
 </dd>
 </dl>
 </dd>
@@ -29889,7 +30270,7 @@ try await main()
 <dl>
 <dd>
 
-Deletes a house air waybill that has never been sent to the airline. | authz_personas=[task_group_coordinator_operators] | () -> (bool)
+Deletes a house air waybill that has never been sent to the airline. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -29960,7 +30341,7 @@ try await main()
 <dl>
 <dd>
 
-Lists the house air waybills consolidated under an air waybill. | authz_personas=[task_group_coordinator_operators] | () -> (CargoOnFlightHouseAirWaybillListRes)
+Lists the house air waybills consolidated under an air waybill. | () -> (CargoOnFlightHouseAirWaybillListRes)
 </dd>
 </dl>
 </dd>
@@ -30069,7 +30450,7 @@ try await main()
 <dl>
 <dd>
 
-Updates a house air waybill, all but its number; one already sent is replaced at the airline only when it is sent again. | authz_personas=[task_group_coordinator_operators] | (CargoOnFlightHouseAirWaybillClientUpdate1) -> (CargoOnFlightHouseAirWaybill1)
+Updates a house air waybill, all but its number; one already sent is replaced at the airline only when it is sent again. | (CargoOnFlightHouseAirWaybillClientUpdate1) -> (CargoOnFlightHouseAirWaybill1)
 </dd>
 </dl>
 </dd>
@@ -30151,7 +30532,7 @@ try await main()
 <dl>
 <dd>
 
-Retrieves a house air waybill. | authz_personas=[task_group_coordinator_operators] | () -> (CargoOnFlightHouseAirWaybill1)
+Retrieves a house air waybill. | () -> (CargoOnFlightHouseAirWaybill1)
 </dd>
 </dl>
 </dd>
@@ -30223,7 +30604,7 @@ try await main()
 <dl>
 <dd>
 
-Archives a driver after draft, staged, and in-progress assignments are resolved, and denies their open bid threads. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (bool)
+Archives a driver after draft, staged, and in-progress assignments are resolved, and denies their open bid threads. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -30294,7 +30675,7 @@ try await main()
 <dl>
 <dd>
 
-Creates or retrieves a driver profile for an active member of the caller's organization. | authz: allowed_org_types=[provider], min_org_role=operator | (CreateDriverForOrgMemberReq) -> (PydanticObjectId)
+Creates or retrieves a driver profile for an active member of the caller's organization. | (CreateDriverForOrgMemberReq) -> (PydanticObjectId)
 </dd>
 </dl>
 </dd>
@@ -30368,7 +30749,7 @@ try await main()
 <dl>
 <dd>
 
-Creates or retrieves the caller's driver profile. | authz: allowed_org_types=[provider], min_org_role=member | (CreateDriverForSelfReq) -> (PydanticObjectId)
+Creates or retrieves the caller's driver profile. | (CreateDriverForSelfReq) -> (PydanticObjectId)
 </dd>
 </dl>
 </dd>
@@ -30983,7 +31364,7 @@ try await main()
 <dl>
 <dd>
 
-Creates a driver's self-reported hours worked and miles driven for a single calendar day. Caller must be the driver themselves. | authz: allowed_org_types=[provider], min_org_role=driver | (DriverSelfReportedHoursAndMileageClientCreate1) -> (DriverSelfReportedHoursAndMileage1)
+Creates a driver's self-reported hours worked and miles driven for a single calendar day. Caller must be the driver themselves. | (DriverSelfReportedHoursAndMileageClientCreate1) -> (DriverSelfReportedHoursAndMileage1)
 </dd>
 </dl>
 </dd>
@@ -31058,7 +31439,7 @@ try await main()
 <dl>
 <dd>
 
-Permanently deletes a driver's self-report for a calendar day. Caller must be the driver themselves. | authz: allowed_org_types=[provider], min_org_role=driver | () -> (bool)
+Permanently deletes a driver's self-report for a calendar day. Caller must be the driver themselves. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -31140,7 +31521,7 @@ try await main()
 <dl>
 <dd>
 
-Retrieves a driver's self-report for a single calendar day. Caller must be the driver themselves or an operator+ in the driver's org. | authz: allowed_org_types=[provider], min_org_role=driver | () -> (DriverSelfReportedHoursAndMileage1)
+Retrieves a driver's self-report for a single calendar day. | () -> (DriverSelfReportedHoursAndMileage1)
 </dd>
 </dl>
 </dd>
@@ -31222,7 +31603,7 @@ try await main()
 <dl>
 <dd>
 
-Lists a driver's self-reports across an optional date range with sorting and pagination. Caller must be the driver themselves or an operator+ in the driver's org. | authz: allowed_org_types=[provider], min_org_role=driver | () -> (DriverSelfReportedHoursAndMileageListRes)
+Lists a driver's self-reports across an optional date range with sorting and pagination. | () -> (DriverSelfReportedHoursAndMileageListRes)
 </dd>
 </dl>
 </dd>
@@ -31340,7 +31721,7 @@ try await main()
 <dl>
 <dd>
 
-Lists all drivers' self-reports in the caller's org with date-range filtering, sorting, and pagination. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (DriverSelfReportedHoursAndMileageListRes)
+Lists all drivers' self-reports in the caller's org with date-range filtering, sorting, and pagination. | () -> (DriverSelfReportedHoursAndMileageListRes)
 </dd>
 </dl>
 </dd>
@@ -31467,7 +31848,7 @@ try await main()
 <dl>
 <dd>
 
-Partially updates a driver's self-reported hours worked and/or miles driven for a calendar day. Caller must be the driver themselves. | authz: allowed_org_types=[provider], min_org_role=driver | (DriverSelfReportedHoursAndMileageClientUpdate1) -> (DriverSelfReportedHoursAndMileage1)
+Partially updates a driver's self-reported hours worked and/or miles driven for a calendar day. Caller must be the driver themselves. | (DriverSelfReportedHoursAndMileageClientUpdate1) -> (DriverSelfReportedHoursAndMileage1)
 </dd>
 </dl>
 </dd>
@@ -31558,7 +31939,7 @@ try await main()
 <dl>
 <dd>
 
-Retrieves driver analytics for a time window. Daily rows are clipped to the requested UTC window; task-group rows include full in-progress mileage for task groups whose in-progress interval overlaps the requested window. | authz: allowed_org_types=[provider], min_org_role=operator | (DriverStatsReq) -> (DriverStatsRes)
+Retrieves driver analytics for a time window. Daily rows are clipped to the requested UTC window; task-group rows include full in-progress mileage for task groups whose in-progress interval overlaps the requested window. | (DriverStatsReq) -> (DriverStatsRes)
 </dd>
 </dl>
 </dd>
@@ -31725,7 +32106,7 @@ try await main()
 <dl>
 <dd>
 
-Restores an archived driver with active organization membership. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (bool)
+Restores an archived driver with active organization membership. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -32189,7 +32570,7 @@ try await main()
 <dl>
 <dd>
 
-Returns flight info from an adjacent FLIGHT task group for TENDER_TO_AIRLINE or RECOVER_FROM_AIRLINE tasks. | authz_personas=[driver_for_executor, coordinator_org_operators, executor_org_operators, shipper_org_operators] | () -> (FlightInfoForTaskRes)
+Returns flight info from an adjacent FLIGHT task group for TENDER_TO_AIRLINE or RECOVER_FROM_AIRLINE tasks. | () -> (FlightInfoForTaskRes)
 </dd>
 </dl>
 </dd>
@@ -32260,7 +32641,7 @@ try await main()
 <dl>
 <dd>
 
-Returns the ordered list of flight legs for a task group. | authz_personas=[driver_for_executor, coordinator_org_operators, executor_org_operators, shipper_org_operators] | () -> (FlightInfoForTaskRes)
+Returns the ordered list of flight legs for a task group. | () -> (FlightInfoForTaskRes)
 </dd>
 </dl>
 </dd>
@@ -32331,7 +32712,7 @@ try await main()
 <dl>
 <dd>
 
-Returns the flight leg with its Cirium-sourced status, lazily resolving the Cirium flightId and refreshing the cached status on read. | authz_personas=[driver_for_executor, coordinator_org_operators, executor_org_operators, order_executor_org_operators, shipper_org_operators] | () -> (FlightLeg1)
+Returns the flight leg with its Cirium-sourced status, lazily resolving the Cirium flightId and refreshing the cached status on read. | () -> (FlightLeg1)
 </dd>
 </dl>
 </dd>
@@ -32402,7 +32783,7 @@ try await main()
 <dl>
 <dd>
 
-Returns the FlightAware actual path, planned path, and latest position for a flight leg; pass force_refresh=true to bypass the cache. | authz_personas=[driver_for_executor, coordinator_org_operators, executor_org_operators, order_executor_org_operators, shipper_org_operators] | () -> (FlightTrackRes)
+Returns the FlightAware actual path, planned path, and latest position for a flight leg; pass force_refresh=true to bypass the cache. | () -> (FlightTrackRes)
 </dd>
 </dl>
 </dd>
@@ -32485,7 +32866,7 @@ try await main()
 <dl>
 <dd>
 
-Archives an order template owned by the caller's organization. | authz: min_org_role=operator | () -> (bool)
+Archives an order template owned by the caller's organization. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -32556,7 +32937,7 @@ try await main()
 <dl>
 <dd>
 
-Atomically replaces an active order template core. | authz: min_org_role=operator | (OrderTemplateNewCore1) -> (OrderTemplateNew1)
+Atomically replaces an active order template core. | (OrderTemplateNewCore1) -> (OrderTemplateNew1)
 </dd>
 </dl>
 </dd>
@@ -32640,7 +33021,7 @@ try await main()
 <dl>
 <dd>
 
-Validates a natural-language date string and resolves it to a UTC timestamp. | authz: min_org_role=operator | (OrderTemplateNewDateparserResolveReq) -> (OrderTemplateNewDateparserResolveRes)
+Validates a natural-language date string and resolves it to a UTC timestamp. | (OrderTemplateNewDateparserResolveReq) -> (OrderTemplateNewDateparserResolveRes)
 </dd>
 </dl>
 </dd>
@@ -32714,7 +33095,7 @@ try await main()
 <dl>
 <dd>
 
-Lists order templates with filtering, sorting, pagination, full-text search, and party/account/department expansion. | authz: min_org_role=operator | () -> (OrderTemplateNewListRes)
+Lists order templates with filtering, sorting, pagination, full-text search, and party/account/department expansion. | () -> (OrderTemplateNewListRes)
 </dd>
 </dl>
 </dd>
@@ -32964,7 +33345,7 @@ try await main()
 <dl>
 <dd>
 
-Returns matching name values and their IDs within the caller's organization, excluding archived order templates. | authz: min_org_role=operator | () -> (list[OrderTemplateNewTypeaheadResult])
+Returns matching name values and their IDs within the caller's organization, excluding archived order templates. | () -> (list[OrderTemplateNewTypeaheadResult])
 </dd>
 </dl>
 </dd>
@@ -33046,7 +33427,7 @@ try await main()
 <dl>
 <dd>
 
-Restores an archived order template owned by the caller's organization. | authz: min_org_role=operator | () -> (bool)
+Restores an archived order template owned by the caller's organization. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -33117,7 +33498,7 @@ try await main()
 <dl>
 <dd>
 
-Updates an order template owned by the caller's organization. | authz: min_org_role=operator | (OrderTemplateNewClientUpdate1) -> (OrderTemplateNew1)
+Updates an order template owned by the caller's organization. | (OrderTemplateNewClientUpdate1) -> (OrderTemplateNew1)
 </dd>
 </dl>
 </dd>
@@ -33199,7 +33580,7 @@ try await main()
 <dl>
 <dd>
 
-Creates an order template owned by the caller's organization. | authz: min_org_role=operator | (OrderTemplateNewClientCreate1) -> (OrderTemplateNew1)
+Creates an order template owned by the caller's organization. | (OrderTemplateNewClientCreate1) -> (OrderTemplateNew1)
 </dd>
 </dl>
 </dd>
@@ -33261,7 +33642,7 @@ try await main()
 </dl>
 </details>
 
-<details><summary><code>client.shipping.orderTemplatesNew.<a href="/Sources/Resources/Shipping/OrderTemplatesNew/OrderTemplatesNewClient.swift">getByIdV1</a>(orderTemplateId: String, requestOptions: RequestOptions?) -> OrderTemplateNew1</code></summary>
+<details><summary><code>client.shipping.orderTemplatesNew.<a href="/Sources/Resources/Shipping/OrderTemplatesNew/OrderTemplatesNewClient.swift">getByIdV1</a>(orderTemplateId: String, requestOptions: RequestOptions?) -> OrderTemplateNewExpandedRes</code></summary>
 <dl>
 <dd>
 
@@ -33273,7 +33654,7 @@ try await main()
 <dl>
 <dd>
 
-Retrieves an order template by ID. | authz: min_org_role=operator | () -> (OrderTemplateNew1)
+Retrieves an order template by ID. | () -> (OrderTemplateNewExpandedRes)
 </dd>
 </dl>
 </dd>
@@ -33344,7 +33725,7 @@ try await main()
 <dl>
 <dd>
 
-Deletes an order template owned by the caller's organization. | authz: min_org_role=operator | () -> (bool)
+Deletes an order template owned by the caller's organization. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -33416,7 +33797,7 @@ try await main()
 <dl>
 <dd>
 
-Adds operator(s) to the caller's assignees on the order. Coordinator writes coordinator_assigned_user_ids; executor writes executor_assigned_user_ids on matching task_group_details. | authz_personas=[coordinator_org_operators, order_executor_org_operators] | (OrdersAssignReq) -> (bool)
+Adds operator(s) to the caller's assignees on the order. Coordinator writes coordinator_assigned_user_ids; executor writes executor_assigned_user_ids on matching task_group_details. | (OrdersAssignReq) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -33500,7 +33881,7 @@ try await main()
 <dl>
 <dd>
 
-Cancels an order and non-terminal child entities in a transaction. | authz_personas=[task_group_operating_org_operators] | () -> (bool)
+Cancels an order and non-terminal child entities in a transaction. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -33571,7 +33952,7 @@ try await main()
 <dl>
 <dd>
 
-Cancels multiple orders and their non-terminal child entities in a transaction. | authz_personas=[task_group_operating_org_operators] | (OrdersCancelManyReq) -> (bool)
+Cancels multiple orders and their non-terminal child entities in a transaction. | (OrdersCancelManyReq) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -33644,7 +34025,7 @@ try await main()
 <dl>
 <dd>
 
-Adds or updates a coordinator task list to apply when the draft is staged. | authz_personas=[coordinator_org_operators] | (UTCDatetime | None) -> (bool)
+Adds or updates a coordinator task list to apply when the draft is staged. | (UTCDatetime | None) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -33753,7 +34134,7 @@ try await main()
 <dl>
 <dd>
 
-Removes a coordinator task list pending application at draft staging. | authz_personas=[coordinator_org_operators] | () -> (bool)
+Removes a coordinator task list pending application at draft staging. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -33835,7 +34216,7 @@ try await main()
 <dl>
 <dd>
 
-Hard-deletes a draft order and all dependent entities. | authz_personas=[draft_creator_org_operator] | () -> (bool)
+Hard-deletes a draft order and all dependent entities. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -33906,7 +34287,7 @@ try await main()
 <dl>
 <dd>
 
-Hard-deletes multiple draft orders and all dependent entities. | authz_personas=[draft_creator_org_operator] | (OrdersDeleteManyDraftsReq) -> (OrdersDeleteManyDraftsRes)
+Hard-deletes multiple draft orders and all dependent entities. | (OrdersDeleteManyDraftsReq) -> (OrdersDeleteManyDraftsRes)
 </dd>
 </dl>
 </dd>
@@ -33979,7 +34360,7 @@ try await main()
 <dl>
 <dd>
 
-Validates a draft order and stages all related entities in a transaction. | authz_personas=[draft_creator_org_operator] | () -> (bool)
+Validates a draft order and stages all related entities in a transaction. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -34050,7 +34431,7 @@ try await main()
 <dl>
 <dd>
 
-Returns the coordinator's account-level default department for the order's shipper. | authz_personas=[coordinator_org_operators, order_executor_org_operators] | () -> (PydanticObjectId | None)
+Returns the coordinator's account-level default department for the order's shipper. | () -> (PydanticObjectId | None)
 </dd>
 </dl>
 </dd>
@@ -34121,7 +34502,7 @@ try await main()
 <dl>
 <dd>
 
-Sets task-group ordering on an order ensuring terminal task groups precede non-terminal task groups. | authz_personas=[draft_creator_org_operator, coordinator_org_operators] | (OrdersTaskGroupOrderingReq) -> (bool)
+Sets task-group ordering on an order ensuring terminal task groups precede non-terminal task groups. | (OrdersTaskGroupOrderingReq) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -34205,7 +34586,7 @@ try await main()
 <dl>
 <dd>
 
-Returns distinct label values matching the query for orders where the caller is coordinator (coordinator_labels) or executor (task_group_details.executor_labels). | authz: allowed_org_types=[provider], min_org_role=operator | () -> (list[OrderLabelTypeaheadResult])
+Returns distinct label values matching the query for orders where the caller is coordinator (coordinator_labels) or executor (task_group_details.executor_labels). | () -> (list[OrderLabelTypeaheadResult])
 </dd>
 </dl>
 </dd>
@@ -34287,7 +34668,7 @@ try await main()
 <dl>
 <dd>
 
-Returns distinct order short ID, off-CHRT reference ID, and AWB values matching the query via case-insensitive regex. Searches visible non-draft orders and caller-created draft orders. | authz: allowed_org_types=[provider, shipper], min_org_role=operator | () -> (list[OrderTypeaheadResult])
+Returns distinct order short ID, off-CHRT reference ID, and AWB values matching the query via case-insensitive regex. Searches visible non-draft orders and caller-created draft orders. | () -> (list[OrderTypeaheadResult])
 </dd>
 </dl>
 </dd>
@@ -34369,7 +34750,7 @@ try await main()
 <dl>
 <dd>
 
-Removes operator(s) from the caller's assignees on the order. Coordinator writes coordinator_assigned_user_ids; executor writes executor_assigned_user_ids on matching task_group_details. | authz_personas=[coordinator_org_operators, order_executor_org_operators] | (OrdersUnassignReq) -> (bool)
+Removes operator(s) from the caller's assignees on the order. Coordinator writes coordinator_assigned_user_ids; executor writes executor_assigned_user_ids on matching task_group_details. | (OrdersUnassignReq) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -34453,7 +34834,7 @@ try await main()
 <dl>
 <dd>
 
-Reopens a cancelled order, restaging every cancelled task group, task, task artifact, operations task, and cargo on it regardless of when each was cancelled, then re-deriving order, cargo, and driver status from the surviving work. | authz_personas=[task_group_operating_org_operators] | () -> (bool)
+Reopens a cancelled order, restaging every cancelled task group, task, task artifact, operations task, and cargo on it regardless of when each was cancelled, then re-deriving order, cargo, and driver status from the surviving work. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -34524,7 +34905,7 @@ try await main()
 <dl>
 <dd>
 
-Replaces department_ids for the caller's role on the order. Coordinator writes coordinator_department_ids; executor writes executor_department_ids on matching task_group_details rows. | authz_personas=[coordinator_org_operators, order_executor_org_operators] | (OrdersUpdateDepartmentsReq) -> (bool)
+Replaces department_ids for the caller's role on the order. Coordinator writes coordinator_department_ids; executor writes executor_department_ids on matching task_group_details rows. | (OrdersUpdateDepartmentsReq) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -34606,7 +34987,7 @@ try await main()
 <dl>
 <dd>
 
-Updates service-line and organization assignments on a draft order. | authz_personas=[draft_creator_org_operator] | (OrdersUpdateDraftReq) -> (OrdersUpdateDraftRes)
+Updates service-line and organization assignments on a draft order. | (OrdersUpdateDraftReq) -> (OrdersUpdateDraftRes)
 </dd>
 </dl>
 </dd>
@@ -34688,7 +35069,7 @@ try await main()
 <dl>
 <dd>
 
-Replaces labels for the caller's role on the order. Coordinator writes coordinator_labels; executor writes executor_labels on matching task_group_details rows. | authz_personas=[coordinator_org_operators, order_executor_org_operators] | (OrdersUpdateLabelsReq) -> (bool)
+Replaces labels for the caller's role on the order. Coordinator writes coordinator_labels; executor writes executor_labels on matching task_group_details rows. | (OrdersUpdateLabelsReq) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -34770,7 +35151,7 @@ try await main()
 <dl>
 <dd>
 
-Updates off_chrt_reference_id on an order. Drafts require the creating org's operator; operational orders require the order creator org's operator. | authz_personas=[draft_creator_org_operator, order_creator_org_operators] | (OrdersUpdateOffChrtReferenceIdReq) -> (OrdersUpdateOffChrtReferenceIdRes)
+Updates off_chrt_reference_id on an order. Drafts require the creating org's operator; operational orders require the order creator org's operator. | (OrdersUpdateOffChrtReferenceIdReq) -> (OrdersUpdateOffChrtReferenceIdRes)
 </dd>
 </dl>
 </dd>
@@ -34852,7 +35233,7 @@ try await main()
 <dl>
 <dd>
 
-Validates a draft order for staging and returns requirement results. | authz_personas=[draft_creator_org_operator] | () -> (OrderDraftValidationResult)
+Validates a draft order for staging and returns requirement results. | () -> (OrderDraftValidationResult)
 </dd>
 </dl>
 </dd>
@@ -34924,7 +35305,7 @@ try await main()
 <dl>
 <dd>
 
-Marks a task artifact as COMPLETED. | authz_personas=[driver_for_executor, executor_org_operators, coordinator_org_operators] | () -> (bool)
+Marks a task artifact as COMPLETED. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -34995,7 +35376,7 @@ try await main()
 <dl>
 <dd>
 
-Updates or clears the parties that provided or received cargo for a task artifact. Contact references must belong to the caller's organization. | authz_personas=[draft_creator_org_operator, driver_for_executor, executor_org_operators, coordinator_org_operators] (depending on status) | (TaskArtifactCustodyPartiesUpdateReq) -> (bool)
+Updates or clears the parties that provided or received cargo for a task artifact. Contact references must belong to the caller's organization. | (TaskArtifactCustodyPartiesUpdateReq) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -35077,7 +35458,7 @@ try await main()
 <dl>
 <dd>
 
-Marks a task artifact as SKIPPED. | authz_personas=[driver_for_executor, executor_org_operators, coordinator_org_operators] | () -> (bool)
+Marks a task artifact as SKIPPED. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -35149,7 +35530,7 @@ try await main()
 <dl>
 <dd>
 
-Adds a message to a task group's message log. | authz_personas=[driver_for_executor, executor_org_operators, coordinator_org_operators, shipper_org_operators] | (AddMessageReq) -> (bool)
+Adds a message to a task group's message log. | (AddMessageReq) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -35231,7 +35612,7 @@ try await main()
 <dl>
 <dd>
 
-Starts a task group by transitioning it from STAGED to IN_PROGRESS and syncing related order state. | authz_personas=[driver_for_executor, executor_org_operators, coordinator_org_operators] | () -> (bool)
+Starts a task group by transitioning it from STAGED to IN_PROGRESS and syncing related order state. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -35302,7 +35683,7 @@ try await main()
 <dl>
 <dd>
 
-Returns matching task group short IDs, order short IDs, and off-CHRT order references. Searches non-draft task groups where the caller's provider org is the executor, or, for operators and above, the coordinator. | authz: allowed_org_types=[provider], min_org_role=member | () -> (list[TaskGroupTypeaheadResult])
+Returns matching task group short IDs, order short IDs, and off-CHRT order references. Searches non-draft task groups where the caller's provider org is the executor or the coordinator. | () -> (list[TaskGroupTypeaheadResult])
 </dd>
 </dl>
 </dd>
@@ -35385,7 +35766,7 @@ try await main()
 <dl>
 <dd>
 
-Marks a task as ATTEMPT at the supplied time or now, with an optional executor note; times more than five minutes ahead are rejected. | authz_personas=[driver_for_executor, coordinator_org_operators, executor_org_operators] (depending on type) | (AttemptTaskReq) -> (bool)
+Marks a task as ATTEMPT at the supplied time or now, with an optional executor note; times more than five minutes ahead are rejected. | (AttemptTaskReq) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -35467,7 +35848,7 @@ try await main()
 <dl>
 <dd>
 
-Corrects when a task was attempted and restamps its submission time; times more than five minutes ahead are rejected. | authz_personas=[driver_for_executor, coordinator_org_operators, executor_org_operators] (depending on type) | (TaskAttemptTimestampUpdateReq) -> (bool)
+Corrects when a task was attempted and restamps its submission time; times more than five minutes ahead are rejected. | (TaskAttemptTimestampUpdateReq) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -35549,7 +35930,7 @@ try await main()
 <dl>
 <dd>
 
-Marks a task as COMPLETED, optionally recording a client-supplied completion timestamp no more than five minutes in the future. | authz_personas=[driver_for_executor, coordinator_org_operators, executor_org_operators] (depending on type) | (TaskCompleteReq) -> (bool)
+Marks a task as COMPLETED, optionally recording a client-supplied completion timestamp no more than five minutes in the future. | (TaskCompleteReq) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -35631,7 +36012,7 @@ try await main()
 <dl>
 <dd>
 
-Corrects a completed task's completion timestamp. The driver may correct only their own completion; authorized operators may override it. | authz_personas=[driver_for_executor, coordinator_org_operators, executor_org_operators] (depending on type) | (TaskCompletionTimestampUpdateReq) -> (bool)
+Corrects a completed task's completion timestamp. The driver may correct only their own completion; authorized operators may override it. | (TaskCompletionTimestampUpdateReq) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -35713,7 +36094,7 @@ try await main()
 <dl>
 <dd>
 
-Updates or clears the parties that provided or received cargo for a task. Contact references must belong to the caller's organization. | authz_personas=[draft_creator_org_operator, driver_for_executor, executor_org_operators, coordinator_org_operators] (depending on status) | (TaskCustodyPartiesUpdateReq) -> (bool)
+Updates or clears the parties that provided or received cargo for a task. Contact references must belong to the caller's organization. | (TaskCustodyPartiesUpdateReq) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -35795,7 +36176,7 @@ try await main()
 <dl>
 <dd>
 
-Overrides a draft or staged task location from one of the caller org's contacts and associates the contact. | authz_personas=[draft_creator_org_operator, order_creator_org_operators, task_group_operating_org_operators] | (TaskLocationFromContactReq) -> (PydanticObjectId)
+Overrides a draft or staged task location from one of the caller org's contacts and associates the contact. | (TaskLocationFromContactReq) -> (PydanticObjectId)
 </dd>
 </dl>
 </dd>
@@ -35877,7 +36258,7 @@ try await main()
 <dl>
 <dd>
 
-Overrides a draft or staged task location from one of the coordinator's shipper accounts and associates the account. | authz_personas=[draft_creator_org_operator, coordinator_org_operators] | (TaskLocationFromCoordinatorShipperAccountReq) -> (PydanticObjectId)
+Overrides a draft or staged task location from one of the coordinator's shipper accounts and associates the account. | (TaskLocationFromCoordinatorShipperAccountReq) -> (PydanticObjectId)
 </dd>
 </dl>
 </dd>
@@ -36041,7 +36422,7 @@ try await main()
 <dl>
 <dd>
 
-Marks a task as SKIPPED at the supplied time or now; times more than five minutes ahead are rejected. | authz_personas=[driver_for_executor, coordinator_org_operators, executor_org_operators] (depending on type) | (TaskSkipReq) -> (bool)
+Marks a task as SKIPPED at the supplied time or now; times more than five minutes ahead are rejected. | (TaskSkipReq) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -36123,7 +36504,7 @@ try await main()
 <dl>
 <dd>
 
-Corrects when a task was skipped and restamps its submission time; times more than five minutes ahead are rejected. | authz_personas=[driver_for_executor, coordinator_org_operators, executor_org_operators] (depending on type) | (TaskSkipTimestampUpdateReq) -> (bool)
+Corrects when a task was skipped and restamps its submission time; times more than five minutes ahead are rejected. | (TaskSkipTimestampUpdateReq) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -36205,7 +36586,7 @@ try await main()
 <dl>
 <dd>
 
-Returns a task to STAGED to correct an accidental completion, skip, or attempt. | authz_personas=[driver_for_executor, coordinator_org_operators, executor_org_operators] (depending on type) | () -> (bool)
+Returns a task to STAGED to correct an accidental completion, skip, or attempt. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -36276,7 +36657,7 @@ try await main()
 <dl>
 <dd>
 
-Ends an active wait-time session for a task. | authz_personas=[driver_for_executor, executor_org_operators] | () -> (bool)
+Ends an active wait-time session for a task. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -36347,7 +36728,7 @@ try await main()
 <dl>
 <dd>
 
-Checks whether the assigned driver's available location is inside the task wait-time geofence. | authz_personas=[driver_for_executor, executor_org_operators] | () -> (TaskWaitTimeGeofenceRes)
+Checks whether the assigned driver's available location is inside the task wait-time geofence. | () -> (TaskWaitTimeGeofenceRes)
 </dd>
 </dl>
 </dd>
@@ -36418,7 +36799,7 @@ try await main()
 <dl>
 <dd>
 
-Overrides wait-time timestamps or geofence distance for a task. The task group needs no assigned driver. | authz_personas=[executor_org_operators, task_group_coordinator_operators (off-chrt executor only)] | (WaitTimeOverrideReq) -> (bool)
+Overrides wait-time timestamps or geofence distance for a task. The task group needs no assigned driver. | (WaitTimeOverrideReq) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -36500,7 +36881,7 @@ try await main()
 <dl>
 <dd>
 
-Starts wait time for a task and records whether the assigned driver's available location is inside the geofence. | authz_personas=[driver_for_executor, executor_org_operators] | () -> (bool)
+Starts wait time for a task and records whether the assigned driver's available location is inside the geofence. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -36571,7 +36952,7 @@ try await main()
 <dl>
 <dd>
 
-Validates wait time for a task. | authz_personas=[executor_org_operators] | () -> (bool)
+Validates wait time for a task. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -36643,7 +37024,7 @@ try await main()
 <dl>
 <dd>
 
-Creates a compliance document record for a driver in the caller's provider organization. | authz: allowed_org_types=[provider], min_org_role=administrator | (DriverComplianceDocumentClientCreate1) -> (DriverComplianceDocument1)
+Creates a compliance document record for a driver in the caller's provider organization. | (DriverComplianceDocumentClientCreate1) -> (DriverComplianceDocument1)
 </dd>
 </dl>
 </dd>
@@ -36728,7 +37109,7 @@ try await main()
 <dl>
 <dd>
 
-Lists compliance documents for one driver in the caller's provider organization. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (list[DriverComplianceDocument1])
+Lists compliance documents for one driver in the caller's provider organization. | () -> (list[DriverComplianceDocument1])
 </dd>
 </dl>
 </dd>
@@ -36799,7 +37180,7 @@ try await main()
 <dl>
 <dd>
 
-Updates a driver compliance document in the caller's provider organization. | authz: allowed_org_types=[provider], min_org_role=administrator | (DriverComplianceDocumentClientUpdate1) -> (DriverComplianceDocument1)
+Updates a driver compliance document in the caller's provider organization. | (DriverComplianceDocumentClientUpdate1) -> (DriverComplianceDocument1)
 </dd>
 </dl>
 </dd>
@@ -36881,7 +37262,7 @@ try await main()
 <dl>
 <dd>
 
-Retrieves one driver compliance document in the caller's provider organization. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (DriverComplianceDocument1)
+Retrieves one driver compliance document in the caller's provider organization. | () -> (DriverComplianceDocument1)
 </dd>
 </dl>
 </dd>
@@ -36953,7 +37334,7 @@ try await main()
 <dl>
 <dd>
 
-Uploads a file to a driver compliance document. Retains uploaded files; previews require a clean malware scan. | authz: allowed_org_types=[provider], min_org_role=administrator | (UploadFile) -> (DriverComplianceDocumentS3ObjectMetadata1)
+Uploads a file to a driver compliance document. Retains uploaded files; previews require a clean malware scan. | (UploadFile) -> (DriverComplianceDocumentS3ObjectMetadata1)
 </dd>
 </dl>
 </dd>
@@ -37035,7 +37416,7 @@ try await main()
 <dl>
 <dd>
 
-Deletes a driver compliance document S3 object and metadata. | authz: allowed_org_types=[provider], min_org_role=administrator | () -> (bool)
+Deletes a driver compliance document S3 object and metadata. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -37106,7 +37487,7 @@ try await main()
 <dl>
 <dd>
 
-Retrieves metadata for a driver compliance document S3 object. | authz: allowed_org_types=[provider], min_org_role=administrator | () -> (DriverComplianceDocumentS3ObjectMetadata1)
+Retrieves metadata for a driver compliance document S3 object. | () -> (DriverComplianceDocumentS3ObjectMetadata1)
 </dd>
 </dl>
 </dd>
@@ -37177,7 +37558,7 @@ try await main()
 <dl>
 <dd>
 
-Streams a driver compliance document S3 object file from storage. | authz: allowed_org_types=[provider], min_org_role=administrator | () -> (binary)
+Streams a driver compliance document S3 object file from storage. | () -> (binary)
 </dd>
 </dl>
 </dd>
@@ -37249,7 +37630,7 @@ try await main()
 <dl>
 <dd>
 
-Duplicates cargo and its task associations in an active order template. | authz: min_org_role=operator | () -> (OrderTemplateNew1)
+Duplicates cargo and its task associations in an active order template. | () -> (OrderTemplateNew1)
 </dd>
 </dl>
 </dd>
@@ -37331,7 +37712,7 @@ try await main()
 <dl>
 <dd>
 
-Reorders cargo in an active order template. | authz: min_org_role=operator | (OrderTemplateNewCargoReorderReq1) -> (OrderTemplateNew1)
+Reorders cargo in an active order template. | (OrderTemplateNewCargoReorderReq1) -> (OrderTemplateNew1)
 </dd>
 </dl>
 </dd>
@@ -37413,7 +37794,7 @@ try await main()
 <dl>
 <dd>
 
-Adds cargo to an active order template. | authz: min_org_role=operator | (OrderTemplateNewCargoClientCreate1) -> (OrderTemplateNew1)
+Adds cargo to an active order template. | (OrderTemplateNewCargoClientCreate1) -> (OrderTemplateNew1)
 </dd>
 </dl>
 </dd>
@@ -37495,7 +37876,7 @@ try await main()
 <dl>
 <dd>
 
-Deletes cargo and its task associations from an active order template. | authz: min_org_role=operator | () -> (OrderTemplateNew1)
+Deletes cargo and its task associations from an active order template. | () -> (OrderTemplateNew1)
 </dd>
 </dl>
 </dd>
@@ -37577,7 +37958,7 @@ try await main()
 <dl>
 <dd>
 
-Updates cargo in an active order template. | authz: min_org_role=operator | (OrderTemplateNewCargoClientUpdate1) -> (OrderTemplateNew1)
+Updates cargo in an active order template. | (OrderTemplateNewCargoClientUpdate1) -> (OrderTemplateNew1)
 </dd>
 </dl>
 </dd>
@@ -37669,7 +38050,7 @@ try await main()
 <dl>
 <dd>
 
-Moves a task artifact to the end of another task. | authz: min_org_role=operator | (OrderTemplateNewTaskArtifactMoveReq1) -> (OrderTemplateNew1)
+Moves a task artifact to the end of another task. | (OrderTemplateNewTaskArtifactMoveReq1) -> (OrderTemplateNew1)
 </dd>
 </dl>
 </dd>
@@ -37760,7 +38141,7 @@ try await main()
 <dl>
 <dd>
 
-Reorders artifacts within one task. | authz: min_org_role=operator | (OrderTemplateNewTaskArtifactReorderReq1) -> (OrderTemplateNew1)
+Reorders artifacts within one task. | (OrderTemplateNewTaskArtifactReorderReq1) -> (OrderTemplateNew1)
 </dd>
 </dl>
 </dd>
@@ -37851,7 +38232,7 @@ try await main()
 <dl>
 <dd>
 
-Deletes a task artifact from an active order template. | authz: min_org_role=operator | () -> (OrderTemplateNew1)
+Deletes a task artifact from an active order template. | () -> (OrderTemplateNew1)
 </dd>
 </dl>
 </dd>
@@ -37933,7 +38314,7 @@ try await main()
 <dl>
 <dd>
 
-Updates a task artifact in an active order template. | authz: min_org_role=operator | (OrderTemplateNewTaskArtifactClientUpdate1) -> (OrderTemplateNew1)
+Updates a task artifact in an active order template. | (OrderTemplateNewTaskArtifactClientUpdate1) -> (OrderTemplateNew1)
 </dd>
 </dl>
 </dd>
@@ -38024,7 +38405,7 @@ try await main()
 <dl>
 <dd>
 
-Adds an artifact to a task in an active order template. | authz: min_org_role=operator | (OrderTemplateNewTaskArtifactClientCreate1) -> (OrderTemplateNew1)
+Adds an artifact to a task in an active order template. | (OrderTemplateNewTaskArtifactClientCreate1) -> (OrderTemplateNew1)
 </dd>
 </dl>
 </dd>
@@ -38116,7 +38497,7 @@ try await main()
 <dl>
 <dd>
 
-Reorders task groups in an active order template. | authz: min_org_role=operator | (OrderTemplateNewTaskGroupReorderReq1) -> (OrderTemplateNew1)
+Reorders task groups in an active order template. | (OrderTemplateNewTaskGroupReorderReq1) -> (OrderTemplateNew1)
 </dd>
 </dl>
 </dd>
@@ -38198,7 +38579,7 @@ try await main()
 <dl>
 <dd>
 
-Adds a task group to an active order template. | authz: min_org_role=operator | (OrderTemplateNewTaskGroupClientCreate1) -> (OrderTemplateNew1)
+Adds a task group to an active order template. | (OrderTemplateNewTaskGroupClientCreate1) -> (OrderTemplateNew1)
 </dd>
 </dl>
 </dd>
@@ -38280,7 +38661,7 @@ try await main()
 <dl>
 <dd>
 
-Deletes a task group and its embedded tasks from an active order template. | authz: min_org_role=operator | () -> (OrderTemplateNew1)
+Deletes a task group and its embedded tasks from an active order template. | () -> (OrderTemplateNew1)
 </dd>
 </dl>
 </dd>
@@ -38362,7 +38743,7 @@ try await main()
 <dl>
 <dd>
 
-Updates a task group in an active order template. | authz: min_org_role=operator | (OrderTemplateNewTaskGroupClientUpdate1) -> (OrderTemplateNew1)
+Updates a task group in an active order template. | (OrderTemplateNewTaskGroupClientUpdate1) -> (OrderTemplateNew1)
 </dd>
 </dl>
 </dd>
@@ -38454,7 +38835,7 @@ try await main()
 <dl>
 <dd>
 
-Replaces a task's cargo associations. | authz: min_org_role=operator | (OrderTemplateNewTaskCargoAssociationsReq1) -> (OrderTemplateNew1)
+Replaces a task's cargo associations. | (OrderTemplateNewTaskCargoAssociationsReq1) -> (OrderTemplateNew1)
 </dd>
 </dl>
 </dd>
@@ -38545,7 +38926,7 @@ try await main()
 <dl>
 <dd>
 
-Moves a task to the end of another task group. | authz: min_org_role=operator | (OrderTemplateNewTaskMoveReq1) -> (OrderTemplateNew1)
+Moves a task to the end of another task group. | (OrderTemplateNewTaskMoveReq1) -> (OrderTemplateNew1)
 </dd>
 </dl>
 </dd>
@@ -38636,7 +39017,7 @@ try await main()
 <dl>
 <dd>
 
-Reorders tasks within one task group. | authz: min_org_role=operator | (OrderTemplateNewTaskReorderReq1) -> (OrderTemplateNew1)
+Reorders tasks within one task group. | (OrderTemplateNewTaskReorderReq1) -> (OrderTemplateNew1)
 </dd>
 </dl>
 </dd>
@@ -38727,7 +39108,7 @@ try await main()
 <dl>
 <dd>
 
-Adds a task to a task group in an active order template. | authz: min_org_role=operator | (OrderTemplateNewTaskClientCreate1) -> (OrderTemplateNew1)
+Adds a task to a task group in an active order template. | (OrderTemplateNewTaskClientCreate1) -> (OrderTemplateNew1)
 </dd>
 </dl>
 </dd>
@@ -38818,7 +39199,7 @@ try await main()
 <dl>
 <dd>
 
-Deletes a task and its embedded artifacts from an active order template. | authz: min_org_role=operator | () -> (OrderTemplateNew1)
+Deletes a task and its embedded artifacts from an active order template. | () -> (OrderTemplateNew1)
 </dd>
 </dl>
 </dd>
@@ -38900,7 +39281,7 @@ try await main()
 <dl>
 <dd>
 
-Updates a task in an active order template. | authz: min_org_role=operator | (OrderTemplateNewTaskClientUpdate1) -> (OrderTemplateNew1)
+Updates a task in an active order template. | (OrderTemplateNewTaskClientUpdate1) -> (OrderTemplateNew1)
 </dd>
 </dl>
 </dd>
@@ -39144,7 +39525,7 @@ try await main()
 <dl>
 <dd>
 
-Deletes cargo in any lifecycle state, removes task associations, and resynchronizes the order AWB cache. | authz_personas=[draft_creator_org_operator, coordinator_org_operators] | () -> (bool)
+Deletes cargo in any lifecycle state, removes task associations, and resynchronizes the order AWB cache. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -39443,7 +39824,7 @@ try await main()
 <dl>
 <dd>
 
-Sets or clears the cargo's air waybill number and synchronizes the parent order's AWB list. | authz_personas=[draft_creator_org_operator, task_group_operating_org_operators] | (CargoClientUpdateAwbNumber1) -> (PydanticObjectId)
+Sets or clears the cargo's air waybill number and synchronizes the parent order's AWB list. | (CargoClientUpdateAwbNumber1) -> (PydanticObjectId)
 </dd>
 </dl>
 </dd>
@@ -39525,7 +39906,7 @@ try await main()
 <dl>
 <dd>
 
-Updates cargo type, quantity, weight, dimensions, handling flags, description, and special handling codes. | authz_personas=[draft_creator_org_operator, task_group_operating_org_operators] | (CargoClientUpdateDetails1) -> (PydanticObjectId)
+Updates cargo type, quantity, weight, dimensions, handling flags, description, and special handling codes. | (CargoClientUpdateDetails1) -> (PydanticObjectId)
 </dd>
 </dl>
 </dd>
@@ -39608,7 +39989,7 @@ try await main()
 <dl>
 <dd>
 
-Creates a draft Order through one of three paths: (1) provide only order_template_new_id to load the saved template's core and record that template as the Order's provenance; (2) provide only order_template_new_core to materialize an ad hoc submitted core without template provenance; (3) provide both to record and validate the saved template as provenance while materializing the submitted core, without modifying the saved template. | authz: min_org_role=operator | (OrdersCreateDraftFromOrderTemplateNewReq) -> (OrdersOpenDraftRes)
+Creates a draft Order through one of three paths: (1) provide only order_template_new_id to load the saved template's core and record that template as the Order's provenance; (2) provide only order_template_new_core to materialize an ad hoc submitted core without template provenance; (3) provide both to record and validate the saved template as provenance while materializing the submitted core, without modifying the saved template. | (OrdersCreateDraftFromOrderTemplateNewReq) -> (OrdersOpenDraftRes)
 </dd>
 </dl>
 </dd>
@@ -39679,7 +40060,7 @@ try await main()
 <dl>
 <dd>
 
-Opens a new draft order shell with org assignments based on caller's organization type. | authz: min_org_role=operator | (OrdersOpenDraftReq) -> (OrdersOpenDraftRes)
+Opens a new draft order shell with org assignments based on caller's organization type. | (OrdersOpenDraftReq) -> (OrdersOpenDraftRes)
 </dd>
 </dl>
 </dd>
@@ -39751,7 +40132,7 @@ try await main()
 <dl>
 <dd>
 
-Retrieves an expanded order for a provider org that is the coordinator, an executor, or both. Executor-only callers receive only their task groups. Drafts are visible only to operators in the creating provider org; coordinator responses include unassigned_cargos when expand_cargos is requested. | authz_personas=[coordinator_org_operators, order_executor_org_operators] | (OrderAndTaskGroupExpandedReq) -> (OrderExpandedForProvider)
+Retrieves an expanded order for a provider org that is the coordinator, an executor, or both. Executor-only callers receive only their task groups. Drafts are visible only to operators in the creating provider org; coordinator responses include unassigned_cargos when expand_cargos is requested. | (OrderAndTaskGroupExpandedReq) -> (OrderExpandedForProvider)
 </dd>
 </dl>
 </dd>
@@ -39835,7 +40216,7 @@ try await main()
 <dl>
 <dd>
 
-Retrieves an expanded order with optional related data for shipper operators. Drafts are visible only to operators in the creating shipper org; when expand_cargos is requested, the response includes unassigned_cargos. | authz_personas=[shipper_org_operators] | (OrderAndTaskGroupExpandedReq) -> (OrderExpandedForShipper)
+Retrieves an expanded order with optional related data for shipper operators. Drafts are visible only to operators in the creating shipper org; when expand_cargos is requested, the response includes unassigned_cargos. | (OrderAndTaskGroupExpandedReq) -> (OrderExpandedForShipper)
 </dd>
 </dl>
 </dd>
@@ -39919,7 +40300,7 @@ try await main()
 <dl>
 <dd>
 
-Lists expanded orders where the caller's provider org is the coordinator, an executor, or both. Each order appears once with role-filtered task-group details. filter_status matches the order status where the caller coordinates and the caller's own task group statuses where it only executes. | authz: allowed_org_types=[provider], min_org_role=operator | (OrderAndTaskGroupExpandedReq) -> (OrdersExpandedListForProviderRes)
+Lists expanded orders where the caller's provider org is the coordinator, an executor, or both. Each order appears once with role-filtered task-group details. filter_status matches the order status where the caller coordinates and the caller's own task group statuses where it only executes. | (OrderAndTaskGroupExpandedReq) -> (OrdersExpandedListForProviderRes)
 </dd>
 </dl>
 </dd>
@@ -40347,7 +40728,7 @@ try await main()
 <dl>
 <dd>
 
-Lists expanded orders for shipper operators with filtering, sorting, pagination, and optional search. | authz: allowed_org_types=[shipper], min_org_role=operator | (OrderAndTaskGroupExpandedReq) -> (OrdersExpandedListForShipperRes)
+Lists expanded orders for shipper operators with filtering, sorting, pagination, and optional search. | (OrderAndTaskGroupExpandedReq) -> (OrdersExpandedListForShipperRes)
 </dd>
 </dl>
 </dd>
@@ -40674,7 +41055,7 @@ try await main()
 <dl>
 <dd>
 
-Lists event log entries for an order with organization and user display data hydrated, filtering, sorting, and pagination. | authz: min_org_role=administrator | authz_personas=[draft_creator_org_operator, coordinator_org_operators] | () -> (OrderEventListRes)
+Lists event log entries for an order with organization and user display data hydrated, filtering, sorting, and pagination. | () -> (OrderEventListRes)
 </dd>
 </dl>
 </dd>
@@ -40830,7 +41211,7 @@ try await main()
 <dl>
 <dd>
 
-Retrieves a single order event log entry by its ID with organization and user name hydrated. | authz: min_org_role=administrator | authz_personas=[draft_creator_org_operator, coordinator_org_operators] | () -> (OrderEventExpanded1)
+Retrieves a single order event log entry by its ID with organization and user name hydrated. | () -> (OrderEventExpanded1)
 </dd>
 </dl>
 </dd>
@@ -40902,7 +41283,7 @@ try await main()
 <dl>
 <dd>
 
-Adds a task to an order task group. Draft tasks default to append and DRAFT status; operational tasks require an index and STAGED or COMPLETED status. Coordinator shipper accounts are set afterwards with update_accounts. | authz_personas=[draft_creator_org_operator, task_group_operating_org_operators] | (OrdersAddTaskReq) -> (PydanticObjectId)
+Adds a task to an order task group. Draft tasks default to append and DRAFT status; operational tasks require an index and STAGED or COMPLETED status. Coordinator shipper accounts are set afterwards with update_accounts. | (OrdersAddTaskReq) -> (PydanticObjectId)
 </dd>
 </dl>
 </dd>
@@ -41131,7 +41512,7 @@ try await main()
 <dl>
 <dd>
 
-Replaces a task's coordinator shipper accounts and syncs the order's account references; a task without a location takes one from them. | authz_personas=[draft_creator_org_operator, coordinator_org_operators] | (TaskClientUpdateAccounts1) -> (PydanticObjectId)
+Replaces a task's coordinator shipper accounts and syncs the order's account references; a task without a location takes one from them. | (TaskClientUpdateAccounts1) -> (PydanticObjectId)
 </dd>
 </dl>
 </dd>
@@ -41213,7 +41594,7 @@ try await main()
 <dl>
 <dd>
 
-Updates a task's order placer comments. | authz_personas=[draft_creator_org_operator, order_creator_org_operators] | (TaskClientUpdateComments1) -> (PydanticObjectId)
+Updates a task's order placer comments. | (TaskClientUpdateComments1) -> (PydanticObjectId)
 </dd>
 </dl>
 </dd>
@@ -41295,7 +41676,7 @@ try await main()
 <dl>
 <dd>
 
-Replaces a task's contacts; a task without a location takes one from them. | authz_personas=[draft_creator_org_operator, order_creator_org_operators, task_group_operating_org_operators] | (TaskClientUpdateContacts1) -> (PydanticObjectId)
+Replaces a task's contacts; a task without a location takes one from them. | (TaskClientUpdateContacts1) -> (PydanticObjectId)
 </dd>
 </dl>
 </dd>
@@ -41377,7 +41758,7 @@ try await main()
 <dl>
 <dd>
 
-Updates a task's location, action, and datetime windows, and syncs task-group mileage and order and cargo statuses. | authz_personas=[draft_creator_org_operator, task_group_operating_org_operators] | (TaskClientUpdateOperations1) -> (PydanticObjectId)
+Updates a task's location, action, and datetime windows, and syncs task-group mileage and order and cargo statuses. | (TaskClientUpdateOperations1) -> (PydanticObjectId)
 </dd>
 </dl>
 </dd>
@@ -41460,7 +41841,7 @@ try await main()
 <dl>
 <dd>
 
-Adds a task artifact to an order task. Draft orders require draft_creator_org_operator and create DRAFT artifacts; operational orders require driver_for_executor, executor_org_operators, or coordinator_org_operators and create STAGED or COMPLETED artifacts. | authz_personas=[draft_creator_org_operator, driver_for_executor, executor_org_operators, coordinator_org_operators] | (OrdersAddTaskArtifactReq) -> (PydanticObjectId)
+Adds a task artifact to an order task. Draft orders create DRAFT artifacts; operational orders create STAGED or COMPLETED artifacts. | (OrdersAddTaskArtifactReq) -> (PydanticObjectId)
 </dd>
 </dl>
 </dd>
@@ -41545,7 +41926,7 @@ try await main()
 <dl>
 <dd>
 
-Deletes a task artifact and removes it from its task. Artifacts with S3 objects must have those objects deleted first. Draft orders require draft_creator_org_operator; operational orders require task_group_operating_org_operators. | authz_personas=[draft_creator_org_operator, task_group_operating_org_operators] | () -> (bool)
+Deletes a task artifact and removes it from its task. Artifacts with S3 objects must have those objects deleted first. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -41617,7 +41998,7 @@ try await main()
 <dl>
 <dd>
 
-Adds a task group to an order. Draft groups are DRAFT; all later lifecycle groups are STAGED and parent state is synchronized. | authz_personas=[draft_creator_org_operator, coordinator_org_operators] | (OrdersAddTaskGroupReq) -> (PydanticObjectId)
+Adds a task group to an order. Draft groups are DRAFT; all later lifecycle groups are STAGED and parent state is synchronized. | (OrdersAddTaskGroupReq) -> (PydanticObjectId)
 </dd>
 </dl>
 </dd>
@@ -41691,7 +42072,7 @@ try await main()
 <dl>
 <dd>
 
-Assigns an on-platform or off-platform executor organization to an order task group. DRAFT task groups require task_group_coordinator_operators; operational task groups require coordinator_org_operators and STAGED or IN_PROGRESS status. | authz_personas=[task_group_coordinator_operators, coordinator_org_operators] | (OrdersAddTaskGroupExecutorReq) -> (bool)
+Assigns an on-platform or off-platform executor organization to an order task group. Operational task groups must be STAGED or IN_PROGRESS. | (OrdersAddTaskGroupExecutorReq) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -41773,7 +42154,7 @@ try await main()
 <dl>
 <dd>
 
-Deletes a task group in any lifecycle state and synchronizes affected shipping state. | authz_personas=[draft_creator_org_operator, coordinator_org_operators] | () -> (bool)
+Deletes a task group in any lifecycle state and synchronizes affected shipping state. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -41844,7 +42225,7 @@ try await main()
 <dl>
 <dd>
 
-Clears the driver from an order task group. Requires executor_org_operators; being the assigned driver grants nothing. | authz_personas=[executor_org_operators] | () -> (bool)
+Clears the driver from an order task group. Being the assigned driver grants nothing. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -41915,7 +42296,7 @@ try await main()
 <dl>
 <dd>
 
-Clears the executor and assigned driver from an order task group. DRAFT task groups require task_group_coordinator_operators; operational task groups require coordinator_org_operators and STAGED or IN_PROGRESS status. | authz_personas=[task_group_coordinator_operators, coordinator_org_operators] | () -> (bool)
+Clears the executor and assigned driver from an order task group. Operational task groups must be STAGED or IN_PROGRESS. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -42078,7 +42459,7 @@ try await main()
 <dl>
 <dd>
 
-Sets task ordering in any lifecycle state, recalculating mileage and affected cargo state. | authz_personas=[draft_creator_org_operator, task_group_operating_org_operators] | (OrdersSetTaskGroupTaskOrderingReq) -> (bool)
+Sets task ordering in any lifecycle state, recalculating mileage and affected cargo state. | (OrdersSetTaskGroupTaskOrderingReq) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -42162,7 +42543,7 @@ try await main()
 <dl>
 <dd>
 
-Sets the task-group vehicle type in any lifecycle state; vehicle_type__set_to_None clears it. | authz_personas=[draft_creator_org_operator, task_group_coordinator_operators] | (OrdersSetTaskGroupVehicleTypeReq) -> (bool)
+Sets the task-group vehicle type in any lifecycle state; vehicle_type__set_to_None clears it. | (OrdersSetTaskGroupVehicleTypeReq) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -42244,7 +42625,7 @@ try await main()
 <dl>
 <dd>
 
-Assigns or swaps the driver on an order task group. The driver must belong to the task group's executor organization and permit direct assignment. | authz_personas=[executor_org_operators] | (OrdersUpdateTaskGroupDriverReq) -> (bool)
+Assigns or swaps the driver on an order task group. The driver must belong to the task group's executor organization and permit direct assignment. | (OrdersUpdateTaskGroupDriverReq) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -42327,7 +42708,7 @@ try await main()
 <dl>
 <dd>
 
-Converts a shipping-order screenshot into lightly structured text. | authz: min_org_role=operator | (UploadFile) -> (str)
+Converts a shipping-order screenshot into lightly structured text. | (UploadFile) -> (str)
 </dd>
 </dl>
 </dd>
@@ -42399,7 +42780,7 @@ try await main()
 <dl>
 <dd>
 
-Uploads a file (image, PDF, etc.) to a task artifact. Retains uploaded files; previews require a clean malware scan. | authz_personas=[driver_for_executor, coordinator_org_operators, executor_org_operators, shipper_org_operators] | (UploadFile) -> (TaskArtifactS3ObjectMetadata1)
+Uploads a file (image, PDF, etc.) to a task artifact. Retains uploaded files; previews require a clean malware scan. | (UploadFile) -> (TaskArtifactS3ObjectMetadata1)
 </dd>
 </dl>
 </dd>
@@ -42481,7 +42862,7 @@ try await main()
 <dl>
 <dd>
 
-Writes the AI-generated image description onto an existing TaskArtifactS3ObjectMetadata. Called by the shipping_task_image_analysis Temporal workflow via a delegation JWT. | authz_personas=[driver_for_executor, executor_org_operators, shipper_org_operators, coordinator_org_operators] | (AIImageDescription) -> (bool)
+Writes the AI-generated image description onto an existing TaskArtifactS3ObjectMetadata. Called by the shipping_task_image_analysis Temporal workflow via a delegation JWT. | (AIImageDescription) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -42656,7 +43037,7 @@ try await main()
 <dl>
 <dd>
 
-Retrieves the metadata for a task artifact S3 object, including blurhash for placeholder loading. | authz_personas=[driver_for_executor, executor_org_operators, shipper_org_operators, coordinator_org_operators] | () -> (TaskArtifactS3ObjectMetadata1)
+Retrieves the metadata for a task artifact S3 object, including blurhash for placeholder loading. | () -> (TaskArtifactS3ObjectMetadata1)
 </dd>
 </dl>
 </dd>
@@ -42727,7 +43108,7 @@ try await main()
 <dl>
 <dd>
 
-Streams a task artifact S3 object file from storage. | authz_personas=[driver_for_executor, executor_org_operators, shipper_org_operators, coordinator_org_operators] | () -> (binary)
+Streams a task artifact S3 object file from storage. | () -> (binary)
 </dd>
 </dl>
 </dd>
@@ -42799,7 +43180,7 @@ try await main()
 <dl>
 <dd>
 
-Appends a barcode/QR scan payload to a SCAN-type task artifact's expected or observed array (deduplicated). | authz_personas=[driver_for_executor, coordinator_org_operators, executor_org_operators, shipper_org_operators] | (AddScanPayloadReq) -> (bool)
+Appends a barcode/QR scan payload to a SCAN-type task artifact's expected or observed array (deduplicated). | (AddScanPayloadReq) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -42884,7 +43265,7 @@ try await main()
 <dl>
 <dd>
 
-Removes a barcode/QR scan payload (by value) from a SCAN-type task artifact's expected or observed array. | authz_personas=[driver_for_executor, coordinator_org_operators, executor_org_operators, shipper_org_operators] | () -> (bool)
+Removes a barcode/QR scan payload (by value) from a SCAN-type task artifact's expected or observed array. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -42976,7 +43357,7 @@ try await main()
 <dl>
 <dd>
 
-Retrieves an expanded task group with optional related data for its assigned driver. | authz_personas=[driver_for_executor] | (OrderAndTaskGroupExpandedReq) -> (TaskGroupExpanded)
+Retrieves an expanded task group with optional related data for its assigned driver. | (OrderAndTaskGroupExpandedReq) -> (TaskGroupExpanded)
 </dd>
 </dl>
 </dd>
@@ -43060,7 +43441,7 @@ try await main()
 <dl>
 <dd>
 
-Retrieves an expanded task group when the caller's provider org is its coordinator, executor, or both. Coordinator-only callers receive empty executor_org_notes; executor-only callers receive empty coordinator_shipper_account_ids. Executor notes are limited to the caller's org. | authz_personas=[coordinator_org_operators, executor_org_operators] | (OrderAndTaskGroupExpandedReq) -> (TaskGroupExpanded)
+Retrieves an expanded task group when the caller's provider org is its coordinator, executor, or both. Coordinator-only callers receive empty executor_org_notes; executor-only callers receive empty coordinator_shipper_account_ids. Executor notes are limited to the caller's org. | (OrderAndTaskGroupExpandedReq) -> (TaskGroupExpanded)
 </dd>
 </dl>
 </dd>
@@ -43144,7 +43525,7 @@ try await main()
 <dl>
 <dd>
 
-Retrieves an expanded task group with optional related data for shipper operators. | authz_personas=[shipper_org_operators] | (OrderAndTaskGroupExpandedReq) -> (TaskGroupExpanded)
+Retrieves an expanded task group with optional related data for shipper operators. | (OrderAndTaskGroupExpandedReq) -> (TaskGroupExpanded)
 </dd>
 </dl>
 </dd>
@@ -43228,7 +43609,7 @@ try await main()
 <dl>
 <dd>
 
-Lists expanded task groups assigned to the caller (a driver of the executor provider) with filtering, sorting, pagination, and optional full-text search. | authz_personas=[driver_for_executor] | (OrderAndTaskGroupExpandedReq) -> (TaskGroupExpandedListRes)
+Lists expanded task groups assigned to the caller (a driver of the executor provider) with filtering, sorting, pagination, and optional full-text search. | (OrderAndTaskGroupExpandedReq) -> (TaskGroupExpandedListRes)
 </dd>
 </dl>
 </dd>
@@ -43523,7 +43904,7 @@ try await main()
 <dl>
 <dd>
 
-Lists expanded task groups where the caller's provider org is the coordinator, executor, or both. Filtering, sorting, pagination, optional full-text search. | authz: allowed_org_types=[provider], min_org_role=operator | (OrderAndTaskGroupExpandedReq) -> (TaskGroupExpandedListRes)
+Lists expanded task groups where the caller's provider org is the coordinator, executor, or both. Filtering, sorting, pagination, optional full-text search. | (OrderAndTaskGroupExpandedReq) -> (TaskGroupExpandedListRes)
 </dd>
 </dl>
 </dd>
@@ -43870,7 +44251,7 @@ try await main()
 <dl>
 <dd>
 
-Lists the caller's org drivers with the newest message across their task group threads, most recently messaged first. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (TaskGroupMessageDriverListRes)
+Lists the caller's org drivers with the newest message across their task group threads, most recently messaged first. | () -> (TaskGroupMessageDriverListRes)
 </dd>
 </dl>
 </dd>
@@ -44012,7 +44393,7 @@ try await main()
 <dl>
 <dd>
 
-Marks the caller's messages on a task group as read up to the given message timestamp; clients should batch calls (e.g. every few seconds). | authz_personas=[driver_for_executor, executor_org_operators, coordinator_org_operators, shipper_org_operators] | (TaskGroupMessagesMarkReadReq) -> (TaskGroupMessageReadState1)
+Marks the caller's messages on a task group as read up to the given message timestamp; clients should batch calls (e.g. every few seconds). | (TaskGroupMessagesMarkReadReq) -> (TaskGroupMessageReadState1)
 </dd>
 </dl>
 </dd>
@@ -44094,7 +44475,7 @@ try await main()
 <dl>
 <dd>
 
-Lists every participant's read marker on a task group's messages; a message is seen by a user when their last_read_message_timestamp is at or after it. | authz_personas=[driver_for_executor, executor_org_operators, coordinator_org_operators, shipper_org_operators] | () -> (TaskGroupMessageReadStateListRes)
+Lists every participant's read marker on a task group's messages; a message is seen by a user when their last_read_message_timestamp is at or after it. | () -> (TaskGroupMessageReadStateListRes)
 </dd>
 </dl>
 </dd>
@@ -44165,7 +44546,7 @@ try await main()
 <dl>
 <dd>
 
-Lists message threads on task groups assigned to the caller (a driver), newest message first, each with its last message and the caller's unread count. | authz: allowed_org_types=[provider], min_org_role=member | () -> (TaskGroupMessageThreadListRes)
+Lists message threads on task groups assigned to the caller (a driver), newest message first, each with its last message and the caller's unread count. | () -> (TaskGroupMessageThreadListRes)
 </dd>
 </dl>
 </dd>
@@ -44294,7 +44675,7 @@ try await main()
 <dl>
 <dd>
 
-Lists message threads on task groups the caller's provider org coordinates or executes, newest message first, each with its last message. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (TaskGroupMessageThreadListRes)
+Lists message threads on task groups the caller's provider org coordinates or executes, newest message first, each with its last message. | () -> (TaskGroupMessageThreadListRes)
 </dd>
 </dl>
 </dd>
@@ -44491,7 +44872,7 @@ try await main()
 <dl>
 <dd>
 
-Uploads a file (image, PDF, etc.) to a task group. Retains uploaded files; previews require a clean malware scan. | authz_personas=[driver_for_executor, executor_org_operators, coordinator_org_operators, shipper_org_operators] | (UploadFile) -> (TaskGroupS3ObjectMetadata1)
+Uploads a file (image, PDF, etc.) to a task group. Retains uploaded files; previews require a clean malware scan. | (UploadFile) -> (TaskGroupS3ObjectMetadata1)
 </dd>
 </dl>
 </dd>
@@ -44644,7 +45025,7 @@ try await main()
 <dl>
 <dd>
 
-Retrieves the metadata for a task group S3 object, including blurhash for placeholder loading. | authz_personas=[driver_for_executor, executor_org_operators, shipper_org_operators, coordinator_org_operators] | () -> (TaskGroupS3ObjectMetadata1)
+Retrieves the metadata for a task group S3 object, including blurhash for placeholder loading. | () -> (TaskGroupS3ObjectMetadata1)
 </dd>
 </dl>
 </dd>
@@ -44715,7 +45096,7 @@ try await main()
 <dl>
 <dd>
 
-Streams a task group S3 object file from storage. | authz_personas=[driver_for_executor, executor_org_operators, shipper_org_operators, coordinator_org_operators] | () -> (binary)
+Streams a task group S3 object file from storage. | () -> (binary)
 </dd>
 </dl>
 </dd>
@@ -44787,7 +45168,7 @@ try await main()
 <dl>
 <dd>
 
-Adds an executor-side note to a task. | authz_personas=[driver_for_executor, executor_org_operators] | (AddExecutorOrgNoteReq) -> (bool)
+Adds an executor-side note to a task. | (AddExecutorOrgNoteReq) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -44934,7 +45315,7 @@ try await main()
 <dl>
 <dd>
 
-Lists all distinct integration executor organizations that have credentials configured across any shipping integration, with public organization data expanded. | authz: min_org_role=operator | () -> (ShippingIntegrationIntegrationExecutorListRes)
+Lists all distinct integration executor organizations that have credentials configured across any shipping integration, with public organization data expanded. | () -> (ShippingIntegrationIntegrationExecutorListRes)
 </dd>
 </dl>
 </dd>
@@ -45151,7 +45532,7 @@ try await main()
 <dl>
 <dd>
 
-Lists orders assigned to the caller's integration executor organization across all shipping integrations with integration coordinator organizations expanded, filtering, sorting, pagination, and optional search. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (ShippingIntegrationOrderListRes)
+Lists orders assigned to the caller's integration executor organization across all shipping integrations with integration coordinator organizations expanded, filtering, sorting, pagination, and optional search. | () -> (ShippingIntegrationOrderListRes)
 </dd>
 </dl>
 </dd>
@@ -46023,7 +46404,7 @@ try await main()
 <dl>
 <dd>
 
-Confirms the caller's stored Alvys credentials for one provider can still obtain a read-only access token, and refreshes the account label read from that token. | authz: min_org_role=operator | () -> (AlvysCredsTestRes)
+Confirms the caller's stored Alvys credentials for one provider can still obtain a read-only access token, and refreshes the account label read from that token. | () -> (AlvysCredsTestRes)
 </dd>
 </dl>
 </dd>
@@ -46094,7 +46475,7 @@ try await main()
 <dl>
 <dd>
 
-Stores Alvys client credentials and the Alvys customer to read for one provider on behalf of the caller's organization. | authz: min_org_role=administrator | (AlvysCredsClientCreate1) -> (PydanticObjectId)
+Stores Alvys client credentials and the Alvys customer to read for one provider on behalf of the caller's organization. | (AlvysCredsClientCreate1) -> (PydanticObjectId)
 </dd>
 </dl>
 </dd>
@@ -46181,7 +46562,7 @@ try await main()
 <dl>
 <dd>
 
-Deletes the caller's Alvys credentials for one provider, stopping future syncs. | authz: min_org_role=administrator | () -> (bool)
+Deletes the caller's Alvys credentials for one provider, stopping future syncs. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -46252,7 +46633,7 @@ try await main()
 <dl>
 <dd>
 
-Updates the caller's Alvys credentials for one provider. | authz: min_org_role=administrator | (AlvysCredsClientUpdate1) -> (bool)
+Updates the caller's Alvys credentials for one provider. | (AlvysCredsClientUpdate1) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -46671,7 +47052,7 @@ try await main()
 <dl>
 <dd>
 
-Fetches and mirrors one Alvys load by the provider's own load ID, updating the unified order list alongside it. Sends the order's status-change notifications and any of its unsent milestone emails to subscribers. | authz: min_org_role=operator | (AlvysOrderSyncOneReq) -> (AlvysOrder1)
+Fetches and mirrors one Alvys load by the provider's own load ID, updating the unified order list alongside it. Sends the order's status-change notifications and any of its unsent milestone emails to subscribers. | (AlvysOrderSyncOneReq) -> (AlvysOrder1)
 </dd>
 </dl>
 </dd>
@@ -46880,7 +47261,7 @@ try await main()
 <dl>
 <dd>
 
-Tests whether stored Atlas credentials can authenticate against the provider. | authz: min_org_role=operator | () -> (AtlasCredsTestRes)
+Tests whether stored Atlas credentials can authenticate against the provider. | () -> (AtlasCredsTestRes)
 </dd>
 </dl>
 </dd>
@@ -46951,7 +47332,7 @@ try await main()
 <dl>
 <dd>
 
-Stores Atlas credentials for one provider on behalf of the caller's organization. | authz: min_org_role=administrator | (AtlasCredsClientCreate1) -> (PydanticObjectId)
+Stores Atlas credentials for one provider on behalf of the caller's organization. | (AtlasCredsClientCreate1) -> (PydanticObjectId)
 </dd>
 </dl>
 </dd>
@@ -47036,7 +47417,7 @@ try await main()
 <dl>
 <dd>
 
-Deletes stored Atlas credentials for one provider. | authz: min_org_role=administrator | () -> (bool)
+Deletes stored Atlas credentials for one provider. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -47107,7 +47488,7 @@ try await main()
 <dl>
 <dd>
 
-Updates stored Atlas credentials for one provider. | authz: min_org_role=administrator | (AtlasCredsClientUpdate1) -> (bool)
+Updates stored Atlas credentials for one provider. | (AtlasCredsClientUpdate1) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -47537,7 +47918,7 @@ try await main()
 <dl>
 <dd>
 
-Fetches and mirrors one Atlas order by the provider's own order ID. Sends the order's status-change notifications and any of its unsent milestone emails to subscribers. | authz: min_org_role=operator | (AtlasOrderSyncOneReq) -> (AtlasOrder1)
+Fetches and mirrors one Atlas order by the provider's own order ID. Sends the order's status-change notifications and any of its unsent milestone emails to subscribers. | (AtlasOrderSyncOneReq) -> (AtlasOrder1)
 </dd>
 </dl>
 </dd>
@@ -47828,7 +48209,7 @@ try await main()
 <dl>
 <dd>
 
-Tests whether stored Courie credentials can authenticate against the provider. | authz: min_org_role=operator | () -> (CourieCredsTestRes)
+Tests whether stored Courie credentials can authenticate against the provider. | () -> (CourieCredsTestRes)
 </dd>
 </dl>
 </dd>
@@ -47899,7 +48280,7 @@ try await main()
 <dl>
 <dd>
 
-Stores Courie credentials for one provider on behalf of the caller's organization. | authz: min_org_role=administrator | (CourieCredsClientCreate1) -> (PydanticObjectId)
+Stores Courie credentials for one provider on behalf of the caller's organization. | (CourieCredsClientCreate1) -> (PydanticObjectId)
 </dd>
 </dl>
 </dd>
@@ -47985,7 +48366,7 @@ try await main()
 <dl>
 <dd>
 
-Deletes stored Courie credentials for one provider. | authz: min_org_role=administrator | () -> (bool)
+Deletes stored Courie credentials for one provider. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -48056,7 +48437,7 @@ try await main()
 <dl>
 <dd>
 
-Updates stored Courie credentials for one provider. | authz: min_org_role=administrator | (CourieCredsClientUpdate1) -> (bool)
+Updates stored Courie credentials for one provider. | (CourieCredsClientUpdate1) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -48484,7 +48865,7 @@ try await main()
 <dl>
 <dd>
 
-Fetches and mirrors one Courie order by the provider's own order ID, updating the unified order list alongside it. Sends the order's status-change notifications and any of its unsent milestone emails to subscribers. | authz: min_org_role=operator | (CourieOrderSyncOneReq) -> (CourieOrder1)
+Fetches and mirrors one Courie order by the provider's own order ID, updating the unified order list alongside it. Sends the order's status-change notifications and any of its unsent milestone emails to subscribers. | (CourieOrderSyncOneReq) -> (CourieOrder1)
 </dd>
 </dl>
 </dd>
@@ -48693,7 +49074,7 @@ try await main()
 <dl>
 <dd>
 
-Tests whether stored CXT credentials can authenticate against the provider. | authz: min_org_role=operator | () -> (CxtCredsTestRes)
+Tests whether stored CXT credentials can authenticate against the provider. | () -> (CxtCredsTestRes)
 </dd>
 </dl>
 </dd>
@@ -48764,7 +49145,7 @@ try await main()
 <dl>
 <dd>
 
-Stores CXT credentials for one provider on behalf of the caller's organization. | authz: min_org_role=administrator | (CxtCredsClientCreate1) -> (PydanticObjectId)
+Stores CXT credentials for one provider on behalf of the caller's organization. | (CxtCredsClientCreate1) -> (PydanticObjectId)
 </dd>
 </dl>
 </dd>
@@ -48852,7 +49233,7 @@ try await main()
 <dl>
 <dd>
 
-Deletes stored CXT credentials for one provider. | authz: min_org_role=administrator | () -> (bool)
+Deletes stored CXT credentials for one provider. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -48923,7 +49304,7 @@ try await main()
 <dl>
 <dd>
 
-Updates stored CXT credentials for one provider. | authz: min_org_role=administrator | (CxtCredsClientUpdate1) -> (bool)
+Updates stored CXT credentials for one provider. | (CxtCredsClientUpdate1) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -49353,7 +49734,7 @@ try await main()
 <dl>
 <dd>
 
-Fetches and mirrors one CXT order by the provider's own decimal order ID. Sends the order's status-change notifications and any of its unsent milestone emails to subscribers. | authz: min_org_role=operator | (CxtOrderSyncOneReq) -> (CxtOrder1)
+Fetches and mirrors one CXT order by the provider's own decimal order ID. Sends the order's status-change notifications and any of its unsent milestone emails to subscribers. | (CxtOrderSyncOneReq) -> (CxtOrder1)
 </dd>
 </dl>
 </dd>
@@ -49644,7 +50025,7 @@ try await main()
 <dl>
 <dd>
 
-Confirms the caller's stored DispatchScience credentials for one provider still authenticate, reporting the tenant's configured workflow count. | authz: min_org_role=operator | () -> (DispatchScienceCredsTestRes)
+Confirms the caller's stored DispatchScience credentials for one provider still authenticate, reporting the tenant's configured workflow count. | () -> (DispatchScienceCredsTestRes)
 </dd>
 </dl>
 </dd>
@@ -49715,7 +50096,7 @@ try await main()
 <dl>
 <dd>
 
-Stores DispatchScience credentials for one provider on behalf of the caller's organization. | authz: min_org_role=administrator | (DispatchScienceCredsClientCreate1) -> (PydanticObjectId)
+Stores DispatchScience credentials for one provider on behalf of the caller's organization. | (DispatchScienceCredsClientCreate1) -> (PydanticObjectId)
 </dd>
 </dl>
 </dd>
@@ -49802,7 +50183,7 @@ try await main()
 <dl>
 <dd>
 
-Deletes the caller's DispatchScience credentials for one provider, stopping future syncs. | authz: min_org_role=administrator | () -> (bool)
+Deletes the caller's DispatchScience credentials for one provider, stopping future syncs. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -49873,7 +50254,7 @@ try await main()
 <dl>
 <dd>
 
-Updates the caller's DispatchScience credentials for one provider. | authz: min_org_role=administrator | (DispatchScienceCredsClientUpdate1) -> (bool)
+Updates the caller's DispatchScience credentials for one provider. | (DispatchScienceCredsClientUpdate1) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -50312,7 +50693,7 @@ try await main()
 <dl>
 <dd>
 
-Fetches and mirrors one DispatchScience order by the provider's own order ID. Sends the order's status-change notifications and any of its unsent milestone emails to subscribers. | authz: min_org_role=operator | (DispatchScienceOrderSyncOneReq) -> (DispatchScienceOrder1)
+Fetches and mirrors one DispatchScience order by the provider's own order ID. Sends the order's status-change notifications and any of its unsent milestone emails to subscribers. | (DispatchScienceOrderSyncOneReq) -> (DispatchScienceOrder1)
 </dd>
 </dl>
 </dd>
@@ -50603,7 +50984,7 @@ try await main()
 <dl>
 <dd>
 
-Confirms the caller's stored e-Courier credentials for one provider can still log in, and reports which customer the credential is scoped to. | authz: min_org_role=operator | () -> (EcourierCredsTestRes)
+Confirms the caller's stored e-Courier credentials for one provider can still log in, and reports which customer the credential is scoped to. | () -> (EcourierCredsTestRes)
 </dd>
 </dl>
 </dd>
@@ -50674,7 +51055,7 @@ try await main()
 <dl>
 <dd>
 
-Stores e-Courier credentials for one provider on behalf of the caller's organization. | authz: min_org_role=administrator | (EcourierCredsClientCreate1) -> (PydanticObjectId)
+Stores e-Courier credentials for one provider on behalf of the caller's organization. | (EcourierCredsClientCreate1) -> (PydanticObjectId)
 </dd>
 </dl>
 </dd>
@@ -50764,7 +51145,7 @@ try await main()
 <dl>
 <dd>
 
-Deletes the caller's e-Courier credentials for one provider, stopping future syncs. | authz: min_org_role=administrator | () -> (bool)
+Deletes the caller's e-Courier credentials for one provider, stopping future syncs. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -50835,7 +51216,7 @@ try await main()
 <dl>
 <dd>
 
-Updates the caller's e-Courier credentials for one provider. | authz: min_org_role=administrator | (EcourierCredsClientUpdate1) -> (bool)
+Updates the caller's e-Courier credentials for one provider. | (EcourierCredsClientUpdate1) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -51254,7 +51635,7 @@ try await main()
 <dl>
 <dd>
 
-Fetches and mirrors one e-Courier order by the provider's own order number, updating the unified order list alongside it. Sends the order's status-change notifications and any of its unsent milestone emails to subscribers. | authz: min_org_role=operator | (EcourierOrderSyncOneReq) -> (EcourierOrder1)
+Fetches and mirrors one e-Courier order by the provider's own order number, updating the unified order list alongside it. Sends the order's status-change notifications and any of its unsent milestone emails to subscribers. | (EcourierOrderSyncOneReq) -> (EcourierOrder1)
 </dd>
 </dl>
 </dd>
@@ -51463,7 +51844,7 @@ try await main()
 <dl>
 <dd>
 
-Confirms the caller's stored OnTime360 credentials for one provider can still perform a scoped read, best-effort refreshes the provider's own account label for the caller to eyeball, and reports the provider's own reported time zones beside the stored one. | authz: min_org_role=operator | () -> (OnTime360CredsTestRes)
+Confirms the caller's stored OnTime360 credentials for one provider can still perform a scoped read, best-effort refreshes the provider's own account label for the caller to eyeball, and reports the provider's own reported time zones beside the stored one. | () -> (OnTime360CredsTestRes)
 </dd>
 </dl>
 </dd>
@@ -51534,7 +51915,7 @@ try await main()
 <dl>
 <dd>
 
-Stores OnTime360 credentials for one provider on behalf of the caller's organization. | authz: min_org_role=administrator | (OnTime360CredsClientCreate1) -> (PydanticObjectId)
+Stores OnTime360 credentials for one provider on behalf of the caller's organization. | (OnTime360CredsClientCreate1) -> (PydanticObjectId)
 </dd>
 </dl>
 </dd>
@@ -51621,7 +52002,7 @@ try await main()
 <dl>
 <dd>
 
-Deletes the caller's OnTime360 credentials for one provider, stopping future syncs. | authz: min_org_role=administrator | () -> (bool)
+Deletes the caller's OnTime360 credentials for one provider, stopping future syncs. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -51692,7 +52073,7 @@ try await main()
 <dl>
 <dd>
 
-Updates the caller's OnTime360 credentials for one provider. | authz: min_org_role=administrator | (OnTime360CredsClientUpdate1) -> (bool)
+Updates the caller's OnTime360 credentials for one provider. | (OnTime360CredsClientUpdate1) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -52131,7 +52512,7 @@ try await main()
 <dl>
 <dd>
 
-Fetches and mirrors one OnTime360 order by the provider's own order GUID, updating the unified order list alongside it. Sends the order's status-change notifications and any of its unsent milestone emails to subscribers. | authz: min_org_role=operator | (OnTime360OrderSyncOneReq) -> (OnTime360Order1)
+Fetches and mirrors one OnTime360 order by the provider's own order GUID, updating the unified order list alongside it. Sends the order's status-change notifications and any of its unsent milestone emails to subscribers. | (OnTime360OrderSyncOneReq) -> (OnTime360Order1)
 </dd>
 </dl>
 </dd>
@@ -52422,7 +52803,7 @@ try await main()
 <dl>
 <dd>
 
-Confirms the caller's stored Xcelerator credentials for one provider can still obtain an access token, and best-effort refreshes the provider's own account label for the caller to eyeball. | authz: min_org_role=operator | () -> (XceleratorCredsTestRes)
+Confirms the caller's stored Xcelerator credentials for one provider can still obtain an access token, and best-effort refreshes the provider's own account label for the caller to eyeball. | () -> (XceleratorCredsTestRes)
 </dd>
 </dl>
 </dd>
@@ -52493,7 +52874,7 @@ try await main()
 <dl>
 <dd>
 
-Stores Xcelerator credentials for one provider on behalf of the caller's organization. | authz: min_org_role=administrator | (XceleratorCredsClientCreate1) -> (PydanticObjectId)
+Stores Xcelerator credentials for one provider on behalf of the caller's organization. | (XceleratorCredsClientCreate1) -> (PydanticObjectId)
 </dd>
 </dl>
 </dd>
@@ -52580,7 +52961,7 @@ try await main()
 <dl>
 <dd>
 
-Deletes the caller's Xcelerator credentials for one provider, stopping future syncs. | authz: min_org_role=administrator | () -> (bool)
+Deletes the caller's Xcelerator credentials for one provider, stopping future syncs. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -52651,7 +53032,7 @@ try await main()
 <dl>
 <dd>
 
-Updates the caller's Xcelerator credentials for one provider. | authz: min_org_role=administrator | (XceleratorCredsClientUpdate1) -> (bool)
+Updates the caller's Xcelerator credentials for one provider. | (XceleratorCredsClientUpdate1) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -53090,7 +53471,7 @@ try await main()
 <dl>
 <dd>
 
-Fetches and mirrors one Xcelerator order by the provider's own order ID. Sends the order's status-change notifications and any of its unsent milestone emails to subscribers. | authz: min_org_role=operator | (XceleratorOrderSyncOneReq) -> (XceleratorOrder1)
+Fetches and mirrors one Xcelerator order by the provider's own order ID. Sends the order's status-change notifications and any of its unsent milestone emails to subscribers. | (XceleratorOrderSyncOneReq) -> (XceleratorOrder1)
 </dd>
 </dl>
 </dd>
@@ -53318,7 +53699,7 @@ try await main()
 <dl>
 <dd>
 
-Lists devices currently or previously linked to a cargo, ordered by MAC address. Access follows the cargo's order. | authz_personas=[coordinator_org_operators, shipper_org_operators, executor_org_operators, driver_for_executor] | () -> (list[DeviceForCargoRes])
+Lists devices currently or previously linked to a cargo, ordered by MAC address. Access follows the cargo's order. | () -> (list[DeviceForCargoRes])
 </dd>
 </dl>
 </dd>
@@ -53389,7 +53770,7 @@ try await main()
 <dl>
 <dd>
 
-Retrieves a single device by its ID with expanded sessions and cargos. Access restricted to the caller's organization or shared organizations. | auth: api_key | authz: min_org_role=operator | () -> (DeviceExpandedRes)
+Retrieves a single device by its ID with expanded sessions and cargos. Access restricted to the caller's organization or shared organizations. | auth: api_key | () -> (DeviceExpandedRes)
 </dd>
 </dl>
 </dd>
@@ -53460,7 +53841,7 @@ try await main()
 <dl>
 <dd>
 
-Links an owned device to cargo and activates its tracker. Relinking the same cargo reactivates a stopped tracker. | authz: min_org_role=operator | authz_personas=[coordinator_org_operators, shipper_org_operators, executor_org_operators] | () -> (bool)
+Links an owned device to cargo and activates its tracker. Relinking the same cargo reactivates a stopped tracker. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -53542,7 +53923,7 @@ try await main()
 <dl>
 <dd>
 
-Lists devices with filtering, sorting, and pagination. Use org_scope to restrict to owned, shared, or both (default). | auth: api_key | authz: min_org_role=operator | () -> (DeviceListRes)
+Lists devices with filtering, sorting, and pagination. Use org_scope to restrict to owned, shared, or both (default). | auth: api_key | () -> (DeviceListRes)
 </dd>
 </dl>
 </dd>
@@ -53942,7 +54323,7 @@ try await main()
 <dl>
 <dd>
 
-Returns distinct device_mac_address and off_chrt_reference_id values matching the query via case-insensitive regex, searching devices. Use org_scope to restrict to owned, shared, or both (default). | auth: api_key | authz: min_org_role=operator | () -> (list[DeviceTypeaheadResult])
+Returns distinct device_mac_address and off_chrt_reference_id values matching the query via case-insensitive regex, searching devices. Use org_scope to restrict to owned, shared, or both (default). | auth: api_key | () -> (list[DeviceTypeaheadResult])
 </dd>
 </dl>
 </dd>
@@ -54033,7 +54414,7 @@ try await main()
 <dl>
 <dd>
 
-Unlinks an owned device from its cargo and deactivates its tracker. Returns false when the device is not linked to cargo. | authz: min_org_role=operator | () -> (bool)
+Unlinks an owned device from its cargo and deactivates its tracker. Returns false when the device is not linked to cargo. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -54422,7 +54803,7 @@ try await main()
 <dl>
 <dd>
 
-Archives a geofence template owned by the caller's organization. | authz: min_org_role=operator | () -> (bool)
+Archives a geofence template owned by the caller's organization. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -54493,7 +54874,7 @@ try await main()
 <dl>
 <dd>
 
-Lists geofence templates for the caller's organization. | authz: min_org_role=operator | () -> (GeofenceTemplateListRes)
+Lists geofence templates for the caller's organization. | () -> (GeofenceTemplateListRes)
 </dd>
 </dl>
 </dd>
@@ -54665,7 +55046,7 @@ try await main()
 <dl>
 <dd>
 
-Restores an archived geofence template owned by the caller's organization. | authz: min_org_role=operator | () -> (bool)
+Restores an archived geofence template owned by the caller's organization. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -54736,7 +55117,7 @@ try await main()
 <dl>
 <dd>
 
-Updates an active geofence template owned by the caller's organization. | authz: min_org_role=operator | (SessionGeofenceTemplateClientUpdate1) -> (SessionGeofenceTemplate1)
+Updates an active geofence template owned by the caller's organization. | (SessionGeofenceTemplateClientUpdate1) -> (SessionGeofenceTemplate1)
 </dd>
 </dl>
 </dd>
@@ -54818,7 +55199,7 @@ try await main()
 <dl>
 <dd>
 
-Creates a geofence template owned by the caller's organization. | authz: min_org_role=operator | (SessionGeofenceTemplateClientCreate1) -> (SessionGeofenceTemplate1)
+Creates a geofence template owned by the caller's organization. | (SessionGeofenceTemplateClientCreate1) -> (SessionGeofenceTemplate1)
 </dd>
 </dl>
 </dd>
@@ -54907,7 +55288,7 @@ try await main()
 <dl>
 <dd>
 
-Retrieves a geofence template owned by the caller's organization. | authz: min_org_role=operator | () -> (SessionGeofenceTemplate1)
+Retrieves a geofence template owned by the caller's organization. | () -> (SessionGeofenceTemplate1)
 </dd>
 </dl>
 </dd>
@@ -54979,7 +55360,7 @@ try await main()
 <dl>
 <dd>
 
-Creates a tracking session with ordered geofences or an organization template and links its device. | auth: api_key | authz: min_org_role=operator | (SessionsCreateV1Req) -> (PydanticObjectId)
+Creates a tracking session with ordered geofences or an organization template and links its device. | auth: api_key | (SessionsCreateV1Req) -> (PydanticObjectId)
 </dd>
 </dl>
 </dd>
@@ -55070,7 +55451,7 @@ try await main()
 <dl>
 <dd>
 
-Returns the session's flight legs in order, with Cirium-sourced status lazily resolved and refreshed on read. Access restricted to the caller's organization or shared organizations. | auth: api_key | authz: min_org_role=operator | () -> (list[FlightLeg1])
+Returns the session's flight legs in order, with Cirium-sourced status lazily resolved and refreshed on read. Access restricted to the caller's organization or shared organizations. | auth: api_key | () -> (list[FlightLeg1])
 </dd>
 </dl>
 </dd>
@@ -55141,7 +55522,7 @@ try await main()
 <dl>
 <dd>
 
-Returns the FlightAware actual path, planned path, and latest position for one of the session's flight legs; pass force_refresh=true to bypass the cache. Access restricted to the caller's organization or shared organizations. | auth: api_key | authz: min_org_role=operator | () -> (FlightTrackRes)
+Returns the FlightAware actual path, planned path, and latest position for one of the session's flight legs; pass force_refresh=true to bypass the cache. Access restricted to the caller's organization or shared organizations. | auth: api_key | () -> (FlightTrackRes)
 </dd>
 </dl>
 </dd>
@@ -55232,7 +55613,7 @@ try await main()
 <dl>
 <dd>
 
-Retrieves a single session by its ID. Access restricted to the caller's organization or shared organizations. | auth: api_key | authz: min_org_role=operator | () -> (Session2)
+Retrieves a single session by its ID. Access restricted to the caller's organization or shared organizations. | auth: api_key | () -> (Session2)
 </dd>
 </dl>
 </dd>
@@ -55303,7 +55684,7 @@ try await main()
 <dl>
 <dd>
 
-Lists sessions with filtering, sorting, and pagination. Use org_scope to restrict to owned, shared, or both (default). | auth: api_key | authz: min_org_role=operator | () -> (SessionListRes)
+Lists sessions with filtering, sorting, and pagination. Use org_scope to restrict to owned, shared, or both (default). | auth: api_key | () -> (SessionListRes)
 </dd>
 </dl>
 </dd>
@@ -55567,7 +55948,7 @@ try await main()
 <dl>
 <dd>
 
-Replaces the session's followed flights: deletes the existing session-owned FlightLeg documents and creates new ones from the supplied flight details. Each leg's Cirium flightId and status resolve lazily on read. Pass an empty list to clear all flights. | auth: api_key | authz: min_org_role=operator | (SessionSetFlightInfoReq1) -> (bool)
+Replaces the session's followed flights: deletes the existing session-owned FlightLeg documents and creates new ones from the supplied flight details. Each leg's Cirium flightId and status resolve lazily on read. Pass an empty list to clear all flights. | auth: api_key | (SessionSetFlightInfoReq1) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -55722,7 +56103,7 @@ try await main()
 <dl>
 <dd>
 
-Returns distinct device_mac_address, off_chrt_reference_id, and flight_numbers values matching the query via case-insensitive regex, searching sessions. Use org_scope to restrict to owned, shared, or both (default). | auth: api_key | authz: min_org_role=operator | () -> (list[SessionTypeaheadResult])
+Returns distinct device_mac_address, off_chrt_reference_id, and flight_numbers values matching the query via case-insensitive regex, searching sessions. Use org_scope to restrict to owned, shared, or both (default). | auth: api_key | () -> (list[SessionTypeaheadResult])
 </dd>
 </dl>
 </dd>
@@ -55813,7 +56194,7 @@ try await main()
 <dl>
 <dd>
 
-Updates mutable non-geofence session fields. Use dedicated geofence routes for geofence changes. | auth: api_key | authz: min_org_role=operator | (SessionClientUpdate2) -> (bool)
+Updates mutable non-geofence session fields. Use dedicated geofence routes for geofence changes. | auth: api_key | (SessionClientUpdate2) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -55967,7 +56348,7 @@ try await main()
 <dl>
 <dd>
 
-Adds a geofence to an active session. | auth: api_key | authz: min_org_role=operator | (SessionGeofenceClientCreate1) -> (Session2)
+Adds a geofence to an active session. | auth: api_key | (SessionGeofenceClientCreate1) -> (Session2)
 </dd>
 </dl>
 </dd>
@@ -56061,7 +56442,7 @@ try await main()
 <dl>
 <dd>
 
-Replaces an active session's geofences from an active organization template. | auth: api_key | authz: min_org_role=operator | (SessionGeofenceApplyTemplateReq) -> (Session2)
+Replaces an active session's geofences from an active organization template. | auth: api_key | (SessionGeofenceApplyTemplateReq) -> (Session2)
 </dd>
 </dl>
 </dd>
@@ -56143,7 +56524,7 @@ try await main()
 <dl>
 <dd>
 
-Reorders an active session's geofences using an exact ID permutation. | auth: api_key | authz: min_org_role=operator | (SessionGeofenceReorderReq) -> (Session2)
+Reorders an active session's geofences using an exact ID permutation. | auth: api_key | (SessionGeofenceReorderReq) -> (Session2)
 </dd>
 </dl>
 </dd>
@@ -56225,7 +56606,7 @@ try await main()
 <dl>
 <dd>
 
-Updates a session geofence, resetting entry state only when location or radius changes. | auth: api_key | authz: min_org_role=operator | (SessionGeofenceClientUpdate1) -> (Session2)
+Updates a session geofence, resetting entry state only when location or radius changes. | auth: api_key | (SessionGeofenceClientUpdate1) -> (Session2)
 </dd>
 </dl>
 </dd>
@@ -56316,7 +56697,7 @@ try await main()
 <dl>
 <dd>
 
-Removes a geofence from an active session. | auth: api_key | authz: min_org_role=operator | () -> (Session2)
+Removes a geofence from an active session. | auth: api_key | () -> (Session2)
 </dd>
 </dl>
 </dd>
@@ -56399,7 +56780,7 @@ try await main()
 <dl>
 <dd>
 
-Lists the tracking datasets on an order that the caller is authorized for, with their sharing settings. | auth: api_key | authz_personas=[shipper_org_operators, coordinator_org_operators, executor_org_operators, driver_for_executor] | () -> (list[TrackingSharingSettingsRes])
+Lists the tracking datasets on an order that the caller is authorized for, with their sharing settings. | auth: api_key | () -> (list[TrackingSharingSettingsRes])
 </dd>
 </dl>
 </dd>
@@ -56470,7 +56851,7 @@ try await main()
 <dl>
 <dd>
 
-Updates the sharing settings for a cargo by device tracking dataset. | auth: api_key | authz_personas=[coordinator_org_operators, shipper_org_operators, order_creator_org_operators] | (CargoByDeviceSharingSettingsUpdateReq) -> (CargoByDeviceSharingSettings1)
+Updates the sharing settings for a cargo by device tracking dataset. | auth: api_key | (CargoByDeviceSharingSettingsUpdateReq) -> (CargoByDeviceSharingSettings1)
 </dd>
 </dl>
 </dd>
@@ -56546,7 +56927,7 @@ try await main()
 <dl>
 <dd>
 
-Updates the sharing settings for a cargo by driver tracking dataset. Making it public issues a public link token; making it private revokes it. | auth: api_key | authz_personas=[coordinator_org_operators, executor_org_operators, driver_for_executor] | (CargoByDriverSharingSettingsUpdateReq) -> (CargoByDriverSharingSettings1)
+Updates the sharing settings for a cargo by driver tracking dataset. Making it public issues a public link token; making it private revokes it. | auth: api_key | (CargoByDriverSharingSettingsUpdateReq) -> (CargoByDriverSharingSettings1)
 </dd>
 </dl>
 </dd>
@@ -56621,7 +57002,7 @@ try await main()
 <dl>
 <dd>
 
-Returns a cargo's driver tracking sharing settings and when its public link expires; sharing_settings is null when tracking was never shared. | auth: api_key | authz_personas=[coordinator_org_operators, shipper_org_operators, executor_org_operators, driver_for_executor] | () -> (CargoByDriverSharingSettingsRes)
+Returns a cargo's driver tracking sharing settings and when its public link expires; sharing_settings is null when tracking was never shared. | auth: api_key | () -> (CargoByDriverSharingSettingsRes)
 </dd>
 </dl>
 </dd>
@@ -56703,7 +57084,7 @@ try await main()
 <dl>
 <dd>
 
-Updates the sharing settings for a task group by driver tracking dataset. Making it public issues a public link token; making it private revokes it. | auth: api_key | authz_personas=[coordinator_org_operators, executor_org_operators, driver_for_executor] | (TaskGroupByDriverSharingSettingsUpdateReq) -> (TaskGroupByDriverSharingSettings1)
+Updates the sharing settings for a task group by driver tracking dataset. Making it public issues a public link token; making it private revokes it. | auth: api_key | (TaskGroupByDriverSharingSettingsUpdateReq) -> (TaskGroupByDriverSharingSettings1)
 </dd>
 </dl>
 </dd>
@@ -56777,7 +57158,7 @@ try await main()
 <dl>
 <dd>
 
-Returns a task group's driver tracking sharing settings and when its public link expires; sharing_settings is null when tracking was never shared. | auth: api_key | authz_personas=[coordinator_org_operators, shipper_org_operators, executor_org_operators, driver_for_executor] | () -> (TaskGroupByDriverSharingSettingsRes)
+Returns a task group's driver tracking sharing settings and when its public link expires; sharing_settings is null when tracking was never shared. | auth: api_key | () -> (TaskGroupByDriverSharingSettingsRes)
 </dd>
 </dl>
 </dd>
@@ -57195,7 +57576,7 @@ try await main()
 <dl>
 <dd>
 
-Marks data points as outliers or non-outliers. Uses atomic delete and reinsert strategy for time-series collection updates. | auth: api_key | authz: allowed_org_types=[shipper, provider], min_org_role=operator | (CargoByDeviceMarkOutliersRequest1) -> (CargoByDeviceMarkOutliersResponse1)
+Marks data points as outliers or non-outliers. Uses atomic delete and reinsert strategy for time-series collection updates. | auth: api_key | (CargoByDeviceMarkOutliersRequest1) -> (CargoByDeviceMarkOutliersResponse1)
 </dd>
 </dl>
 </dd>
@@ -57272,7 +57653,7 @@ try await main()
 <dl>
 <dd>
 
-Returns up to the specified number of data points for a cargo within a task group, intelligently sampled across the time range. Excludes outliers. | auth: api_key | authz_personas=[coordinator_org_operators, shipper_org_operators, executor_org_operators, driver_for_executor] | () -> (list[CargoByDriverDataPoint1])
+Returns up to the specified number of data points for a cargo within a task group, intelligently sampled across the time range. Excludes outliers. | auth: api_key | () -> (list[CargoByDriverDataPoint1])
 </dd>
 </dl>
 </dd>
@@ -57363,7 +57744,7 @@ try await main()
 <dl>
 <dd>
 
-Returns the most recent driver location data point for cargo within a task group. Data written by the driver update endpoint. | auth: api_key | authz_personas=[coordinator_org_operators, shipper_org_operators, executor_org_operators, driver_for_executor] | () -> (CargoByDriverDataPoint1 | None)
+Returns the most recent driver location data point for cargo within a task group. Data written by the driver update endpoint. | auth: api_key | () -> (CargoByDriverDataPoint1 | None)
 </dd>
 </dl>
 </dd>
@@ -57517,7 +57898,7 @@ try await main()
 <dl>
 <dd>
 
-Returns time-bucketed data points and stationary clusters for a session within the given time range. start_timestamp and end_timestamp are required. | auth: api_key | authz: min_org_role=operator | () -> SessionByDeviceHistoryRes1
+Returns time-bucketed data points and stationary clusters for a session within the given time range. start_timestamp and end_timestamp are required. | auth: api_key | () -> SessionByDeviceHistoryRes1
 </dd>
 </dl>
 </dd>
@@ -57717,7 +58098,7 @@ try await main()
 <dl>
 <dd>
 
-Returns the most recent data point for a session, excluding outliers. Access restricted to the caller's organization. | auth: api_key | authz: min_org_role=operator | () -> (SessionByDeviceDataPoint1 | None)
+Returns the most recent data point for a session, excluding outliers. Access restricted to the caller's organization. | auth: api_key | () -> (SessionByDeviceDataPoint1 | None)
 </dd>
 </dl>
 </dd>
@@ -57936,7 +58317,7 @@ try await main()
 <dl>
 <dd>
 
-Returns sampled driver location data points and the unique drivers for a task group. Excludes outliers. | auth: api_key | authz_personas=[coordinator_org_operators, shipper_org_operators, executor_org_operators, driver_for_executor] | () -> (TaskGroupByDriverDataPointsRes)
+Returns sampled driver location data points and the unique drivers for a task group. Excludes outliers. | auth: api_key | () -> (TaskGroupByDriverDataPointsRes)
 </dd>
 </dl>
 </dd>
@@ -58018,7 +58399,7 @@ try await main()
 <dl>
 <dd>
 
-Returns the most recent driver location data point and driver for a task group. | auth: api_key | authz_personas=[coordinator_org_operators, shipper_org_operators, executor_org_operators, driver_for_executor] | () -> (TaskGroupByDriverLastSeenRes | None)
+Returns the most recent driver location data point and driver for a task group. | auth: api_key | () -> (TaskGroupByDriverLastSeenRes | None)
 </dd>
 </dl>
 </dd>
@@ -58161,7 +58542,7 @@ try await main()
 <dl>
 <dd>
 
-Creates and links a labeled Reelables asset for the caller's organization. | authz: min_org_role=operator | (ReelablesAssetClientCreate1) -> (ReelablesAsset1)
+Creates and links a labeled Reelables asset for the caller's organization. | (ReelablesAssetClientCreate1) -> (ReelablesAsset1)
 </dd>
 </dl>
 </dd>
@@ -58236,7 +58617,7 @@ try await main()
 <dl>
 <dd>
 
-Retrieves a Reelables asset owned by the caller's organization from CHRT. | auth: api_key | authz: min_org_role=operator | () -> (ReelablesAsset1)
+Retrieves a Reelables asset owned by the caller's organization from CHRT. | auth: api_key | () -> (ReelablesAsset1)
 </dd>
 </dl>
 </dd>
@@ -58307,7 +58688,7 @@ try await main()
 <dl>
 <dd>
 
-Links a label to an unlinked Reelables asset and starts tracking. Existing labels must be unlinked first. | authz: min_org_role=operator | (ReelablesAssetLabelLinkReq) -> (ReelablesAsset1)
+Links a label to an unlinked Reelables asset and starts tracking. Existing labels must be unlinked first. | (ReelablesAssetLabelLinkReq) -> (ReelablesAsset1)
 </dd>
 </dl>
 </dd>
@@ -58389,7 +58770,7 @@ try await main()
 <dl>
 <dd>
 
-Unlinks the current label from a Reelables asset and stops tracking while retaining the asset and its history. | authz: min_org_role=operator | (None) -> (ReelablesAsset1)
+Unlinks the current label from a Reelables asset and stops tracking while retaining the asset and its history. | (None) -> (ReelablesAsset1)
 </dd>
 </dl>
 </dd>
@@ -58460,7 +58841,7 @@ try await main()
 <dl>
 <dd>
 
-Lists Reelables assets owned by the caller's organization. | auth: api_key | authz: min_org_role=operator | () -> (ReelablesAssetListRes)
+Lists Reelables assets owned by the caller's organization. | auth: api_key | () -> (ReelablesAssetListRes)
 </dd>
 </dl>
 </dd>
@@ -58560,7 +58941,7 @@ try await main()
 <dl>
 <dd>
 
-Pauses a Reelables asset and opens a new pause time window. | authz: min_org_role=operator | () -> (bool)
+Pauses a Reelables asset and opens a new pause time window. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -58631,7 +59012,7 @@ try await main()
 <dl>
 <dd>
 
-Unpauses a Reelables asset and closes the open pause time window. | authz: min_org_role=operator | () -> (bool)
+Unpauses a Reelables asset and closes the open pause time window. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -58702,7 +59083,7 @@ try await main()
 <dl>
 <dd>
 
-Updates a Reelables asset, applying name changes upstream before updating CHRT. | authz: min_org_role=operator | (ReelablesAssetClientUpdate1) -> (ReelablesAsset1)
+Updates a Reelables asset, applying name changes upstream before updating CHRT. | (ReelablesAssetClientUpdate1) -> (ReelablesAsset1)
 </dd>
 </dl>
 </dd>
@@ -58785,7 +59166,7 @@ try await main()
 <dl>
 <dd>
 
-Refreshes and returns Reelables location data points within the requested time range. | authz: min_org_role=operator | () -> (ReelablesTimeseriesRes)
+Refreshes and returns Reelables location data points within the requested time range. | () -> (ReelablesTimeseriesRes)
 </dd>
 </dl>
 </dd>
@@ -58876,7 +59257,7 @@ try await main()
 <dl>
 <dd>
 
-Returns stored Reelables location data points within the requested time range without refreshing from Reelables. | auth: api_key | authz: min_org_role=operator | () -> (ReelablesTimeseriesRes)
+Returns stored Reelables location data points within the requested time range without refreshing from Reelables. | auth: api_key | () -> (ReelablesTimeseriesRes)
 </dd>
 </dl>
 </dd>
@@ -58968,7 +59349,7 @@ try await main()
 <dl>
 <dd>
 
-Retrieves a single Tive device by its ID. Scoped to the caller's organization. | auth: api_key | authz: min_org_role=operator | () -> (TiveDevice1)
+Retrieves a single Tive device by its ID. Scoped to the caller's organization. | auth: api_key | () -> (TiveDevice1)
 </dd>
 </dl>
 </dd>
@@ -59039,7 +59420,7 @@ try await main()
 <dl>
 <dd>
 
-Lists Tive devices with filtering, sorting, and pagination. Scoped to the caller's organization. | auth: api_key | authz: min_org_role=operator | () -> (TiveDeviceListRes)
+Lists Tive devices with filtering, sorting, and pagination. Scoped to the caller's organization. | auth: api_key | () -> (TiveDeviceListRes)
 </dd>
 </dl>
 </dd>
@@ -59176,7 +59557,7 @@ try await main()
 <dl>
 <dd>
 
-Retrieves a single Tive shipment by its ID. Scoped to the caller's organization. | auth: api_key | authz: min_org_role=operator | () -> (TiveShipment1)
+Retrieves a single Tive shipment by its ID. Scoped to the caller's organization. | auth: api_key | () -> (TiveShipment1)
 </dd>
 </dl>
 </dd>
@@ -59247,7 +59628,7 @@ try await main()
 <dl>
 <dd>
 
-Lists Tive shipments with filtering, sorting, and pagination. Scoped to the caller's organization. | auth: api_key | authz: min_org_role=operator | () -> (TiveShipmentListRes)
+Lists Tive shipments with filtering, sorting, and pagination. Scoped to the caller's organization. | auth: api_key | () -> (TiveShipmentListRes)
 </dd>
 </dl>
 </dd>
@@ -59384,7 +59765,7 @@ try await main()
 <dl>
 <dd>
 
-Returns raw Tive data points for a shipment within the given time range. Scoped to the caller's organization. | auth: api_key | authz: min_org_role=operator | () -> (TiveTimeseriesRes)
+Returns raw Tive data points for a shipment within the given time range. Scoped to the caller's organization. | auth: api_key | () -> (TiveTimeseriesRes)
 </dd>
 </dl>
 </dd>
@@ -59475,7 +59856,7 @@ try await main()
 <dl>
 <dd>
 
-Returns the most recent Tive data point for a shipment. Scoped to the caller's organization. | auth: api_key | authz: min_org_role=operator | () -> (TiveDataPoint1 | None)
+Returns the most recent Tive data point for a shipment. Scoped to the caller's organization. | auth: api_key | () -> (TiveDataPoint1 | None)
 </dd>
 </dl>
 </dd>
@@ -59546,7 +59927,7 @@ try await main()
 <dl>
 <dd>
 
-Fetches new Tive tracker data points from the Tive API for a shipment and stores them in our timeseries collection. Uses a high-water-mark strategy with overlap dedup to prevent duplicate inserts. | authz: min_org_role=operator | () -> (TiveTimeseriesSyncRes)
+Fetches new Tive tracker data points from the Tive API for a shipment and stores them in our timeseries collection. Uses a high-water-mark strategy with overlap dedup to prevent duplicate inserts. | () -> (TiveTimeseriesSyncRes)
 </dd>
 </dl>
 </dd>

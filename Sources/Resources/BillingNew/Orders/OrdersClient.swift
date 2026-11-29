@@ -7,7 +7,7 @@ public final class OrdersClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Lists completed, unbilled AWBs with delivery account allocations, leaving out AWBs marked tracked only. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (OrderAwbBillingListRes)
+    /// Lists completed, unbilled AWBs with delivery account allocations, leaving out AWBs marked tracked only. | () -> (OrderAwbBillingListRes)
     ///
     /// ```swift
     /// import Foundation
@@ -39,7 +39,7 @@ public final class OrdersClient: Sendable {
         )
     }
 
-    /// Retrieves what the order was expected to cost the caller organization when it was staged; 404 when nothing was priced then. | authz: allowed_org_types=[provider], min_org_role=operator | authz_personas=[coordinator_org_operators, order_executor_org_operators] | () -> (OrderBillingEstimate1)
+    /// Retrieves what the order was expected to cost the caller organization when it was staged; 404 when nothing was priced then. | () -> (OrderBillingEstimate1)
     ///
     /// ```swift
     /// import Foundation
@@ -64,7 +64,7 @@ public final class OrdersClient: Sendable {
         )
     }
 
-    /// Lists coordinator orders with billing summaries and optional party-name expansion. | authz: allowed_org_types=[provider], min_org_role=operator | (OrderBillingExpandedListReq) -> (OrderBillingExpandedListRes)
+    /// Lists coordinator orders with billing summaries and optional party-name expansion. | (OrderBillingExpandedListReq) -> (OrderBillingExpandedListRes)
     ///
     /// ```swift
     /// import Foundation
@@ -172,7 +172,7 @@ public final class OrdersClient: Sendable {
         )
     }
 
-    /// Marks one AWB on an order billed or tracked only; tracked only deletes its uninvoiced charges, then re-prices. | authz: allowed_org_types=[provider], min_org_role=operator | authz_personas=[coordinator_org_operators] | (OrderAirWaybillBillingSelectionUpdateReq) -> (OrderPricingRes)
+    /// Marks one AWB on an order billed or tracked only; tracked only deletes its uninvoiced charges, then re-prices. | (OrderAirWaybillBillingSelectionUpdateReq) -> (OrderPricingRes)
     ///
     /// ```swift
     /// import Foundation
@@ -204,7 +204,7 @@ public final class OrdersClient: Sendable {
         )
     }
 
-    /// Chooses the rate sheet for one billing relationship on one segment of an order, overriding the default, or marks it not billed (billing_type not_billed, rate_sheet_id null), then re-prices. | authz: allowed_org_types=[provider], min_org_role=operator | authz_personas=[coordinator_org_operators, order_executor_org_operators] | (OrderRateSheetSelectionUpdateReq) -> (OrderPricingRes)
+    /// Chooses the rate sheet for one billing relationship on one segment of an order, overriding the default, or marks it not billed (billing_type not_billed, rate_sheet_id null), then re-prices. | (OrderRateSheetSelectionUpdateReq) -> (OrderPricingRes)
     ///
     /// ```swift
     /// import Foundation
@@ -237,7 +237,7 @@ public final class OrdersClient: Sendable {
         )
     }
 
-    /// Prices an order (drafts included) for the caller's organization from its rate sheets and syncs the generated line items. | authz: allowed_org_types=[provider], min_org_role=operator | authz_personas=[coordinator_org_operators, order_executor_org_operators] | () -> (OrderPricingRes)
+    /// Prices an order (drafts included) for the caller's organization from its rate sheets and syncs the generated line items. | () -> (OrderPricingRes)
     ///
     /// ```swift
     /// import Foundation
@@ -262,7 +262,7 @@ public final class OrdersClient: Sendable {
         )
     }
 
-    /// Sets the surcharges switched on for an order (dangerous goods, equipment, after hours, weekend, holiday), replacing the list, then re-prices. Each applies the rule of the same type on every sheet that prices the order. | authz: allowed_org_types=[provider], min_org_role=operator | authz_personas=[coordinator_org_operators, order_executor_org_operators] | (OrderSurchargesUpdateReq) -> (OrderPricingRes)
+    /// Sets the surcharges switched on for an order (dangerous goods, equipment, after hours, weekend, holiday), replacing the list, then re-prices. Each applies the rule of the same type on every sheet that prices the order. | (OrderSurchargesUpdateReq) -> (OrderPricingRes)
     ///
     /// ```swift
     /// import Foundation
@@ -293,7 +293,7 @@ public final class OrdersClient: Sendable {
         )
     }
 
-    /// Retrieves the caller organization's rate-sheet selections and generated line items for an order, as last priced. | authz: allowed_org_types=[provider], min_org_role=operator | authz_personas=[coordinator_org_operators, order_executor_org_operators] | () -> (OrderPricingRes)
+    /// Retrieves the caller organization's rate-sheet selections and generated line items for an order, as last priced. | () -> (OrderPricingRes)
     ///
     /// ```swift
     /// import Foundation
@@ -318,7 +318,7 @@ public final class OrdersClient: Sendable {
         )
     }
 
-    /// Estimates current taxes for uninvoiced ordinary charges grouped by counterparty, direction, and currency. Returns an empty list when no charges qualify. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (list[InvoicePreviewRes])
+    /// Estimates current taxes for uninvoiced ordinary charges grouped by counterparty, direction, and currency. Returns an empty list when no charges qualify. | () -> (list[InvoicePreviewRes])
     ///
     /// ```swift
     /// import Foundation

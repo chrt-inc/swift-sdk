@@ -7,7 +7,7 @@ public final class CargosClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Duplicates cargo and its task associations in an active order template. | authz: min_org_role=operator | () -> (OrderTemplateNew1)
+    /// Duplicates cargo and its task associations in an active order template. | () -> (OrderTemplateNew1)
     ///
     /// ```swift
     /// import Foundation
@@ -35,7 +35,7 @@ public final class CargosClient: Sendable {
         )
     }
 
-    /// Reorders cargo in an active order template. | authz: min_org_role=operator | (OrderTemplateNewCargoReorderReq1) -> (OrderTemplateNew1)
+    /// Reorders cargo in an active order template. | (OrderTemplateNewCargoReorderReq1) -> (OrderTemplateNew1)
     ///
     /// ```swift
     /// import Foundation
@@ -64,7 +64,7 @@ public final class CargosClient: Sendable {
         )
     }
 
-    /// Adds cargo to an active order template. | authz: min_org_role=operator | (OrderTemplateNewCargoClientCreate1) -> (OrderTemplateNew1)
+    /// Adds cargo to an active order template. | (OrderTemplateNewCargoClientCreate1) -> (OrderTemplateNew1)
     ///
     /// ```swift
     /// import Foundation
@@ -93,7 +93,7 @@ public final class CargosClient: Sendable {
         )
     }
 
-    /// Deletes cargo and its task associations from an active order template. | authz: min_org_role=operator | () -> (OrderTemplateNew1)
+    /// Deletes cargo and its task associations from an active order template. | () -> (OrderTemplateNew1)
     ///
     /// ```swift
     /// import Foundation
@@ -121,7 +121,7 @@ public final class CargosClient: Sendable {
         )
     }
 
-    /// Updates cargo in an active order template. | authz: min_org_role=operator | (OrderTemplateNewCargoClientUpdate1) -> (OrderTemplateNew1)
+    /// Updates cargo in an active order template. | (OrderTemplateNewCargoClientUpdate1) -> (OrderTemplateNew1)
     ///
     /// ```swift
     /// import Foundation

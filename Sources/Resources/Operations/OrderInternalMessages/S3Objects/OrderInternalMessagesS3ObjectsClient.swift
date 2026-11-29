@@ -7,7 +7,7 @@ public final class OrderInternalMessagesS3ObjectsClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Uploads a file to the caller's OrderInternalMessages for this order (lazy-creates the messages doc). Retains uploaded files; previews require a clean malware scan. | authz_personas=[coordinator_org_operators, order_executor_org_operators] | (UploadFile) -> (OrderInternalMessageS3ObjectMetadata1)
+    /// Uploads a file to the caller's OrderInternalMessages for this order (lazy-creates the messages doc). Retains uploaded files; previews require a clean malware scan. | (UploadFile) -> (OrderInternalMessageS3ObjectMetadata1)
     ///
     /// ```swift
     /// import Foundation
@@ -62,7 +62,7 @@ public final class OrderInternalMessagesS3ObjectsClient: Sendable {
         )
     }
 
-    /// Retrieves metadata for an order internal messages S3 object. | authz: min_org_role=operator | () -> (OrderInternalMessageS3ObjectMetadata1)
+    /// Retrieves metadata for an order internal messages S3 object. | () -> (OrderInternalMessageS3ObjectMetadata1)
     ///
     /// ```swift
     /// import Foundation
@@ -87,7 +87,7 @@ public final class OrderInternalMessagesS3ObjectsClient: Sendable {
         )
     }
 
-    /// Streams an order internal messages S3 object file from storage. | authz: min_org_role=operator | () -> (binary)
+    /// Streams an order internal messages S3 object file from storage. | () -> (binary)
     ///
     /// ```swift
     /// import Foundation

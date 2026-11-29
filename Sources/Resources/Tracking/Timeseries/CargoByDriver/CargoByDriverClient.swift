@@ -7,7 +7,7 @@ public final class CargoByDriverClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Returns up to the specified number of data points for a cargo within a task group, intelligently sampled across the time range. Excludes outliers. | auth: api_key | authz_personas=[coordinator_org_operators, shipper_org_operators, executor_org_operators, driver_for_executor] | () -> (list[CargoByDriverDataPoint1])
+    /// Returns up to the specified number of data points for a cargo within a task group, intelligently sampled across the time range. Excludes outliers. | auth: api_key | () -> (list[CargoByDriverDataPoint1])
     ///
     /// ```swift
     /// import Foundation
@@ -41,7 +41,7 @@ public final class CargoByDriverClient: Sendable {
         )
     }
 
-    /// Returns the most recent driver location data point for cargo within a task group. Data written by the driver update endpoint. | auth: api_key | authz_personas=[coordinator_org_operators, shipper_org_operators, executor_org_operators, driver_for_executor] | () -> (CargoByDriverDataPoint1 | None)
+    /// Returns the most recent driver location data point for cargo within a task group. Data written by the driver update endpoint. | auth: api_key | () -> (CargoByDriverDataPoint1 | None)
     ///
     /// ```swift
     /// import Foundation

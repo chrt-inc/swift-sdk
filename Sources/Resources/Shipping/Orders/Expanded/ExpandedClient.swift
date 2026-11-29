@@ -7,7 +7,7 @@ public final class ExpandedClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Retrieves an expanded order for a provider org that is the coordinator, an executor, or both. Executor-only callers receive only their task groups. Drafts are visible only to operators in the creating provider org; coordinator responses include unassigned_cargos when expand_cargos is requested. | authz_personas=[coordinator_org_operators, order_executor_org_operators] | (OrderAndTaskGroupExpandedReq) -> (OrderExpandedForProvider)
+    /// Retrieves an expanded order for a provider org that is the coordinator, an executor, or both. Executor-only callers receive only their task groups. Drafts are visible only to operators in the creating provider org; coordinator responses include unassigned_cargos when expand_cargos is requested. | (OrderAndTaskGroupExpandedReq) -> (OrderExpandedForProvider)
     ///
     /// ```swift
     /// import Foundation
@@ -39,7 +39,7 @@ public final class ExpandedClient: Sendable {
         )
     }
 
-    /// Retrieves an expanded order with optional related data for shipper operators. Drafts are visible only to operators in the creating shipper org; when expand_cargos is requested, the response includes unassigned_cargos. | authz_personas=[shipper_org_operators] | (OrderAndTaskGroupExpandedReq) -> (OrderExpandedForShipper)
+    /// Retrieves an expanded order with optional related data for shipper operators. Drafts are visible only to operators in the creating shipper org; when expand_cargos is requested, the response includes unassigned_cargos. | (OrderAndTaskGroupExpandedReq) -> (OrderExpandedForShipper)
     ///
     /// ```swift
     /// import Foundation
@@ -71,7 +71,7 @@ public final class ExpandedClient: Sendable {
         )
     }
 
-    /// Lists expanded orders where the caller's provider org is the coordinator, an executor, or both. Each order appears once with role-filtered task-group details. filter_status matches the order status where the caller coordinates and the caller's own task group statuses where it only executes. | authz: allowed_org_types=[provider], min_org_role=operator | (OrderAndTaskGroupExpandedReq) -> (OrdersExpandedListForProviderRes)
+    /// Lists expanded orders where the caller's provider org is the coordinator, an executor, or both. Each order appears once with role-filtered task-group details. filter_status matches the order status where the caller coordinates and the caller's own task group statuses where it only executes. | (OrderAndTaskGroupExpandedReq) -> (OrdersExpandedListForProviderRes)
     ///
     /// ```swift
     /// import Foundation
@@ -212,7 +212,7 @@ public final class ExpandedClient: Sendable {
         )
     }
 
-    /// Lists expanded orders for shipper operators with filtering, sorting, pagination, and optional search. | authz: allowed_org_types=[shipper], min_org_role=operator | (OrderAndTaskGroupExpandedReq) -> (OrdersExpandedListForShipperRes)
+    /// Lists expanded orders for shipper operators with filtering, sorting, pagination, and optional search. | (OrderAndTaskGroupExpandedReq) -> (OrdersExpandedListForShipperRes)
     ///
     /// ```swift
     /// import Foundation

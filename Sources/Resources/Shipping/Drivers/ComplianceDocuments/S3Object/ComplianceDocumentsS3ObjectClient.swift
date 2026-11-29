@@ -7,7 +7,7 @@ public final class ComplianceDocumentsS3ObjectClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Uploads a file to a driver compliance document. Retains uploaded files; previews require a clean malware scan. | authz: allowed_org_types=[provider], min_org_role=administrator | (UploadFile) -> (DriverComplianceDocumentS3ObjectMetadata1)
+    /// Uploads a file to a driver compliance document. Retains uploaded files; previews require a clean malware scan. | (UploadFile) -> (DriverComplianceDocumentS3ObjectMetadata1)
     ///
     /// ```swift
     /// import Foundation
@@ -37,7 +37,7 @@ public final class ComplianceDocumentsS3ObjectClient: Sendable {
         )
     }
 
-    /// Deletes a driver compliance document S3 object and metadata. | authz: allowed_org_types=[provider], min_org_role=administrator | () -> (bool)
+    /// Deletes a driver compliance document S3 object and metadata. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -62,7 +62,7 @@ public final class ComplianceDocumentsS3ObjectClient: Sendable {
         )
     }
 
-    /// Retrieves metadata for a driver compliance document S3 object. | authz: allowed_org_types=[provider], min_org_role=administrator | () -> (DriverComplianceDocumentS3ObjectMetadata1)
+    /// Retrieves metadata for a driver compliance document S3 object. | () -> (DriverComplianceDocumentS3ObjectMetadata1)
     ///
     /// ```swift
     /// import Foundation
@@ -87,7 +87,7 @@ public final class ComplianceDocumentsS3ObjectClient: Sendable {
         )
     }
 
-    /// Streams a driver compliance document S3 object file from storage. | authz: allowed_org_types=[provider], min_org_role=administrator | () -> (binary)
+    /// Streams a driver compliance document S3 object file from storage. | () -> (binary)
     ///
     /// ```swift
     /// import Foundation

@@ -7,7 +7,7 @@ public final class OperationsTaskListDefaultsClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Deletes a task-list default; tasks it already put on orders are kept, and drafts staged afterwards no longer get its staging lists. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (bool)
+    /// Deletes a task-list default; tasks it already put on orders are kept, and drafts staged afterwards no longer get its staging lists. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -32,7 +32,7 @@ public final class OperationsTaskListDefaultsClient: Sendable {
         )
     }
 
-    /// Lists the caller organization's default task lists by shipper and service line. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (list[OperationsTaskListDefault1])
+    /// Lists the caller organization's default task lists by shipper and service line. | () -> (list[OperationsTaskListDefault1])
     ///
     /// ```swift
     /// import Foundation
@@ -57,7 +57,7 @@ public final class OperationsTaskListDefaultsClient: Sendable {
         )
     }
 
-    /// Sets the task lists applied at order creation and at staging to every order with one shipper on one service line, added to any chosen on a template or by hand. | authz: allowed_org_types=[provider], min_org_role=operator | (OperationsTaskListDefaultClientCreate1) -> (OperationsTaskListDefault1)
+    /// Sets the task lists applied at order creation and at staging to every order with one shipper on one service line, added to any chosen on a template or by hand. | (OperationsTaskListDefaultClientCreate1) -> (OperationsTaskListDefault1)
     ///
     /// ```swift
     /// import Foundation

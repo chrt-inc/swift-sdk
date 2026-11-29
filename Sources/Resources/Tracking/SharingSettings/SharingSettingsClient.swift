@@ -7,7 +7,7 @@ public final class SharingSettingsClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Lists the tracking datasets on an order that the caller is authorized for, with their sharing settings. | auth: api_key | authz_personas=[shipper_org_operators, coordinator_org_operators, executor_org_operators, driver_for_executor] | () -> (list[TrackingSharingSettingsRes])
+    /// Lists the tracking datasets on an order that the caller is authorized for, with their sharing settings. | auth: api_key | () -> (list[TrackingSharingSettingsRes])
     ///
     /// ```swift
     /// import Foundation
@@ -33,7 +33,7 @@ public final class SharingSettingsClient: Sendable {
         )
     }
 
-    /// Updates the sharing settings for a cargo by device tracking dataset. | auth: api_key | authz_personas=[coordinator_org_operators, shipper_org_operators, order_creator_org_operators] | (CargoByDeviceSharingSettingsUpdateReq) -> (CargoByDeviceSharingSettings1)
+    /// Updates the sharing settings for a cargo by device tracking dataset. | auth: api_key | (CargoByDeviceSharingSettingsUpdateReq) -> (CargoByDeviceSharingSettings1)
     ///
     /// ```swift
     /// import Foundation
@@ -64,7 +64,7 @@ public final class SharingSettingsClient: Sendable {
         )
     }
 
-    /// Updates the sharing settings for a cargo by driver tracking dataset. Making it public issues a public link token; making it private revokes it. | auth: api_key | authz_personas=[coordinator_org_operators, executor_org_operators, driver_for_executor] | (CargoByDriverSharingSettingsUpdateReq) -> (CargoByDriverSharingSettings1)
+    /// Updates the sharing settings for a cargo by driver tracking dataset. Making it public issues a public link token; making it private revokes it. | auth: api_key | (CargoByDriverSharingSettingsUpdateReq) -> (CargoByDriverSharingSettings1)
     ///
     /// ```swift
     /// import Foundation
@@ -94,7 +94,7 @@ public final class SharingSettingsClient: Sendable {
         )
     }
 
-    /// Returns a cargo's driver tracking sharing settings and when its public link expires; sharing_settings is null when tracking was never shared. | auth: api_key | authz_personas=[coordinator_org_operators, shipper_org_operators, executor_org_operators, driver_for_executor] | () -> (CargoByDriverSharingSettingsRes)
+    /// Returns a cargo's driver tracking sharing settings and when its public link expires; sharing_settings is null when tracking was never shared. | auth: api_key | () -> (CargoByDriverSharingSettingsRes)
     ///
     /// ```swift
     /// import Foundation
@@ -122,7 +122,7 @@ public final class SharingSettingsClient: Sendable {
         )
     }
 
-    /// Updates the sharing settings for a task group by driver tracking dataset. Making it public issues a public link token; making it private revokes it. | auth: api_key | authz_personas=[coordinator_org_operators, executor_org_operators, driver_for_executor] | (TaskGroupByDriverSharingSettingsUpdateReq) -> (TaskGroupByDriverSharingSettings1)
+    /// Updates the sharing settings for a task group by driver tracking dataset. Making it public issues a public link token; making it private revokes it. | auth: api_key | (TaskGroupByDriverSharingSettingsUpdateReq) -> (TaskGroupByDriverSharingSettings1)
     ///
     /// ```swift
     /// import Foundation
@@ -151,7 +151,7 @@ public final class SharingSettingsClient: Sendable {
         )
     }
 
-    /// Returns a task group's driver tracking sharing settings and when its public link expires; sharing_settings is null when tracking was never shared. | auth: api_key | authz_personas=[coordinator_org_operators, shipper_org_operators, executor_org_operators, driver_for_executor] | () -> (TaskGroupByDriverSharingSettingsRes)
+    /// Returns a task group's driver tracking sharing settings and when its public link expires; sharing_settings is null when tracking was never shared. | auth: api_key | () -> (TaskGroupByDriverSharingSettingsRes)
     ///
     /// ```swift
     /// import Foundation

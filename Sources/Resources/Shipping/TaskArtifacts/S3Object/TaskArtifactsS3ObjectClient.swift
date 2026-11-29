@@ -7,7 +7,7 @@ public final class TaskArtifactsS3ObjectClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Uploads a file (image, PDF, etc.) to a task artifact. Retains uploaded files; previews require a clean malware scan. | authz_personas=[driver_for_executor, coordinator_org_operators, executor_org_operators, shipper_org_operators] | (UploadFile) -> (TaskArtifactS3ObjectMetadata1)
+    /// Uploads a file (image, PDF, etc.) to a task artifact. Retains uploaded files; previews require a clean malware scan. | (UploadFile) -> (TaskArtifactS3ObjectMetadata1)
     ///
     /// ```swift
     /// import Foundation
@@ -37,7 +37,7 @@ public final class TaskArtifactsS3ObjectClient: Sendable {
         )
     }
 
-    /// Writes the AI-generated image description onto an existing TaskArtifactS3ObjectMetadata. Called by the shipping_task_image_analysis Temporal workflow via a delegation JWT. | authz_personas=[driver_for_executor, executor_org_operators, shipper_org_operators, coordinator_org_operators] | (AIImageDescription) -> (bool)
+    /// Writes the AI-generated image description onto an existing TaskArtifactS3ObjectMetadata. Called by the shipping_task_image_analysis Temporal workflow via a delegation JWT. | (AIImageDescription) -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -113,7 +113,7 @@ public final class TaskArtifactsS3ObjectClient: Sendable {
         )
     }
 
-    /// Retrieves the metadata for a task artifact S3 object, including blurhash for placeholder loading. | authz_personas=[driver_for_executor, executor_org_operators, shipper_org_operators, coordinator_org_operators] | () -> (TaskArtifactS3ObjectMetadata1)
+    /// Retrieves the metadata for a task artifact S3 object, including blurhash for placeholder loading. | () -> (TaskArtifactS3ObjectMetadata1)
     ///
     /// ```swift
     /// import Foundation
@@ -138,7 +138,7 @@ public final class TaskArtifactsS3ObjectClient: Sendable {
         )
     }
 
-    /// Streams a task artifact S3 object file from storage. | authz_personas=[driver_for_executor, executor_org_operators, shipper_org_operators, coordinator_org_operators] | () -> (binary)
+    /// Streams a task artifact S3 object file from storage. | () -> (binary)
     ///
     /// ```swift
     /// import Foundation

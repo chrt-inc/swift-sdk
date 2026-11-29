@@ -7,7 +7,7 @@ public final class SessionsClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Creates a tracking session with ordered geofences or an organization template and links its device. | auth: api_key | authz: min_org_role=operator | (SessionsCreateV1Req) -> (PydanticObjectId)
+    /// Creates a tracking session with ordered geofences or an organization template and links its device. | auth: api_key | (SessionsCreateV1Req) -> (PydanticObjectId)
     ///
     /// ```swift
     /// import Foundation
@@ -41,7 +41,7 @@ public final class SessionsClient: Sendable {
         )
     }
 
-    /// Returns the session's flight legs in order, with Cirium-sourced status lazily resolved and refreshed on read. Access restricted to the caller's organization or shared organizations. | auth: api_key | authz: min_org_role=operator | () -> (list[FlightLeg1])
+    /// Returns the session's flight legs in order, with Cirium-sourced status lazily resolved and refreshed on read. Access restricted to the caller's organization or shared organizations. | auth: api_key | () -> (list[FlightLeg1])
     ///
     /// ```swift
     /// import Foundation
@@ -69,7 +69,7 @@ public final class SessionsClient: Sendable {
         )
     }
 
-    /// Returns the FlightAware actual path, planned path, and latest position for one of the session's flight legs; pass force_refresh=true to bypass the cache. Access restricted to the caller's organization or shared organizations. | auth: api_key | authz: min_org_role=operator | () -> (FlightTrackRes)
+    /// Returns the FlightAware actual path, planned path, and latest position for one of the session's flight legs; pass force_refresh=true to bypass the cache. Access restricted to the caller's organization or shared organizations. | auth: api_key | () -> (FlightTrackRes)
     ///
     /// ```swift
     /// import Foundation
@@ -104,7 +104,7 @@ public final class SessionsClient: Sendable {
         )
     }
 
-    /// Retrieves a single session by its ID. Access restricted to the caller's organization or shared organizations. | auth: api_key | authz: min_org_role=operator | () -> (Session2)
+    /// Retrieves a single session by its ID. Access restricted to the caller's organization or shared organizations. | auth: api_key | () -> (Session2)
     ///
     /// ```swift
     /// import Foundation
@@ -132,7 +132,7 @@ public final class SessionsClient: Sendable {
         )
     }
 
-    /// Lists sessions with filtering, sorting, and pagination. Use org_scope to restrict to owned, shared, or both (default). | auth: api_key | authz: min_org_role=operator | () -> (SessionListRes)
+    /// Lists sessions with filtering, sorting, and pagination. Use org_scope to restrict to owned, shared, or both (default). | auth: api_key | () -> (SessionListRes)
     ///
     /// ```swift
     /// import Foundation
@@ -226,7 +226,7 @@ public final class SessionsClient: Sendable {
         )
     }
 
-    /// Replaces the session's followed flights: deletes the existing session-owned FlightLeg documents and creates new ones from the supplied flight details. Each leg's Cirium flightId and status resolve lazily on read. Pass an empty list to clear all flights. | auth: api_key | authz: min_org_role=operator | (SessionSetFlightInfoReq1) -> (bool)
+    /// Replaces the session's followed flights: deletes the existing session-owned FlightLeg documents and creates new ones from the supplied flight details. Each leg's Cirium flightId and status resolve lazily on read. Pass an empty list to clear all flights. | auth: api_key | (SessionSetFlightInfoReq1) -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -293,7 +293,7 @@ public final class SessionsClient: Sendable {
         )
     }
 
-    /// Returns distinct device_mac_address, off_chrt_reference_id, and flight_numbers values matching the query via case-insensitive regex, searching sessions. Use org_scope to restrict to owned, shared, or both (default). | auth: api_key | authz: min_org_role=operator | () -> (list[SessionTypeaheadResult])
+    /// Returns distinct device_mac_address, off_chrt_reference_id, and flight_numbers values matching the query via case-insensitive regex, searching sessions. Use org_scope to restrict to owned, shared, or both (default). | auth: api_key | () -> (list[SessionTypeaheadResult])
     ///
     /// ```swift
     /// import Foundation
@@ -330,7 +330,7 @@ public final class SessionsClient: Sendable {
         )
     }
 
-    /// Updates mutable non-geofence session fields. Use dedicated geofence routes for geofence changes. | auth: api_key | authz: min_org_role=operator | (SessionClientUpdate2) -> (bool)
+    /// Updates mutable non-geofence session fields. Use dedicated geofence routes for geofence changes. | auth: api_key | (SessionClientUpdate2) -> (bool)
     ///
     /// ```swift
     /// import Foundation

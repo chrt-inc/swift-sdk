@@ -58,7 +58,7 @@ public final class DispatchScienceCredsClient: Sendable {
         )
     }
 
-    /// Confirms the caller's stored DispatchScience credentials for one provider still authenticate, reporting the tenant's configured workflow count. | authz: min_org_role=operator | () -> (DispatchScienceCredsTestRes)
+    /// Confirms the caller's stored DispatchScience credentials for one provider still authenticate, reporting the tenant's configured workflow count. | () -> (DispatchScienceCredsTestRes)
     ///
     /// ```swift
     /// import Foundation
@@ -84,7 +84,7 @@ public final class DispatchScienceCredsClient: Sendable {
         )
     }
 
-    /// Stores DispatchScience credentials for one provider on behalf of the caller's organization. | authz: min_org_role=administrator | (DispatchScienceCredsClientCreate1) -> (PydanticObjectId)
+    /// Stores DispatchScience credentials for one provider on behalf of the caller's organization. | (DispatchScienceCredsClientCreate1) -> (PydanticObjectId)
     ///
     /// ```swift
     /// import Foundation
@@ -119,7 +119,7 @@ public final class DispatchScienceCredsClient: Sendable {
         )
     }
 
-    /// Deletes the caller's DispatchScience credentials for one provider, stopping future syncs. | authz: min_org_role=administrator | () -> (bool)
+    /// Deletes the caller's DispatchScience credentials for one provider, stopping future syncs. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -145,7 +145,7 @@ public final class DispatchScienceCredsClient: Sendable {
         )
     }
 
-    /// Updates the caller's DispatchScience credentials for one provider. | authz: min_org_role=administrator | (DispatchScienceCredsClientUpdate1) -> (bool)
+    /// Updates the caller's DispatchScience credentials for one provider. | (DispatchScienceCredsClientUpdate1) -> (bool)
     ///
     /// ```swift
     /// import Foundation

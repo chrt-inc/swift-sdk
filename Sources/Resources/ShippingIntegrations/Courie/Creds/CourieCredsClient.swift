@@ -58,7 +58,7 @@ public final class CourieCredsClient: Sendable {
         )
     }
 
-    /// Tests whether stored Courie credentials can authenticate against the provider. | authz: min_org_role=operator | () -> (CourieCredsTestRes)
+    /// Tests whether stored Courie credentials can authenticate against the provider. | () -> (CourieCredsTestRes)
     ///
     /// ```swift
     /// import Foundation
@@ -84,7 +84,7 @@ public final class CourieCredsClient: Sendable {
         )
     }
 
-    /// Stores Courie credentials for one provider on behalf of the caller's organization. | authz: min_org_role=administrator | (CourieCredsClientCreate1) -> (PydanticObjectId)
+    /// Stores Courie credentials for one provider on behalf of the caller's organization. | (CourieCredsClientCreate1) -> (PydanticObjectId)
     ///
     /// ```swift
     /// import Foundation
@@ -118,7 +118,7 @@ public final class CourieCredsClient: Sendable {
         )
     }
 
-    /// Deletes stored Courie credentials for one provider. | authz: min_org_role=administrator | () -> (bool)
+    /// Deletes stored Courie credentials for one provider. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -144,7 +144,7 @@ public final class CourieCredsClient: Sendable {
         )
     }
 
-    /// Updates stored Courie credentials for one provider. | authz: min_org_role=administrator | (CourieCredsClientUpdate1) -> (bool)
+    /// Updates stored Courie credentials for one provider. | (CourieCredsClientUpdate1) -> (bool)
     ///
     /// ```swift
     /// import Foundation

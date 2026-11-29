@@ -7,7 +7,7 @@ public final class ExecutorsClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Returns distinct connected-executor names matching the query, with the matching connection IDs. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (list[ConnectionTypeaheadResult])
+    /// Returns distinct connected-executor names matching the query, with the matching connection IDs. | () -> (list[ConnectionTypeaheadResult])
     ///
     /// ```swift
     /// import Foundation

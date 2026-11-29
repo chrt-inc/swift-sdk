@@ -7,7 +7,7 @@ public final class OrderTemplatesNewTasksClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Replaces a task's cargo associations. | authz: min_org_role=operator | (OrderTemplateNewTaskCargoAssociationsReq1) -> (OrderTemplateNew1)
+    /// Replaces a task's cargo associations. | (OrderTemplateNewTaskCargoAssociationsReq1) -> (OrderTemplateNew1)
     ///
     /// ```swift
     /// import Foundation
@@ -37,7 +37,7 @@ public final class OrderTemplatesNewTasksClient: Sendable {
         )
     }
 
-    /// Moves a task to the end of another task group. | authz: min_org_role=operator | (OrderTemplateNewTaskMoveReq1) -> (OrderTemplateNew1)
+    /// Moves a task to the end of another task group. | (OrderTemplateNewTaskMoveReq1) -> (OrderTemplateNew1)
     ///
     /// ```swift
     /// import Foundation
@@ -67,7 +67,7 @@ public final class OrderTemplatesNewTasksClient: Sendable {
         )
     }
 
-    /// Reorders tasks within one task group. | authz: min_org_role=operator | (OrderTemplateNewTaskReorderReq1) -> (OrderTemplateNew1)
+    /// Reorders tasks within one task group. | (OrderTemplateNewTaskReorderReq1) -> (OrderTemplateNew1)
     ///
     /// ```swift
     /// import Foundation
@@ -97,7 +97,7 @@ public final class OrderTemplatesNewTasksClient: Sendable {
         )
     }
 
-    /// Adds a task to a task group in an active order template. | authz: min_org_role=operator | (OrderTemplateNewTaskClientCreate1) -> (OrderTemplateNew1)
+    /// Adds a task to a task group in an active order template. | (OrderTemplateNewTaskClientCreate1) -> (OrderTemplateNew1)
     ///
     /// ```swift
     /// import Foundation
@@ -127,7 +127,7 @@ public final class OrderTemplatesNewTasksClient: Sendable {
         )
     }
 
-    /// Deletes a task and its embedded artifacts from an active order template. | authz: min_org_role=operator | () -> (OrderTemplateNew1)
+    /// Deletes a task and its embedded artifacts from an active order template. | () -> (OrderTemplateNew1)
     ///
     /// ```swift
     /// import Foundation
@@ -155,7 +155,7 @@ public final class OrderTemplatesNewTasksClient: Sendable {
         )
     }
 
-    /// Updates a task in an active order template. | authz: min_org_role=operator | (OrderTemplateNewTaskClientUpdate1) -> (OrderTemplateNew1)
+    /// Updates a task in an active order template. | (OrderTemplateNewTaskClientUpdate1) -> (OrderTemplateNew1)
     ///
     /// ```swift
     /// import Foundation

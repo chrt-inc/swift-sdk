@@ -7,7 +7,7 @@ public final class DriverBiddingGroupsClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Adds a driver to a bidding group. Driver must be part of the caller's org. Duplicate adds are idempotent ($addToSet). | authz: allowed_org_types=[provider], min_org_role=operator | () -> (bool)
+    /// Adds a driver to a bidding group. Driver must be part of the caller's org. Duplicate adds are idempotent ($addToSet). | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -35,7 +35,7 @@ public final class DriverBiddingGroupsClient: Sendable {
         )
     }
 
-    /// Fetches a driver bidding group by id. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (DriverBiddingGroup1)
+    /// Fetches a driver bidding group by id. | () -> (DriverBiddingGroup1)
     ///
     /// ```swift
     /// import Foundation
@@ -60,7 +60,7 @@ public final class DriverBiddingGroupsClient: Sendable {
         )
     }
 
-    /// Creates a driver bidding group owned by the caller's org. The group starts empty — add drivers via /add_member. | authz: allowed_org_types=[provider], min_org_role=operator | (DriverBiddingGroupClientCreate1) -> (PydanticObjectId)
+    /// Creates a driver bidding group owned by the caller's org. The group starts empty — add drivers via /add_member. | (DriverBiddingGroupClientCreate1) -> (PydanticObjectId)
     ///
     /// ```swift
     /// import Foundation
@@ -89,7 +89,7 @@ public final class DriverBiddingGroupsClient: Sendable {
         )
     }
 
-    /// Hard-deletes a driver bidding group. Live Listings that reference this group as a source are unaffected — they hold their own snapshotted `participant_driver_ids`. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (bool)
+    /// Hard-deletes a driver bidding group. Live Listings that reference this group as a source are unaffected — they hold their own snapshotted `participant_driver_ids`. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -114,7 +114,7 @@ public final class DriverBiddingGroupsClient: Sendable {
         )
     }
 
-    /// Lists driver bidding groups owned by the caller's org with filtering, sorting, pagination, and member driver profiles. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (DriverBiddingGroupListRes)
+    /// Lists driver bidding groups owned by the caller's org with filtering, sorting, pagination, and member driver profiles. | () -> (DriverBiddingGroupListRes)
     ///
     /// ```swift
     /// import Foundation
@@ -170,7 +170,7 @@ public final class DriverBiddingGroupsClient: Sendable {
         )
     }
 
-    /// Removes a driver from a bidding group. No-op if the driver is not a member. Live Listings retain their snapshotted members. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (bool)
+    /// Removes a driver from a bidding group. No-op if the driver is not a member. Live Listings retain their snapshotted members. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -198,7 +198,7 @@ public final class DriverBiddingGroupsClient: Sendable {
         )
     }
 
-    /// Updates the name of a driver bidding group. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (bool)
+    /// Updates the name of a driver bidding group. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation

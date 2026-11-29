@@ -9,7 +9,7 @@ public final class ConversationsClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Permanently deletes the caller's ChrtGPT conversations, their history, and the files uploaded into them, skipping IDs that don't exist or aren't the caller's. | authz: allowed_org_types=[shipper, provider], min_org_role=operator | (ChrtGPTConversationsDeleteManyReq) -> (ChrtGPTConversationsDeleteManyRes)
+    /// Permanently deletes the caller's ChrtGPT conversations, their history, and the files uploaded into them, skipping IDs that don't exist or aren't the caller's. | (ChrtGPTConversationsDeleteManyReq) -> (ChrtGPTConversationsDeleteManyRes)
     ///
     /// ```swift
     /// import Foundation
@@ -37,7 +37,7 @@ public final class ConversationsClient: Sendable {
         )
     }
 
-    /// Lists the caller's ChrtGPT conversations, most recently active first by default, with optional search over summaries, titles, and order identifiers. | authz: allowed_org_types=[shipper, provider], min_org_role=operator | () -> (ChrtGPTConversationListRes)
+    /// Lists the caller's ChrtGPT conversations, most recently active first by default, with optional search over summaries, titles, and order identifiers. | () -> (ChrtGPTConversationListRes)
     ///
     /// ```swift
     /// import Foundation
@@ -78,7 +78,7 @@ public final class ConversationsClient: Sendable {
         )
     }
 
-    /// Renames one of the caller's ChrtGPT conversations; ChrtGPT never retitles it after that. | authz: allowed_org_types=[shipper, provider], min_org_role=operator | (ChrtGPTConversationsUpdateTitleReq) -> (ChrtGPTConversation1)
+    /// Renames one of the caller's ChrtGPT conversations; ChrtGPT never retitles it after that. | (ChrtGPTConversationsUpdateTitleReq) -> (ChrtGPTConversation1)
     ///
     /// ```swift
     /// import Foundation
@@ -107,7 +107,7 @@ public final class ConversationsClient: Sendable {
         )
     }
 
-    /// Gets one of the caller's ChrtGPT conversations with its history of messages, tool calls, and web searches. | authz: allowed_org_types=[shipper, provider], min_org_role=operator | () -> (ChrtGPTConversationRes)
+    /// Gets one of the caller's ChrtGPT conversations with its history of messages, tool calls, and web searches. | () -> (ChrtGPTConversationRes)
     ///
     /// ```swift
     /// import Foundation

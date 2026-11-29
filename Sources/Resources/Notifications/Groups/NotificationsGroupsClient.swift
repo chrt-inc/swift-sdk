@@ -7,7 +7,7 @@ public final class NotificationsGroupsClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Adds a notification event to a channel for a group. | authz: min_org_role=administrator | () -> (bool)
+    /// Adds a notification event to a channel for a group. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -36,7 +36,7 @@ public final class NotificationsGroupsClient: Sendable {
         )
     }
 
-    /// Adds a user to a notification group. | authz: min_org_role=administrator | () -> (bool)
+    /// Adds a user to a notification group. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -65,7 +65,7 @@ public final class NotificationsGroupsClient: Sendable {
         )
     }
 
-    /// Creates a new notification group for the organization. | authz: min_org_role=administrator | (NotificationGroupClientCreate1) -> (PydanticObjectId)
+    /// Creates a new notification group for the organization. | (NotificationGroupClientCreate1) -> (PydanticObjectId)
     ///
     /// ```swift
     /// import Foundation
@@ -94,7 +94,7 @@ public final class NotificationsGroupsClient: Sendable {
         )
     }
 
-    /// Deletes a notification group. | authz: min_org_role=administrator | () -> (bool)
+    /// Deletes a notification group. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -119,7 +119,7 @@ public final class NotificationsGroupsClient: Sendable {
         )
     }
 
-    /// Retrieves full notification group details including user membership. | authz: min_org_role=operator | () -> (NotificationGroup1)
+    /// Retrieves full notification group details including user membership. | () -> (NotificationGroupExpandedRes)
     ///
     /// ```swift
     /// import Foundation
@@ -135,12 +135,12 @@ public final class NotificationsGroupsClient: Sendable {
     /// ```
     ///
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func getForAdministratorV1(groupId: String, requestOptions: RequestOptions? = nil) async throws -> NotificationGroup1 {
+    public func getForAdministratorV1(groupId: String, requestOptions: RequestOptions? = nil) async throws -> NotificationGroupExpandedRes {
         return try await httpClient.performRequest(
             method: .get,
             path: "/notifications/groups/get_for_administrator/v1/\(groupId)",
             requestOptions: requestOptions,
-            responseType: NotificationGroup1.self
+            responseType: NotificationGroupExpandedRes.self
         )
     }
 
@@ -169,7 +169,7 @@ public final class NotificationsGroupsClient: Sendable {
         )
     }
 
-    /// Lists all notification groups for the caller's organization. | authz: min_org_role=operator | () -> (NotificationGroupListRes)
+    /// Lists all notification groups for the caller's organization. | () -> (NotificationGroupListRes)
     ///
     /// ```swift
     /// import Foundation
@@ -233,7 +233,7 @@ public final class NotificationsGroupsClient: Sendable {
         )
     }
 
-    /// Removes a notification event from a channel for a group. | authz: min_org_role=administrator | () -> (bool)
+    /// Removes a notification event from a channel for a group. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -262,7 +262,7 @@ public final class NotificationsGroupsClient: Sendable {
         )
     }
 
-    /// Removes a user from a notification group. | authz: min_org_role=administrator | () -> (bool)
+    /// Removes a user from a notification group. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -291,7 +291,7 @@ public final class NotificationsGroupsClient: Sendable {
         )
     }
 
-    /// Updates the name of a notification group. | authz: min_org_role=administrator | () -> (bool)
+    /// Updates the name of a notification group. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation

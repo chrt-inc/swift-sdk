@@ -7,7 +7,7 @@ public final class CargoOnFlightAirWaybillsClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Creates the air waybill for a confirmed cargo-on-flight booking: the parties, rating, charges, and security declaration sent to the airline as an FWB. | authz_personas=[task_group_coordinator_operators] | (CargoOnFlightAirWaybillClientCreate1) -> (CargoOnFlightAirWaybill1)
+    /// Creates the air waybill for a confirmed cargo-on-flight booking: the parties, rating, charges, and security declaration sent to the airline as an FWB. | (CargoOnFlightAirWaybillClientCreate1) -> (CargoOnFlightAirWaybill1)
     ///
     /// ```swift
     /// import Foundation
@@ -66,7 +66,7 @@ public final class CargoOnFlightAirWaybillsClient: Sendable {
         )
     }
 
-    /// Deletes an air waybill and its house air waybills, while none of them has been sent to the airline. | authz_personas=[task_group_coordinator_operators] | () -> (bool)
+    /// Deletes an air waybill and its house air waybills, while none of them has been sent to the airline. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -91,7 +91,7 @@ public final class CargoOnFlightAirWaybillsClient: Sendable {
         )
     }
 
-    /// Lists a flight task group's air waybills, one per cargo-on-flight booking. | authz_personas=[task_group_coordinator_operators] | () -> (CargoOnFlightAirWaybillListRes)
+    /// Lists a flight task group's air waybills, one per cargo-on-flight booking. | () -> (CargoOnFlightAirWaybillListRes)
     ///
     /// ```swift
     /// import Foundation
@@ -135,7 +135,7 @@ public final class CargoOnFlightAirWaybillsClient: Sendable {
         )
     }
 
-    /// Marks a sent FWB and/or the FHLs of chosen house air waybills accepted, for an airline that never answered; a later airline answer replaces it. | authz_personas=[task_group_coordinator_operators] | (CargoOnFlightAirWaybillsMarkAcceptedReq) -> (CargoOnFlightAirWaybillsMarkAcceptedRes)
+    /// Marks a sent FWB and/or the FHLs of chosen house air waybills accepted, for an airline that never answered; a later airline answer replaces it. | (CargoOnFlightAirWaybillsMarkAcceptedReq) -> (CargoOnFlightAirWaybillsMarkAcceptedRes)
     ///
     /// ```swift
     /// import Foundation
@@ -164,7 +164,7 @@ public final class CargoOnFlightAirWaybillsClient: Sendable {
         )
     }
 
-    /// Updates an air waybill; an FWB already sent is replaced at the airline only when it is sent again. | authz_personas=[task_group_coordinator_operators] | (CargoOnFlightAirWaybillClientUpdate1) -> (CargoOnFlightAirWaybill1)
+    /// Updates an air waybill; an FWB already sent is replaced at the airline only when it is sent again. | (CargoOnFlightAirWaybillClientUpdate1) -> (CargoOnFlightAirWaybill1)
     ///
     /// ```swift
     /// import Foundation
@@ -193,7 +193,7 @@ public final class CargoOnFlightAirWaybillsClient: Sendable {
         )
     }
 
-    /// Retrieves an air waybill. | authz_personas=[task_group_coordinator_operators] | () -> (CargoOnFlightAirWaybill1)
+    /// Retrieves an air waybill. | () -> (CargoOnFlightAirWaybill1)
     ///
     /// ```swift
     /// import Foundation

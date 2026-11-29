@@ -7,7 +7,7 @@ public final class SessionGeofencesClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Adds a geofence to an active session. | auth: api_key | authz: min_org_role=operator | (SessionGeofenceClientCreate1) -> (Session2)
+    /// Adds a geofence to an active session. | auth: api_key | (SessionGeofenceClientCreate1) -> (Session2)
     ///
     /// ```swift
     /// import Foundation
@@ -48,7 +48,7 @@ public final class SessionGeofencesClient: Sendable {
         )
     }
 
-    /// Replaces an active session's geofences from an active organization template. | auth: api_key | authz: min_org_role=operator | (SessionGeofenceApplyTemplateReq) -> (Session2)
+    /// Replaces an active session's geofences from an active organization template. | auth: api_key | (SessionGeofenceApplyTemplateReq) -> (Session2)
     ///
     /// ```swift
     /// import Foundation
@@ -77,7 +77,7 @@ public final class SessionGeofencesClient: Sendable {
         )
     }
 
-    /// Reorders an active session's geofences using an exact ID permutation. | auth: api_key | authz: min_org_role=operator | (SessionGeofenceReorderReq) -> (Session2)
+    /// Reorders an active session's geofences using an exact ID permutation. | auth: api_key | (SessionGeofenceReorderReq) -> (Session2)
     ///
     /// ```swift
     /// import Foundation
@@ -106,7 +106,7 @@ public final class SessionGeofencesClient: Sendable {
         )
     }
 
-    /// Updates a session geofence, resetting entry state only when location or radius changes. | auth: api_key | authz: min_org_role=operator | (SessionGeofenceClientUpdate1) -> (Session2)
+    /// Updates a session geofence, resetting entry state only when location or radius changes. | auth: api_key | (SessionGeofenceClientUpdate1) -> (Session2)
     ///
     /// ```swift
     /// import Foundation
@@ -136,7 +136,7 @@ public final class SessionGeofencesClient: Sendable {
         )
     }
 
-    /// Removes a geofence from an active session. | auth: api_key | authz: min_org_role=operator | () -> (Session2)
+    /// Removes a geofence from an active session. | auth: api_key | () -> (Session2)
     ///
     /// ```swift
     /// import Foundation

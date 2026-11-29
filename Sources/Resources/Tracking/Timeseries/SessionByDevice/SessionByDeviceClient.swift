@@ -7,7 +7,7 @@ public final class SessionByDeviceClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Returns time-bucketed data points and stationary clusters for a session within the given time range. start_timestamp and end_timestamp are required. | auth: api_key | authz: min_org_role=operator | () -> SessionByDeviceHistoryRes1
+    /// Returns time-bucketed data points and stationary clusters for a session within the given time range. start_timestamp and end_timestamp are required. | auth: api_key | () -> SessionByDeviceHistoryRes1
     ///
     /// ```swift
     /// import Foundation
@@ -79,7 +79,7 @@ public final class SessionByDeviceClient: Sendable {
         )
     }
 
-    /// Returns the most recent data point for a session, excluding outliers. Access restricted to the caller's organization. | auth: api_key | authz: min_org_role=operator | () -> (SessionByDeviceDataPoint1 | None)
+    /// Returns the most recent data point for a session, excluding outliers. Access restricted to the caller's organization. | auth: api_key | () -> (SessionByDeviceDataPoint1 | None)
     ///
     /// ```swift
     /// import Foundation

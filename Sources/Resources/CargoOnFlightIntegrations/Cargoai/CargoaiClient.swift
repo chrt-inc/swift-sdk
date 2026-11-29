@@ -7,7 +7,7 @@ public final class CargoaiClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Lists what was sent to CargoAi for an air waybill and every airline answer received for each send. | authz_personas=[task_group_coordinator_operators] | () -> (CargoOnFlightIntegrationsCargoAiAirWaybillMessageListRes)
+    /// Lists what was sent to CargoAi for an air waybill and every airline answer received for each send. | () -> (CargoOnFlightIntegrationsCargoAiAirWaybillMessageListRes)
     ///
     /// ```swift
     /// import Foundation
@@ -54,7 +54,7 @@ public final class CargoaiClient: Sendable {
         )
     }
 
-    /// Sends an air waybill's FWB and/or the FHL for chosen house air waybills to the airline through CargoAi; the airline answers later. | authz_personas=[task_group_coordinator_operators] | (CargoOnFlightIntegrationsCargoAiSendAirWaybillReq) -> (CargoAiAirWaybillMessage1)
+    /// Sends an air waybill's FWB and/or the FHL for chosen house air waybills to the airline through CargoAi; the airline answers later. | (CargoOnFlightIntegrationsCargoAiSendAirWaybillReq) -> (CargoAiAirWaybillMessage1)
     ///
     /// ```swift
     /// import Foundation
@@ -83,7 +83,7 @@ public final class CargoaiClient: Sendable {
         )
     }
 
-    /// For demos and testing: answers a sent FWB and/or the FHLs of chosen house air waybills as the airline would, accepted or rejected, for a demo AWB (prefix 000) whose Mock Airline never answers. | authz_personas=[task_group_coordinator_operators] | (CargoOnFlightIntegrationsCargoAiSimulateAirlineResponseReq) -> (CargoOnFlightIntegrationsCargoAiSimulateAirlineResponseRes)
+    /// For demos and testing: answers a sent FWB and/or the FHLs of chosen house air waybills as the airline would, accepted or rejected, for a demo AWB (prefix 000) whose Mock Airline never answers. | (CargoOnFlightIntegrationsCargoAiSimulateAirlineResponseReq) -> (CargoOnFlightIntegrationsCargoAiSimulateAirlineResponseRes)
     ///
     /// ```swift
     /// import Foundation
@@ -112,7 +112,7 @@ public final class CargoaiClient: Sendable {
         )
     }
 
-    /// Books a draft booking on CargoAi with one result and rate of one of its searches, with the user's AWB or one from the airline's stock. | authz_personas=[task_group_coordinator_operators] | (CargoOnFlightIntegrationsCargoAiBookReq) -> (CargoOnFlightBooking1)
+    /// Books a draft booking on CargoAi with one result and rate of one of its searches, with the user's AWB or one from the airline's stock. | (CargoOnFlightIntegrationsCargoAiBookReq) -> (CargoOnFlightBooking1)
     ///
     /// ```swift
     /// import Foundation
@@ -145,7 +145,7 @@ public final class CargoaiClient: Sendable {
         )
     }
 
-    /// Asks CargoAi to cancel a confirmed booking; it is CANCELLATION_REQUESTED until the airline answers. | authz_personas=[task_group_coordinator_operators] | (CargoOnFlightIntegrationsCargoAiCancelReq) -> (CargoOnFlightBooking1)
+    /// Asks CargoAi to cancel a confirmed booking; it is CANCELLATION_REQUESTED until the airline answers. | (CargoOnFlightIntegrationsCargoAiCancelReq) -> (CargoOnFlightBooking1)
     ///
     /// ```swift
     /// import Foundation
@@ -174,7 +174,7 @@ public final class CargoaiClient: Sendable {
         )
     }
 
-    /// Asks CargoAi for an active booking's current status and AWB and applies them, e.g. when its book answer was lost. | authz_personas=[task_group_coordinator_operators] | () -> (CargoOnFlightBooking1)
+    /// Asks CargoAi for an active booking's current status and AWB and applies them, e.g. when its book answer was lost. | () -> (CargoOnFlightBooking1)
     ///
     /// ```swift
     /// import Foundation
@@ -199,7 +199,7 @@ public final class CargoaiClient: Sendable {
         )
     }
 
-    /// Collects the remaining CargoAi results of an unfinished search and stores them; a completed search is returned as is. | authz_personas=[task_group_coordinator_operators] | () -> (CargoOnFlightBookingSearch1)
+    /// Collects the remaining CargoAi results of an unfinished search and stores them; a completed search is returned as is. | () -> (CargoOnFlightBookingSearch1)
     ///
     /// ```swift
     /// import Foundation
@@ -224,7 +224,7 @@ public final class CargoaiClient: Sendable {
         )
     }
 
-    /// Starts a CargoAi search for flights with space and rates for a draft booking's cargos on a route and date, as the chosen CargoAi product or the one its special handling codes imply, and stores it. | authz_personas=[task_group_coordinator_operators] | (CargoOnFlightBookingSearchClientCreate1) -> (CargoOnFlightBookingSearch1)
+    /// Starts a CargoAi search for flights with space and rates for a draft booking's cargos on a route and date, as the chosen CargoAi product or the one its special handling codes imply, and stores it. | (CargoOnFlightBookingSearchClientCreate1) -> (CargoOnFlightBookingSearch1)
     ///
     /// ```swift
     /// import Foundation

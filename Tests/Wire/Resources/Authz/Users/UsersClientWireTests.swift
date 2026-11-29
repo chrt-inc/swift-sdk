@@ -10,6 +10,9 @@ import Chrt
                 #"""
                 {
                   "_id": "_id",
+                  "api_key_ids": [
+                    "api_key_ids"
+                  ],
                   "chrt_managed_roles": [
                     "viewer"
                   ],
@@ -39,6 +42,9 @@ import Chrt
         )
         let expectedResponse = User1(
             id: "_id",
+            apiKeyIds: Optional([
+                "api_key_ids"
+            ]),
             chrtManagedRoles: Optional([
                 ChrtManagedRoleEnum1.viewer
             ]),
@@ -73,6 +79,9 @@ import Chrt
                 #"""
                 {
                   "_id": "_id",
+                  "api_key_ids": [
+                    "api_key_ids"
+                  ],
                   "chrt_managed_roles": [
                     "viewer"
                   ],
@@ -102,6 +111,9 @@ import Chrt
         )
         let expectedResponse = User1(
             id: "_id",
+            apiKeyIds: Optional([
+                "api_key_ids"
+            ]),
             chrtManagedRoles: Optional([
                 ChrtManagedRoleEnum1.viewer
             ]),
@@ -136,6 +148,9 @@ import Chrt
                 #"""
                 {
                   "_id": "_id",
+                  "api_key_ids": [
+                    "api_key_ids"
+                  ],
                   "chrt_managed_roles": [
                     "viewer"
                   ],
@@ -165,6 +180,9 @@ import Chrt
         )
         let expectedResponse = User1(
             id: "_id",
+            apiKeyIds: Optional([
+                "api_key_ids"
+            ]),
             chrtManagedRoles: Optional([
                 ChrtManagedRoleEnum1.viewer
             ]),
@@ -199,6 +217,9 @@ import Chrt
                 #"""
                 {
                   "_id": "_id",
+                  "api_key_ids": [
+                    "api_key_ids"
+                  ],
                   "chrt_managed_roles": [
                     "viewer"
                   ],
@@ -228,6 +249,9 @@ import Chrt
         )
         let expectedResponse = User1(
             id: "_id",
+            apiKeyIds: Optional([
+                "api_key_ids"
+            ]),
             chrtManagedRoles: Optional([
                 ChrtManagedRoleEnum1.viewer
             ]),
@@ -335,6 +359,9 @@ import Chrt
                 #"""
                 {
                   "_id": "_id",
+                  "api_key_ids": [
+                    "api_key_ids"
+                  ],
                   "chrt_managed_roles": [
                     "viewer"
                   ],
@@ -364,6 +391,9 @@ import Chrt
         )
         let expectedResponse = User1(
             id: "_id",
+            apiKeyIds: Optional([
+                "api_key_ids"
+            ]),
             chrtManagedRoles: Optional([
                 ChrtManagedRoleEnum1.viewer
             ]),
@@ -397,6 +427,9 @@ import Chrt
                 #"""
                 {
                   "_id": "_id",
+                  "api_key_ids": [
+                    "api_key_ids"
+                  ],
                   "chrt_managed_roles": [
                     "viewer"
                   ],
@@ -426,6 +459,9 @@ import Chrt
         )
         let expectedResponse = User1(
             id: "_id",
+            apiKeyIds: Optional([
+                "api_key_ids"
+            ]),
             chrtManagedRoles: Optional([
                 ChrtManagedRoleEnum1.viewer
             ]),
@@ -460,6 +496,9 @@ import Chrt
                 #"""
                 {
                   "_id": "_id",
+                  "api_key_ids": [
+                    "api_key_ids"
+                  ],
                   "chrt_managed_roles": [
                     "viewer"
                   ],
@@ -489,6 +528,9 @@ import Chrt
         )
         let expectedResponse = User1(
             id: "_id",
+            apiKeyIds: Optional([
+                "api_key_ids"
+            ]),
             chrtManagedRoles: Optional([
                 ChrtManagedRoleEnum1.viewer
             ]),
@@ -737,6 +779,9 @@ import Chrt
                 #"""
                 {
                   "_id": "_id",
+                  "api_key_ids": [
+                    "api_key_ids"
+                  ],
                   "chrt_managed_roles": [
                     "viewer"
                   ],
@@ -766,6 +811,9 @@ import Chrt
         )
         let expectedResponse = User1(
             id: "_id",
+            apiKeyIds: Optional([
+                "api_key_ids"
+            ]),
             chrtManagedRoles: Optional([
                 ChrtManagedRoleEnum1.viewer
             ]),

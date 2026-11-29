@@ -7,7 +7,7 @@ public final class OrdersUtilsClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Converts a shipping-order screenshot into lightly structured text. | authz: min_org_role=operator | (UploadFile) -> (str)
+    /// Converts a shipping-order screenshot into lightly structured text. | (UploadFile) -> (str)
     ///
     /// ```swift
     /// import Foundation

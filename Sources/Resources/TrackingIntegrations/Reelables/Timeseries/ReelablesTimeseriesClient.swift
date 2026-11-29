@@ -7,7 +7,7 @@ public final class ReelablesTimeseriesClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Refreshes and returns Reelables location data points within the requested time range. | authz: min_org_role=operator | () -> (ReelablesTimeseriesRes)
+    /// Refreshes and returns Reelables location data points within the requested time range. | () -> (ReelablesTimeseriesRes)
     ///
     /// ```swift
     /// import Foundation
@@ -40,7 +40,7 @@ public final class ReelablesTimeseriesClient: Sendable {
         )
     }
 
-    /// Returns stored Reelables location data points within the requested time range without refreshing from Reelables. | auth: api_key | authz: min_org_role=operator | () -> (ReelablesTimeseriesRes)
+    /// Returns stored Reelables location data points within the requested time range without refreshing from Reelables. | auth: api_key | () -> (ReelablesTimeseriesRes)
     ///
     /// ```swift
     /// import Foundation

@@ -39,7 +39,7 @@ public final class ConnectionsClient: Sendable {
         )
     }
 
-    /// Lists the caller's coordinator connections with filtering, pagination, and identity search. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (CoordinatorExecutorConnectionsForExecutorListRes)
+    /// Lists the caller's coordinator connections with filtering, pagination, and identity search. | () -> (CoordinatorExecutorConnectionsForExecutorListRes)
     ///
     /// ```swift
     /// import Foundation
@@ -85,7 +85,7 @@ public final class ConnectionsClient: Sendable {
         )
     }
 
-    /// Lists the caller's coordinator connections with filtering, pagination, and identity search. | authz: allowed_org_types=[shipper] | () -> (ShipperCoordinatorConnectionsForShipperListRes)
+    /// Lists the caller's coordinator connections with filtering, pagination, and identity search. | () -> (ShipperCoordinatorConnectionsForShipperListRes)
     ///
     /// ```swift
     /// import Foundation
@@ -156,7 +156,7 @@ public final class ConnectionsClient: Sendable {
         )
     }
 
-    /// Creates a shipper-coordinator connection to an on-CHRT shipper. | authz: allowed_org_types=[provider] | (CreateConnectionReq) -> (PydanticObjectId)
+    /// Creates a shipper-coordinator connection to an on-CHRT shipper. | (CreateConnectionReq) -> (PydanticObjectId)
     ///
     /// ```swift
     /// import Foundation
@@ -184,7 +184,7 @@ public final class ConnectionsClient: Sendable {
         )
     }
 
-    /// Lists the caller's executor connections nearest to a location, with filtering and pagination. Executors without registered addresses follow geocoded results. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (CoordinatorExecutorConnectionsForCoordinatorGeoSearchListRes)
+    /// Lists the caller's executor connections nearest to a location, with filtering and pagination. Executors without registered addresses follow geocoded results. | () -> (CoordinatorExecutorConnectionsForCoordinatorGeoSearchListRes)
     ///
     /// ```swift
     /// import Foundation
@@ -233,7 +233,7 @@ public final class ConnectionsClient: Sendable {
         )
     }
 
-    /// Lists the caller's executor connections with filtering, pagination, and identity search. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (CoordinatorExecutorConnectionsForCoordinatorListRes)
+    /// Lists the caller's executor connections with filtering, pagination, and identity search. | () -> (CoordinatorExecutorConnectionsForCoordinatorListRes)
     ///
     /// ```swift
     /// import Foundation
@@ -279,7 +279,7 @@ public final class ConnectionsClient: Sendable {
         )
     }
 
-    /// Sets an executor's consent to direct task-group assignment. | authz: allowed_org_types=[provider], min_org_role=administrator | (CoordinatorExecutorUpdateAutoAssignReq) -> (bool)
+    /// Sets an executor's consent to direct task-group assignment. | (CoordinatorExecutorUpdateAutoAssignReq) -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -308,7 +308,7 @@ public final class ConnectionsClient: Sendable {
         )
     }
 
-    /// Sets or clears the coordinator's default department for a shipper-coordinator connection. | authz: allowed_org_types=[provider], min_org_role=operator | (ShipperCoordinatorConnectionClientUpdate1) -> (bool)
+    /// Sets or clears the coordinator's default department for a shipper-coordinator connection. | (ShipperCoordinatorConnectionClientUpdate1) -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -337,7 +337,7 @@ public final class ConnectionsClient: Sendable {
         )
     }
 
-    /// Sets the coordinator's known-shipper designation for an on- or off-CHRT shipper and records who changed it and when. | authz: allowed_org_types=[provider], min_org_role=operator | (ShipperCoordinatorUpdateKnownShipperReq) -> (bool)
+    /// Sets the coordinator's known-shipper designation for an on- or off-CHRT shipper and records who changed it and when. | (ShipperCoordinatorUpdateKnownShipperReq) -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -366,7 +366,7 @@ public final class ConnectionsClient: Sendable {
         )
     }
 
-    /// Lists the caller's shipper connections with filtering, pagination, and identity search. | authz: allowed_org_types=[provider] | () -> (ShipperCoordinatorConnectionsForCoordinatorListRes)
+    /// Lists the caller's shipper connections with filtering, pagination, and identity search. | () -> (ShipperCoordinatorConnectionsForCoordinatorListRes)
     ///
     /// ```swift
     /// import Foundation

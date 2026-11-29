@@ -9,6 +9,9 @@ import Chrt
             body: Foundation.Data(
                 #"""
                 {
+                  "allowed_actions": [
+                    "readOrderForShipper"
+                  ],
                   "coordinator_departments": [
                     {
                       "_id": "_id",
@@ -164,6 +167,9 @@ import Chrt
                   "shipper_org_company_name": "shipper_org_company_name",
                   "task_groups_expanded": [
                     {
+                      "allowed_actions": [
+                        "readOrderForShipper"
+                      ],
                       "awb_numbers": [
                         "awb_numbers"
                       ],
@@ -211,13 +217,15 @@ import Chrt
                         {
                           "cargos": [
                             {
-                              "_id": "_id",
-                              "cargo_type": "spare_parts",
-                              "created_by_org_id": "created_by_org_id",
-                              "draft_started_at_timestamp": "2024-01-15T09:30:00Z",
-                              "order_id": "order_id",
-                              "order_short_id": "1234-5678",
-                              "schema_version": 1
+                              "cargo": {
+                                "_id": "_id",
+                                "cargo_type": "spare_parts",
+                                "created_by_org_id": "created_by_org_id",
+                                "draft_started_at_timestamp": "2024-01-15T09:30:00Z",
+                                "order_id": "order_id",
+                                "order_short_id": "1234-5678",
+                                "schema_version": 1
+                              }
                             }
                           ],
                           "task": {
@@ -249,37 +257,18 @@ import Chrt
                   ],
                   "unassigned_cargos": [
                     {
-                      "_id": "_id",
-                      "awb_number": "awb_number",
-                      "awb_number_line_items_generated": true,
-                      "cancelled_at_timestamp": "2024-01-15T09:30:00Z",
-                      "cargo_type": "spare_parts",
-                      "created_by_org_id": "created_by_org_id",
-                      "created_by_user_id": "created_by_user_id",
-                      "delivered_at_timestamp": "2024-01-15T09:30:00Z",
-                      "description": "description",
-                      "device_ids": [
-                        "device_ids"
+                      "allowed_actions": [
+                        "readOrderForShipper"
                       ],
-                      "draft_started_at_timestamp": "2024-01-15T09:30:00Z",
-                      "exception_at_timestamp": "2024-01-15T09:30:00Z",
-                      "height_inches": 1.1,
-                      "in_transit_at_timestamp": "2024-01-15T09:30:00Z",
-                      "length_inches": 1.1,
-                      "order_id": "order_id",
-                      "order_short_id": "1234-5678",
-                      "quantity": 1,
-                      "schema_version": 1,
-                      "skipped_at_timestamp": "2024-01-15T09:30:00Z",
-                      "special_handling_codes": [
-                        "ACT"
-                      ],
-                      "stackable": true,
-                      "staged_at_timestamp": "2024-01-15T09:30:00Z",
-                      "status": "draft",
-                      "turnable": true,
-                      "weight_per_piece_pounds": 1.1,
-                      "width_inches": 1.1
+                      "cargo": {
+                        "_id": "_id",
+                        "cargo_type": "spare_parts",
+                        "created_by_org_id": "created_by_org_id",
+                        "draft_started_at_timestamp": "2024-01-15T09:30:00Z",
+                        "order_id": "order_id",
+                        "order_short_id": "1234-5678",
+                        "schema_version": 1
+                      }
                     }
                   ]
                 }
@@ -292,6 +281,11 @@ import Chrt
             urlSession: stub.urlSession
         )
         let expectedResponse = OrderExpandedForProvider(
+            allowedActions: Optional([
+                OrderExpandedForProviderAllowedActionsItem.shippingActionEnum(
+                    ShippingActionEnum.readOrderForShipper
+                )
+            ]),
             coordinatorDepartments: Optional([
                 Department1(
                     id: "_id",
@@ -467,6 +461,11 @@ import Chrt
             shipperOrgCompanyName: Optional("shipper_org_company_name"),
             taskGroupsExpanded: Optional([
                 TaskGroupExpanded(
+                    allowedActions: Optional([
+                        TaskGroupExpandedAllowedActionsItem.shippingActionEnum(
+                            ShippingActionEnum.readOrderForShipper
+                        )
+                    ]),
                     awbNumbers: Optional([
                         "awb_numbers"
                     ]),
@@ -515,14 +514,16 @@ import Chrt
                     tasksExpanded: Optional([
                         TaskExpanded(
                             cargos: Optional([
-                                Cargo1(
-                                    id: "_id",
-                                    cargoType: CargoTypeEnum1.spareParts,
-                                    createdByOrgId: "created_by_org_id",
-                                    draftStartedAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
-                                    orderId: "order_id",
-                                    orderShortId: "1234-5678",
-                                    schemaVersion: 1
+                                CargoExpanded(
+                                    cargo: Cargo1(
+                                        id: "_id",
+                                        cargoType: CargoTypeEnum1.spareParts,
+                                        createdByOrgId: "created_by_org_id",
+                                        draftStartedAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+                                        orderId: "order_id",
+                                        orderShortId: "1234-5678",
+                                        schemaVersion: 1
+                                    )
                                 )
                             ]),
                             task: Task1(
@@ -553,38 +554,21 @@ import Chrt
                 )
             ]),
             unassignedCargos: Optional([
-                Cargo1(
-                    id: "_id",
-                    awbNumber: Optional("awb_number"),
-                    awbNumberLineItemsGenerated: Optional(true),
-                    cancelledAtTimestamp: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
-                    cargoType: CargoTypeEnum1.spareParts,
-                    createdByOrgId: "created_by_org_id",
-                    createdByUserId: Optional("created_by_user_id"),
-                    deliveredAtTimestamp: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
-                    description: Optional("description"),
-                    deviceIds: Optional([
-                        "device_ids"
+                CargoExpanded(
+                    allowedActions: Optional([
+                        CargoExpandedAllowedActionsItem.shippingActionEnum(
+                            ShippingActionEnum.readOrderForShipper
+                        )
                     ]),
-                    draftStartedAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
-                    exceptionAtTimestamp: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
-                    heightInches: Optional(1.1),
-                    inTransitAtTimestamp: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
-                    lengthInches: Optional(1.1),
-                    orderId: "order_id",
-                    orderShortId: "1234-5678",
-                    quantity: Optional(1),
-                    schemaVersion: 1,
-                    skippedAtTimestamp: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
-                    specialHandlingCodes: Optional([
-                        SpecialHandlingCodeEnum1.act
-                    ]),
-                    stackable: Optional(true),
-                    stagedAtTimestamp: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
-                    status: Optional(CargoStatusEnum1.draft),
-                    turnable: Optional(true),
-                    weightPerPiecePounds: Optional(1.1),
-                    widthInches: Optional(1.1)
+                    cargo: Cargo1(
+                        id: "_id",
+                        cargoType: CargoTypeEnum1.spareParts,
+                        createdByOrgId: "created_by_org_id",
+                        draftStartedAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+                        orderId: "order_id",
+                        orderShortId: "1234-5678",
+                        schemaVersion: 1
+                    )
                 )
             ])
         )
@@ -604,6 +588,9 @@ import Chrt
             body: Foundation.Data(
                 #"""
                 {
+                  "allowed_actions": [
+                    "readOrderForShipper"
+                  ],
                   "coordinator_org_company_name": "coordinator_org_company_name",
                   "coordinator_org_handle": "coordinator_org_handle",
                   "coordinator_shipper_accounts": [
@@ -694,6 +681,9 @@ import Chrt
                   "shipper_org_company_name": "shipper_org_company_name",
                   "task_groups_expanded": [
                     {
+                      "allowed_actions": [
+                        "readOrderForShipper"
+                      ],
                       "awb_numbers": [
                         "awb_numbers"
                       ],
@@ -741,13 +731,15 @@ import Chrt
                         {
                           "cargos": [
                             {
-                              "_id": "_id",
-                              "cargo_type": "spare_parts",
-                              "created_by_org_id": "created_by_org_id",
-                              "draft_started_at_timestamp": "2024-01-15T09:30:00Z",
-                              "order_id": "order_id",
-                              "order_short_id": "1234-5678",
-                              "schema_version": 1
+                              "cargo": {
+                                "_id": "_id",
+                                "cargo_type": "spare_parts",
+                                "created_by_org_id": "created_by_org_id",
+                                "draft_started_at_timestamp": "2024-01-15T09:30:00Z",
+                                "order_id": "order_id",
+                                "order_short_id": "1234-5678",
+                                "schema_version": 1
+                              }
                             }
                           ],
                           "task": {
@@ -779,37 +771,18 @@ import Chrt
                   ],
                   "unassigned_cargos": [
                     {
-                      "_id": "_id",
-                      "awb_number": "awb_number",
-                      "awb_number_line_items_generated": true,
-                      "cancelled_at_timestamp": "2024-01-15T09:30:00Z",
-                      "cargo_type": "spare_parts",
-                      "created_by_org_id": "created_by_org_id",
-                      "created_by_user_id": "created_by_user_id",
-                      "delivered_at_timestamp": "2024-01-15T09:30:00Z",
-                      "description": "description",
-                      "device_ids": [
-                        "device_ids"
+                      "allowed_actions": [
+                        "readOrderForShipper"
                       ],
-                      "draft_started_at_timestamp": "2024-01-15T09:30:00Z",
-                      "exception_at_timestamp": "2024-01-15T09:30:00Z",
-                      "height_inches": 1.1,
-                      "in_transit_at_timestamp": "2024-01-15T09:30:00Z",
-                      "length_inches": 1.1,
-                      "order_id": "order_id",
-                      "order_short_id": "1234-5678",
-                      "quantity": 1,
-                      "schema_version": 1,
-                      "skipped_at_timestamp": "2024-01-15T09:30:00Z",
-                      "special_handling_codes": [
-                        "ACT"
-                      ],
-                      "stackable": true,
-                      "staged_at_timestamp": "2024-01-15T09:30:00Z",
-                      "status": "draft",
-                      "turnable": true,
-                      "weight_per_piece_pounds": 1.1,
-                      "width_inches": 1.1
+                      "cargo": {
+                        "_id": "_id",
+                        "cargo_type": "spare_parts",
+                        "created_by_org_id": "created_by_org_id",
+                        "draft_started_at_timestamp": "2024-01-15T09:30:00Z",
+                        "order_id": "order_id",
+                        "order_short_id": "1234-5678",
+                        "schema_version": 1
+                      }
                     }
                   ]
                 }
@@ -822,6 +795,11 @@ import Chrt
             urlSession: stub.urlSession
         )
         let expectedResponse = OrderExpandedForShipper(
+            allowedActions: Optional([
+                OrderExpandedForShipperAllowedActionsItem.shippingActionEnum(
+                    ShippingActionEnum.readOrderForShipper
+                )
+            ]),
             coordinatorOrgCompanyName: Optional("coordinator_org_company_name"),
             coordinatorOrgHandle: Optional("coordinator_org_handle"),
             coordinatorShipperAccounts: Optional([
@@ -922,6 +900,11 @@ import Chrt
             shipperOrgCompanyName: Optional("shipper_org_company_name"),
             taskGroupsExpanded: Optional([
                 TaskGroupExpanded(
+                    allowedActions: Optional([
+                        TaskGroupExpandedAllowedActionsItem.shippingActionEnum(
+                            ShippingActionEnum.readOrderForShipper
+                        )
+                    ]),
                     awbNumbers: Optional([
                         "awb_numbers"
                     ]),
@@ -970,14 +953,16 @@ import Chrt
                     tasksExpanded: Optional([
                         TaskExpanded(
                             cargos: Optional([
-                                Cargo1(
-                                    id: "_id",
-                                    cargoType: CargoTypeEnum1.spareParts,
-                                    createdByOrgId: "created_by_org_id",
-                                    draftStartedAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
-                                    orderId: "order_id",
-                                    orderShortId: "1234-5678",
-                                    schemaVersion: 1
+                                CargoExpanded(
+                                    cargo: Cargo1(
+                                        id: "_id",
+                                        cargoType: CargoTypeEnum1.spareParts,
+                                        createdByOrgId: "created_by_org_id",
+                                        draftStartedAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+                                        orderId: "order_id",
+                                        orderShortId: "1234-5678",
+                                        schemaVersion: 1
+                                    )
                                 )
                             ]),
                             task: Task1(
@@ -1008,38 +993,21 @@ import Chrt
                 )
             ]),
             unassignedCargos: Optional([
-                Cargo1(
-                    id: "_id",
-                    awbNumber: Optional("awb_number"),
-                    awbNumberLineItemsGenerated: Optional(true),
-                    cancelledAtTimestamp: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
-                    cargoType: CargoTypeEnum1.spareParts,
-                    createdByOrgId: "created_by_org_id",
-                    createdByUserId: Optional("created_by_user_id"),
-                    deliveredAtTimestamp: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
-                    description: Optional("description"),
-                    deviceIds: Optional([
-                        "device_ids"
+                CargoExpanded(
+                    allowedActions: Optional([
+                        CargoExpandedAllowedActionsItem.shippingActionEnum(
+                            ShippingActionEnum.readOrderForShipper
+                        )
                     ]),
-                    draftStartedAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
-                    exceptionAtTimestamp: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
-                    heightInches: Optional(1.1),
-                    inTransitAtTimestamp: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
-                    lengthInches: Optional(1.1),
-                    orderId: "order_id",
-                    orderShortId: "1234-5678",
-                    quantity: Optional(1),
-                    schemaVersion: 1,
-                    skippedAtTimestamp: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
-                    specialHandlingCodes: Optional([
-                        SpecialHandlingCodeEnum1.act
-                    ]),
-                    stackable: Optional(true),
-                    stagedAtTimestamp: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
-                    status: Optional(CargoStatusEnum1.draft),
-                    turnable: Optional(true),
-                    weightPerPiecePounds: Optional(1.1),
-                    widthInches: Optional(1.1)
+                    cargo: Cargo1(
+                        id: "_id",
+                        cargoType: CargoTypeEnum1.spareParts,
+                        createdByOrgId: "created_by_org_id",
+                        draftStartedAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+                        orderId: "order_id",
+                        orderShortId: "1234-5678",
+                        schemaVersion: 1
+                    )
                 )
             ])
         )
@@ -1061,6 +1029,9 @@ import Chrt
                 {
                   "items": [
                     {
+                      "allowed_actions": [
+                        "readOrderForShipper"
+                      ],
                       "coordinator_departments": [
                         {
                           "_id": "_id",
@@ -1141,13 +1112,15 @@ import Chrt
                             {
                               "cargos": [
                                 {
-                                  "_id": "_id",
-                                  "cargo_type": "spare_parts",
-                                  "created_by_org_id": "created_by_org_id",
-                                  "draft_started_at_timestamp": "2024-01-15T09:30:00Z",
-                                  "order_id": "order_id",
-                                  "order_short_id": "1234-5678",
-                                  "schema_version": 1
+                                  "cargo": {
+                                    "_id": "_id",
+                                    "cargo_type": "spare_parts",
+                                    "created_by_org_id": "created_by_org_id",
+                                    "draft_started_at_timestamp": "2024-01-15T09:30:00Z",
+                                    "order_id": "order_id",
+                                    "order_short_id": "1234-5678",
+                                    "schema_version": 1
+                                  }
                                 }
                               ],
                               "task": {
@@ -1179,13 +1152,15 @@ import Chrt
                       ],
                       "unassigned_cargos": [
                         {
-                          "_id": "_id",
-                          "cargo_type": "spare_parts",
-                          "created_by_org_id": "created_by_org_id",
-                          "draft_started_at_timestamp": "2024-01-15T09:30:00Z",
-                          "order_id": "order_id",
-                          "order_short_id": "1234-5678",
-                          "schema_version": 1
+                          "cargo": {
+                            "_id": "_id",
+                            "cargo_type": "spare_parts",
+                            "created_by_org_id": "created_by_org_id",
+                            "draft_started_at_timestamp": "2024-01-15T09:30:00Z",
+                            "order_id": "order_id",
+                            "order_short_id": "1234-5678",
+                            "schema_version": 1
+                          }
                         }
                       ]
                     }
@@ -1203,6 +1178,11 @@ import Chrt
         let expectedResponse = OrdersExpandedListForProviderRes(
             items: [
                 OrderExpandedForProvider(
+                    allowedActions: Optional([
+                        OrderExpandedForProviderAllowedActionsItem.shippingActionEnum(
+                            ShippingActionEnum.readOrderForShipper
+                        )
+                    ]),
                     coordinatorDepartments: Optional([
                         Department1(
                             id: "_id",
@@ -1282,14 +1262,16 @@ import Chrt
                             tasksExpanded: Optional([
                                 TaskExpanded(
                                     cargos: Optional([
-                                        Cargo1(
-                                            id: "_id",
-                                            cargoType: CargoTypeEnum1.spareParts,
-                                            createdByOrgId: "created_by_org_id",
-                                            draftStartedAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
-                                            orderId: "order_id",
-                                            orderShortId: "1234-5678",
-                                            schemaVersion: 1
+                                        CargoExpanded(
+                                            cargo: Cargo1(
+                                                id: "_id",
+                                                cargoType: CargoTypeEnum1.spareParts,
+                                                createdByOrgId: "created_by_org_id",
+                                                draftStartedAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+                                                orderId: "order_id",
+                                                orderShortId: "1234-5678",
+                                                schemaVersion: 1
+                                            )
                                         )
                                     ]),
                                     task: Task1(
@@ -1320,14 +1302,16 @@ import Chrt
                         )
                     ]),
                     unassignedCargos: Optional([
-                        Cargo1(
-                            id: "_id",
-                            cargoType: CargoTypeEnum1.spareParts,
-                            createdByOrgId: "created_by_org_id",
-                            draftStartedAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
-                            orderId: "order_id",
-                            orderShortId: "1234-5678",
-                            schemaVersion: 1
+                        CargoExpanded(
+                            cargo: Cargo1(
+                                id: "_id",
+                                cargoType: CargoTypeEnum1.spareParts,
+                                createdByOrgId: "created_by_org_id",
+                                draftStartedAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+                                orderId: "order_id",
+                                orderShortId: "1234-5678",
+                                schemaVersion: 1
+                            )
                         )
                     ])
                 )
@@ -1408,6 +1392,9 @@ import Chrt
                 {
                   "items": [
                     {
+                      "allowed_actions": [
+                        "readOrderForShipper"
+                      ],
                       "coordinator_org_company_name": "coordinator_org_company_name",
                       "coordinator_org_handle": "coordinator_org_handle",
                       "coordinator_shipper_accounts": [
@@ -1467,13 +1454,15 @@ import Chrt
                             {
                               "cargos": [
                                 {
-                                  "_id": "_id",
-                                  "cargo_type": "spare_parts",
-                                  "created_by_org_id": "created_by_org_id",
-                                  "draft_started_at_timestamp": "2024-01-15T09:30:00Z",
-                                  "order_id": "order_id",
-                                  "order_short_id": "1234-5678",
-                                  "schema_version": 1
+                                  "cargo": {
+                                    "_id": "_id",
+                                    "cargo_type": "spare_parts",
+                                    "created_by_org_id": "created_by_org_id",
+                                    "draft_started_at_timestamp": "2024-01-15T09:30:00Z",
+                                    "order_id": "order_id",
+                                    "order_short_id": "1234-5678",
+                                    "schema_version": 1
+                                  }
                                 }
                               ],
                               "task": {
@@ -1505,13 +1494,15 @@ import Chrt
                       ],
                       "unassigned_cargos": [
                         {
-                          "_id": "_id",
-                          "cargo_type": "spare_parts",
-                          "created_by_org_id": "created_by_org_id",
-                          "draft_started_at_timestamp": "2024-01-15T09:30:00Z",
-                          "order_id": "order_id",
-                          "order_short_id": "1234-5678",
-                          "schema_version": 1
+                          "cargo": {
+                            "_id": "_id",
+                            "cargo_type": "spare_parts",
+                            "created_by_org_id": "created_by_org_id",
+                            "draft_started_at_timestamp": "2024-01-15T09:30:00Z",
+                            "order_id": "order_id",
+                            "order_short_id": "1234-5678",
+                            "schema_version": 1
+                          }
                         }
                       ]
                     }
@@ -1529,6 +1520,11 @@ import Chrt
         let expectedResponse = OrdersExpandedListForShipperRes(
             items: [
                 OrderExpandedForShipper(
+                    allowedActions: Optional([
+                        OrderExpandedForShipperAllowedActionsItem.shippingActionEnum(
+                            ShippingActionEnum.readOrderForShipper
+                        )
+                    ]),
                     coordinatorOrgCompanyName: Optional("coordinator_org_company_name"),
                     coordinatorOrgHandle: Optional("coordinator_org_handle"),
                     coordinatorShipperAccounts: Optional([
@@ -1587,14 +1583,16 @@ import Chrt
                             tasksExpanded: Optional([
                                 TaskExpanded(
                                     cargos: Optional([
-                                        Cargo1(
-                                            id: "_id",
-                                            cargoType: CargoTypeEnum1.spareParts,
-                                            createdByOrgId: "created_by_org_id",
-                                            draftStartedAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
-                                            orderId: "order_id",
-                                            orderShortId: "1234-5678",
-                                            schemaVersion: 1
+                                        CargoExpanded(
+                                            cargo: Cargo1(
+                                                id: "_id",
+                                                cargoType: CargoTypeEnum1.spareParts,
+                                                createdByOrgId: "created_by_org_id",
+                                                draftStartedAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+                                                orderId: "order_id",
+                                                orderShortId: "1234-5678",
+                                                schemaVersion: 1
+                                            )
                                         )
                                     ]),
                                     task: Task1(
@@ -1625,14 +1623,16 @@ import Chrt
                         )
                     ]),
                     unassignedCargos: Optional([
-                        Cargo1(
-                            id: "_id",
-                            cargoType: CargoTypeEnum1.spareParts,
-                            createdByOrgId: "created_by_org_id",
-                            draftStartedAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
-                            orderId: "order_id",
-                            orderShortId: "1234-5678",
-                            schemaVersion: 1
+                        CargoExpanded(
+                            cargo: Cargo1(
+                                id: "_id",
+                                cargoType: CargoTypeEnum1.spareParts,
+                                createdByOrgId: "created_by_org_id",
+                                draftStartedAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+                                orderId: "order_id",
+                                orderShortId: "1234-5678",
+                                schemaVersion: 1
+                            )
                         )
                     ])
                 )

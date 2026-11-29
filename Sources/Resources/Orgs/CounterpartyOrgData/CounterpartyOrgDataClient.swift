@@ -7,7 +7,7 @@ public final class CounterpartyOrgDataClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Creates the caller's record about another organization, on CHRT or off; one per counterparty. | authz: min_org_role=operator | (CounterpartyOrgDataClientCreate1) -> (CounterpartyOrgData1)
+    /// Creates the caller's record about another organization, on CHRT or off; one per counterparty. | (CounterpartyOrgDataClientCreate1) -> (CounterpartyOrgData1)
     ///
     /// ```swift
     /// import Foundation
@@ -33,7 +33,7 @@ public final class CounterpartyOrgDataClient: Sendable {
         )
     }
 
-    /// Retrieves what the caller's organization keeps about another organization. | authz: min_org_role=operator | () -> (CounterpartyOrgData1)
+    /// Retrieves what the caller's organization keeps about another organization. | () -> (CounterpartyOrgData1)
     ///
     /// ```swift
     /// import Foundation
@@ -58,7 +58,7 @@ public final class CounterpartyOrgDataClient: Sendable {
         )
     }
 
-    /// Lists what the caller's organization keeps about other organizations, filtered by counterparty or status, newest first. | authz: min_org_role=operator | () -> (CounterpartyOrgDataListRes)
+    /// Lists what the caller's organization keeps about other organizations, filtered by counterparty or status, newest first. | () -> (CounterpartyOrgDataListRes)
     ///
     /// ```swift
     /// import Foundation
@@ -96,7 +96,7 @@ public final class CounterpartyOrgDataClient: Sendable {
         )
     }
 
-    /// Updates the caller's record about another organization; a sent list replaces the stored one. | authz: min_org_role=operator | (CounterpartyOrgDataClientUpdate1) -> (CounterpartyOrgData1)
+    /// Updates the caller's record about another organization; a sent list replaces the stored one. | (CounterpartyOrgDataClientUpdate1) -> (CounterpartyOrgData1)
     ///
     /// ```swift
     /// import Foundation

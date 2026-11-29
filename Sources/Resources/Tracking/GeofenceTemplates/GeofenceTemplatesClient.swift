@@ -7,7 +7,7 @@ public final class GeofenceTemplatesClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Archives a geofence template owned by the caller's organization. | authz: min_org_role=operator | () -> (bool)
+    /// Archives a geofence template owned by the caller's organization. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -32,7 +32,7 @@ public final class GeofenceTemplatesClient: Sendable {
         )
     }
 
-    /// Lists geofence templates for the caller's organization. | authz: min_org_role=operator | () -> (GeofenceTemplateListRes)
+    /// Lists geofence templates for the caller's organization. | () -> (GeofenceTemplateListRes)
     ///
     /// ```swift
     /// import Foundation
@@ -94,7 +94,7 @@ public final class GeofenceTemplatesClient: Sendable {
         )
     }
 
-    /// Restores an archived geofence template owned by the caller's organization. | authz: min_org_role=operator | () -> (bool)
+    /// Restores an archived geofence template owned by the caller's organization. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -119,7 +119,7 @@ public final class GeofenceTemplatesClient: Sendable {
         )
     }
 
-    /// Updates an active geofence template owned by the caller's organization. | authz: min_org_role=operator | (SessionGeofenceTemplateClientUpdate1) -> (SessionGeofenceTemplate1)
+    /// Updates an active geofence template owned by the caller's organization. | (SessionGeofenceTemplateClientUpdate1) -> (SessionGeofenceTemplate1)
     ///
     /// ```swift
     /// import Foundation
@@ -148,7 +148,7 @@ public final class GeofenceTemplatesClient: Sendable {
         )
     }
 
-    /// Creates a geofence template owned by the caller's organization. | authz: min_org_role=operator | (SessionGeofenceTemplateClientCreate1) -> (SessionGeofenceTemplate1)
+    /// Creates a geofence template owned by the caller's organization. | (SessionGeofenceTemplateClientCreate1) -> (SessionGeofenceTemplate1)
     ///
     /// ```swift
     /// import Foundation
@@ -192,7 +192,7 @@ public final class GeofenceTemplatesClient: Sendable {
         )
     }
 
-    /// Retrieves a geofence template owned by the caller's organization. | authz: min_org_role=operator | () -> (SessionGeofenceTemplate1)
+    /// Retrieves a geofence template owned by the caller's organization. | () -> (SessionGeofenceTemplate1)
     ///
     /// ```swift
     /// import Foundation

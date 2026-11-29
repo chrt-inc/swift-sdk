@@ -7,7 +7,7 @@ public final class ShippingFlightsClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Returns flight info from an adjacent FLIGHT task group for TENDER_TO_AIRLINE or RECOVER_FROM_AIRLINE tasks. | authz_personas=[driver_for_executor, coordinator_org_operators, executor_org_operators, shipper_org_operators] | () -> (FlightInfoForTaskRes)
+    /// Returns flight info from an adjacent FLIGHT task group for TENDER_TO_AIRLINE or RECOVER_FROM_AIRLINE tasks. | () -> (FlightInfoForTaskRes)
     ///
     /// ```swift
     /// import Foundation
@@ -32,7 +32,7 @@ public final class ShippingFlightsClient: Sendable {
         )
     }
 
-    /// Returns the ordered list of flight legs for a task group. | authz_personas=[driver_for_executor, coordinator_org_operators, executor_org_operators, shipper_org_operators] | () -> (FlightInfoForTaskRes)
+    /// Returns the ordered list of flight legs for a task group. | () -> (FlightInfoForTaskRes)
     ///
     /// ```swift
     /// import Foundation
@@ -57,7 +57,7 @@ public final class ShippingFlightsClient: Sendable {
         )
     }
 
-    /// Returns the flight leg with its Cirium-sourced status, lazily resolving the Cirium flightId and refreshing the cached status on read. | authz_personas=[driver_for_executor, coordinator_org_operators, executor_org_operators, order_executor_org_operators, shipper_org_operators] | () -> (FlightLeg1)
+    /// Returns the flight leg with its Cirium-sourced status, lazily resolving the Cirium flightId and refreshing the cached status on read. | () -> (FlightLeg1)
     ///
     /// ```swift
     /// import Foundation
@@ -82,7 +82,7 @@ public final class ShippingFlightsClient: Sendable {
         )
     }
 
-    /// Returns the FlightAware actual path, planned path, and latest position for a flight leg; pass force_refresh=true to bypass the cache. | authz_personas=[driver_for_executor, coordinator_org_operators, executor_org_operators, order_executor_org_operators, shipper_org_operators] | () -> (FlightTrackRes)
+    /// Returns the FlightAware actual path, planned path, and latest position for a flight leg; pass force_refresh=true to bypass the cache. | () -> (FlightTrackRes)
     ///
     /// ```swift
     /// import Foundation

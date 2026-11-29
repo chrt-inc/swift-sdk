@@ -1,0 +1,51 @@
+import Foundation
+
+public enum OperationsActionEnum: String, Codable, Hashable, CaseIterable, Sendable {
+    case listDepartments
+    case typeaheadDepartments
+    case createDepartment
+    case readDepartment
+    case updateDepartment
+    case addDepartmentOperator
+    case removeDepartmentOperator
+    case deleteDepartment
+    case listOperationsTaskListDefaults
+    case setOperationsTaskListDefault
+    case deleteOperationsTaskListDefault
+    case listOperationsTaskLists
+    case typeaheadOperationsTaskLists
+    case createOperationsTaskList
+    case readOperationsTaskList
+    case updateOperationsTaskList
+    case addOperationsTaskListEntry
+    case updateOperationsTaskListEntry
+    case removeOperationsTaskListEntry
+    case reorderOperationsTaskListEntries
+    case archiveOperationsTaskList
+    case unarchiveOperationsTaskList
+    case applyOperationsTaskListToOrder
+    case removeOperationsTaskListFromOrder
+    case listExpandedOperationsTasks
+    case listOperationsTasks
+    case typeaheadOperationsTasks
+    case createOperationsTask
+    case readOperationsTask
+    case updateOperationsTask
+    case updateOperationsTaskDepartment
+    case setOperationsTaskDeadlines
+    case shiftOperationsTaskDeadlines
+    case setOperationsTaskStatus
+    case addOperationsTaskComment
+    case deleteOperationsTaskComment
+    case deleteOperationsTask
+    case listOrderInternalMessageThreads
+    case listOrderInternalMessages
+    case listOrderInternalMessageReadStates
+    case markOrderInternalMessagesRead
+    case addOrderInternalMessage
+    case deleteOrderInternalMessage
+    case addOrderInternalMessageS3Object
+    case readOrderInternalMessageS3ObjectMetadata
+    case readOrderInternalMessageS3Object
+    case deleteOrderInternalMessageS3Object
+}

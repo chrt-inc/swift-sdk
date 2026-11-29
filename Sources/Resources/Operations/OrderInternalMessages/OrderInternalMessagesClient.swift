@@ -9,7 +9,7 @@ public final class OrderInternalMessagesClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Appends a message to the caller's OrderInternalMessages for this order (lazy-creates the messages doc). | authz_personas=[coordinator_org_operators, order_executor_org_operators] | (OrderInternalMessagesAddMessageReq) -> (bool)
+    /// Appends a message to the caller's OrderInternalMessages for this order (lazy-creates the messages doc). | (OrderInternalMessagesAddMessageReq) -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -38,7 +38,7 @@ public final class OrderInternalMessagesClient: Sendable {
         )
     }
 
-    /// Returns the caller's OrderInternalMessages for this order, or 404 if none exist yet. | authz_personas=[coordinator_org_operators, order_executor_org_operators] | () -> (OrderInternalMessages1)
+    /// Returns the caller's OrderInternalMessages for this order, or 404 if none exist yet. | () -> (OrderInternalMessages1)
     ///
     /// ```swift
     /// import Foundation
@@ -63,7 +63,7 @@ public final class OrderInternalMessagesClient: Sendable {
         )
     }
 
-    /// Deletes a message from the caller's OrderInternalMessages for this order. | authz_personas=[coordinator_org_operators, order_executor_org_operators] | () -> (bool)
+    /// Deletes a message from the caller's OrderInternalMessages for this order. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -91,7 +91,7 @@ public final class OrderInternalMessagesClient: Sendable {
         )
     }
 
-    /// Marks the caller's org internal messages on this order as read by the caller up to the given message timestamp; clients should batch calls. | authz_personas=[coordinator_org_operators, order_executor_org_operators] | (OrderInternalMessagesMarkReadReq) -> (OrderInternalMessagesReadState1)
+    /// Marks the caller's org internal messages on this order as read by the caller up to the given message timestamp; clients should batch calls. | (OrderInternalMessagesMarkReadReq) -> (OrderInternalMessagesReadState1)
     ///
     /// ```swift
     /// import Foundation
@@ -120,7 +120,7 @@ public final class OrderInternalMessagesClient: Sendable {
         )
     }
 
-    /// Lists each of the caller's org users' read markers on the org's internal messages for this order; a message is seen by a user when their last_read_message_timestamp is at or after it. | authz_personas=[coordinator_org_operators, order_executor_org_operators] | () -> (OrderInternalMessagesReadStateListRes)
+    /// Lists each of the caller's org users' read markers on the org's internal messages for this order; a message is seen by a user when their last_read_message_timestamp is at or after it. | () -> (OrderInternalMessagesReadStateListRes)
     ///
     /// ```swift
     /// import Foundation
@@ -145,7 +145,7 @@ public final class OrderInternalMessagesClient: Sendable {
         )
     }
 
-    /// Lists the caller's org internal message threads across orders, newest message first, each with its last message and the caller's unread count. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (OrderInternalMessageThreadListRes)
+    /// Lists the caller's org internal message threads across orders, newest message first, each with its last message and the caller's unread count. | () -> (OrderInternalMessageThreadListRes)
     ///
     /// ```swift
     /// import Foundation

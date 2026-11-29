@@ -7,7 +7,7 @@ public final class BidThreadsClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Accepts an offer; lister acceptance awards immediately, while bidder acceptance follows the listing's auto-award setting. | authz: allowed_org_types=[provider], min_org_role=member; lister min_org_role=operator | (BidAppendReq) -> (bool)
+    /// Accepts an offer; lister acceptance awards immediately, while bidder acceptance follows the listing's auto-award setting. | (BidAppendReq) -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -38,7 +38,7 @@ public final class BidThreadsClient: Sendable {
         )
     }
 
-    /// Fetches a bid thread by id. Visible to the lister, the bidder org (provider), and the bidder driver. | authz: allowed_org_types=[provider], min_org_role=member | () -> (BidThread1)
+    /// Fetches a bid thread by id. Visible to the lister, the bidder org (provider), and the bidder driver. | () -> (BidThreadExpandedRes)
     ///
     /// ```swift
     /// import Foundation
@@ -54,16 +54,16 @@ public final class BidThreadsClient: Sendable {
     /// ```
     ///
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func byIdV1(bidThreadId: String, requestOptions: RequestOptions? = nil) async throws -> BidThread1 {
+    public func byIdV1(bidThreadId: String, requestOptions: RequestOptions? = nil) async throws -> BidThreadExpandedRes {
         return try await httpClient.performRequest(
             method: .get,
             path: "/listing/bid_threads/by_id/v1/\(bidThreadId)",
             requestOptions: requestOptions,
-            responseType: BidThread1.self
+            responseType: BidThreadExpandedRes.self
         )
     }
 
-    /// Confirms a pending bidder acceptance and awards at its recorded price. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (bool)
+    /// Confirms a pending bidder acceptance and awards at its recorded price. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -88,7 +88,7 @@ public final class BidThreadsClient: Sendable {
         )
     }
 
-    /// Adds a counteroffer to an open negotiation. | authz: allowed_org_types=[provider], min_org_role=member | (BidAppendReq) -> (bool)
+    /// Adds a counteroffer to an open negotiation. | (BidAppendReq) -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -119,7 +119,7 @@ public final class BidThreadsClient: Sendable {
         )
     }
 
-    /// Opens a bid thread with an offer, acceptance, or denial. | authz: allowed_org_types=[provider], min_org_role=member | (BidThreadClientCreate1) -> (PydanticObjectId)
+    /// Opens a bid thread with an offer, acceptance, or denial. | (BidThreadClientCreate1) -> (PydanticObjectId)
     ///
     /// ```swift
     /// import Foundation
@@ -148,7 +148,7 @@ public final class BidThreadsClient: Sendable {
         )
     }
 
-    /// Declines an open negotiation and closes its thread. | authz: allowed_org_types=[provider], min_org_role=member | (BidAppendReq) -> (bool)
+    /// Declines an open negotiation and closes its thread. | (BidAppendReq) -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -179,7 +179,7 @@ public final class BidThreadsClient: Sendable {
         )
     }
 
-    /// (DEPRECATED) Lists bid threads for the caller as an org or driver bidder. Use the separate provider bidder and driver bidder routes. | authz: allowed_org_types=[provider], min_org_role=member | () -> (BidThreadListRes)
+    /// (DEPRECATED) Lists bid threads for the caller as an org or driver bidder. Use the separate provider bidder and driver bidder routes. | () -> (BidThreadListRes)
     ///
     /// ```swift
     /// import Foundation
@@ -243,7 +243,7 @@ public final class BidThreadsClient: Sendable {
         )
     }
 
-    /// Lists bid threads for the caller's driver record with filtering, sorting, and pagination. | authz: allowed_org_types=[provider], min_org_role=member | () -> (BidThreadListRes)
+    /// Lists bid threads for the caller's driver record with filtering, sorting, and pagination. | () -> (BidThreadListRes)
     ///
     /// ```swift
     /// import Foundation
@@ -307,7 +307,7 @@ public final class BidThreadsClient: Sendable {
         )
     }
 
-    /// Lists bid threads with bidder driver/provider profiles, filtering, sorting, and pagination for the listing's owner. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (BidThreadForListingListRes)
+    /// Lists bid threads with bidder driver/provider profiles, filtering, sorting, and pagination for the listing's owner. | () -> (BidThreadForListingListRes)
     ///
     /// ```swift
     /// import Foundation
@@ -372,7 +372,7 @@ public final class BidThreadsClient: Sendable {
         )
     }
 
-    /// Lists bid threads for the caller's provider organization with filtering, sorting, and pagination. | authz: allowed_org_types=[provider], min_org_role=member | () -> (BidThreadListRes)
+    /// Lists bid threads for the caller's provider organization with filtering, sorting, and pagination. | () -> (BidThreadListRes)
     ///
     /// ```swift
     /// import Foundation
@@ -436,7 +436,7 @@ public final class BidThreadsClient: Sendable {
         )
     }
 
-    /// Withdraws the bidder's offer and closes its thread. | authz: allowed_org_types=[provider], min_org_role=member | (BidAppendReq) -> (bool)
+    /// Withdraws the bidder's offer and closes its thread. | (BidAppendReq) -> (bool)
     ///
     /// ```swift
     /// import Foundation

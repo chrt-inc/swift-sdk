@@ -1,6 +1,8 @@
 import Foundation
 
 public struct InvoiceExpandedRes: Codable, Hashable, Sendable {
+    /// Cedar actions the caller may take on this invoice, for showing or hiding controls. The route behind each action still checks.
+    public let allowedActions: [InvoiceExpandedResAllowedActionsItem]
     public let counterpartyAccounts: [Account1]?
     public let counterpartyDriver: Driver1?
     public let counterpartyOffChrtOrgData: OffChrtOrgData1?
@@ -12,6 +14,7 @@ public struct InvoiceExpandedRes: Codable, Hashable, Sendable {
     public let additionalProperties: [String: JSONValue]
 
     public init(
+        allowedActions: [InvoiceExpandedResAllowedActionsItem],
         counterpartyAccounts: [Account1]? = nil,
         counterpartyDriver: Driver1? = nil,
         counterpartyOffChrtOrgData: OffChrtOrgData1? = nil,
@@ -21,6 +24,7 @@ public struct InvoiceExpandedRes: Codable, Hashable, Sendable {
         voidedInvoiceLineItems: [InvoiceVoidedLineItemExpandedRes]? = nil,
         additionalProperties: [String: JSONValue] = .init()
     ) {
+        self.allowedActions = allowedActions
         self.counterpartyAccounts = counterpartyAccounts
         self.counterpartyDriver = counterpartyDriver
         self.counterpartyOffChrtOrgData = counterpartyOffChrtOrgData
@@ -33,6 +37,7 @@ public struct InvoiceExpandedRes: Codable, Hashable, Sendable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.allowedActions = try container.decode([InvoiceExpandedResAllowedActionsItem].self, forKey: .allowedActions)
         self.counterpartyAccounts = try container.decodeIfPresent([Account1].self, forKey: .counterpartyAccounts)
         self.counterpartyDriver = try container.decodeIfPresent(Driver1.self, forKey: .counterpartyDriver)
         self.counterpartyOffChrtOrgData = try container.decodeIfPresent(OffChrtOrgData1.self, forKey: .counterpartyOffChrtOrgData)
@@ -46,6 +51,7 @@ public struct InvoiceExpandedRes: Codable, Hashable, Sendable {
     public func encode(to encoder: Encoder) throws -> Void {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try encoder.encodeAdditionalProperties(self.additionalProperties)
+        try container.encode(self.allowedActions, forKey: .allowedActions)
         try container.encodeIfPresent(self.counterpartyAccounts, forKey: .counterpartyAccounts)
         try container.encodeIfPresent(self.counterpartyDriver, forKey: .counterpartyDriver)
         try container.encodeIfPresent(self.counterpartyOffChrtOrgData, forKey: .counterpartyOffChrtOrgData)
@@ -57,6 +63,7 @@ public struct InvoiceExpandedRes: Codable, Hashable, Sendable {
 
     /// Keys for encoding/decoding struct properties.
     enum CodingKeys: String, CodingKey, CaseIterable {
+        case allowedActions = "allowed_actions"
         case counterpartyAccounts = "counterparty_accounts"
         case counterpartyDriver = "counterparty_driver"
         case counterpartyOffChrtOrgData = "counterparty_off_chrt_org_data"

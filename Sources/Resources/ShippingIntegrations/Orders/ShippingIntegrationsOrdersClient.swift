@@ -67,7 +67,7 @@ public final class ShippingIntegrationsOrdersClient: Sendable {
         )
     }
 
-    /// Lists orders assigned to the caller's integration executor organization across all shipping integrations with integration coordinator organizations expanded, filtering, sorting, pagination, and optional search. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (ShippingIntegrationOrderListRes)
+    /// Lists orders assigned to the caller's integration executor organization across all shipping integrations with integration coordinator organizations expanded, filtering, sorting, pagination, and optional search. | () -> (ShippingIntegrationOrderListRes)
     ///
     /// ```swift
     /// import Foundation

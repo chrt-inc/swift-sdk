@@ -7,7 +7,7 @@ public final class CargoOnFlightBookingsClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Cancels a MANUAL booking, removing the flights it created from the task group and its AWB from its cargos; an integration booking is cancelled through its integration. | authz_personas=[task_group_coordinator_operators] | () -> (CargoOnFlightBooking1)
+    /// Cancels a MANUAL booking, removing the flights it created from the task group and its AWB from its cargos; an integration booking is cancelled through its integration. | () -> (CargoOnFlightBooking1)
     ///
     /// ```swift
     /// import Foundation
@@ -32,7 +32,7 @@ public final class CargoOnFlightBookingsClient: Sendable {
         )
     }
 
-    /// Creates a booking for a flight task group's cargos: a draft to search and book through an integration, or a MANUAL booking placed outside CHRT, confirmed with its AWB and itinerary, which sets the task group's flights and the cargos' AWB. | authz_personas=[task_group_coordinator_operators] | (CargoOnFlightBookingClientCreate1) -> (CargoOnFlightBooking1)
+    /// Creates a booking for a flight task group's cargos: a draft to search and book through an integration, or a MANUAL booking placed outside CHRT, confirmed with its AWB and itinerary, which sets the task group's flights and the cargos' AWB. | (CargoOnFlightBookingClientCreate1) -> (CargoOnFlightBooking1)
     ///
     /// ```swift
     /// import Foundation
@@ -74,7 +74,7 @@ public final class CargoOnFlightBookingsClient: Sendable {
         )
     }
 
-    /// Deletes a draft booking that was never booked, with its searches. | authz_personas=[task_group_coordinator_operators] | () -> (bool)
+    /// Deletes a draft booking that was never booked, with its searches. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -99,7 +99,7 @@ public final class CargoOnFlightBookingsClient: Sendable {
         )
     }
 
-    /// Lists a flight task group's cargo-on-flight bookings, active and history. | authz_personas=[task_group_coordinator_operators] | () -> (CargoOnFlightBookingListRes)
+    /// Lists a flight task group's cargo-on-flight bookings, active and history. | () -> (CargoOnFlightBookingListRes)
     ///
     /// ```swift
     /// import Foundation
@@ -151,7 +151,7 @@ public final class CargoOnFlightBookingsClient: Sendable {
         )
     }
 
-    /// Retrieves a cargo-on-flight booking. | authz_personas=[task_group_coordinator_operators] | () -> (CargoOnFlightBooking1)
+    /// Retrieves a cargo-on-flight booking. | () -> (CargoOnFlightBookingExpandedRes)
     ///
     /// ```swift
     /// import Foundation
@@ -167,12 +167,12 @@ public final class CargoOnFlightBookingsClient: Sendable {
     /// ```
     ///
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func getV1(cargoOnFlightBookingId: String, requestOptions: RequestOptions? = nil) async throws -> CargoOnFlightBooking1 {
+    public func getV1(cargoOnFlightBookingId: String, requestOptions: RequestOptions? = nil) async throws -> CargoOnFlightBookingExpandedRes {
         return try await httpClient.performRequest(
             method: .get,
             path: "/shipping/cargo_on_flight_bookings/v1/\(cargoOnFlightBookingId)",
             requestOptions: requestOptions,
-            responseType: CargoOnFlightBooking1.self
+            responseType: CargoOnFlightBookingExpandedRes.self
         )
     }
 }

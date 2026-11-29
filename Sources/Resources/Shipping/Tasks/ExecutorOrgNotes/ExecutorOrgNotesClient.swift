@@ -7,7 +7,7 @@ public final class ExecutorOrgNotesClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Adds an executor-side note to a task. | authz_personas=[driver_for_executor, executor_org_operators] | (AddExecutorOrgNoteReq) -> (bool)
+    /// Adds an executor-side note to a task. | (AddExecutorOrgNoteReq) -> (bool)
     ///
     /// ```swift
     /// import Foundation

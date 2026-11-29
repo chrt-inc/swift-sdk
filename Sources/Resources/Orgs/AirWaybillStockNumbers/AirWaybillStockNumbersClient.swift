@@ -7,7 +7,7 @@ public final class AirWaybillStockNumbersClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Adds AWB numbers an airline gave the caller's organization to its AWB stock, skipping numbers already in it. | authz: min_org_role=operator | (AirWaybillStockNumbersAddReq) -> (AirWaybillStockNumbersAddRes)
+    /// Adds AWB numbers an airline gave the caller's organization to its AWB stock, skipping numbers already in it. | (AirWaybillStockNumbersAddReq) -> (AirWaybillStockNumbersAddRes)
     ///
     /// ```swift
     /// import Foundation
@@ -35,7 +35,7 @@ public final class AirWaybillStockNumbersClient: Sendable {
         )
     }
 
-    /// Deletes an available AWB number from the caller's organization's AWB stock, e.g. one added by mistake. | authz: min_org_role=operator | () -> (bool)
+    /// Deletes an available AWB number from the caller's organization's AWB stock, e.g. one added by mistake. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -106,7 +106,7 @@ public final class AirWaybillStockNumbersClient: Sendable {
         )
     }
 
-    /// Marks AWB numbers of the caller's organization's AWB stock as available, whatever their status, taking them off their booking. | authz: min_org_role=operator | (AirWaybillStockNumbersMarkAvailableReq) -> (list[AirWaybillStockNumber1])
+    /// Marks AWB numbers of the caller's organization's AWB stock as available, whatever their status, taking them off their booking. | (AirWaybillStockNumbersMarkAvailableReq) -> (list[AirWaybillStockNumber1])
     ///
     /// ```swift
     /// import Foundation
@@ -134,7 +134,7 @@ public final class AirWaybillStockNumbersClient: Sendable {
         )
     }
 
-    /// Marks AWB numbers of the caller's organization's AWB stock as used, whatever their status, e.g. booked outside CHRT. | authz: min_org_role=operator | (AirWaybillStockNumbersMarkUsedReq) -> (list[AirWaybillStockNumber1])
+    /// Marks AWB numbers of the caller's organization's AWB stock as used, whatever their status, e.g. booked outside CHRT. | (AirWaybillStockNumbersMarkUsedReq) -> (list[AirWaybillStockNumber1])
     ///
     /// ```swift
     /// import Foundation
@@ -187,7 +187,7 @@ public final class AirWaybillStockNumbersClient: Sendable {
         )
     }
 
-    /// Voids available AWB numbers of the caller's organization's AWB stock, e.g. spoiled or returned to the airline. | authz: min_org_role=operator | (AirWaybillStockNumbersVoidReq) -> (list[AirWaybillStockNumber1])
+    /// Voids available AWB numbers of the caller's organization's AWB stock, e.g. spoiled or returned to the airline. | (AirWaybillStockNumbersVoidReq) -> (list[AirWaybillStockNumber1])
     ///
     /// ```swift
     /// import Foundation

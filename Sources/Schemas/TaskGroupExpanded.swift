@@ -1,6 +1,8 @@
 import Foundation
 
 public struct TaskGroupExpanded: Codable, Hashable, Sendable {
+    /// Cedar actions the caller may take on this task group, for showing or hiding controls. Set by the order and task group detail routes; None elsewhere. The route behind each action still checks.
+    public let allowedActions: [TaskGroupExpandedAllowedActionsItem]?
     public let awbNumbers: [String]?
     public let coordinatorOrgCompanyName: String?
     /// Must be a string starting with `@`. May only contain a-z, A-Z, 0-9, _, -. May not be longer than 30 characters.
@@ -27,6 +29,7 @@ public struct TaskGroupExpanded: Codable, Hashable, Sendable {
     public let additionalProperties: [String: JSONValue]
 
     public init(
+        allowedActions: [TaskGroupExpandedAllowedActionsItem]? = nil,
         awbNumbers: [String]? = nil,
         coordinatorOrgCompanyName: String? = nil,
         coordinatorOrgHandle: String? = nil,
@@ -46,6 +49,7 @@ public struct TaskGroupExpanded: Codable, Hashable, Sendable {
         tasksExpanded: [TaskExpanded]? = nil,
         additionalProperties: [String: JSONValue] = .init()
     ) {
+        self.allowedActions = allowedActions
         self.awbNumbers = awbNumbers
         self.coordinatorOrgCompanyName = coordinatorOrgCompanyName
         self.coordinatorOrgHandle = coordinatorOrgHandle
@@ -68,6 +72,7 @@ public struct TaskGroupExpanded: Codable, Hashable, Sendable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.allowedActions = try container.decodeIfPresent([TaskGroupExpandedAllowedActionsItem].self, forKey: .allowedActions)
         self.awbNumbers = try container.decodeIfPresent([String].self, forKey: .awbNumbers)
         self.coordinatorOrgCompanyName = try container.decodeIfPresent(String.self, forKey: .coordinatorOrgCompanyName)
         self.coordinatorOrgHandle = try container.decodeIfPresent(String.self, forKey: .coordinatorOrgHandle)
@@ -91,6 +96,7 @@ public struct TaskGroupExpanded: Codable, Hashable, Sendable {
     public func encode(to encoder: Encoder) throws -> Void {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try encoder.encodeAdditionalProperties(self.additionalProperties)
+        try container.encodeIfPresent(self.allowedActions, forKey: .allowedActions)
         try container.encodeIfPresent(self.awbNumbers, forKey: .awbNumbers)
         try container.encodeIfPresent(self.coordinatorOrgCompanyName, forKey: .coordinatorOrgCompanyName)
         try container.encodeIfPresent(self.coordinatorOrgHandle, forKey: .coordinatorOrgHandle)
@@ -112,6 +118,7 @@ public struct TaskGroupExpanded: Codable, Hashable, Sendable {
 
     /// Keys for encoding/decoding struct properties.
     enum CodingKeys: String, CodingKey, CaseIterable {
+        case allowedActions = "allowed_actions"
         case awbNumbers = "awb_numbers"
         case coordinatorOrgCompanyName = "coordinator_org_company_name"
         case coordinatorOrgHandle = "coordinator_org_handle"

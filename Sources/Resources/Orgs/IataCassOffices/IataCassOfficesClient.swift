@@ -7,7 +7,7 @@ public final class IataCassOfficesClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Archives an IATA CASS office of the caller's organization so it can no longer be booked under. | authz: min_org_role=admin | () -> (bool)
+    /// Archives an IATA CASS office of the caller's organization so it can no longer be booked under. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -73,7 +73,7 @@ public final class IataCassOfficesClient: Sendable {
         )
     }
 
-    /// Updates the name or contact names of an IATA CASS office of the caller's organization. | authz: min_org_role=admin | (IataCassOfficeClientUpdate1) -> (IataCassOffice1)
+    /// Updates the name or contact names of an IATA CASS office of the caller's organization. | (IataCassOfficeClientUpdate1) -> (IataCassOffice1)
     ///
     /// ```swift
     /// import Foundation

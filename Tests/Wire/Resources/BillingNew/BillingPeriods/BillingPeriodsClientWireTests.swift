@@ -288,6 +288,9 @@ import Chrt
             body: Foundation.Data(
                 #"""
                 {
+                  "allowed_actions": [
+                    "readOrderForShipper"
+                  ],
                   "billing_period": {
                     "_id": "_id",
                     "amount": 1.1,
@@ -443,6 +446,11 @@ import Chrt
             urlSession: stub.urlSession
         )
         let expectedResponse = BillingPeriodExpanded1(
+            allowedActions: Optional([
+                BillingPeriodExpanded1AllowedActionsItem.shippingActionEnum(
+                    ShippingActionEnum.readOrderForShipper
+                )
+            ]),
             billingPeriod: BillingPeriod1(
                 id: "_id",
                 amount: 1.1,
@@ -604,6 +612,9 @@ import Chrt
                 {
                   "items": [
                     {
+                      "allowed_actions": [
+                        "readOrderForShipper"
+                      ],
                       "billing_period": {
                         "_id": "_id",
                         "amount": 1.1,
@@ -683,6 +694,11 @@ import Chrt
         let expectedResponse = BillingPeriodListRes(
             items: [
                 BillingPeriodExpanded1(
+                    allowedActions: Optional([
+                        BillingPeriodExpanded1AllowedActionsItem.shippingActionEnum(
+                            ShippingActionEnum.readOrderForShipper
+                        )
+                    ]),
                     billingPeriod: BillingPeriod1(
                         id: "_id",
                         amount: 1.1,

@@ -7,7 +7,7 @@ public final class ScanClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Appends a barcode/QR scan payload to a SCAN-type task artifact's expected or observed array (deduplicated). | authz_personas=[driver_for_executor, coordinator_org_operators, executor_org_operators, shipper_org_operators] | (AddScanPayloadReq) -> (bool)
+    /// Appends a barcode/QR scan payload to a SCAN-type task artifact's expected or observed array (deduplicated). | (AddScanPayloadReq) -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -39,7 +39,7 @@ public final class ScanClient: Sendable {
         )
     }
 
-    /// Removes a barcode/QR scan payload (by value) from a SCAN-type task artifact's expected or observed array. | authz_personas=[driver_for_executor, coordinator_org_operators, executor_org_operators, shipper_org_operators] | () -> (bool)
+    /// Removes a barcode/QR scan payload (by value) from a SCAN-type task artifact's expected or observed array. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation

@@ -7,7 +7,7 @@ public final class DictationClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Starts a live dictation room whose agent transcribes the caller's speech as they talk, and returns a token to join it. | authz: allowed_org_types=[shipper, provider], min_org_role=operator | () -> (ChrtGPTDictationStartRes)
+    /// Starts a live dictation room whose agent transcribes the caller's speech as they talk, and returns a token to join it. | () -> (ChrtGPTDictationStartRes)
     ///
     /// ```swift
     /// import Foundation

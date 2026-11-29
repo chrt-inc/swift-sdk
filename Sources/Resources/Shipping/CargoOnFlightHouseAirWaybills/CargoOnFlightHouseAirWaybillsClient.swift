@@ -7,7 +7,7 @@ public final class CargoOnFlightHouseAirWaybillsClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Adds a house air waybill to an air waybill's consolidation, sent to the airline in its FHL. | authz_personas=[task_group_coordinator_operators] | (CargoOnFlightHouseAirWaybillClientCreate1) -> (CargoOnFlightHouseAirWaybill1)
+    /// Adds a house air waybill to an air waybill's consolidation, sent to the airline in its FHL. | (CargoOnFlightHouseAirWaybillClientCreate1) -> (CargoOnFlightHouseAirWaybill1)
     ///
     /// ```swift
     /// import Foundation
@@ -42,7 +42,7 @@ public final class CargoOnFlightHouseAirWaybillsClient: Sendable {
         )
     }
 
-    /// Deletes a house air waybill that has never been sent to the airline. | authz_personas=[task_group_coordinator_operators] | () -> (bool)
+    /// Deletes a house air waybill that has never been sent to the airline. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -67,7 +67,7 @@ public final class CargoOnFlightHouseAirWaybillsClient: Sendable {
         )
     }
 
-    /// Lists the house air waybills consolidated under an air waybill. | authz_personas=[task_group_coordinator_operators] | () -> (CargoOnFlightHouseAirWaybillListRes)
+    /// Lists the house air waybills consolidated under an air waybill. | () -> (CargoOnFlightHouseAirWaybillListRes)
     ///
     /// ```swift
     /// import Foundation
@@ -108,7 +108,7 @@ public final class CargoOnFlightHouseAirWaybillsClient: Sendable {
         )
     }
 
-    /// Updates a house air waybill, all but its number; one already sent is replaced at the airline only when it is sent again. | authz_personas=[task_group_coordinator_operators] | (CargoOnFlightHouseAirWaybillClientUpdate1) -> (CargoOnFlightHouseAirWaybill1)
+    /// Updates a house air waybill, all but its number; one already sent is replaced at the airline only when it is sent again. | (CargoOnFlightHouseAirWaybillClientUpdate1) -> (CargoOnFlightHouseAirWaybill1)
     ///
     /// ```swift
     /// import Foundation
@@ -137,7 +137,7 @@ public final class CargoOnFlightHouseAirWaybillsClient: Sendable {
         )
     }
 
-    /// Retrieves a house air waybill. | authz_personas=[task_group_coordinator_operators] | () -> (CargoOnFlightHouseAirWaybill1)
+    /// Retrieves a house air waybill. | () -> (CargoOnFlightHouseAirWaybill1)
     ///
     /// ```swift
     /// import Foundation

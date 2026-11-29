@@ -1,6 +1,8 @@
 import Foundation
 
 public struct OrderExpandedForProvider: Codable, Hashable, Sendable {
+    /// Cedar actions the caller may take on this order, for showing or hiding controls. Set by the order detail routes; None elsewhere. The route behind each action still checks.
+    public let allowedActions: [OrderExpandedForProviderAllowedActionsItem]?
     public let coordinatorDepartments: [Department1]?
     public let coordinatorOrgCompanyName: String?
     /// Must be a string starting with `@`. May only contain a-z, A-Z, 0-9, _, -. May not be longer than 30 characters.
@@ -13,11 +15,12 @@ public struct OrderExpandedForProvider: Codable, Hashable, Sendable {
     public let providerRoles: [OrderProviderRoleEnum]
     public let shipperOrgCompanyName: String?
     public let taskGroupsExpanded: [TaskGroupExpanded]?
-    public let unassignedCargos: [Cargo1]?
+    public let unassignedCargos: [CargoExpanded]?
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
     public init(
+        allowedActions: [OrderExpandedForProviderAllowedActionsItem]? = nil,
         coordinatorDepartments: [Department1]? = nil,
         coordinatorOrgCompanyName: String? = nil,
         coordinatorOrgHandle: String? = nil,
@@ -29,9 +32,10 @@ public struct OrderExpandedForProvider: Codable, Hashable, Sendable {
         providerRoles: [OrderProviderRoleEnum],
         shipperOrgCompanyName: String? = nil,
         taskGroupsExpanded: [TaskGroupExpanded]? = nil,
-        unassignedCargos: [Cargo1]? = nil,
+        unassignedCargos: [CargoExpanded]? = nil,
         additionalProperties: [String: JSONValue] = .init()
     ) {
+        self.allowedActions = allowedActions
         self.coordinatorDepartments = coordinatorDepartments
         self.coordinatorOrgCompanyName = coordinatorOrgCompanyName
         self.coordinatorOrgHandle = coordinatorOrgHandle
@@ -49,6 +53,7 @@ public struct OrderExpandedForProvider: Codable, Hashable, Sendable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.allowedActions = try container.decodeIfPresent([OrderExpandedForProviderAllowedActionsItem].self, forKey: .allowedActions)
         self.coordinatorDepartments = try container.decodeIfPresent([Department1].self, forKey: .coordinatorDepartments)
         self.coordinatorOrgCompanyName = try container.decodeIfPresent(String.self, forKey: .coordinatorOrgCompanyName)
         self.coordinatorOrgHandle = try container.decodeIfPresent(String.self, forKey: .coordinatorOrgHandle)
@@ -60,13 +65,14 @@ public struct OrderExpandedForProvider: Codable, Hashable, Sendable {
         self.providerRoles = try container.decode([OrderProviderRoleEnum].self, forKey: .providerRoles)
         self.shipperOrgCompanyName = try container.decodeIfPresent(String.self, forKey: .shipperOrgCompanyName)
         self.taskGroupsExpanded = try container.decodeIfPresent([TaskGroupExpanded].self, forKey: .taskGroupsExpanded)
-        self.unassignedCargos = try container.decodeIfPresent([Cargo1].self, forKey: .unassignedCargos)
+        self.unassignedCargos = try container.decodeIfPresent([CargoExpanded].self, forKey: .unassignedCargos)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
 
     public func encode(to encoder: Encoder) throws -> Void {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try encoder.encodeAdditionalProperties(self.additionalProperties)
+        try container.encodeIfPresent(self.allowedActions, forKey: .allowedActions)
         try container.encodeIfPresent(self.coordinatorDepartments, forKey: .coordinatorDepartments)
         try container.encodeIfPresent(self.coordinatorOrgCompanyName, forKey: .coordinatorOrgCompanyName)
         try container.encodeIfPresent(self.coordinatorOrgHandle, forKey: .coordinatorOrgHandle)
@@ -83,6 +89,7 @@ public struct OrderExpandedForProvider: Codable, Hashable, Sendable {
 
     /// Keys for encoding/decoding struct properties.
     enum CodingKeys: String, CodingKey, CaseIterable {
+        case allowedActions = "allowed_actions"
         case coordinatorDepartments = "coordinator_departments"
         case coordinatorOrgCompanyName = "coordinator_org_company_name"
         case coordinatorOrgHandle = "coordinator_org_handle"

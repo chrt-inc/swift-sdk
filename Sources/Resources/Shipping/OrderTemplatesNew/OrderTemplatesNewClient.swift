@@ -15,7 +15,7 @@ public final class OrderTemplatesNewClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Archives an order template owned by the caller's organization. | authz: min_org_role=operator | () -> (bool)
+    /// Archives an order template owned by the caller's organization. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -40,7 +40,7 @@ public final class OrderTemplatesNewClient: Sendable {
         )
     }
 
-    /// Atomically replaces an active order template core. | authz: min_org_role=operator | (OrderTemplateNewCore1) -> (OrderTemplateNew1)
+    /// Atomically replaces an active order template core. | (OrderTemplateNewCore1) -> (OrderTemplateNew1)
     ///
     /// ```swift
     /// import Foundation
@@ -71,7 +71,7 @@ public final class OrderTemplatesNewClient: Sendable {
         )
     }
 
-    /// Validates a natural-language date string and resolves it to a UTC timestamp. | authz: min_org_role=operator | (OrderTemplateNewDateparserResolveReq) -> (OrderTemplateNewDateparserResolveRes)
+    /// Validates a natural-language date string and resolves it to a UTC timestamp. | (OrderTemplateNewDateparserResolveReq) -> (OrderTemplateNewDateparserResolveRes)
     ///
     /// ```swift
     /// import Foundation
@@ -100,7 +100,7 @@ public final class OrderTemplatesNewClient: Sendable {
         )
     }
 
-    /// Lists order templates with filtering, sorting, pagination, full-text search, and party/account/department expansion. | authz: min_org_role=operator | () -> (OrderTemplateNewListRes)
+    /// Lists order templates with filtering, sorting, pagination, full-text search, and party/account/department expansion. | () -> (OrderTemplateNewListRes)
     ///
     /// ```swift
     /// import Foundation
@@ -192,7 +192,7 @@ public final class OrderTemplatesNewClient: Sendable {
         )
     }
 
-    /// Returns matching name values and their IDs within the caller's organization, excluding archived order templates. | authz: min_org_role=operator | () -> (list[OrderTemplateNewTypeaheadResult])
+    /// Returns matching name values and their IDs within the caller's organization, excluding archived order templates. | () -> (list[OrderTemplateNewTypeaheadResult])
     ///
     /// ```swift
     /// import Foundation
@@ -226,7 +226,7 @@ public final class OrderTemplatesNewClient: Sendable {
         )
     }
 
-    /// Restores an archived order template owned by the caller's organization. | authz: min_org_role=operator | () -> (bool)
+    /// Restores an archived order template owned by the caller's organization. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -251,7 +251,7 @@ public final class OrderTemplatesNewClient: Sendable {
         )
     }
 
-    /// Updates an order template owned by the caller's organization. | authz: min_org_role=operator | (OrderTemplateNewClientUpdate1) -> (OrderTemplateNew1)
+    /// Updates an order template owned by the caller's organization. | (OrderTemplateNewClientUpdate1) -> (OrderTemplateNew1)
     ///
     /// ```swift
     /// import Foundation
@@ -280,7 +280,7 @@ public final class OrderTemplatesNewClient: Sendable {
         )
     }
 
-    /// Creates an order template owned by the caller's organization. | authz: min_org_role=operator | (OrderTemplateNewClientCreate1) -> (OrderTemplateNew1)
+    /// Creates an order template owned by the caller's organization. | (OrderTemplateNewClientCreate1) -> (OrderTemplateNew1)
     ///
     /// ```swift
     /// import Foundation
@@ -309,7 +309,7 @@ public final class OrderTemplatesNewClient: Sendable {
         )
     }
 
-    /// Retrieves an order template by ID. | authz: min_org_role=operator | () -> (OrderTemplateNew1)
+    /// Retrieves an order template by ID. | () -> (OrderTemplateNewExpandedRes)
     ///
     /// ```swift
     /// import Foundation
@@ -325,16 +325,16 @@ public final class OrderTemplatesNewClient: Sendable {
     /// ```
     ///
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func getByIdV1(orderTemplateId: String, requestOptions: RequestOptions? = nil) async throws -> OrderTemplateNew1 {
+    public func getByIdV1(orderTemplateId: String, requestOptions: RequestOptions? = nil) async throws -> OrderTemplateNewExpandedRes {
         return try await httpClient.performRequest(
             method: .get,
             path: "/shipping/order_templates_new/v1/\(orderTemplateId)",
             requestOptions: requestOptions,
-            responseType: OrderTemplateNew1.self
+            responseType: OrderTemplateNewExpandedRes.self
         )
     }
 
-    /// Deletes an order template owned by the caller's organization. | authz: min_org_role=operator | () -> (bool)
+    /// Deletes an order template owned by the caller's organization. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation

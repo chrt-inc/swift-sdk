@@ -7,7 +7,7 @@ public final class AccountsClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Creates a coordinator-private account with a name unique to its associated shipper. Optional location may be set at creation. | authz: allowed_org_types=[provider], min_org_role=operator | (AccountClientCreate1) -> (PydanticObjectId)
+    /// Creates a coordinator-private account with a name unique to its associated shipper. Optional location may be set at creation. | (AccountClientCreate1) -> (PydanticObjectId)
     ///
     /// ```swift
     /// import Foundation
@@ -36,7 +36,7 @@ public final class AccountsClient: Sendable {
         )
     }
 
-    /// Lists coordinator-created shipper accounts with association filters, name search, sorting, and pagination. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (AccountListRes)
+    /// Lists coordinator-created shipper accounts with association filters, name search, sorting, and pagination. | () -> (AccountListRes)
     ///
     /// ```swift
     /// import Foundation
@@ -88,7 +88,7 @@ public final class AccountsClient: Sendable {
         )
     }
 
-    /// Returns distinct coordinator-created shipper account names matching the query, with matching account IDs. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (list[AccountTypeaheadResult])
+    /// Returns distinct coordinator-created shipper account names matching the query, with matching account IDs. | () -> (list[AccountTypeaheadResult])
     ///
     /// ```swift
     /// import Foundation
@@ -122,7 +122,7 @@ public final class AccountsClient: Sendable {
         )
     }
 
-    /// Updates a coordinator-created shipper account name and optional location while preserving per-shipper name uniqueness. | authz: allowed_org_types=[provider], min_org_role=operator | (AccountClientUpdate1) -> (bool)
+    /// Updates a coordinator-created shipper account name and optional location while preserving per-shipper name uniqueness. | (AccountClientUpdate1) -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -151,7 +151,7 @@ public final class AccountsClient: Sendable {
         )
     }
 
-    /// Retrieves a coordinator-created shipper account. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (Account1)
+    /// Retrieves a coordinator-created shipper account. | () -> (Account1)
     ///
     /// ```swift
     /// import Foundation

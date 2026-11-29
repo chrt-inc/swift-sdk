@@ -9,7 +9,7 @@ public final class DriversComplianceDocumentsClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Creates a compliance document record for a driver in the caller's provider organization. | authz: allowed_org_types=[provider], min_org_role=administrator | (DriverComplianceDocumentClientCreate1) -> (DriverComplianceDocument1)
+    /// Creates a compliance document record for a driver in the caller's provider organization. | (DriverComplianceDocumentClientCreate1) -> (DriverComplianceDocument1)
     ///
     /// ```swift
     /// import Foundation
@@ -41,7 +41,7 @@ public final class DriversComplianceDocumentsClient: Sendable {
         )
     }
 
-    /// Lists compliance documents for one driver in the caller's provider organization. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (list[DriverComplianceDocument1])
+    /// Lists compliance documents for one driver in the caller's provider organization. | () -> (list[DriverComplianceDocument1])
     ///
     /// ```swift
     /// import Foundation
@@ -66,7 +66,7 @@ public final class DriversComplianceDocumentsClient: Sendable {
         )
     }
 
-    /// Updates a driver compliance document in the caller's provider organization. | authz: allowed_org_types=[provider], min_org_role=administrator | (DriverComplianceDocumentClientUpdate1) -> (DriverComplianceDocument1)
+    /// Updates a driver compliance document in the caller's provider organization. | (DriverComplianceDocumentClientUpdate1) -> (DriverComplianceDocument1)
     ///
     /// ```swift
     /// import Foundation
@@ -95,7 +95,7 @@ public final class DriversComplianceDocumentsClient: Sendable {
         )
     }
 
-    /// Retrieves one driver compliance document in the caller's provider organization. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (DriverComplianceDocument1)
+    /// Retrieves one driver compliance document in the caller's provider organization. | () -> (DriverComplianceDocument1)
     ///
     /// ```swift
     /// import Foundation

@@ -7,7 +7,7 @@ public final class OperationsTasksClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Appends a comment to an OperationsTask's comment thread. Returns the new comment id. | authz: min_org_role=operator | (OperationsTaskAddCommentReq1) -> (str)
+    /// Appends a comment to an OperationsTask's comment thread. Returns the new comment id. | (OperationsTaskAddCommentReq1) -> (str)
     ///
     /// ```swift
     /// import Foundation
@@ -36,7 +36,7 @@ public final class OperationsTasksClient: Sendable {
         )
     }
 
-    /// Adds the same ISO 8601 duration to every selected OperationsTask's deadline_timestamp. Missing or cross-org task ids are skipped and reported through updated_count. | authz: min_org_role=operator | (OperationsTasksApplyTimeDeltaToDeadlineTimestampsReq1) -> (OperationsTasksDeadlineTimestampsUpdateRes1)
+    /// Adds the same ISO 8601 duration to every selected OperationsTask's deadline_timestamp. Missing or cross-org task ids are skipped and reported through updated_count. | (OperationsTasksApplyTimeDeltaToDeadlineTimestampsReq1) -> (OperationsTasksDeadlineTimestampsUpdateRes1)
     ///
     /// ```swift
     /// import Foundation
@@ -67,7 +67,7 @@ public final class OperationsTasksClient: Sendable {
         )
     }
 
-    /// Deletes a comment from an OperationsTask's comment thread. 404 if the comment isn't found. | authz: min_org_role=operator | () -> (bool)
+    /// Deletes a comment from an OperationsTask's comment thread. 404 if the comment isn't found. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -95,7 +95,7 @@ public final class OperationsTasksClient: Sendable {
         )
     }
 
-    /// Lists OperationsTasks with task-list, department, and assigned-user details. | authz: min_org_role=operator | () -> (OperationsTaskExpandedListRes)
+    /// Lists OperationsTasks with task-list, department, and assigned-user details. | () -> (OperationsTaskExpandedListRes)
     ///
     /// ```swift
     /// import Foundation
@@ -182,7 +182,7 @@ public final class OperationsTasksClient: Sendable {
         )
     }
 
-    /// Lists OperationsTasks for the caller's organization, with order ids / order short id / order off-CHRT reference id / department / type / status / assignee / source task list / entry tag / deadline filtering, sorting, and pagination. | authz: min_org_role=operator | () -> (OperationsTaskListRes)
+    /// Lists OperationsTasks for the caller's organization, with order ids / order short id / order off-CHRT reference id / department / type / status / assignee / source task list / entry tag / deadline filtering, sorting, and pagination. | () -> (OperationsTaskListRes)
     ///
     /// ```swift
     /// import Foundation
@@ -269,7 +269,7 @@ public final class OperationsTasksClient: Sendable {
         )
     }
 
-    /// Sets each selected OperationsTask's deadline_timestamp to its requested timestamp. Missing or cross-org task ids are skipped and reported through updated_count. | authz: min_org_role=operator | (OperationsTasksSetDeadlineTimestampsReq1) -> (OperationsTasksDeadlineTimestampsUpdateRes1)
+    /// Sets each selected OperationsTask's deadline_timestamp to its requested timestamp. Missing or cross-org task ids are skipped and reported through updated_count. | (OperationsTasksSetDeadlineTimestampsReq1) -> (OperationsTasksDeadlineTimestampsUpdateRes1)
     ///
     /// ```swift
     /// import Foundation
@@ -300,7 +300,7 @@ public final class OperationsTasksClient: Sendable {
         )
     }
 
-    /// Sets the same status on each selected OperationsTask. Completing tasks stamps completed_at/by while other statuses clear them; missing or cross-org ids are skipped. | authz: min_org_role=operator | (OperationsTasksSetStatusReq1) -> (OperationsTasksStatusUpdateRes1)
+    /// Sets the same status on each selected OperationsTask. Completing tasks stamps completed_at/by while other statuses clear them; missing or cross-org ids are skipped. | (OperationsTasksSetStatusReq1) -> (OperationsTasksStatusUpdateRes1)
     ///
     /// ```swift
     /// import Foundation
@@ -331,7 +331,7 @@ public final class OperationsTasksClient: Sendable {
         )
     }
 
-    /// Returns distinct entry_tag values matching the query via case-insensitive regex. Searches operations tasks within the caller's organization. | authz: min_org_role=operator | () -> (list[OperationsTaskTypeaheadResult])
+    /// Returns distinct entry_tag values matching the query via case-insensitive regex. Searches operations tasks within the caller's organization. | () -> (list[OperationsTaskTypeaheadResult])
     ///
     /// ```swift
     /// import Foundation
@@ -365,7 +365,7 @@ public final class OperationsTasksClient: Sendable {
         )
     }
 
-    /// Assigns or clears one department on selected tasks across orders. Missing and other-org tasks are skipped. | authz: min_org_role=operator | (OperationsTasksUpdateDepartmentManyReq) -> (OperationsTasksUpdateDepartmentManyRes)
+    /// Assigns or clears one department on selected tasks across orders. Missing and other-org tasks are skipped. | (OperationsTasksUpdateDepartmentManyReq) -> (OperationsTasksUpdateDepartmentManyRes)
     ///
     /// ```swift
     /// import Foundation
@@ -393,7 +393,7 @@ public final class OperationsTasksClient: Sendable {
         )
     }
 
-    /// Creates a new OperationsTask on an Order where the caller is coordinator or executor. Uses the explicit department_id or leaves the task unassigned. | authz_personas=[coordinator_org_operators, order_executor_org_operators] | (OperationsTaskClientCreate1) -> (PydanticObjectId)
+    /// Creates a new OperationsTask on an Order where the caller is coordinator or executor. Uses the explicit department_id or leaves the task unassigned. | (OperationsTaskClientCreate1) -> (PydanticObjectId)
     ///
     /// ```swift
     /// import Foundation
@@ -425,7 +425,7 @@ public final class OperationsTasksClient: Sendable {
         )
     }
 
-    /// Retrieves a single OperationsTask by id. | authz: min_org_role=operator | () -> (OperationsTask1)
+    /// Retrieves a single OperationsTask by id. | () -> (OperationsTaskExpandedRes)
     ///
     /// ```swift
     /// import Foundation
@@ -441,16 +441,16 @@ public final class OperationsTasksClient: Sendable {
     /// ```
     ///
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func getV1(taskId: String, requestOptions: RequestOptions? = nil) async throws -> OperationsTask1 {
+    public func getV1(taskId: String, requestOptions: RequestOptions? = nil) async throws -> OperationsTaskExpandedRes {
         return try await httpClient.performRequest(
             method: .get,
             path: "/operations/operations_tasks/v1/\(taskId)",
             requestOptions: requestOptions,
-            responseType: OperationsTask1.self
+            responseType: OperationsTaskExpandedRes.self
         )
     }
 
-    /// Hard-deletes an OperationsTask. | authz: min_org_role=operator | () -> (bool)
+    /// Hard-deletes an OperationsTask. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -475,7 +475,7 @@ public final class OperationsTasksClient: Sendable {
         )
     }
 
-    /// Updates editable fields (task_type, title, description, entry_tag, deadline_timestamp, assigned_user_ids, department_id) on an OperationsTask. | authz: min_org_role=operator | (OperationsTaskClientUpdate1) -> (bool)
+    /// Updates editable fields (task_type, title, description, entry_tag, deadline_timestamp, assigned_user_ids, department_id) on an OperationsTask. | (OperationsTaskClientUpdate1) -> (bool)
     ///
     /// ```swift
     /// import Foundation

@@ -7,7 +7,7 @@ public final class TaskArtifactClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Adds a task artifact to an order task. Draft orders require draft_creator_org_operator and create DRAFT artifacts; operational orders require driver_for_executor, executor_org_operators, or coordinator_org_operators and create STAGED or COMPLETED artifacts. | authz_personas=[draft_creator_org_operator, driver_for_executor, executor_org_operators, coordinator_org_operators] | (OrdersAddTaskArtifactReq) -> (PydanticObjectId)
+    /// Adds a task artifact to an order task. Draft orders create DRAFT artifacts; operational orders create STAGED or COMPLETED artifacts. | (OrdersAddTaskArtifactReq) -> (PydanticObjectId)
     ///
     /// ```swift
     /// import Foundation
@@ -39,7 +39,7 @@ public final class TaskArtifactClient: Sendable {
         )
     }
 
-    /// Deletes a task artifact and removes it from its task. Artifacts with S3 objects must have those objects deleted first. Draft orders require draft_creator_org_operator; operational orders require task_group_operating_org_operators. | authz_personas=[draft_creator_org_operator, task_group_operating_org_operators] | () -> (bool)
+    /// Deletes a task artifact and removes it from its task. Artifacts with S3 objects must have those objects deleted first. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation

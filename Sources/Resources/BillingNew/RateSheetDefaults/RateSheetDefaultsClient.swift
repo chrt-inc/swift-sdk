@@ -7,7 +7,7 @@ public final class RateSheetDefaultsClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Deletes a rate-sheet default; orders already priced keep the sheet they were priced with. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (bool)
+    /// Deletes a rate-sheet default; orders already priced keep the sheet they were priced with. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -32,7 +32,7 @@ public final class RateSheetDefaultsClient: Sendable {
         )
     }
 
-    /// Lists the caller organization's rate-sheet defaults. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (list[RateSheetDefault1])
+    /// Lists the caller organization's rate-sheet defaults. | () -> (list[RateSheetDefault1])
     ///
     /// ```swift
     /// import Foundation
@@ -57,7 +57,7 @@ public final class RateSheetDefaultsClient: Sendable {
         )
     }
 
-    /// Sets the rate sheet used for one counterparty, direction, service line and segment type when no sheet is chosen by hand; billing_type not_billed (rate_sheet_id null) marks those segments not billed. | authz: allowed_org_types=[provider], min_org_role=operator | (RateSheetDefaultClientCreate1) -> (RateSheetDefault1)
+    /// Sets the rate sheet used for one counterparty, direction, service line and segment type when no sheet is chosen by hand; billing_type not_billed (rate_sheet_id null) marks those segments not billed. | (RateSheetDefaultClientCreate1) -> (RateSheetDefault1)
     ///
     /// ```swift
     /// import Foundation

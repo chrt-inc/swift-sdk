@@ -58,7 +58,7 @@ public final class AtlasCredsClient: Sendable {
         )
     }
 
-    /// Tests whether stored Atlas credentials can authenticate against the provider. | authz: min_org_role=operator | () -> (AtlasCredsTestRes)
+    /// Tests whether stored Atlas credentials can authenticate against the provider. | () -> (AtlasCredsTestRes)
     ///
     /// ```swift
     /// import Foundation
@@ -84,7 +84,7 @@ public final class AtlasCredsClient: Sendable {
         )
     }
 
-    /// Stores Atlas credentials for one provider on behalf of the caller's organization. | authz: min_org_role=administrator | (AtlasCredsClientCreate1) -> (PydanticObjectId)
+    /// Stores Atlas credentials for one provider on behalf of the caller's organization. | (AtlasCredsClientCreate1) -> (PydanticObjectId)
     ///
     /// ```swift
     /// import Foundation
@@ -117,7 +117,7 @@ public final class AtlasCredsClient: Sendable {
         )
     }
 
-    /// Deletes stored Atlas credentials for one provider. | authz: min_org_role=administrator | () -> (bool)
+    /// Deletes stored Atlas credentials for one provider. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -143,7 +143,7 @@ public final class AtlasCredsClient: Sendable {
         )
     }
 
-    /// Updates stored Atlas credentials for one provider. | authz: min_org_role=administrator | (AtlasCredsClientUpdate1) -> (bool)
+    /// Updates stored Atlas credentials for one provider. | (AtlasCredsClientUpdate1) -> (bool)
     ///
     /// ```swift
     /// import Foundation

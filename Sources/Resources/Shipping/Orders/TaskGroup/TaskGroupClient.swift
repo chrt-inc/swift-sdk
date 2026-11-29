@@ -7,7 +7,7 @@ public final class TaskGroupClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Adds a task group to an order. Draft groups are DRAFT; all later lifecycle groups are STAGED and parent state is synchronized. | authz_personas=[draft_creator_org_operator, coordinator_org_operators] | (OrdersAddTaskGroupReq) -> (PydanticObjectId)
+    /// Adds a task group to an order. Draft groups are DRAFT; all later lifecycle groups are STAGED and parent state is synchronized. | (OrdersAddTaskGroupReq) -> (PydanticObjectId)
     ///
     /// ```swift
     /// import Foundation
@@ -36,7 +36,7 @@ public final class TaskGroupClient: Sendable {
         )
     }
 
-    /// Assigns an on-platform or off-platform executor organization to an order task group. DRAFT task groups require task_group_coordinator_operators; operational task groups require coordinator_org_operators and STAGED or IN_PROGRESS status. | authz_personas=[task_group_coordinator_operators, coordinator_org_operators] | (OrdersAddTaskGroupExecutorReq) -> (bool)
+    /// Assigns an on-platform or off-platform executor organization to an order task group. Operational task groups must be STAGED or IN_PROGRESS. | (OrdersAddTaskGroupExecutorReq) -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -65,7 +65,7 @@ public final class TaskGroupClient: Sendable {
         )
     }
 
-    /// Deletes a task group in any lifecycle state and synchronizes affected shipping state. | authz_personas=[draft_creator_org_operator, coordinator_org_operators] | () -> (bool)
+    /// Deletes a task group in any lifecycle state and synchronizes affected shipping state. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -90,7 +90,7 @@ public final class TaskGroupClient: Sendable {
         )
     }
 
-    /// Clears the driver from an order task group. Requires executor_org_operators; being the assigned driver grants nothing. | authz_personas=[executor_org_operators] | () -> (bool)
+    /// Clears the driver from an order task group. Being the assigned driver grants nothing. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -115,7 +115,7 @@ public final class TaskGroupClient: Sendable {
         )
     }
 
-    /// Clears the executor and assigned driver from an order task group. DRAFT task groups require task_group_coordinator_operators; operational task groups require coordinator_org_operators and STAGED or IN_PROGRESS status. | authz_personas=[task_group_coordinator_operators, coordinator_org_operators] | () -> (bool)
+    /// Clears the executor and assigned driver from an order task group. Operational task groups must be STAGED or IN_PROGRESS. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -179,7 +179,7 @@ public final class TaskGroupClient: Sendable {
         )
     }
 
-    /// Sets task ordering in any lifecycle state, recalculating mileage and affected cargo state. | authz_personas=[draft_creator_org_operator, task_group_operating_org_operators] | (OrdersSetTaskGroupTaskOrderingReq) -> (bool)
+    /// Sets task ordering in any lifecycle state, recalculating mileage and affected cargo state. | (OrdersSetTaskGroupTaskOrderingReq) -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -210,7 +210,7 @@ public final class TaskGroupClient: Sendable {
         )
     }
 
-    /// Sets the task-group vehicle type in any lifecycle state; vehicle_type__set_to_None clears it. | authz_personas=[draft_creator_org_operator, task_group_coordinator_operators] | (OrdersSetTaskGroupVehicleTypeReq) -> (bool)
+    /// Sets the task-group vehicle type in any lifecycle state; vehicle_type__set_to_None clears it. | (OrdersSetTaskGroupVehicleTypeReq) -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -239,7 +239,7 @@ public final class TaskGroupClient: Sendable {
         )
     }
 
-    /// Assigns or swaps the driver on an order task group. The driver must belong to the task group's executor organization and permit direct assignment. | authz_personas=[executor_org_operators] | (OrdersUpdateTaskGroupDriverReq) -> (bool)
+    /// Assigns or swaps the driver on an order task group. The driver must belong to the task group's executor organization and permit direct assignment. | (OrdersUpdateTaskGroupDriverReq) -> (bool)
     ///
     /// ```swift
     /// import Foundation

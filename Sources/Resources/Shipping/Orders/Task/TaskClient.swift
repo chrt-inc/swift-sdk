@@ -7,7 +7,7 @@ public final class TaskClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Adds a task to an order task group. Draft tasks default to append and DRAFT status; operational tasks require an index and STAGED or COMPLETED status. Coordinator shipper accounts are set afterwards with update_accounts. | authz_personas=[draft_creator_org_operator, task_group_operating_org_operators] | (OrdersAddTaskReq) -> (PydanticObjectId)
+    /// Adds a task to an order task group. Draft tasks default to append and DRAFT status; operational tasks require an index and STAGED or COMPLETED status. Coordinator shipper accounts are set afterwards with update_accounts. | (OrdersAddTaskReq) -> (PydanticObjectId)
     ///
     /// ```swift
     /// import Foundation
@@ -92,7 +92,7 @@ public final class TaskClient: Sendable {
         )
     }
 
-    /// Replaces a task's coordinator shipper accounts and syncs the order's account references; a task without a location takes one from them. | authz_personas=[draft_creator_org_operator, coordinator_org_operators] | (TaskClientUpdateAccounts1) -> (PydanticObjectId)
+    /// Replaces a task's coordinator shipper accounts and syncs the order's account references; a task without a location takes one from them. | (TaskClientUpdateAccounts1) -> (PydanticObjectId)
     ///
     /// ```swift
     /// import Foundation
@@ -121,7 +121,7 @@ public final class TaskClient: Sendable {
         )
     }
 
-    /// Updates a task's order placer comments. | authz_personas=[draft_creator_org_operator, order_creator_org_operators] | (TaskClientUpdateComments1) -> (PydanticObjectId)
+    /// Updates a task's order placer comments. | (TaskClientUpdateComments1) -> (PydanticObjectId)
     ///
     /// ```swift
     /// import Foundation
@@ -150,7 +150,7 @@ public final class TaskClient: Sendable {
         )
     }
 
-    /// Replaces a task's contacts; a task without a location takes one from them. | authz_personas=[draft_creator_org_operator, order_creator_org_operators, task_group_operating_org_operators] | (TaskClientUpdateContacts1) -> (PydanticObjectId)
+    /// Replaces a task's contacts; a task without a location takes one from them. | (TaskClientUpdateContacts1) -> (PydanticObjectId)
     ///
     /// ```swift
     /// import Foundation
@@ -179,7 +179,7 @@ public final class TaskClient: Sendable {
         )
     }
 
-    /// Updates a task's location, action, and datetime windows, and syncs task-group mileage and order and cargo statuses. | authz_personas=[draft_creator_org_operator, task_group_operating_org_operators] | (TaskClientUpdateOperations1) -> (PydanticObjectId)
+    /// Updates a task's location, action, and datetime windows, and syncs task-group mileage and order and cargo statuses. | (TaskClientUpdateOperations1) -> (PydanticObjectId)
     ///
     /// ```swift
     /// import Foundation

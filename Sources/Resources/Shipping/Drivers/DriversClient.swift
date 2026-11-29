@@ -9,7 +9,7 @@ public final class DriversClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Archives a driver after draft, staged, and in-progress assignments are resolved, and denies their open bid threads. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (bool)
+    /// Archives a driver after draft, staged, and in-progress assignments are resolved, and denies their open bid threads. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -34,7 +34,7 @@ public final class DriversClient: Sendable {
         )
     }
 
-    /// Creates or retrieves a driver profile for an active member of the caller's organization. | authz: allowed_org_types=[provider], min_org_role=operator | (CreateDriverForOrgMemberReq) -> (PydanticObjectId)
+    /// Creates or retrieves a driver profile for an active member of the caller's organization. | (CreateDriverForOrgMemberReq) -> (PydanticObjectId)
     ///
     /// ```swift
     /// import Foundation
@@ -63,7 +63,7 @@ public final class DriversClient: Sendable {
         )
     }
 
-    /// Creates or retrieves the caller's driver profile. | authz: allowed_org_types=[provider], min_org_role=member | (CreateDriverForSelfReq) -> (PydanticObjectId)
+    /// Creates or retrieves the caller's driver profile. | (CreateDriverForSelfReq) -> (PydanticObjectId)
     ///
     /// ```swift
     /// import Foundation
@@ -299,7 +299,7 @@ public final class DriversClient: Sendable {
         )
     }
 
-    /// Creates a driver's self-reported hours worked and miles driven for a single calendar day. Caller must be the driver themselves. | authz: allowed_org_types=[provider], min_org_role=driver | (DriverSelfReportedHoursAndMileageClientCreate1) -> (DriverSelfReportedHoursAndMileage1)
+    /// Creates a driver's self-reported hours worked and miles driven for a single calendar day. Caller must be the driver themselves. | (DriverSelfReportedHoursAndMileageClientCreate1) -> (DriverSelfReportedHoursAndMileage1)
     ///
     /// ```swift
     /// import Foundation
@@ -329,7 +329,7 @@ public final class DriversClient: Sendable {
         )
     }
 
-    /// Permanently deletes a driver's self-report for a calendar day. Caller must be the driver themselves. | authz: allowed_org_types=[provider], min_org_role=driver | () -> (bool)
+    /// Permanently deletes a driver's self-report for a calendar day. Caller must be the driver themselves. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -357,7 +357,7 @@ public final class DriversClient: Sendable {
         )
     }
 
-    /// Retrieves a driver's self-report for a single calendar day. Caller must be the driver themselves or an operator+ in the driver's org. | authz: allowed_org_types=[provider], min_org_role=driver | () -> (DriverSelfReportedHoursAndMileage1)
+    /// Retrieves a driver's self-report for a single calendar day. | () -> (DriverSelfReportedHoursAndMileage1)
     ///
     /// ```swift
     /// import Foundation
@@ -385,7 +385,7 @@ public final class DriversClient: Sendable {
         )
     }
 
-    /// Lists a driver's self-reports across an optional date range with sorting and pagination. Caller must be the driver themselves or an operator+ in the driver's org. | authz: allowed_org_types=[provider], min_org_role=driver | () -> (DriverSelfReportedHoursAndMileageListRes)
+    /// Lists a driver's self-reports across an optional date range with sorting and pagination. | () -> (DriverSelfReportedHoursAndMileageListRes)
     ///
     /// ```swift
     /// import Foundation
@@ -424,7 +424,7 @@ public final class DriversClient: Sendable {
         )
     }
 
-    /// Lists all drivers' self-reports in the caller's org with date-range filtering, sorting, and pagination. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (DriverSelfReportedHoursAndMileageListRes)
+    /// Lists all drivers' self-reports in the caller's org with date-range filtering, sorting, and pagination. | () -> (DriverSelfReportedHoursAndMileageListRes)
     ///
     /// ```swift
     /// import Foundation
@@ -466,7 +466,7 @@ public final class DriversClient: Sendable {
         )
     }
 
-    /// Partially updates a driver's self-reported hours worked and/or miles driven for a calendar day. Caller must be the driver themselves. | authz: allowed_org_types=[provider], min_org_role=driver | (DriverSelfReportedHoursAndMileageClientUpdate1) -> (DriverSelfReportedHoursAndMileage1)
+    /// Partially updates a driver's self-reported hours worked and/or miles driven for a calendar day. Caller must be the driver themselves. | (DriverSelfReportedHoursAndMileageClientUpdate1) -> (DriverSelfReportedHoursAndMileage1)
     ///
     /// ```swift
     /// import Foundation
@@ -496,7 +496,7 @@ public final class DriversClient: Sendable {
         )
     }
 
-    /// Retrieves driver analytics for a time window. Daily rows are clipped to the requested UTC window; task-group rows include full in-progress mileage for task groups whose in-progress interval overlaps the requested window. | authz: allowed_org_types=[provider], min_org_role=operator | (DriverStatsReq) -> (DriverStatsRes)
+    /// Retrieves driver analytics for a time window. Daily rows are clipped to the requested UTC window; task-group rows include full in-progress mileage for task groups whose in-progress interval overlaps the requested window. | (DriverStatsReq) -> (DriverStatsRes)
     ///
     /// ```swift
     /// import Foundation
@@ -562,7 +562,7 @@ public final class DriversClient: Sendable {
         )
     }
 
-    /// Restores an archived driver with active organization membership. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (bool)
+    /// Restores an archived driver with active organization membership. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation

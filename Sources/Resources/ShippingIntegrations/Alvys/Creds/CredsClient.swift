@@ -58,7 +58,7 @@ public final class CredsClient: Sendable {
         )
     }
 
-    /// Confirms the caller's stored Alvys credentials for one provider can still obtain a read-only access token, and refreshes the account label read from that token. | authz: min_org_role=operator | () -> (AlvysCredsTestRes)
+    /// Confirms the caller's stored Alvys credentials for one provider can still obtain a read-only access token, and refreshes the account label read from that token. | () -> (AlvysCredsTestRes)
     ///
     /// ```swift
     /// import Foundation
@@ -84,7 +84,7 @@ public final class CredsClient: Sendable {
         )
     }
 
-    /// Stores Alvys client credentials and the Alvys customer to read for one provider on behalf of the caller's organization. | authz: min_org_role=administrator | (AlvysCredsClientCreate1) -> (PydanticObjectId)
+    /// Stores Alvys client credentials and the Alvys customer to read for one provider on behalf of the caller's organization. | (AlvysCredsClientCreate1) -> (PydanticObjectId)
     ///
     /// ```swift
     /// import Foundation
@@ -119,7 +119,7 @@ public final class CredsClient: Sendable {
         )
     }
 
-    /// Deletes the caller's Alvys credentials for one provider, stopping future syncs. | authz: min_org_role=administrator | () -> (bool)
+    /// Deletes the caller's Alvys credentials for one provider, stopping future syncs. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -145,7 +145,7 @@ public final class CredsClient: Sendable {
         )
     }
 
-    /// Updates the caller's Alvys credentials for one provider. | authz: min_org_role=administrator | (AlvysCredsClientUpdate1) -> (bool)
+    /// Updates the caller's Alvys credentials for one provider. | (AlvysCredsClientUpdate1) -> (bool)
     ///
     /// ```swift
     /// import Foundation

@@ -7,7 +7,7 @@ public final class InvoiceLineItemsClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Creates account-split ad-hoc line items without assigning invoices; a line for an AWB marked tracked only is refused (409); a line can name one stop on the task group, and a receivable with no accounts goes to that stop's store when it has exactly one. | authz: allowed_org_types=[provider], min_org_role=operator | (AdHocInvoiceLineItemsReq) -> (list[InvoiceLineItem1])
+    /// Creates account-split ad-hoc line items without assigning invoices; a line for an AWB marked tracked only is refused (409); a line can name one stop on the task group, and a receivable with no accounts goes to that stop's store when it has exactly one. | (AdHocInvoiceLineItemsReq) -> (list[InvoiceLineItem1])
     ///
     /// ```swift
     /// import Foundation
@@ -48,7 +48,7 @@ public final class InvoiceLineItemsClient: Sendable {
         )
     }
 
-    /// Previews account-split ad-hoc line items without persisting them; a line for an AWB marked tracked only is refused (409); a line can name one stop on the task group, and a receivable with no accounts goes to that stop's store when it has exactly one. | authz: allowed_org_types=[provider], min_org_role=operator | (AdHocInvoiceLineItemsReq) -> (list[InvoiceLineItemServerCreate1])
+    /// Previews account-split ad-hoc line items without persisting them; a line for an AWB marked tracked only is refused (409); a line can name one stop on the task group, and a receivable with no accounts goes to that stop's store when it has exactly one. | (AdHocInvoiceLineItemsReq) -> (list[InvoiceLineItemServerCreate1])
     ///
     /// ```swift
     /// import Foundation
@@ -89,7 +89,7 @@ public final class InvoiceLineItemsClient: Sendable {
         )
     }
 
-    /// Atomically approves draft line items owned by the caller's organization. | authz: allowed_org_types=[provider], min_org_role=operator | (InvoiceLineItemsApproveManyReq) -> (list[InvoiceLineItem1])
+    /// Atomically approves draft line items owned by the caller's organization. | (InvoiceLineItemsApproveManyReq) -> (list[InvoiceLineItem1])
     ///
     /// ```swift
     /// import Foundation
@@ -117,7 +117,7 @@ public final class InvoiceLineItemsClient: Sendable {
         )
     }
 
-    /// Lists owner-scoped line items and attributed billing periods for an order with counterparties and accounts expanded. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (InvoiceLineItemsByOrderExpandedRes)
+    /// Lists owner-scoped line items and attributed billing periods for an order with counterparties and accounts expanded. | () -> (InvoiceLineItemsByOrderExpandedRes)
     ///
     /// ```swift
     /// import Foundation
@@ -142,7 +142,7 @@ public final class InvoiceLineItemsClient: Sendable {
         )
     }
 
-    /// Creates account-scoped airline payables from AWB costs; receivables remain rate-sheet-driven. AWBs marked tracked only are rejected. | authz: allowed_org_types=[provider], min_org_role=operator | (CreateInvoiceLineItemsFromAwbCostsReq) -> (CreateInvoiceLineItemsFromAwbCostsRes)
+    /// Creates account-scoped airline payables from AWB costs; receivables remain rate-sheet-driven. AWBs marked tracked only are rejected. | (CreateInvoiceLineItemsFromAwbCostsReq) -> (CreateInvoiceLineItemsFromAwbCostsRes)
     ///
     /// ```swift
     /// import Foundation
@@ -176,7 +176,7 @@ public final class InvoiceLineItemsClient: Sendable {
         )
     }
 
-    /// Deletes owner-scoped line items and rebuilds every affected draft invoice. Deleting a generated line not on an invoice resets it: the order is re-priced, so it comes back at the sheet's price if its charge still applies. | authz: allowed_org_types=[provider], min_org_role=operator | (InvoiceLineItemsDeleteManyReq) -> (InvoiceLineItemsDeleteManyRes)
+    /// Deletes owner-scoped line items and rebuilds every affected draft invoice. Deleting a generated line not on an invoice resets it: the order is re-priced, so it comes back at the sheet's price if its charge still applies. | (InvoiceLineItemsDeleteManyReq) -> (InvoiceLineItemsDeleteManyRes)
     ///
     /// ```swift
     /// import Foundation
@@ -204,7 +204,7 @@ public final class InvoiceLineItemsClient: Sendable {
         )
     }
 
-    /// Lists up to 1,000 accounts-receivable and accounts-payable line items for the selected Orders, with shipment context and optional estimated taxes for uninvoiced charges (included by default). | authz: allowed_org_types=[provider], min_org_role=operator | (InvoiceLineItemExportListReq) -> (InvoiceLineItemExportListRes)
+    /// Lists up to 1,000 accounts-receivable and accounts-payable line items for the selected Orders, with shipment context and optional estimated taxes for uninvoiced charges (included by default). | (InvoiceLineItemExportListReq) -> (InvoiceLineItemExportListRes)
     ///
     /// ```swift
     /// import Foundation
@@ -240,7 +240,7 @@ public final class InvoiceLineItemsClient: Sendable {
         )
     }
 
-    /// Lists owner-scoped invoice line items with attached invoices expanded. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (InvoiceLineItemListRes)
+    /// Lists owner-scoped invoice line items with attached invoices expanded. | () -> (InvoiceLineItemListRes)
     ///
     /// ```swift
     /// import Foundation
@@ -334,7 +334,7 @@ public final class InvoiceLineItemsClient: Sendable {
         )
     }
 
-    /// Restores each selected order's converted charges for one direction, counterparty, and source currency to their original amounts. | authz: allowed_org_types=[provider], min_org_role=operator | (InvoiceLineItemsCurrencyConversionRevertForOrdersReq) -> (list[InvoiceLineItemsCurrencyConversionForOrdersRes])
+    /// Restores each selected order's converted charges for one direction, counterparty, and source currency to their original amounts. | (InvoiceLineItemsCurrencyConversionRevertForOrdersReq) -> (list[InvoiceLineItemsCurrencyConversionForOrdersRes])
     ///
     /// ```swift
     /// import Foundation
@@ -366,7 +366,7 @@ public final class InvoiceLineItemsClient: Sendable {
         )
     }
 
-    /// Converts each selected order's charges for one direction, counterparty, and source currency at one rate. | authz: allowed_org_types=[provider], min_org_role=operator | (InvoiceLineItemsCurrencyConversionUpdateForOrdersReq) -> (list[InvoiceLineItemsCurrencyConversionForOrdersRes])
+    /// Converts each selected order's charges for one direction, counterparty, and source currency at one rate. | (InvoiceLineItemsCurrencyConversionUpdateForOrdersReq) -> (list[InvoiceLineItemsCurrencyConversionForOrdersRes])
     ///
     /// ```swift
     /// import Foundation
@@ -400,7 +400,7 @@ public final class InvoiceLineItemsClient: Sendable {
         )
     }
 
-    /// Converts uninvoiced charges or updates exchange rates within their draft invoice currency. | authz: allowed_org_types=[provider], min_org_role=operator | (InvoiceLineItemsCurrencyConversionUpdateManyReq) -> (list[InvoiceLineItem1])
+    /// Converts uninvoiced charges or updates exchange rates within their draft invoice currency. | (InvoiceLineItemsCurrencyConversionUpdateManyReq) -> (list[InvoiceLineItem1])
     ///
     /// ```swift
     /// import Foundation
@@ -431,7 +431,7 @@ public final class InvoiceLineItemsClient: Sendable {
         )
     }
 
-    /// Updates an owner-scoped line item's source fields, including its caller-owned shipper account when not rate-sheet-derived, and rebuilds its draft invoice when attached. | authz: allowed_org_types=[provider], min_org_role=operator | (InvoiceLineItemClientUpdate1) -> (InvoiceLineItem1)
+    /// Updates an owner-scoped line item's source fields, including its caller-owned shipper account when not rate-sheet-derived, and rebuilds its draft invoice when attached. | (InvoiceLineItemClientUpdate1) -> (InvoiceLineItem1)
     ///
     /// ```swift
     /// import Foundation

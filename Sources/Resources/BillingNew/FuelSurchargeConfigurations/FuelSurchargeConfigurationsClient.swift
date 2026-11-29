@@ -7,7 +7,7 @@ public final class FuelSurchargeConfigurationsClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Archives a fuel surcharge configuration so pricing falls back to the counterparty default, or reports fuel unpriced. Repeated archival is unchanged. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (FuelSurchargeConfiguration1)
+    /// Archives a fuel surcharge configuration so pricing falls back to the counterparty default, or reports fuel unpriced. Repeated archival is unchanged. | () -> (FuelSurchargeConfiguration1)
     ///
     /// ```swift
     /// import Foundation
@@ -32,7 +32,7 @@ public final class FuelSurchargeConfigurationsClient: Sendable {
         )
     }
 
-    /// Creates a counterparty fuel surcharge default or store (account) override with dated percentages. | authz: allowed_org_types=[provider], min_org_role=operator | (FuelSurchargeConfigurationClientCreate1) -> (FuelSurchargeConfiguration1)
+    /// Creates a counterparty fuel surcharge default or store (account) override with dated percentages. | (FuelSurchargeConfigurationClientCreate1) -> (FuelSurchargeConfiguration1)
     ///
     /// ```swift
     /// import Foundation
@@ -71,7 +71,7 @@ public final class FuelSurchargeConfigurationsClient: Sendable {
         )
     }
 
-    /// Retrieves an active or archived fuel surcharge configuration owned by the caller's organization. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (FuelSurchargeConfiguration1)
+    /// Retrieves an active or archived fuel surcharge configuration owned by the caller's organization. | () -> (FuelSurchargeConfiguration1)
     ///
     /// ```swift
     /// import Foundation
@@ -96,7 +96,7 @@ public final class FuelSurchargeConfigurationsClient: Sendable {
         )
     }
 
-    /// Lists owner-scoped fuel surcharge configurations with direction, counterparty, account and archive filters, sorting and pagination. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (FuelSurchargeConfigurationListRes)
+    /// Lists owner-scoped fuel surcharge configurations with direction, counterparty, account and archive filters, sorting and pagination. | () -> (FuelSurchargeConfigurationListRes)
     ///
     /// ```swift
     /// import Foundation
@@ -144,7 +144,7 @@ public final class FuelSurchargeConfigurationsClient: Sendable {
         )
     }
 
-    /// Updates an active fuel surcharge configuration's name, line item types or rates; given lists replace the stored ones in full. | authz: allowed_org_types=[provider], min_org_role=operator | (FuelSurchargeConfigurationClientUpdate1) -> (FuelSurchargeConfiguration1)
+    /// Updates an active fuel surcharge configuration's name, line item types or rates; given lists replace the stored ones in full. | (FuelSurchargeConfigurationClientUpdate1) -> (FuelSurchargeConfiguration1)
     ///
     /// ```swift
     /// import Foundation

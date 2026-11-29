@@ -7,7 +7,7 @@ public final class AirlineCargoAccountsClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Archives an airline cargo account of the caller's organization so it can no longer be booked under. | authz: min_org_role=admin | () -> (bool)
+    /// Archives an airline cargo account of the caller's organization so it can no longer be booked under. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -73,7 +73,7 @@ public final class AirlineCargoAccountsClient: Sendable {
         )
     }
 
-    /// Updates the name of an airline cargo account of the caller's organization. | authz: min_org_role=admin | (AirlineCargoAccountClientUpdate1) -> (AirlineCargoAccount1)
+    /// Updates the name of an airline cargo account of the caller's organization. | (AirlineCargoAccountClientUpdate1) -> (AirlineCargoAccount1)
     ///
     /// ```swift
     /// import Foundation

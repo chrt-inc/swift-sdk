@@ -7,7 +7,7 @@ public final class PricingZonesClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Archives a pricing zone so it can no longer be added to rate sheets; sheets already using it keep it. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (PricingZone1)
+    /// Archives a pricing zone so it can no longer be added to rate sheets; sheets already using it keep it. | () -> (PricingZone1)
     ///
     /// ```swift
     /// import Foundation
@@ -32,7 +32,7 @@ public final class PricingZonesClient: Sendable {
         )
     }
 
-    /// Creates a pricing zone from stores, postal codes or a map area for zone rate-sheet rules. | authz: allowed_org_types=[provider], min_org_role=operator | (PricingZoneClientCreate1) -> (PricingZone1)
+    /// Creates a pricing zone from stores, postal codes or a map area for zone rate-sheet rules. | (PricingZoneClientCreate1) -> (PricingZone1)
     ///
     /// ```swift
     /// import Foundation
@@ -61,7 +61,7 @@ public final class PricingZonesClient: Sendable {
         )
     }
 
-    /// Retrieves an active or archived pricing zone owned by the caller's organization. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (PricingZone1)
+    /// Retrieves an active or archived pricing zone owned by the caller's organization. | () -> (PricingZone1)
     ///
     /// ```swift
     /// import Foundation
@@ -86,7 +86,7 @@ public final class PricingZonesClient: Sendable {
         )
     }
 
-    /// Lists the caller organization's pricing zones by name, active zones only unless archived ones are requested. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (list[PricingZone1])
+    /// Lists the caller organization's pricing zones by name, active zones only unless archived ones are requested. | () -> (list[PricingZone1])
     ///
     /// ```swift
     /// import Foundation
@@ -114,7 +114,7 @@ public final class PricingZonesClient: Sendable {
         )
     }
 
-    /// Updates an active pricing zone's name or membership; every sheet using it prices with the new zone. | authz: allowed_org_types=[provider], min_org_role=operator | (PricingZoneClientUpdate1) -> (PricingZone1)
+    /// Updates an active pricing zone's name or membership; every sheet using it prices with the new zone. | (PricingZoneClientUpdate1) -> (PricingZone1)
     ///
     /// ```swift
     /// import Foundation

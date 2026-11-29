@@ -493,33 +493,37 @@ import Chrt
             body: Foundation.Data(
                 #"""
                 {
-                  "_id": "_id",
-                  "assigned_user_ids": [
-                    "assigned_user_ids"
+                  "allowed_actions": [
+                    "readOrderForShipper"
                   ],
-                  "comments": [
-                    {
-                      "comment": "comment",
-                      "id": "id",
-                      "timestamp": "2024-01-15T09:30:00Z",
-                      "user_id": "user_id"
-                    }
-                  ],
-                  "completed_at_timestamp": "2024-01-15T09:30:00Z",
-                  "completed_by_user_id": "completed_by_user_id",
-                  "deadline_timestamp": "2024-01-15T09:30:00Z",
-                  "department_id": "department_id",
-                  "description": "description",
-                  "entry_tag": "entry_tag",
-                  "order_id": "order_id",
-                  "order_off_chrt_reference_id": "order_off_chrt_reference_id",
-                  "order_short_id": "1234-5678",
-                  "org_id": "org_id",
-                  "schema_version": 1,
-                  "source_task_list_id": "source_task_list_id",
-                  "status": "not_started",
-                  "task_type": "review_order_details",
-                  "title": "title"
+                  "operations_task": {
+                    "_id": "_id",
+                    "assigned_user_ids": [
+                      "assigned_user_ids"
+                    ],
+                    "comments": [
+                      {
+                        "comment": "comment",
+                        "timestamp": "2024-01-15T09:30:00Z",
+                        "user_id": "user_id"
+                      }
+                    ],
+                    "completed_at_timestamp": "2024-01-15T09:30:00Z",
+                    "completed_by_user_id": "completed_by_user_id",
+                    "deadline_timestamp": "2024-01-15T09:30:00Z",
+                    "department_id": "department_id",
+                    "description": "description",
+                    "entry_tag": "entry_tag",
+                    "order_id": "order_id",
+                    "order_off_chrt_reference_id": "order_off_chrt_reference_id",
+                    "order_short_id": "1234-5678",
+                    "org_id": "org_id",
+                    "schema_version": 1,
+                    "source_task_list_id": "source_task_list_id",
+                    "status": "not_started",
+                    "task_type": "review_order_details",
+                    "title": "title"
+                  }
                 }
                 """#.utf8
             )
@@ -529,34 +533,40 @@ import Chrt
             token: "<token>",
             urlSession: stub.urlSession
         )
-        let expectedResponse = OperationsTask1(
-            id: "_id",
-            assignedUserIds: Optional([
-                "assigned_user_ids"
-            ]),
-            comments: Optional([
-                OperationsTaskComment1(
-                    comment: "comment",
-                    id: Optional("id"),
-                    timestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
-                    userId: "user_id"
+        let expectedResponse = OperationsTaskExpandedRes(
+            allowedActions: [
+                OperationsTaskExpandedResAllowedActionsItem.shippingActionEnum(
+                    ShippingActionEnum.readOrderForShipper
                 )
-            ]),
-            completedAtTimestamp: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
-            completedByUserId: Optional("completed_by_user_id"),
-            deadlineTimestamp: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
-            departmentId: Optional("department_id"),
-            description: "description",
-            entryTag: Optional("entry_tag"),
-            orderId: "order_id",
-            orderOffChrtReferenceId: Optional("order_off_chrt_reference_id"),
-            orderShortId: "1234-5678",
-            orgId: "org_id",
-            schemaVersion: 1,
-            sourceTaskListId: Optional("source_task_list_id"),
-            status: Optional(OperationsTaskStatusEnum.notStarted),
-            taskType: OperationsTaskTypeEnum.reviewOrderDetails,
-            title: "title"
+            ],
+            operationsTask: OperationsTask1(
+                id: "_id",
+                assignedUserIds: Optional([
+                    "assigned_user_ids"
+                ]),
+                comments: Optional([
+                    OperationsTaskComment1(
+                        comment: "comment",
+                        timestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+                        userId: "user_id"
+                    )
+                ]),
+                completedAtTimestamp: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
+                completedByUserId: Optional("completed_by_user_id"),
+                deadlineTimestamp: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
+                departmentId: Optional("department_id"),
+                description: "description",
+                entryTag: Optional("entry_tag"),
+                orderId: "order_id",
+                orderOffChrtReferenceId: Optional("order_off_chrt_reference_id"),
+                orderShortId: "1234-5678",
+                orgId: "org_id",
+                schemaVersion: 1,
+                sourceTaskListId: Optional("source_task_list_id"),
+                status: Optional(OperationsTaskStatusEnum.notStarted),
+                taskType: OperationsTaskTypeEnum.reviewOrderDetails,
+                title: "title"
+            )
         )
         let response = try await client.operations.operationsTasks.getV1(
             taskId: "task_id",

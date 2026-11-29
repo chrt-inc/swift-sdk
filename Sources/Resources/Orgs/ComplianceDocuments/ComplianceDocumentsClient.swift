@@ -9,7 +9,7 @@ public final class ComplianceDocumentsClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Creates a compliance document record for the caller's provider organization. | authz: allowed_org_types=[provider], min_org_role=administrator | (OrgComplianceDocumentClientCreate1) -> (OrgComplianceDocument1)
+    /// Creates a compliance document record for the caller's provider organization. | (OrgComplianceDocumentClientCreate1) -> (OrgComplianceDocument1)
     ///
     /// ```swift
     /// import Foundation
@@ -38,7 +38,7 @@ public final class ComplianceDocumentsClient: Sendable {
         )
     }
 
-    /// Lists compliance documents for the caller's provider organization. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (list[OrgComplianceDocument1])
+    /// Lists compliance documents for the caller's provider organization. | () -> (list[OrgComplianceDocument1])
     ///
     /// ```swift
     /// import Foundation
@@ -63,7 +63,7 @@ public final class ComplianceDocumentsClient: Sendable {
         )
     }
 
-    /// Updates an organization compliance document for the caller's provider organization. | authz: allowed_org_types=[provider], min_org_role=administrator | (OrgComplianceDocumentClientUpdate1) -> (OrgComplianceDocument1)
+    /// Updates an organization compliance document for the caller's provider organization. | (OrgComplianceDocumentClientUpdate1) -> (OrgComplianceDocument1)
     ///
     /// ```swift
     /// import Foundation
@@ -92,7 +92,7 @@ public final class ComplianceDocumentsClient: Sendable {
         )
     }
 
-    /// Retrieves one compliance document for the caller's provider organization. | authz: allowed_org_types=[provider], min_org_role=operator | () -> (OrgComplianceDocument1)
+    /// Retrieves one compliance document for the caller's provider organization. | () -> (OrgComplianceDocument1)
     ///
     /// ```swift
     /// import Foundation

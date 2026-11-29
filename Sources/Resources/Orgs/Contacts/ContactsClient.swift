@@ -7,7 +7,7 @@ public final class ContactsClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Associates an account from the contact's organization. | authz: min_org_role=operator | (ContactAccountAddReq) -> (bool)
+    /// Associates an account from the contact's organization. | (ContactAccountAddReq) -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -36,7 +36,7 @@ public final class ContactsClient: Sendable {
         )
     }
 
-    /// Removes an account association from an organization-created contact. | authz: min_org_role=operator | () -> (bool)
+    /// Removes an account association from an organization-created contact. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -64,7 +64,7 @@ public final class ContactsClient: Sendable {
         )
     }
 
-    /// Creates an organization-created contact. | authz: min_org_role=operator | (ContactClientCreate1) -> (PydanticObjectId)
+    /// Creates an organization-created contact. | (ContactClientCreate1) -> (PydanticObjectId)
     ///
     /// ```swift
     /// import Foundation
@@ -93,7 +93,7 @@ public final class ContactsClient: Sendable {
         )
     }
 
-    /// Deletes an organization-created contact. | authz: min_org_role=operator | () -> (bool)
+    /// Deletes an organization-created contact. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -118,7 +118,7 @@ public final class ContactsClient: Sendable {
         )
     }
 
-    /// Lists organization-created contacts with associated organizations and accounts expanded. | authz: min_org_role=operator | () -> (ContactListRes)
+    /// Lists organization-created contacts with associated organizations and accounts expanded. | () -> (ContactListRes)
     ///
     /// ```swift
     /// import Foundation
@@ -173,7 +173,7 @@ public final class ContactsClient: Sendable {
         )
     }
 
-    /// Returns matching name values and their IDs within the caller's organization. | authz: min_org_role=operator | () -> (list[ContactTypeaheadResult])
+    /// Returns matching name values and their IDs within the caller's organization. | () -> (list[ContactTypeaheadResult])
     ///
     /// ```swift
     /// import Foundation
@@ -207,7 +207,7 @@ public final class ContactsClient: Sendable {
         )
     }
 
-    /// Updates an organization-created contact. | authz: min_org_role=operator | (ContactClientUpdate1) -> (bool)
+    /// Updates an organization-created contact. | (ContactClientUpdate1) -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -236,7 +236,7 @@ public final class ContactsClient: Sendable {
         )
     }
 
-    /// Retrieves an organization-created contact. | authz: min_org_role=operator | () -> (Contact1)
+    /// Retrieves an organization-created contact. | () -> (Contact1)
     ///
     /// ```swift
     /// import Foundation

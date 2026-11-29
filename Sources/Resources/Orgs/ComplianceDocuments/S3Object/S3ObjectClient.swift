@@ -7,7 +7,7 @@ public final class S3ObjectClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Uploads a file to an organization compliance document. Retains uploaded files; previews require a clean malware scan. | authz: allowed_org_types=[provider], min_org_role=administrator | (UploadFile) -> (OrgComplianceDocumentS3ObjectMetadata1)
+    /// Uploads a file to an organization compliance document. Retains uploaded files; previews require a clean malware scan. | (UploadFile) -> (OrgComplianceDocumentS3ObjectMetadata1)
     ///
     /// ```swift
     /// import Foundation
@@ -37,7 +37,7 @@ public final class S3ObjectClient: Sendable {
         )
     }
 
-    /// Deletes an organization compliance document S3 object and metadata. | authz: allowed_org_types=[provider], min_org_role=administrator | () -> (bool)
+    /// Deletes an organization compliance document S3 object and metadata. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -62,7 +62,7 @@ public final class S3ObjectClient: Sendable {
         )
     }
 
-    /// Retrieves metadata for an organization compliance document S3 object. | authz: allowed_org_types=[provider], min_org_role=administrator | () -> (OrgComplianceDocumentS3ObjectMetadata1)
+    /// Retrieves metadata for an organization compliance document S3 object. | () -> (OrgComplianceDocumentS3ObjectMetadata1)
     ///
     /// ```swift
     /// import Foundation
@@ -87,7 +87,7 @@ public final class S3ObjectClient: Sendable {
         )
     }
 
-    /// Streams an organization compliance document S3 object file from storage. | authz: allowed_org_types=[provider], min_org_role=administrator | () -> (binary)
+    /// Streams an organization compliance document S3 object file from storage. | () -> (binary)
     ///
     /// ```swift
     /// import Foundation

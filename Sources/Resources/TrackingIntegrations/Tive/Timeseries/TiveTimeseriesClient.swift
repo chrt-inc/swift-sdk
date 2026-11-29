@@ -7,7 +7,7 @@ public final class TiveTimeseriesClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Returns raw Tive data points for a shipment within the given time range. Scoped to the caller's organization. | auth: api_key | authz: min_org_role=operator | () -> (TiveTimeseriesRes)
+    /// Returns raw Tive data points for a shipment within the given time range. Scoped to the caller's organization. | auth: api_key | () -> (TiveTimeseriesRes)
     ///
     /// ```swift
     /// import Foundation
@@ -41,7 +41,7 @@ public final class TiveTimeseriesClient: Sendable {
         )
     }
 
-    /// Returns the most recent Tive data point for a shipment. Scoped to the caller's organization. | auth: api_key | authz: min_org_role=operator | () -> (TiveDataPoint1 | None)
+    /// Returns the most recent Tive data point for a shipment. Scoped to the caller's organization. | auth: api_key | () -> (TiveDataPoint1 | None)
     ///
     /// ```swift
     /// import Foundation
@@ -69,7 +69,7 @@ public final class TiveTimeseriesClient: Sendable {
         )
     }
 
-    /// Fetches new Tive tracker data points from the Tive API for a shipment and stores them in our timeseries collection. Uses a high-water-mark strategy with overlap dedup to prevent duplicate inserts. | authz: min_org_role=operator | () -> (TiveTimeseriesSyncRes)
+    /// Fetches new Tive tracker data points from the Tive API for a shipment and stores them in our timeseries collection. Uses a high-water-mark strategy with overlap dedup to prevent duplicate inserts. | () -> (TiveTimeseriesSyncRes)
     ///
     /// ```swift
     /// import Foundation

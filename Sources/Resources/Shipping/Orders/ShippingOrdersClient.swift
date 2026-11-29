@@ -23,7 +23,7 @@ public final class ShippingOrdersClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Adds operator(s) to the caller's assignees on the order. Coordinator writes coordinator_assigned_user_ids; executor writes executor_assigned_user_ids on matching task_group_details. | authz_personas=[coordinator_org_operators, order_executor_org_operators] | (OrdersAssignReq) -> (bool)
+    /// Adds operator(s) to the caller's assignees on the order. Coordinator writes coordinator_assigned_user_ids; executor writes executor_assigned_user_ids on matching task_group_details. | (OrdersAssignReq) -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -54,7 +54,7 @@ public final class ShippingOrdersClient: Sendable {
         )
     }
 
-    /// Cancels an order and non-terminal child entities in a transaction. | authz_personas=[task_group_operating_org_operators] | () -> (bool)
+    /// Cancels an order and non-terminal child entities in a transaction. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -79,7 +79,7 @@ public final class ShippingOrdersClient: Sendable {
         )
     }
 
-    /// Cancels multiple orders and their non-terminal child entities in a transaction. | authz_personas=[task_group_operating_org_operators] | (OrdersCancelManyReq) -> (bool)
+    /// Cancels multiple orders and their non-terminal child entities in a transaction. | (OrdersCancelManyReq) -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -107,7 +107,7 @@ public final class ShippingOrdersClient: Sendable {
         )
     }
 
-    /// Adds or updates a coordinator task list to apply when the draft is staged. | authz_personas=[coordinator_org_operators] | (UTCDatetime | None) -> (bool)
+    /// Adds or updates a coordinator task list to apply when the draft is staged. | (UTCDatetime | None) -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -144,7 +144,7 @@ public final class ShippingOrdersClient: Sendable {
         )
     }
 
-    /// Removes a coordinator task list pending application at draft staging. | authz_personas=[coordinator_org_operators] | () -> (bool)
+    /// Removes a coordinator task list pending application at draft staging. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -172,7 +172,7 @@ public final class ShippingOrdersClient: Sendable {
         )
     }
 
-    /// Hard-deletes a draft order and all dependent entities. | authz_personas=[draft_creator_org_operator] | () -> (bool)
+    /// Hard-deletes a draft order and all dependent entities. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -197,7 +197,7 @@ public final class ShippingOrdersClient: Sendable {
         )
     }
 
-    /// Hard-deletes multiple draft orders and all dependent entities. | authz_personas=[draft_creator_org_operator] | (OrdersDeleteManyDraftsReq) -> (OrdersDeleteManyDraftsRes)
+    /// Hard-deletes multiple draft orders and all dependent entities. | (OrdersDeleteManyDraftsReq) -> (OrdersDeleteManyDraftsRes)
     ///
     /// ```swift
     /// import Foundation
@@ -225,7 +225,7 @@ public final class ShippingOrdersClient: Sendable {
         )
     }
 
-    /// Validates a draft order and stages all related entities in a transaction. | authz_personas=[draft_creator_org_operator] | () -> (bool)
+    /// Validates a draft order and stages all related entities in a transaction. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -250,7 +250,7 @@ public final class ShippingOrdersClient: Sendable {
         )
     }
 
-    /// Returns the coordinator's account-level default department for the order's shipper. | authz_personas=[coordinator_org_operators, order_executor_org_operators] | () -> (PydanticObjectId | None)
+    /// Returns the coordinator's account-level default department for the order's shipper. | () -> (PydanticObjectId | None)
     ///
     /// ```swift
     /// import Foundation
@@ -275,7 +275,7 @@ public final class ShippingOrdersClient: Sendable {
         )
     }
 
-    /// Sets task-group ordering on an order ensuring terminal task groups precede non-terminal task groups. | authz_personas=[draft_creator_org_operator, coordinator_org_operators] | (OrdersTaskGroupOrderingReq) -> (bool)
+    /// Sets task-group ordering on an order ensuring terminal task groups precede non-terminal task groups. | (OrdersTaskGroupOrderingReq) -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -306,7 +306,7 @@ public final class ShippingOrdersClient: Sendable {
         )
     }
 
-    /// Returns distinct label values matching the query for orders where the caller is coordinator (coordinator_labels) or executor (task_group_details.executor_labels). | authz: allowed_org_types=[provider], min_org_role=operator | () -> (list[OrderLabelTypeaheadResult])
+    /// Returns distinct label values matching the query for orders where the caller is coordinator (coordinator_labels) or executor (task_group_details.executor_labels). | () -> (list[OrderLabelTypeaheadResult])
     ///
     /// ```swift
     /// import Foundation
@@ -340,7 +340,7 @@ public final class ShippingOrdersClient: Sendable {
         )
     }
 
-    /// Returns distinct order short ID, off-CHRT reference ID, and AWB values matching the query via case-insensitive regex. Searches visible non-draft orders and caller-created draft orders. | authz: allowed_org_types=[provider, shipper], min_org_role=operator | () -> (list[OrderTypeaheadResult])
+    /// Returns distinct order short ID, off-CHRT reference ID, and AWB values matching the query via case-insensitive regex. Searches visible non-draft orders and caller-created draft orders. | () -> (list[OrderTypeaheadResult])
     ///
     /// ```swift
     /// import Foundation
@@ -374,7 +374,7 @@ public final class ShippingOrdersClient: Sendable {
         )
     }
 
-    /// Removes operator(s) from the caller's assignees on the order. Coordinator writes coordinator_assigned_user_ids; executor writes executor_assigned_user_ids on matching task_group_details. | authz_personas=[coordinator_org_operators, order_executor_org_operators] | (OrdersUnassignReq) -> (bool)
+    /// Removes operator(s) from the caller's assignees on the order. Coordinator writes coordinator_assigned_user_ids; executor writes executor_assigned_user_ids on matching task_group_details. | (OrdersUnassignReq) -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -405,7 +405,7 @@ public final class ShippingOrdersClient: Sendable {
         )
     }
 
-    /// Reopens a cancelled order, restaging every cancelled task group, task, task artifact, operations task, and cargo on it regardless of when each was cancelled, then re-deriving order, cargo, and driver status from the surviving work. | authz_personas=[task_group_operating_org_operators] | () -> (bool)
+    /// Reopens a cancelled order, restaging every cancelled task group, task, task artifact, operations task, and cargo on it regardless of when each was cancelled, then re-deriving order, cargo, and driver status from the surviving work. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -430,7 +430,7 @@ public final class ShippingOrdersClient: Sendable {
         )
     }
 
-    /// Replaces department_ids for the caller's role on the order. Coordinator writes coordinator_department_ids; executor writes executor_department_ids on matching task_group_details rows. | authz_personas=[coordinator_org_operators, order_executor_org_operators] | (OrdersUpdateDepartmentsReq) -> (bool)
+    /// Replaces department_ids for the caller's role on the order. Coordinator writes coordinator_department_ids; executor writes executor_department_ids on matching task_group_details rows. | (OrdersUpdateDepartmentsReq) -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -459,7 +459,7 @@ public final class ShippingOrdersClient: Sendable {
         )
     }
 
-    /// Updates service-line and organization assignments on a draft order. | authz_personas=[draft_creator_org_operator] | (OrdersUpdateDraftReq) -> (OrdersUpdateDraftRes)
+    /// Updates service-line and organization assignments on a draft order. | (OrdersUpdateDraftReq) -> (OrdersUpdateDraftRes)
     ///
     /// ```swift
     /// import Foundation
@@ -488,7 +488,7 @@ public final class ShippingOrdersClient: Sendable {
         )
     }
 
-    /// Replaces labels for the caller's role on the order. Coordinator writes coordinator_labels; executor writes executor_labels on matching task_group_details rows. | authz_personas=[coordinator_org_operators, order_executor_org_operators] | (OrdersUpdateLabelsReq) -> (bool)
+    /// Replaces labels for the caller's role on the order. Coordinator writes coordinator_labels; executor writes executor_labels on matching task_group_details rows. | (OrdersUpdateLabelsReq) -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -517,7 +517,7 @@ public final class ShippingOrdersClient: Sendable {
         )
     }
 
-    /// Updates off_chrt_reference_id on an order. Drafts require the creating org's operator; operational orders require the order creator org's operator. | authz_personas=[draft_creator_org_operator, order_creator_org_operators] | (OrdersUpdateOffChrtReferenceIdReq) -> (OrdersUpdateOffChrtReferenceIdRes)
+    /// Updates off_chrt_reference_id on an order. Drafts require the creating org's operator; operational orders require the order creator org's operator. | (OrdersUpdateOffChrtReferenceIdReq) -> (OrdersUpdateOffChrtReferenceIdRes)
     ///
     /// ```swift
     /// import Foundation
@@ -546,7 +546,7 @@ public final class ShippingOrdersClient: Sendable {
         )
     }
 
-    /// Validates a draft order for staging and returns requirement results. | authz_personas=[draft_creator_org_operator] | () -> (OrderDraftValidationResult)
+    /// Validates a draft order for staging and returns requirement results. | () -> (OrderDraftValidationResult)
     ///
     /// ```swift
     /// import Foundation
