@@ -1,3 +1,7 @@
+## 7.0.1 - 2026-11-29
+* SDK regeneration
+* Unable to analyze changes with AI, incrementing PATCH version.
+
 ## 7.0.0 - 2026-11-24
 ### Breaking Changes
 * **`Requests.ListingClientCreate1`** — struct removed from the `Requests` namespace; update all references to use the top-level `ListingClientCreate1` type directly.
