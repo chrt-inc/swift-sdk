@@ -1,3 +1,16 @@
+## 8.0.0 - 2026-12-01
+### Breaking Changes
+* **`Requests.CargoClientUpdate1`** and **`Requests.TaskClientUpdate1`** — structs removed; migrate to the purpose-specific granular request types (`CargoClientUpdateAwbNumber1`, `update_operations`, `update_comments`, etc.) and their corresponding client methods.
+* **`CargoClient.updateV1`** and **`TaskClient.updateV1`** — methods removed; replace call sites with the corresponding granular update methods on each client.
+* **`BidThreadsClient.listForBidderV1`**, **`ListingsClient.createV1`**, and **`TasksClient.locationFromReferenceV1`** — deprecated methods removed; migrate to `listForDriverBidderV1`/`listForProviderBidderV1`, `createForDriversV1`/`createForProvidersV1`, and `location/from_contact` or `location/from_coordinator_shipper_account` respectively.
+* **`Role`**, **`AuthzActionEnum`**, **`OrgRoleEnum`**, **`ChrtManagedRoleEnum1`**, and **`PermissionEnum1`** — new cases added and/or existing cases removed across these enums; exhaustive `switch` statements without a `default` branch will fail to compile — update all switch sites.
+* **`Driver1`** location/timestamp fields, **`AuthzUserSelfRes.allowedOrgActions`** type, **`ChrtGptVoiceTranscriptItem.role`** type, and **`DriversClient.createV1`** method — removed or changed; update all references and decoding logic accordingly.
+### Added
+* **`MembersClient`** — new client at `client.orgs.members` with methods `createInvitationV1`, `listInvitationsV1`, `resendInvitationV1`, `revokeInvitationV1`, `removeMemberV1`, and `updateMemberRoleV1` for full organization member and WorkOS invitation management.
+* **`UsersClient.addSuperUserV1`** and **`UsersClient.removeSuperUserV1`** — new endpoints for granting and revoking superUser status on a person within the caller's organization.
+* **`UsersClient.listV1`** — new optional `filterKind` parameter (`UserKindEnum1?`) to filter provisioned authz users by kind.
+* **New schema types** — `WorkOsInvitation`, `WorkOsOrganizationMembership`, `WorkOsMembershipRole`, `OrgInvitationListRes`, `ForbiddenRes`, `ForbiddenDenialRes`, `AuthzUserSelfResAllowedOrgActionsItem`, `RoleType`, and `Requests.OrgMemberRoleUpdateReq` added to support member management endpoints.
+
 ## 7.0.1 - 2026-11-29
 * SDK regeneration
 * Unable to analyze changes with AI, incrementing PATCH version.
