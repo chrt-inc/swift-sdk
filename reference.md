@@ -1641,7 +1641,7 @@ private func main() async throws {
     let client = ChrtClient(token: "<token>")
 
     _ = try await client.authz.groups.listV1(
-        filterChrtManagedRole: .viewer,
+        filterChrtManagedRole: .driver,
         filterCustomRoleId: "filter_custom_role_id",
         page: 1,
         pageSize: 1,
@@ -2296,7 +2296,7 @@ private func main() async throws {
 
     _ = try await client.authz.users.addChrtManagedRoleV1(
         userId: "user_id",
-        chrtManagedRole: "viewer"
+        chrtManagedRole: "driver"
     )
 }
 
@@ -2378,7 +2378,7 @@ private func main() async throws {
 
     _ = try await client.authz.users.removeChrtManagedRoleV1(
         userId: "user_id",
-        chrtManagedRole: "viewer"
+        chrtManagedRole: "driver"
     )
 }
 
@@ -2601,7 +2601,7 @@ try await main()
 <dl>
 <dd>
 
-Lists the caller's own catalog permission grants and the org-level authz actions they may take, such as listing users or creating groups. | () -> (AuthzUserSelfRes)
+Lists the caller's catalog permission grants and every action Cedar allows on their current organization. | () -> (AuthzUserSelfRes)
 </dd>
 </dl>
 </dd>
@@ -2887,7 +2887,7 @@ try await main()
 </dl>
 </details>
 
-<details><summary><code>client.authz.users.<a href="/Sources/Resources/Authz/Users/UsersClient.swift">listV1</a>(page: Int?, pageSize: Int?, sortBy: UserSortByEnum?, sortOrder: SortOrderEnum?, filterUserIds: [String]?, filterGroupId: String?, filterChrtManagedRole: ChrtManagedRoleEnum1?, filterCustomRoleId: String?, requestOptions: RequestOptions?) -> UserListRes</code></summary>
+<details><summary><code>client.authz.users.<a href="/Sources/Resources/Authz/Users/UsersClient.swift">listV1</a>(page: Int?, pageSize: Int?, sortBy: UserSortByEnum?, sortOrder: SortOrderEnum?, filterUserIds: [String]?, filterKind: UserKindEnum1?, filterGroupId: String?, filterChrtManagedRole: ChrtManagedRoleEnum1?, filterCustomRoleId: String?, requestOptions: RequestOptions?) -> UserListRes</code></summary>
 <dl>
 <dd>
 
@@ -2899,7 +2899,7 @@ try await main()
 <dl>
 <dd>
 
-Lists provisioned authz users with their group and custom role names, filtered by user, group, and roles held directly or through groups. Filters combine with AND. | authz: cedar=listUsers | () -> (UserListRes)
+Lists provisioned authz users with their group and custom role names, filtered by user, kind (person or service account), group, and roles held directly or through groups. Filters combine with AND. | authz: cedar=listUsers | () -> (UserListRes)
 </dd>
 </dl>
 </dd>
@@ -2928,8 +2928,9 @@ private func main() async throws {
         filterUserIds: [
             "filter_user_ids"
         ],
+        filterKind: .human,
         filterGroupId: "filter_group_id",
-        filterChrtManagedRole: .viewer,
+        filterChrtManagedRole: .driver,
         filterCustomRoleId: "filter_custom_role_id"
     )
 }
@@ -2989,6 +2990,14 @@ try await main()
 <dl>
 <dd>
 
+**filterKind:** `UserKindEnum1?` — Filter to people (`human`) or service accounts
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **filterGroupId:** `String?` — Filter by group membership
     
 </dd>
@@ -3037,7 +3046,7 @@ try await main()
 <dl>
 <dd>
 
-Lists catalog permission grants and their role/group sources, and flags assigned ids that no longer resolve, excluding resource-specific decisions and WorkOS administration rights. | authz: cedar=readUser | () -> (AuthzUserPermissionsRes)
+Lists catalog permission grants and their role/group sources, and flags assigned ids that no longer resolve, excluding resource-specific decisions. | authz: cedar=readUser | () -> (AuthzUserPermissionsRes)
 </dd>
 </dl>
 </dd>
@@ -3059,6 +3068,148 @@ private func main() async throws {
     let client = ChrtClient(token: "<token>")
 
     _ = try await client.authz.users.getPermissionsV1(userId: "user_id")
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**userId:** `String` — Must be a string starting with `user_`
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.authz.users.<a href="/Sources/Resources/Authz/Users/UsersClient.swift">addSuperUserV1</a>(userId: String, requestOptions: RequestOptions?) -> User1</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Makes a person in the caller's organization a superUser, preserving their other access assignments. | authz: cedar=updateUserSuperUser | () -> (User1)
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Chrt
+
+private func main() async throws {
+    let client = ChrtClient(token: "<token>")
+
+    _ = try await client.authz.users.addSuperUserV1(userId: "user_id")
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**userId:** `String` — Must be a string starting with `user_`
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.authz.users.<a href="/Sources/Resources/Authz/Users/UsersClient.swift">removeSuperUserV1</a>(userId: String, requestOptions: RequestOptions?) -> User1</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Takes superUser away from a person in the caller's organization, preserving their other access assignments. | authz: cedar=updateUserSuperUser | () -> (User1)
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Chrt
+
+private func main() async throws {
+    let client = ChrtClient(token: "<token>")
+
+    _ = try await client.authz.users.removeSuperUserV1(userId: "user_id")
 }
 
 try await main()
@@ -13509,180 +13660,6 @@ try await main()
 </dl>
 </details>
 
-<details><summary><code>client.listing.bidThreads.<a href="/Sources/Resources/Listing/BidThreads/BidThreadsClient.swift">listForBidderV1</a>(sortBy: BidThreadSortByEnum?, sortOrder: SortOrderEnum?, page: Int?, pageSize: Int?, filterStatus: [BidThreadStatusEnum]?, filterListingId: String?, filterBidderProviderOrgId: String?, filterBidderDriverId: String?, filterCreatedAtTimestampGte: Date?, filterCreatedAtTimestampLte: Date?, filterStatusChangedAtTimestampGte: Date?, filterStatusChangedAtTimestampLte: Date?, requestOptions: RequestOptions?) -> BidThreadListRes</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-(DEPRECATED) Lists bid threads for the caller as an org or driver bidder. Use the separate provider bidder and driver bidder routes. | () -> (BidThreadListRes)
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```swift
-import Foundation
-import Chrt
-
-private func main() async throws {
-    let client = ChrtClient(token: "<token>")
-
-    _ = try await client.listing.bidThreads.listForBidderV1(
-        sortBy: .createdAtTimestamp,
-        sortOrder: .asc,
-        page: 1,
-        pageSize: 1,
-        filterStatus: [
-            .open
-        ],
-        filterListingId: "filter_listing_id",
-        filterBidderProviderOrgId: "filter_bidder_provider_org_id",
-        filterBidderDriverId: "filter_bidder_driver_id",
-        filterCreatedAtTimestampGte: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
-        filterCreatedAtTimestampLte: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
-        filterStatusChangedAtTimestampGte: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
-        filterStatusChangedAtTimestampLte: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)
-    )
-}
-
-try await main()
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**sortBy:** `BidThreadSortByEnum?` — Field to sort by.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**sortOrder:** `SortOrderEnum?` — Sort order (asc or desc).
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**page:** `Int?` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**pageSize:** `Int?` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**filterStatus:** `[BidThreadStatusEnum]?` — Filter by thread status(es). Multi-select.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**filterListingId:** `String?` — Filter to threads on this listing. Lister route ignores this field. Bidder routes apply it within the caller's own threads.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**filterBidderProviderOrgId:** `String?` — Filter to threads where the bidder is this provider org. Useful on lister views to slice by bidder.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**filterBidderDriverId:** `String?` — Filter to threads where the bidder is this driver. Useful on lister views to slice by driver bidder.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**filterCreatedAtTimestampGte:** `Date?` — Filter created_at_timestamp >= value (inclusive).
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**filterCreatedAtTimestampLte:** `Date?` — Filter created_at_timestamp <= value (inclusive).
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**filterStatusChangedAtTimestampGte:** `Date?` — Filter status_changed_at_timestamp >= value (inclusive).
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**filterStatusChangedAtTimestampLte:** `Date?` — Filter status_changed_at_timestamp <= value (inclusive).
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
 <details><summary><code>client.listing.bidThreads.<a href="/Sources/Resources/Listing/BidThreads/BidThreadsClient.swift">listForDriverBidderV1</a>(sortBy: BidThreadSortByEnum?, sortOrder: SortOrderEnum?, page: Int?, pageSize: Int?, filterStatus: [BidThreadStatusEnum]?, filterListingId: String?, filterBidderProviderOrgId: String?, filterBidderDriverId: String?, filterCreatedAtTimestampGte: Date?, filterCreatedAtTimestampLte: Date?, filterStatusChangedAtTimestampGte: Date?, filterStatusChangedAtTimestampLte: Date?, requestOptions: RequestOptions?) -> BidThreadListRes</code></summary>
 <dl>
 <dd>
@@ -15474,82 +15451,6 @@ private func main() async throws {
     let client = ChrtClient(token: "<token>")
 
     _ = try await client.listing.listings.createForProvidersV1(request: ListingClientCreate1(
-        audience: .providers,
-        listingDescription: "listing_description",
-        taskGroupId: "task_group_id",
-        taskGroupSummaryForBidders: "task_group_summary_for_bidders"
-    ))
-}
-
-try await main()
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**request:** `ListingClientCreate1` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.listing.listings.<a href="/Sources/Resources/Listing/Listings/ListingsClient.swift">createV1</a>(request: ListingClientCreate1, requestOptions: RequestOptions?) -> String</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-(DEPRECATED) Use the provider or driver listing create route. Creates a listing for a task group that the caller's org coordinates or executes. Snapshots participants by unioning ad-hoc picks with expanded bidding groups. When `auto_open_priced_bid_threads` is True, also auto-opens one BidThread per resolved participant with a lister-side seed Bid carrying default-rate-sheet-derived pricing (falling back to the listing's `pro_forma_line_items` when no rate sheet is configured for a participant) — listing insert and thread inserts are atomic. | (ListingClientCreate1) -> (PydanticObjectId)
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```swift
-import Foundation
-import Chrt
-
-private func main() async throws {
-    let client = ChrtClient(token: "<token>")
-
-    _ = try await client.listing.listings.createV1(request: ListingClientCreate1(
         audience: .providers,
         listingDescription: "listing_description",
         taskGroupId: "task_group_id",
@@ -27121,6 +27022,447 @@ try await main()
 </dl>
 </details>
 
+## Orgs Members
+<details><summary><code>client.orgs.members.<a href="/Sources/Resources/Orgs/Members/MembersClient.swift">createInvitationV1</a>(request: Requests.OrgMemberInvitationCreateReq, requestOptions: RequestOptions?) -> WorkOsInvitation</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Sends a WorkOS organization invitation with the requested WorkOS role. The driver role is for provider organizations only. | authz: cedar=inviteMember | (OrgMemberInvitationCreateReq) -> (WorkOSInvitation)
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Chrt
+
+private func main() async throws {
+    let client = ChrtClient(token: "<token>")
+
+    _ = try await client.orgs.members.createInvitationV1(request: .init(
+        emailAddress: "email_address",
+        role: .admin
+    ))
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Requests.OrgMemberInvitationCreateReq` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.orgs.members.<a href="/Sources/Resources/Orgs/Members/MembersClient.swift">listInvitationsV1</a>(includeNonPending: Bool?, requestOptions: RequestOptions?) -> OrgInvitationListRes</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists organization invitations for the caller's organization, pending only by default. | authz: cedar=listInvitations | () -> (OrgInvitationListRes)
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Chrt
+
+private func main() async throws {
+    let client = ChrtClient(token: "<token>")
+
+    _ = try await client.orgs.members.listInvitationsV1(includeNonPending: true)
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**includeNonPending:** `Bool?` — When true, includes accepted, expired, and revoked invitations
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.orgs.members.<a href="/Sources/Resources/Orgs/Members/MembersClient.swift">resendInvitationV1</a>(invitationId: String, requestOptions: RequestOptions?) -> WorkOsInvitation</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Resends a pending WorkOS invitation belonging to the caller's organization. | authz: cedar=inviteMember | () -> (WorkOSInvitation)
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Chrt
+
+private func main() async throws {
+    let client = ChrtClient(token: "<token>")
+
+    _ = try await client.orgs.members.resendInvitationV1(invitationId: "invitation_id")
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**invitationId:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.orgs.members.<a href="/Sources/Resources/Orgs/Members/MembersClient.swift">revokeInvitationV1</a>(invitationId: String, requestOptions: RequestOptions?) -> WorkOsInvitation</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Revokes a pending WorkOS invitation belonging to the caller's organization. | authz: cedar=revokeInvitation | () -> (WorkOSInvitation)
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Chrt
+
+private func main() async throws {
+    let client = ChrtClient(token: "<token>")
+
+    _ = try await client.orgs.members.revokeInvitationV1(invitationId: "invitation_id")
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**invitationId:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.orgs.members.<a href="/Sources/Resources/Orgs/Members/MembersClient.swift">removeMemberV1</a>(userId: String, requestOptions: RequestOptions?) -> Bool</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deactivates a member's WorkOS membership, deletes their authz record, archives any driver profile, and removes them from departments, notification groups, order templates, and open orders. Remove a superUser's superUser role first. | authz: cedar=removeMember | () -> (bool)
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Chrt
+
+private func main() async throws {
+    let client = ChrtClient(token: "<token>")
+
+    _ = try await client.orgs.members.removeMemberV1(userId: "user_id")
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**userId:** `String` — Must be a string starting with `user_`
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.orgs.members.<a href="/Sources/Resources/Orgs/Members/MembersClient.swift">updateMemberRoleV1</a>(userId: String, request: Requests.OrgMemberRoleUpdateReq, requestOptions: RequestOptions?) -> WorkOsOrganizationMembership</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Updates a member's WorkOS organization role without changing their CHRT roles. The driver role is for provider organizations only. | authz: cedar=updateMemberRole | (OrgMemberRoleUpdateReq) -> (WorkOSOrganizationMembership)
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Chrt
+
+private func main() async throws {
+    let client = ChrtClient(token: "<token>")
+
+    _ = try await client.orgs.members.updateMemberRoleV1(
+        userId: "user_id",
+        request: .init(role: .admin)
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**userId:** `String` — Must be a string starting with `user_`
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Requests.OrgMemberRoleUpdateReq` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Orgs OffChrtOrgData
 <details><summary><code>client.orgs.offChrtOrgData.<a href="/Sources/Resources/Orgs/OffChrtOrgData/OffChrtOrgDataClient.swift">createV1</a>(request: Requests.CreateOffChrtOrgReq, requestOptions: RequestOptions?) -> CreateOffChrtOrgRes</code></summary>
 <dl>
@@ -30808,88 +31150,6 @@ try await main()
 </dl>
 </details>
 
-<details><summary><code>client.shipping.drivers.<a href="/Sources/Resources/Shipping/Drivers/DriversClient.swift">createV1</a>(targetUserId: String?, request: Requests.DriverClientCreate1, requestOptions: RequestOptions?) -> String</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-(DEPRECATED) Creates a new driver profile for the target user (defaults to caller). Drivers can create themselves; operators+ can create any org member. Provider orgs only. | (DriverClientCreate1) -> (PydanticObjectId)
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```swift
-import Foundation
-import Chrt
-
-private func main() async throws {
-    let client = ChrtClient(token: "<token>")
-
-    _ = try await client.shipping.drivers.createV1(
-        targetUserId: "target_user_id",
-        request: .init(schemaVersion: 1)
-    )
-}
-
-try await main()
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**targetUserId:** `String?` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `Requests.DriverClientCreate1` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
 <details><summary><code>client.shipping.drivers.<a href="/Sources/Resources/Shipping/Drivers/DriversClient.swift">getForCallerV1</a>(requestOptions: RequestOptions?) -> DriverWithActiveTaskGroupIds1</code></summary>
 <dl>
 <dd>
@@ -30965,7 +31225,7 @@ try await main()
 <dl>
 <dd>
 
-Clears the driver's last known location and timestamp. | () -> (bool)
+Clears the caller's last known location and timestamp, for every org they drive for. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -36328,88 +36588,6 @@ try await main()
 </dl>
 </details>
 
-<details><summary><code>client.shipping.tasks.<a href="/Sources/Resources/Shipping/Tasks/TasksClient.swift">locationFromReferenceV1</a>(taskId: String, request: Requests.TaskLocationFromReferenceReq, requestOptions: RequestOptions?) -> String</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-(DEPRECATED) Use location/from_contact or location/from_coordinator_shipper_account. Overrides a draft or staged task location from a contact or coordinator shipper account and associates the reference. | authz_personas=[draft_creator_org_operator, order_creator_org_operators, task_group_operating_org_operators, coordinator_org_operators] | (TaskLocationFromReferenceReq) -> (PydanticObjectId)
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```swift
-import Foundation
-import Chrt
-
-private func main() async throws {
-    let client = ChrtClient(token: "<token>")
-
-    _ = try await client.shipping.tasks.locationFromReferenceV1(
-        taskId: "task_id",
-        request: .init()
-    )
-}
-
-try await main()
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**taskId:** `String` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `Requests.TaskLocationFromReferenceReq` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
 <details><summary><code>client.shipping.tasks.<a href="/Sources/Resources/Shipping/Tasks/TasksClient.swift">skipV1</a>(taskId: String, request: Requests.TaskSkipReq, requestOptions: RequestOptions?) -> Bool</code></summary>
 <dl>
 <dd>
@@ -39730,88 +39908,6 @@ try await main()
 </dl>
 </details>
 
-<details><summary><code>client.shipping.orders.cargo.<a href="/Sources/Resources/Shipping/Orders/Cargo/CargoClient.swift">updateV1</a>(cargoId: String, request: Requests.CargoClientUpdate1, requestOptions: RequestOptions?) -> String</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-(DEPRECATED) Use update_details or update_awb_number. Updates cargo details and synchronizes the parent order's AWB list. | authz_personas=[draft_creator_org_operator, task_group_operating_org_operators] | (CargoClientUpdate1) -> (PydanticObjectId)
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```swift
-import Foundation
-import Chrt
-
-private func main() async throws {
-    let client = ChrtClient(token: "<token>")
-
-    _ = try await client.shipping.orders.cargo.updateV1(
-        cargoId: "cargo_id",
-        request: .init()
-    )
-}
-
-try await main()
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**cargoId:** `String` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `Requests.CargoClientUpdate1` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
 <details><summary><code>client.shipping.orders.cargo.<a href="/Sources/Resources/Shipping/Orders/Cargo/CargoClient.swift">updateAwbNumberV1</a>(cargoId: String, request: Requests.CargoClientUpdateAwbNumber1, requestOptions: RequestOptions?) -> String</code></summary>
 <dl>
 <dd>
@@ -41399,88 +41495,6 @@ try await main()
 <dd>
 
 **taskId:** `String` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.shipping.orders.task.<a href="/Sources/Resources/Shipping/Orders/Task/TaskClient.swift">updateV1</a>(taskId: String, request: Requests.TaskClientUpdate1, requestOptions: RequestOptions?) -> String</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-(DEPRECATED) Use update_operations, update_comments, update_contacts, or update_accounts. Updates task details with lifecycle-specific authorization and synchronizes task-group mileage and order account references. | (TaskClientUpdate1) -> (PydanticObjectId)
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```swift
-import Foundation
-import Chrt
-
-private func main() async throws {
-    let client = ChrtClient(token: "<token>")
-
-    _ = try await client.shipping.orders.task.updateV1(
-        taskId: "task_id",
-        request: .init()
-    )
-}
-
-try await main()
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**taskId:** `String` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `Requests.TaskClientUpdate1` 
     
 </dd>
 </dl>

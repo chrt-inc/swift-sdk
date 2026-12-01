@@ -516,24 +516,6 @@ import Chrt
                     "email_address_secondary": "email_address_secondary",
                     "first_name": "first_name",
                     "last_name": "last_name",
-                    "last_seen_at_location": {
-                      "geometry": {
-                        "geometries": [
-                          {
-                            "coordinates": [
-                              []
-                            ],
-                            "type": "LineString"
-                          }
-                        ],
-                        "type": "GeometryCollection"
-                      },
-                      "id": 1,
-                      "type": "Feature"
-                    },
-                    "last_seen_at_location_city": "last_seen_at_location_city",
-                    "last_seen_at_location_large_city": "last_seen_at_location_large_city",
-                    "last_seen_at_timestamp": "2024-01-15T09:30:00Z",
                     "org_id": "org_id",
                     "phone_number_primary": "phone_number_primary",
                     "phone_number_secondary": "phone_number_secondary",
@@ -815,36 +797,6 @@ import Chrt
                 emailAddressSecondary: Optional("email_address_secondary"),
                 firstName: Optional("first_name"),
                 lastName: Optional("last_name"),
-                lastSeenAtLocation: Optional(LocationFeature(
-                    geometry: Geometry.geometryCollection(
-                        .init(
-                            geometries: [
-                                GeometriesItem.lineString(
-                                    .init(
-                                        coordinates: [
-                                            CoordinatesItem.position2D(
-                                                []
-                                            )
-                                        ],
-                                        additionalProperties: [
-                                            "type": JSONValue.string("LineString")
-                                        ]
-                                    )
-                                )
-                            ],
-                            additionalProperties: [
-                                "type": JSONValue.string("GeometryCollection")
-                            ]
-                        )
-                    ),
-                    id: Optional(Id.int(
-                        1
-                    )),
-                    type: .feature
-                )),
-                lastSeenAtLocationCity: Optional("last_seen_at_location_city"),
-                lastSeenAtLocationLargeCity: Optional("last_seen_at_location_large_city"),
-                lastSeenAtTimestamp: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
                 orgId: "org_id",
                 phoneNumberPrimary: Optional("phone_number_primary"),
                 phoneNumberSecondary: Optional("phone_number_secondary"),

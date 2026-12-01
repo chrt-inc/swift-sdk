@@ -14,7 +14,7 @@ import Chrt
                     "api_key_ids"
                   ],
                   "chrt_managed_roles": [
-                    "viewer"
+                    "driver"
                   ],
                   "created_at_timestamp": "2024-01-15T09:30:00Z",
                   "created_by_user_id": "created_by_user_id",
@@ -46,7 +46,7 @@ import Chrt
                 "api_key_ids"
             ]),
             chrtManagedRoles: Optional([
-                ChrtManagedRoleEnum1.viewer
+                ChrtManagedRoleEnum1.driver
             ]),
             createdAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
             createdByUserId: Optional("created_by_user_id"),
@@ -66,7 +66,7 @@ import Chrt
         )
         let response = try await client.authz.users.addChrtManagedRoleV1(
             userId: "user_id",
-            chrtManagedRole: "viewer",
+            chrtManagedRole: "driver",
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
         )
         try #require(response == expectedResponse)
@@ -83,7 +83,7 @@ import Chrt
                     "api_key_ids"
                   ],
                   "chrt_managed_roles": [
-                    "viewer"
+                    "driver"
                   ],
                   "created_at_timestamp": "2024-01-15T09:30:00Z",
                   "created_by_user_id": "created_by_user_id",
@@ -115,7 +115,7 @@ import Chrt
                 "api_key_ids"
             ]),
             chrtManagedRoles: Optional([
-                ChrtManagedRoleEnum1.viewer
+                ChrtManagedRoleEnum1.driver
             ]),
             createdAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
             createdByUserId: Optional("created_by_user_id"),
@@ -135,7 +135,7 @@ import Chrt
         )
         let response = try await client.authz.users.removeChrtManagedRoleV1(
             userId: "user_id",
-            chrtManagedRole: "viewer",
+            chrtManagedRole: "driver",
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
         )
         try #require(response == expectedResponse)
@@ -152,7 +152,7 @@ import Chrt
                     "api_key_ids"
                   ],
                   "chrt_managed_roles": [
-                    "viewer"
+                    "driver"
                   ],
                   "created_at_timestamp": "2024-01-15T09:30:00Z",
                   "created_by_user_id": "created_by_user_id",
@@ -184,7 +184,7 @@ import Chrt
                 "api_key_ids"
             ]),
             chrtManagedRoles: Optional([
-                ChrtManagedRoleEnum1.viewer
+                ChrtManagedRoleEnum1.driver
             ]),
             createdAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
             createdByUserId: Optional("created_by_user_id"),
@@ -221,7 +221,7 @@ import Chrt
                     "api_key_ids"
                   ],
                   "chrt_managed_roles": [
-                    "viewer"
+                    "driver"
                   ],
                   "created_at_timestamp": "2024-01-15T09:30:00Z",
                   "created_by_user_id": "created_by_user_id",
@@ -253,7 +253,7 @@ import Chrt
                 "api_key_ids"
             ]),
             chrtManagedRoles: Optional([
-                ChrtManagedRoleEnum1.viewer
+                ChrtManagedRoleEnum1.driver
             ]),
             createdAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
             createdByUserId: Optional("created_by_user_id"),
@@ -286,7 +286,7 @@ import Chrt
                 #"""
                 {
                   "allowed_org_actions": [
-                    "readUser"
+                    "readOrderForShipper"
                   ],
                   "missing_custom_role_ids": [
                     "missing_custom_role_ids"
@@ -301,7 +301,7 @@ import Chrt
                       "permission": "authz.readAccess",
                       "sources": [
                         {
-                          "chrt_managed_role": "viewer",
+                          "chrt_managed_role": "driver",
                           "kind": "chrt_managed_role"
                         }
                       ]
@@ -320,7 +320,9 @@ import Chrt
         )
         let expectedResponse = AuthzUserSelfRes(
             allowedOrgActions: [
-                AuthzActionEnum.readUser
+                AuthzUserSelfResAllowedOrgActionsItem.shippingActionEnum(
+                    ShippingActionEnum.readOrderForShipper
+                )
             ],
             missingCustomRoleIds: [
                 "missing_custom_role_ids"
@@ -336,7 +338,7 @@ import Chrt
                     sources: [
                         SourcesItem.chrtManagedRole(
                             .init(
-                                chrtManagedRole: ChrtManagedRoleEnum1.viewer,
+                                chrtManagedRole: ChrtManagedRoleEnum1.driver,
                                 additionalProperties: [
                                     "kind": JSONValue.string("chrt_managed_role")
                                 ]
@@ -363,7 +365,7 @@ import Chrt
                     "api_key_ids"
                   ],
                   "chrt_managed_roles": [
-                    "viewer"
+                    "driver"
                   ],
                   "created_at_timestamp": "2024-01-15T09:30:00Z",
                   "created_by_user_id": "created_by_user_id",
@@ -395,7 +397,7 @@ import Chrt
                 "api_key_ids"
             ]),
             chrtManagedRoles: Optional([
-                ChrtManagedRoleEnum1.viewer
+                ChrtManagedRoleEnum1.driver
             ]),
             createdAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
             createdByUserId: Optional("created_by_user_id"),
@@ -431,7 +433,7 @@ import Chrt
                     "api_key_ids"
                   ],
                   "chrt_managed_roles": [
-                    "viewer"
+                    "driver"
                   ],
                   "created_at_timestamp": "2024-01-15T09:30:00Z",
                   "created_by_user_id": "created_by_user_id",
@@ -463,7 +465,7 @@ import Chrt
                 "api_key_ids"
             ]),
             chrtManagedRoles: Optional([
-                ChrtManagedRoleEnum1.viewer
+                ChrtManagedRoleEnum1.driver
             ]),
             createdAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
             createdByUserId: Optional("created_by_user_id"),
@@ -500,7 +502,7 @@ import Chrt
                     "api_key_ids"
                   ],
                   "chrt_managed_roles": [
-                    "viewer"
+                    "driver"
                   ],
                   "created_at_timestamp": "2024-01-15T09:30:00Z",
                   "created_by_user_id": "created_by_user_id",
@@ -532,7 +534,7 @@ import Chrt
                 "api_key_ids"
             ]),
             chrtManagedRoles: Optional([
-                ChrtManagedRoleEnum1.viewer
+                ChrtManagedRoleEnum1.driver
             ]),
             createdAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
             createdByUserId: Optional("created_by_user_id"),
@@ -649,8 +651,9 @@ import Chrt
             filterUserIds: [
                 "filter_user_ids"
             ],
+            filterKind: .human,
             filterGroupId: "filter_group_id",
-            filterChrtManagedRole: .viewer,
+            filterChrtManagedRole: .driver,
             filterCustomRoleId: "filter_custom_role_id",
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
         )
@@ -676,7 +679,7 @@ import Chrt
                       "permission": "authz.readAccess",
                       "sources": [
                         {
-                          "chrt_managed_role": "viewer",
+                          "chrt_managed_role": "driver",
                           "kind": "chrt_managed_role"
                         }
                       ]
@@ -707,7 +710,7 @@ import Chrt
                     sources: [
                         SourcesItem.chrtManagedRole(
                             .init(
-                                chrtManagedRole: ChrtManagedRoleEnum1.viewer,
+                                chrtManagedRole: ChrtManagedRoleEnum1.driver,
                                 additionalProperties: [
                                     "kind": JSONValue.string("chrt_managed_role")
                                 ]
@@ -719,6 +722,142 @@ import Chrt
             userId: "user_id"
         )
         let response = try await client.authz.users.getPermissionsV1(
+            userId: "user_id",
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
+    @Test func addSuperUserV11() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Foundation.Data(
+                #"""
+                {
+                  "_id": "_id",
+                  "api_key_ids": [
+                    "api_key_ids"
+                  ],
+                  "chrt_managed_roles": [
+                    "driver"
+                  ],
+                  "created_at_timestamp": "2024-01-15T09:30:00Z",
+                  "created_by_user_id": "created_by_user_id",
+                  "custom_role_ids": [
+                    "custom_role_ids"
+                  ],
+                  "display_name": "display_name",
+                  "email_address": "email_address",
+                  "group_ids": [
+                    "group_ids"
+                  ],
+                  "kind": "human",
+                  "last_edited_at_timestamp": "2024-01-15T09:30:00Z",
+                  "org_id": "org_id",
+                  "schema_version": 1,
+                  "user_id": "user_id"
+                }
+                """#.utf8
+            )
+        )
+        let client = ChrtClient(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = User1(
+            id: "_id",
+            apiKeyIds: Optional([
+                "api_key_ids"
+            ]),
+            chrtManagedRoles: Optional([
+                ChrtManagedRoleEnum1.driver
+            ]),
+            createdAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+            createdByUserId: Optional("created_by_user_id"),
+            customRoleIds: Optional([
+                "custom_role_ids"
+            ]),
+            displayName: "display_name",
+            emailAddress: Optional("email_address"),
+            groupIds: Optional([
+                "group_ids"
+            ]),
+            kind: UserKindEnum1.human,
+            lastEditedAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+            orgId: "org_id",
+            schemaVersion: 1,
+            userId: "user_id"
+        )
+        let response = try await client.authz.users.addSuperUserV1(
+            userId: "user_id",
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
+    @Test func removeSuperUserV11() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Foundation.Data(
+                #"""
+                {
+                  "_id": "_id",
+                  "api_key_ids": [
+                    "api_key_ids"
+                  ],
+                  "chrt_managed_roles": [
+                    "driver"
+                  ],
+                  "created_at_timestamp": "2024-01-15T09:30:00Z",
+                  "created_by_user_id": "created_by_user_id",
+                  "custom_role_ids": [
+                    "custom_role_ids"
+                  ],
+                  "display_name": "display_name",
+                  "email_address": "email_address",
+                  "group_ids": [
+                    "group_ids"
+                  ],
+                  "kind": "human",
+                  "last_edited_at_timestamp": "2024-01-15T09:30:00Z",
+                  "org_id": "org_id",
+                  "schema_version": 1,
+                  "user_id": "user_id"
+                }
+                """#.utf8
+            )
+        )
+        let client = ChrtClient(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = User1(
+            id: "_id",
+            apiKeyIds: Optional([
+                "api_key_ids"
+            ]),
+            chrtManagedRoles: Optional([
+                ChrtManagedRoleEnum1.driver
+            ]),
+            createdAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+            createdByUserId: Optional("created_by_user_id"),
+            customRoleIds: Optional([
+                "custom_role_ids"
+            ]),
+            displayName: "display_name",
+            emailAddress: Optional("email_address"),
+            groupIds: Optional([
+                "group_ids"
+            ]),
+            kind: UserKindEnum1.human,
+            lastEditedAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+            orgId: "org_id",
+            schemaVersion: 1,
+            userId: "user_id"
+        )
+        let response = try await client.authz.users.removeSuperUserV1(
             userId: "user_id",
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
         )
@@ -783,7 +922,7 @@ import Chrt
                     "api_key_ids"
                   ],
                   "chrt_managed_roles": [
-                    "viewer"
+                    "driver"
                   ],
                   "created_at_timestamp": "2024-01-15T09:30:00Z",
                   "created_by_user_id": "created_by_user_id",
@@ -815,7 +954,7 @@ import Chrt
                 "api_key_ids"
             ]),
             chrtManagedRoles: Optional([
-                ChrtManagedRoleEnum1.viewer
+                ChrtManagedRoleEnum1.driver
             ]),
             createdAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
             createdByUserId: Optional("created_by_user_id"),

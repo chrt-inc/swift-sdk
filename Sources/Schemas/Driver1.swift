@@ -10,10 +10,6 @@ public struct Driver1: Codable, Hashable, Sendable {
     public let emailAddressSecondary: String?
     public let firstName: String?
     public let lastName: String?
-    public let lastSeenAtLocation: LocationFeature?
-    public let lastSeenAtLocationCity: String?
-    public let lastSeenAtLocationLargeCity: String?
-    public let lastSeenAtTimestamp: Date?
     /// Must be a string starting with `org_`
     public let orgId: String
     public let phoneNumberPrimary: String?
@@ -37,10 +33,6 @@ public struct Driver1: Codable, Hashable, Sendable {
         emailAddressSecondary: String? = nil,
         firstName: String? = nil,
         lastName: String? = nil,
-        lastSeenAtLocation: LocationFeature? = nil,
-        lastSeenAtLocationCity: String? = nil,
-        lastSeenAtLocationLargeCity: String? = nil,
-        lastSeenAtTimestamp: Date? = nil,
         orgId: String,
         phoneNumberPrimary: String? = nil,
         phoneNumberSecondary: String? = nil,
@@ -60,10 +52,6 @@ public struct Driver1: Codable, Hashable, Sendable {
         self.emailAddressSecondary = emailAddressSecondary
         self.firstName = firstName
         self.lastName = lastName
-        self.lastSeenAtLocation = lastSeenAtLocation
-        self.lastSeenAtLocationCity = lastSeenAtLocationCity
-        self.lastSeenAtLocationLargeCity = lastSeenAtLocationLargeCity
-        self.lastSeenAtTimestamp = lastSeenAtTimestamp
         self.orgId = orgId
         self.phoneNumberPrimary = phoneNumberPrimary
         self.phoneNumberSecondary = phoneNumberSecondary
@@ -86,10 +74,6 @@ public struct Driver1: Codable, Hashable, Sendable {
         self.emailAddressSecondary = try container.decodeIfPresent(String.self, forKey: .emailAddressSecondary)
         self.firstName = try container.decodeIfPresent(String.self, forKey: .firstName)
         self.lastName = try container.decodeIfPresent(String.self, forKey: .lastName)
-        self.lastSeenAtLocation = try container.decodeIfPresent(LocationFeature.self, forKey: .lastSeenAtLocation)
-        self.lastSeenAtLocationCity = try container.decodeIfPresent(String.self, forKey: .lastSeenAtLocationCity)
-        self.lastSeenAtLocationLargeCity = try container.decodeIfPresent(String.self, forKey: .lastSeenAtLocationLargeCity)
-        self.lastSeenAtTimestamp = try container.decodeIfPresent(Date.self, forKey: .lastSeenAtTimestamp)
         self.orgId = try container.decode(String.self, forKey: .orgId)
         self.phoneNumberPrimary = try container.decodeIfPresent(String.self, forKey: .phoneNumberPrimary)
         self.phoneNumberSecondary = try container.decodeIfPresent(String.self, forKey: .phoneNumberSecondary)
@@ -113,10 +97,6 @@ public struct Driver1: Codable, Hashable, Sendable {
         try container.encodeIfPresent(self.emailAddressSecondary, forKey: .emailAddressSecondary)
         try container.encodeIfPresent(self.firstName, forKey: .firstName)
         try container.encodeIfPresent(self.lastName, forKey: .lastName)
-        try container.encodeIfPresent(self.lastSeenAtLocation, forKey: .lastSeenAtLocation)
-        try container.encodeIfPresent(self.lastSeenAtLocationCity, forKey: .lastSeenAtLocationCity)
-        try container.encodeIfPresent(self.lastSeenAtLocationLargeCity, forKey: .lastSeenAtLocationLargeCity)
-        try container.encodeIfPresent(self.lastSeenAtTimestamp, forKey: .lastSeenAtTimestamp)
         try container.encode(self.orgId, forKey: .orgId)
         try container.encodeIfPresent(self.phoneNumberPrimary, forKey: .phoneNumberPrimary)
         try container.encodeIfPresent(self.phoneNumberSecondary, forKey: .phoneNumberSecondary)
@@ -138,10 +118,6 @@ public struct Driver1: Codable, Hashable, Sendable {
         case emailAddressSecondary = "email_address_secondary"
         case firstName = "first_name"
         case lastName = "last_name"
-        case lastSeenAtLocation = "last_seen_at_location"
-        case lastSeenAtLocationCity = "last_seen_at_location_city"
-        case lastSeenAtLocationLargeCity = "last_seen_at_location_large_city"
-        case lastSeenAtTimestamp = "last_seen_at_timestamp"
         case orgId = "org_id"
         case phoneNumberPrimary = "phone_number_primary"
         case phoneNumberSecondary = "phone_number_secondary"

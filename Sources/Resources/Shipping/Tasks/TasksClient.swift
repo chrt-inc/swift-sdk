@@ -212,35 +212,6 @@ public final class TasksClient: Sendable {
         )
     }
 
-    /// (DEPRECATED) Use location/from_contact or location/from_coordinator_shipper_account. Overrides a draft or staged task location from a contact or coordinator shipper account and associates the reference. | authz_personas=[draft_creator_org_operator, order_creator_org_operators, task_group_operating_org_operators, coordinator_org_operators] | (TaskLocationFromReferenceReq) -> (PydanticObjectId)
-    ///
-    /// ```swift
-    /// import Foundation
-    /// import Chrt
-    ///
-    /// private func main() async throws {
-    ///     let client = ChrtClient(token: "<token>")
-    ///
-    ///     _ = try await client.shipping.tasks.locationFromReferenceV1(
-    ///         taskId: "task_id",
-    ///         request: .init()
-    ///     )
-    /// }
-    ///
-    /// try await main()
-    /// ```
-    ///
-    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func locationFromReferenceV1(taskId: String, request: Requests.TaskLocationFromReferenceReq, requestOptions: RequestOptions? = nil) async throws -> String {
-        return try await httpClient.performRequest(
-            method: .put,
-            path: "/shipping/tasks/location/from_reference/v1/\(taskId)",
-            body: request,
-            requestOptions: requestOptions,
-            responseType: String.self
-        )
-    }
-
     /// Marks a task as SKIPPED at the supplied time or now; times more than five minutes ahead are rejected. | (TaskSkipReq) -> (bool)
     ///
     /// ```swift

@@ -1,6 +1,6 @@
 import Foundation
 
-/// Current catalog grants only; WorkOS administration rights are separate.
+/// Current catalog grants only.
 public struct AuthzUserPermissionsRes: Codable, Hashable, Sendable {
     /// Custom role ids, assigned directly or on a group, that are not a custom role in this organization; they grant nothing.
     public let missingCustomRoleIds: [String]

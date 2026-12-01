@@ -63,35 +63,6 @@ public final class TaskClient: Sendable {
         )
     }
 
-    /// (DEPRECATED) Use update_operations, update_comments, update_contacts, or update_accounts. Updates task details with lifecycle-specific authorization and synchronizes task-group mileage and order account references. | (TaskClientUpdate1) -> (PydanticObjectId)
-    ///
-    /// ```swift
-    /// import Foundation
-    /// import Chrt
-    ///
-    /// private func main() async throws {
-    ///     let client = ChrtClient(token: "<token>")
-    ///
-    ///     _ = try await client.shipping.orders.task.updateV1(
-    ///         taskId: "task_id",
-    ///         request: .init()
-    ///     )
-    /// }
-    ///
-    /// try await main()
-    /// ```
-    ///
-    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func updateV1(taskId: String, request: Requests.TaskClientUpdate1, requestOptions: RequestOptions? = nil) async throws -> String {
-        return try await httpClient.performRequest(
-            method: .patch,
-            path: "/shipping/orders/task/update/v1/\(taskId)",
-            body: request,
-            requestOptions: requestOptions,
-            responseType: String.self
-        )
-    }
-
     /// Replaces a task's coordinator shipper accounts and syncs the order's account references; a task without a location takes one from them. | (TaskClientUpdateAccounts1) -> (PydanticObjectId)
     ///
     /// ```swift

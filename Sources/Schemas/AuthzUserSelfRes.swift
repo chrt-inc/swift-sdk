@@ -1,9 +1,9 @@
 import Foundation
 
-/// What the caller can do with authz in their current organization.
+/// The caller's catalog grants and Cedar actions on their current organization.
 public struct AuthzUserSelfRes: Codable, Hashable, Sendable {
-    /// Org-level authz actions Cedar allows the caller: listing users, groups, and custom roles, and creating groups and custom roles.
-    public let allowedOrgActions: [AuthzActionEnum]
+    /// All actions Cedar allows on the caller's current organization, such as openOrderDraft or listDrivers.
+    public let allowedOrgActions: [AuthzUserSelfResAllowedOrgActionsItem]
     public let missingCustomRoleIds: [String]
     public let missingGroupIds: [String]
     /// Must be a string starting with `org_`
@@ -17,7 +17,7 @@ public struct AuthzUserSelfRes: Codable, Hashable, Sendable {
     public let additionalProperties: [String: JSONValue]
 
     public init(
-        allowedOrgActions: [AuthzActionEnum],
+        allowedOrgActions: [AuthzUserSelfResAllowedOrgActionsItem],
         missingCustomRoleIds: [String],
         missingGroupIds: [String],
         orgId: String,
@@ -38,7 +38,7 @@ public struct AuthzUserSelfRes: Codable, Hashable, Sendable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.allowedOrgActions = try container.decode([AuthzActionEnum].self, forKey: .allowedOrgActions)
+        self.allowedOrgActions = try container.decode([AuthzUserSelfResAllowedOrgActionsItem].self, forKey: .allowedOrgActions)
         self.missingCustomRoleIds = try container.decode([String].self, forKey: .missingCustomRoleIds)
         self.missingGroupIds = try container.decode([String].self, forKey: .missingGroupIds)
         self.orgId = try container.decode(String.self, forKey: .orgId)

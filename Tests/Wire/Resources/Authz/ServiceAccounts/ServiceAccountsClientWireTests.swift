@@ -86,7 +86,7 @@ import Chrt
                     "api_key_ids"
                   ],
                   "chrt_managed_roles": [
-                    "viewer"
+                    "driver"
                   ],
                   "created_at_timestamp": "2024-01-15T09:30:00Z",
                   "created_by_user_id": "created_by_user_id",
@@ -118,7 +118,7 @@ import Chrt
                 "api_key_ids"
             ]),
             chrtManagedRoles: Optional([
-                ChrtManagedRoleEnum1.viewer
+                ChrtManagedRoleEnum1.driver
             ]),
             createdAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
             createdByUserId: Optional("created_by_user_id"),
@@ -155,7 +155,7 @@ import Chrt
                     "api_key_ids"
                   ],
                   "chrt_managed_roles": [
-                    "viewer"
+                    "driver"
                   ],
                   "created_at_timestamp": "2024-01-15T09:30:00Z",
                   "created_by_user_id": "created_by_user_id",
@@ -187,7 +187,7 @@ import Chrt
                 "api_key_ids"
             ]),
             chrtManagedRoles: Optional([
-                ChrtManagedRoleEnum1.viewer
+                ChrtManagedRoleEnum1.driver
             ]),
             createdAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
             createdByUserId: Optional("created_by_user_id"),
@@ -224,7 +224,7 @@ import Chrt
                     "api_key_ids"
                   ],
                   "chrt_managed_roles": [
-                    "viewer"
+                    "driver"
                   ],
                   "created_at_timestamp": "2024-01-15T09:30:00Z",
                   "created_by_user_id": "created_by_user_id",
@@ -256,7 +256,7 @@ import Chrt
                 "api_key_ids"
             ]),
             chrtManagedRoles: Optional([
-                ChrtManagedRoleEnum1.viewer
+                ChrtManagedRoleEnum1.driver
             ]),
             createdAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
             createdByUserId: Optional("created_by_user_id"),

@@ -3,13 +3,13 @@ import Foundation
 /// One line of a Charlie call, as LiveKit transcribed it.
 public struct ChrtGptVoiceTranscriptItem: Codable, Hashable, Sendable {
     /// user: the caller. assistant: Charlie.
-    public let role: Role
+    public let role: RoleType
     public let text: String
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
     public init(
-        role: Role,
+        role: RoleType,
         text: String,
         additionalProperties: [String: JSONValue] = .init()
     ) {
@@ -20,7 +20,7 @@ public struct ChrtGptVoiceTranscriptItem: Codable, Hashable, Sendable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.role = try container.decode(Role.self, forKey: .role)
+        self.role = try container.decode(RoleType.self, forKey: .role)
         self.text = try container.decode(String.self, forKey: .text)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }

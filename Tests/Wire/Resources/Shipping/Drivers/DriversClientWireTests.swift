@@ -72,29 +72,6 @@ import Chrt
         try #require(response == expectedResponse)
     }
 
-    @Test func createV11() async throws -> Void {
-        let stub = HTTPStub()
-        stub.setResponse(
-            body: Foundation.Data(
-                #"""
-                string
-                """#.utf8
-            )
-        )
-        let client = ChrtClient(
-            baseURL: "https://api.fern.com",
-            token: "<token>",
-            urlSession: stub.urlSession
-        )
-        let expectedResponse = "string"
-        let response = try await client.shipping.drivers.createV1(
-            targetUserId: "target_user_id",
-            request: .init(schemaVersion: 1),
-            requestOptions: RequestOptions(additionalHeaders: stub.headers)
-        )
-        try #require(response == expectedResponse)
-    }
-
     @Test func getForCallerV11() async throws -> Void {
         let stub = HTTPStub()
         stub.setResponse(

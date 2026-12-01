@@ -11,12 +11,18 @@ public enum AuthzActionEnum: String, Codable, Hashable, CaseIterable, Sendable {
     case updateGroup
     case deleteGroup
     case updateUserAccess
+    case updateUserSuperUser
     case createCustomRole
     case updateCustomRole
     case deleteCustomRole
     case listUnlinkedApiKeys
+    case listInvitations
     case createServiceAccount
     case createServiceAccountApiKey
     case linkServiceAccountApiKey
     case revokeServiceAccountApiKey
+    case inviteMember
+    case revokeInvitation
+    case updateMemberRole
+    case removeMember
 }

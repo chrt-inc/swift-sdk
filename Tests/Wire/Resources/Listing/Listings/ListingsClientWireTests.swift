@@ -495,33 +495,6 @@ import Chrt
         try #require(response == expectedResponse)
     }
 
-    @Test func createV11() async throws -> Void {
-        let stub = HTTPStub()
-        stub.setResponse(
-            body: Foundation.Data(
-                #"""
-                string
-                """#.utf8
-            )
-        )
-        let client = ChrtClient(
-            baseURL: "https://api.fern.com",
-            token: "<token>",
-            urlSession: stub.urlSession
-        )
-        let expectedResponse = "string"
-        let response = try await client.listing.listings.createV1(
-            request: ListingClientCreate1(
-                audience: .providers,
-                listingDescription: "listing_description",
-                taskGroupId: "task_group_id",
-                taskGroupSummaryForBidders: "task_group_summary_for_bidders"
-            ),
-            requestOptions: RequestOptions(additionalHeaders: stub.headers)
-        )
-        try #require(response == expectedResponse)
-    }
-
     @Test func listByOrgV11() async throws -> Void {
         let stub = HTTPStub()
         stub.setResponse(

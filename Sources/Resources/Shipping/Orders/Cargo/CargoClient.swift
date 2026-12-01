@@ -149,35 +149,6 @@ public final class CargoClient: Sendable {
         )
     }
 
-    /// (DEPRECATED) Use update_details or update_awb_number. Updates cargo details and synchronizes the parent order's AWB list. | authz_personas=[draft_creator_org_operator, task_group_operating_org_operators] | (CargoClientUpdate1) -> (PydanticObjectId)
-    ///
-    /// ```swift
-    /// import Foundation
-    /// import Chrt
-    ///
-    /// private func main() async throws {
-    ///     let client = ChrtClient(token: "<token>")
-    ///
-    ///     _ = try await client.shipping.orders.cargo.updateV1(
-    ///         cargoId: "cargo_id",
-    ///         request: .init()
-    ///     )
-    /// }
-    ///
-    /// try await main()
-    /// ```
-    ///
-    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func updateV1(cargoId: String, request: Requests.CargoClientUpdate1, requestOptions: RequestOptions? = nil) async throws -> String {
-        return try await httpClient.performRequest(
-            method: .patch,
-            path: "/shipping/orders/cargo/update/v1/\(cargoId)",
-            body: request,
-            requestOptions: requestOptions,
-            responseType: String.self
-        )
-    }
-
     /// Sets or clears the cargo's air waybill number and synchronizes the parent order's AWB list. | (CargoClientUpdateAwbNumber1) -> (PydanticObjectId)
     ///
     /// ```swift

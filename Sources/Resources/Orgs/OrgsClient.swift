@@ -9,6 +9,7 @@ public final class OrgsClient: Sendable {
     public let contacts: ContactsClient
     public let counterpartyOrgData: CounterpartyOrgDataClient
     public let iataCassOffices: IataCassOfficesClient
+    public let members: MembersClient
     public let offChrtOrgData: OffChrtOrgDataClient
     public let privateData: PrivateDataClient
     public let publicData: PublicDataClient
@@ -23,6 +24,7 @@ public final class OrgsClient: Sendable {
         self.contacts = ContactsClient(config: config)
         self.counterpartyOrgData = CounterpartyOrgDataClient(config: config)
         self.iataCassOffices = IataCassOfficesClient(config: config)
+        self.members = MembersClient(config: config)
         self.offChrtOrgData = OffChrtOrgDataClient(config: config)
         self.privateData = PrivateDataClient(config: config)
         self.publicData = PublicDataClient(config: config)

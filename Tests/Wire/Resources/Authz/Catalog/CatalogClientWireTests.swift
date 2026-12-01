@@ -17,7 +17,7 @@ import Chrt
                       "permissions": [
                         "authz.readAccess"
                       ],
-                      "role": "viewer"
+                      "role": "driver"
                     }
                   ]
                 }
@@ -38,7 +38,7 @@ import Chrt
                     permissions: [
                         PermissionEnum1.authzReadAccess
                     ],
-                    role: ChrtManagedRoleEnum1.viewer
+                    role: ChrtManagedRoleEnum1.driver
                 )
             ]
         )

@@ -127,29 +127,6 @@ import Chrt
         try #require(response == expectedResponse)
     }
 
-    @Test func updateV11() async throws -> Void {
-        let stub = HTTPStub()
-        stub.setResponse(
-            body: Foundation.Data(
-                #"""
-                string
-                """#.utf8
-            )
-        )
-        let client = ChrtClient(
-            baseURL: "https://api.fern.com",
-            token: "<token>",
-            urlSession: stub.urlSession
-        )
-        let expectedResponse = "string"
-        let response = try await client.shipping.orders.cargo.updateV1(
-            cargoId: "cargo_id",
-            request: .init(),
-            requestOptions: RequestOptions(additionalHeaders: stub.headers)
-        )
-        try #require(response == expectedResponse)
-    }
-
     @Test func updateAwbNumberV11() async throws -> Void {
         let stub = HTTPStub()
         stub.setResponse(

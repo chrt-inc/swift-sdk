@@ -89,38 +89,6 @@ public final class DriversClient: Sendable {
         )
     }
 
-    /// (DEPRECATED) Creates a new driver profile for the target user (defaults to caller). Drivers can create themselves; operators+ can create any org member. Provider orgs only. | (DriverClientCreate1) -> (PydanticObjectId)
-    ///
-    /// ```swift
-    /// import Foundation
-    /// import Chrt
-    ///
-    /// private func main() async throws {
-    ///     let client = ChrtClient(token: "<token>")
-    ///
-    ///     _ = try await client.shipping.drivers.createV1(
-    ///         targetUserId: "target_user_id",
-    ///         request: .init(schemaVersion: 1)
-    ///     )
-    /// }
-    ///
-    /// try await main()
-    /// ```
-    ///
-    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func createV1(targetUserId: String? = nil, request: Requests.DriverClientCreate1, requestOptions: RequestOptions? = nil) async throws -> String {
-        return try await httpClient.performRequest(
-            method: .post,
-            path: "/shipping/drivers/create/v1",
-            queryParams: [
-                "target_user_id": targetUserId.map { .string($0) }
-            ],
-            body: request,
-            requestOptions: requestOptions,
-            responseType: String.self
-        )
-    }
-
     /// Retrieves driver information for the caller within their organization. | () -> (DriverWithActiveTaskGroupIds1)
     ///
     /// ```swift
@@ -146,7 +114,7 @@ public final class DriversClient: Sendable {
         )
     }
 
-    /// Clears the driver's last known location and timestamp. | () -> (bool)
+    /// Clears the caller's last known location and timestamp, for every org they drive for. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation

@@ -1,40 +1,34 @@
 import Foundation
 
 extension Requests {
-    public struct TaskLocationFromReferenceReq: Codable, Hashable, Sendable {
-        public let contactId: String?
-        public let coordinatorShipperAccountId: String?
+    public struct OrgMemberRoleUpdateReq: Codable, Hashable, Sendable {
+        public let role: Role
         /// Additional properties that are not explicitly defined in the schema
         public let additionalProperties: [String: JSONValue]
 
         public init(
-            contactId: String? = nil,
-            coordinatorShipperAccountId: String? = nil,
+            role: Role,
             additionalProperties: [String: JSONValue] = .init()
         ) {
-            self.contactId = contactId
-            self.coordinatorShipperAccountId = coordinatorShipperAccountId
+            self.role = role
             self.additionalProperties = additionalProperties
         }
 
         public init(from decoder: Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
-            self.contactId = try container.decodeIfPresent(String.self, forKey: .contactId)
-            self.coordinatorShipperAccountId = try container.decodeIfPresent(String.self, forKey: .coordinatorShipperAccountId)
+            self.role = try container.decode(Role.self, forKey: .role)
             self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
         }
 
         public func encode(to encoder: Encoder) throws -> Void {
             var container = encoder.container(keyedBy: CodingKeys.self)
             try encoder.encodeAdditionalProperties(self.additionalProperties)
-            try container.encodeIfPresent(self.contactId, forKey: .contactId)
-            try container.encodeIfPresent(self.coordinatorShipperAccountId, forKey: .coordinatorShipperAccountId)
+            try container.encode(self.role, forKey: .role)
         }
 
         /// Keys for encoding/decoding struct properties.
         enum CodingKeys: String, CodingKey, CaseIterable {
-            case contactId = "contact_id"
-            case coordinatorShipperAccountId = "coordinator_shipper_account_id"
+            case role
         }
     }
 }

@@ -1,9 +1,9 @@
 import Foundation
 
-/// Driver read DTO: persisted Driver1 plus the derived active task group IDs.
+/// Driver read DTO: Driver1 plus the driver's user's last-seen location from
+/// tracking.user_last_seen_locations, plus derived active task group IDs.
 ///
-/// The field is computed per request from shipping.task_groups so the JSON shape
-/// stays identical to when active_task_group_ids was persisted on the driver.
+/// The JSON shape stays identical to when these fields were persisted on Driver1.
 public struct DriverWithActiveTaskGroupIds1: Codable, Hashable, Sendable {
     public let id: String
     public let activeTaskGroupIds: [String]?
