@@ -8,10 +8,10 @@
     "environmentEnumName": "ChrtEnvironment",
     "nullableAsOptional": true
   },
-  "originGitCommit": "9d951407ecc8193c3d7d353bfecfd084bb2457a9",
-  "originGitCommitIsDirty": true,
+  "originGitCommit": "41d1ee7f8c768bb794f968fd3d04f78cd4282b48",
+  "originGitCommitIsDirty": false,
   "invokedBy": "ci",
-  "requestedVersion": "AUTO",
-  "ciProvider": "unknown",
-  "sdkVersion": "8.0.0"
+  "requestedVersion": "1.1129.0",
+  "ciProvider": "github",
+  "sdkVersion": "1.1129.0"
 }

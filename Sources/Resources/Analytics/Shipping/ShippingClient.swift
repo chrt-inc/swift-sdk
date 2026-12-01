@@ -7,7 +7,7 @@ public final class ShippingClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Retrieves order counts bucketed by time period. | (AnalyticsTimePeriodReq) -> (AnalyticsTimeBucketRes)
+    /// Retrieves order counts bucketed by time period, optionally filtered to the given order statuses. | (AnalyticsOrdersCountReq) -> (AnalyticsTimeBucketRes)
     ///
     /// ```swift
     /// import Foundation
@@ -26,7 +26,7 @@ public final class ShippingClient: Sendable {
     /// ```
     ///
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func retrieveOrdersCountV1(request: Requests.AnalyticsTimePeriodReq, requestOptions: RequestOptions? = nil) async throws -> AnalyticsTimeBucketRes {
+    public func retrieveOrdersCountV1(request: Requests.AnalyticsOrdersCountReq, requestOptions: RequestOptions? = nil) async throws -> AnalyticsTimeBucketRes {
         return try await httpClient.performRequest(
             method: .post,
             path: "/analytics/shipping/orders/count/v1",

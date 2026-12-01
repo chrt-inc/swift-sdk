@@ -853,7 +853,7 @@ try await main()
 </details>
 
 ## Analytics Shipping
-<details><summary><code>client.analytics.shipping.<a href="/Sources/Resources/Analytics/Shipping/ShippingClient.swift">retrieveOrdersCountV1</a>(request: Requests.AnalyticsTimePeriodReq, requestOptions: RequestOptions?) -> AnalyticsTimeBucketRes</code></summary>
+<details><summary><code>client.analytics.shipping.<a href="/Sources/Resources/Analytics/Shipping/ShippingClient.swift">retrieveOrdersCountV1</a>(request: Requests.AnalyticsOrdersCountReq, requestOptions: RequestOptions?) -> AnalyticsTimeBucketRes</code></summary>
 <dl>
 <dd>
 
@@ -865,7 +865,7 @@ try await main()
 <dl>
 <dd>
 
-Retrieves order counts bucketed by time period. | (AnalyticsTimePeriodReq) -> (AnalyticsTimeBucketRes)
+Retrieves order counts bucketed by time period, optionally filtered to the given order statuses. | (AnalyticsOrdersCountReq) -> (AnalyticsTimeBucketRes)
 </dd>
 </dl>
 </dd>
@@ -907,7 +907,7 @@ try await main()
 <dl>
 <dd>
 
-**request:** `Requests.AnalyticsTimePeriodReq` 
+**request:** `Requests.AnalyticsOrdersCountReq` 
     
 </dd>
 </dl>
