@@ -1,3 +1,10 @@
+## 9.0.0 - 2026-12-01
+### Breaking Changes
+* **`Requests.AnalyticsTimePeriodReq`** — struct renamed to `Requests.AnalyticsOrdersCountReq`; update all references to use the new name.
+* **`ShippingClient.retrieveOrdersCountV1`** — the `request` parameter type changed from `Requests.AnalyticsTimePeriodReq` to `Requests.AnalyticsOrdersCountReq`; update all call sites accordingly.
+### Added
+* **`AnalyticsOrdersCountReq.orderStatuses`** — new optional `[OrderStatusEnum1]?` field that filters the order-count analytics response to only the specified order statuses.
+
 ## 8.0.0 - 2026-12-01
 ### Breaking Changes
 * **`Requests.CargoClientUpdate1`** and **`Requests.TaskClientUpdate1`** — structs removed; migrate to the purpose-specific granular request types (`CargoClientUpdateAwbNumber1`, `update_operations`, `update_comments`, etc.) and their corresponding client methods.
