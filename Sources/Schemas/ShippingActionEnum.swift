@@ -4,6 +4,7 @@ public enum ShippingActionEnum: String, Codable, Hashable, CaseIterable, Sendabl
     case readOrderForShipper
     case readOrderForProvider
     case validateOrderDraft
+    case readOrderFeedback
     case readOrderSuggestedDepartment
     case listOrderEvents
     case readOrderEvent
@@ -12,7 +13,6 @@ public enum ShippingActionEnum: String, Codable, Hashable, CaseIterable, Sendabl
     case countOrders
     case typeaheadOrders
     case typeaheadOrderLabels
-    case openOrderDraft
     case createOrderDraftFromTemplate
     case extractOrderFromImage
     case updateOrderDraft
@@ -119,9 +119,11 @@ public enum ShippingActionEnum: String, Codable, Hashable, CaseIterable, Sendabl
     case deleteCargoOnFlightHouseAirWaybill
     case createOrderTemplate
     case resolveOrderTemplateDate
+    case evaluateOrderTemplateCoreFeedback
     case listOrderTemplates
     case typeaheadOrderTemplates
     case readOrderTemplate
+    case readOrderTemplateFeedback
     case updateOrderTemplate
     case replaceOrderTemplateCore
     case deleteOrderTemplate

@@ -225,6 +225,31 @@ public final class ShippingOrdersClient: Sendable {
         )
     }
 
+    /// Evaluates a persisted order and returns non-blocking staging and advisory feedback. | () -> (OrderFeedbackRes)
+    ///
+    /// ```swift
+    /// import Foundation
+    /// import Chrt
+    ///
+    /// private func main() async throws {
+    ///     let client = ChrtClient(token: "<token>")
+    ///
+    ///     _ = try await client.shipping.orders.getFeedbackV1(orderId: "order_id")
+    /// }
+    ///
+    /// try await main()
+    /// ```
+    ///
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func getFeedbackV1(orderId: String, requestOptions: RequestOptions? = nil) async throws -> OrderFeedbackRes {
+        return try await httpClient.performRequest(
+            method: .get,
+            path: "/shipping/orders/feedback/v1/\(orderId)",
+            requestOptions: requestOptions,
+            responseType: OrderFeedbackRes.self
+        )
+    }
+
     /// Validates a draft order and stages all related entities in a transaction. | () -> (bool)
     ///
     /// ```swift

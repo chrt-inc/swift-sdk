@@ -273,6 +273,97 @@ import Chrt
         try #require(response == expectedResponse)
     }
 
+    @Test func postFeedbackV11() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Foundation.Data(
+                #"""
+                {
+                  "issues": [
+                    {
+                      "code": "duplicate_cargo_key",
+                      "message": "message",
+                      "severity": "error",
+                      "suggestion": "suggestion"
+                    }
+                  ],
+                  "ready_to_create": true,
+                  "ready_to_stage": true
+                }
+                """#.utf8
+            )
+        )
+        let client = ChrtClient(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = OrderTemplateFeedbackRes(
+            issues: Optional([
+                OrderTemplateFeedbackIssue(
+                    code: OrderFeedbackCodeEnum.duplicateCargoKey,
+                    message: "message",
+                    severity: OrderFeedbackSeverityEnum.error,
+                    suggestion: Optional("suggestion")
+                )
+            ]),
+            readyToCreate: true,
+            readyToStage: true
+        )
+        let response = try await client.shipping.orderTemplatesNew.postFeedbackV1(
+            request: .init(orderTemplateNewCore: OrderTemplateNewCore1(
+                schemaVersion: 1
+            )),
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
+    @Test func getFeedbackV11() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Foundation.Data(
+                #"""
+                {
+                  "issues": [
+                    {
+                      "code": "duplicate_cargo_key",
+                      "message": "message",
+                      "severity": "error",
+                      "suggestion": "suggestion"
+                    }
+                  ],
+                  "ready_to_create": true,
+                  "ready_to_stage": true
+                }
+                """#.utf8
+            )
+        )
+        let client = ChrtClient(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = OrderTemplateFeedbackRes(
+            issues: Optional([
+                OrderTemplateFeedbackIssue(
+                    code: OrderFeedbackCodeEnum.duplicateCargoKey,
+                    message: "message",
+                    severity: OrderFeedbackSeverityEnum.error,
+                    suggestion: Optional("suggestion")
+                )
+            ]),
+            readyToCreate: true,
+            readyToStage: true
+        )
+        let response = try await client.shipping.orderTemplatesNew.getFeedbackV1(
+            orderTemplateId: "order_template_id",
+            anchorTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
     @Test func listV11() async throws -> Void {
         let stub = HTTPStub()
         stub.setResponse(

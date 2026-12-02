@@ -2,7 +2,7 @@ import Foundation
 
 /// The caller's catalog grants and Cedar actions on their current organization.
 public struct AuthzUserSelfRes: Codable, Hashable, Sendable {
-    /// All actions Cedar allows on the caller's current organization, such as openOrderDraft or listDrivers.
+    /// All actions Cedar allows on the caller's current organization, such as createOrderDraftFromTemplate or listDrivers.
     public let allowedOrgActions: [AuthzUserSelfResAllowedOrgActionsItem]
     public let missingCustomRoleIds: [String]
     public let missingGroupIds: [String]

@@ -100,6 +100,65 @@ public final class OrderTemplatesNewClient: Sendable {
         )
     }
 
+    /// Evaluates an unsaved order template core and returns non-blocking creation, staging, and advisory feedback. | (OrderTemplateNewFeedbackReq) -> (OrderTemplateFeedbackRes)
+    ///
+    /// ```swift
+    /// import Foundation
+    /// import Chrt
+    ///
+    /// private func main() async throws {
+    ///     let client = ChrtClient(token: "<token>")
+    ///
+    ///     _ = try await client.shipping.orderTemplatesNew.postFeedbackV1(request: .init(orderTemplateNewCore: OrderTemplateNewCore1(
+    ///         schemaVersion: 1
+    ///     )))
+    /// }
+    ///
+    /// try await main()
+    /// ```
+    ///
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func postFeedbackV1(request: Requests.OrderTemplateNewFeedbackReq, requestOptions: RequestOptions? = nil) async throws -> OrderTemplateFeedbackRes {
+        return try await httpClient.performRequest(
+            method: .post,
+            path: "/shipping/order_templates_new/feedback/v1",
+            body: request,
+            requestOptions: requestOptions,
+            responseType: OrderTemplateFeedbackRes.self
+        )
+    }
+
+    /// Evaluates a saved, unarchived order template and returns non-blocking creation, staging, and advisory feedback. Archived templates return 409. | () -> (OrderTemplateFeedbackRes)
+    ///
+    /// ```swift
+    /// import Foundation
+    /// import Chrt
+    ///
+    /// private func main() async throws {
+    ///     let client = ChrtClient(token: "<token>")
+    ///
+    ///     _ = try await client.shipping.orderTemplatesNew.getFeedbackV1(
+    ///         orderTemplateId: "order_template_id",
+    ///         anchorTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)
+    ///     )
+    /// }
+    ///
+    /// try await main()
+    /// ```
+    ///
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func getFeedbackV1(orderTemplateId: String, anchorTimestamp: Date? = nil, requestOptions: RequestOptions? = nil) async throws -> OrderTemplateFeedbackRes {
+        return try await httpClient.performRequest(
+            method: .get,
+            path: "/shipping/order_templates_new/feedback/v1/\(orderTemplateId)",
+            queryParams: [
+                "anchor_timestamp": anchorTimestamp.map { .date($0) }
+            ],
+            requestOptions: requestOptions,
+            responseType: OrderTemplateFeedbackRes.self
+        )
+    }
+
     /// Lists order templates with filtering, sorting, pagination, full-text search, and party/account/department expansion. | () -> (OrderTemplateNewListRes)
     ///
     /// ```swift
