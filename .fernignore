@@ -5,3 +5,4 @@
 Tests/Maintenance/
 .gitignore
 changelog.md
+Sources/Schemas/TaskGroupStatusEnum1.swift
