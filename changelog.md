@@ -1,3 +1,9 @@
+## 1.1149.0 - 2026-12-14
+### Added
+* **`OrderTemplateNewNotificationIntentAdHoc1`** — new schema type representing an ad-hoc notification intent with a `contactId` and optional per-channel event arrays (`emailEvents`, `pushEvents`, `smsEvents`).
+* **`notificationIntentsAdHoc`** — new optional `[OrderTemplateNewNotificationIntentAdHoc1]?` field added to `OrderTemplateNew1`, `OrderTemplateNewCore1`, and `OrderTemplateNewExpanded1` response schemas.
+* **`Requests.OrderTemplateNewClientCreate1.notificationIntentsAdHoc`** and **`Requests.OrderTemplateNewClientUpdate1.notificationIntentsAdHoc`** — new optional parameter for specifying ad-hoc notification intents when creating or updating order templates.
+
 ## 9.0.0 - 2026-12-01
 ### Breaking Changes
 * **`Requests.AnalyticsTimePeriodReq`** — struct renamed to `Requests.AnalyticsOrdersCountReq`; update all references to use the new name.

@@ -1,5 +1,5 @@
 {
-  "cliVersion": "5.231.1",
+  "cliVersion": "5.249.0",
   "generatorName": "fernapi/fern-swift-sdk",
   "generatorVersion": "0.37.2",
   "generatorConfig": {
@@ -9,9 +9,9 @@
     "nullableAsOptional": true
   },
   "originGitCommit": "0559b45168a3fcf3b9a99239f344534388d52821",
-  "originGitCommitIsDirty": false,
+  "originGitCommitIsDirty": true,
   "invokedBy": "ci",
-  "requestedVersion": "1.1150.0",
-  "ciProvider": "github",
-  "sdkVersion": "1.1150.0"
+  "requestedVersion": "AUTO",
+  "ciProvider": "unknown",
+  "sdkVersion": "1.1149.0"
 }
