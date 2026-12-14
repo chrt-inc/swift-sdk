@@ -7,6 +7,31 @@ public final class PrivateDataClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
+    /// Retrieves the IAC legal name and TSA assigned number printed on the caller's provider organization's tender security forms. Readable by anyone who can read orders; the full private data stays with compliance managers. | () -> (OrgIacRes)
+    ///
+    /// ```swift
+    /// import Foundation
+    /// import Chrt
+    ///
+    /// private func main() async throws {
+    ///     let client = ChrtClient(token: "<token>")
+    ///
+    ///     _ = try await client.orgs.privateData.getIacV1()
+    /// }
+    ///
+    /// try await main()
+    /// ```
+    ///
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func getIacV1(requestOptions: RequestOptions? = nil) async throws -> OrgIacRes {
+        return try await httpClient.performRequest(
+            method: .get,
+            path: "/orgs/org_private_data/iac/v1",
+            requestOptions: requestOptions,
+            responseType: OrgIacRes.self
+        )
+    }
+
     /// Retrieves private organization data for the caller's organization. | () -> (OrgPrivateData1)
     ///
     /// ```swift

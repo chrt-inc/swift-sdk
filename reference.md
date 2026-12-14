@@ -9552,7 +9552,7 @@ try await main()
 </dl>
 </details>
 
-<details><summary><code>client.billingNew.rateSheets.<a href="/Sources/Resources/BillingNew/RateSheets/RateSheetsClient.swift">listExpandedV1</a>(invoiceType: InvoiceTypeEnum1?, taskGroupType: TaskGroupTypeEnum1?, includeArchived: Bool?, requestOptions: RequestOptions?) -> RateSheetsExpandedListRes</code></summary>
+<details><summary><code>client.billingNew.rateSheets.<a href="/Sources/Resources/BillingNew/RateSheets/RateSheetsClient.swift">listExpandedV1</a>(sortBy: RateSheetSortByEnum?, sortOrder: SortOrderEnum?, page: Int?, pageSize: Int?, filterRateSheetId: [String]?, filterInvoiceType: [InvoiceTypeEnum1]?, filterTaskGroupType: [TaskGroupTypeEnum1]?, filterCounterpartyOrgId: String?, filterCounterpartyOffChrtOrgDataId: String?, filterCounterpartyDriverId: String?, filterArchived: Bool?, filterCreatedAtTimestampGte: Date?, filterCreatedAtTimestampLte: Date?, requestOptions: RequestOptions?) -> RateSheetExpandedListRes</code></summary>
 <dl>
 <dd>
 
@@ -9564,7 +9564,7 @@ try await main()
 <dl>
 <dd>
 
-Lists the caller organization's rate sheets like the plain list, with each counterparty org, off-chrt org and driver the sheets name, so a list can show counterparty names without a lookup per sheet. | () -> (RateSheetsExpandedListRes)
+Lists the caller organization's rate sheets like the plain list, with each counterparty org, off-chrt org and driver the page's sheets name, so a list can show counterparty names without a lookup per sheet. | () -> (RateSheetExpandedListRes)
 </dd>
 </dl>
 </dd>
@@ -9586,9 +9586,25 @@ private func main() async throws {
     let client = ChrtClient(token: "<token>")
 
     _ = try await client.billingNew.rateSheets.listExpandedV1(
-        invoiceType: .accountsReceivable,
-        taskGroupType: .chrtGroundProvider,
-        includeArchived: true
+        sortBy: .name,
+        sortOrder: .asc,
+        page: 1,
+        pageSize: 1,
+        filterRateSheetId: [
+            "filter_rate_sheet_id"
+        ],
+        filterInvoiceType: [
+            .accountsReceivable
+        ],
+        filterTaskGroupType: [
+            .chrtGroundProvider
+        ],
+        filterCounterpartyOrgId: "filter_counterparty_org_id",
+        filterCounterpartyOffChrtOrgDataId: "filter_counterparty_off_chrt_org_data_id",
+        filterCounterpartyDriverId: "filter_counterparty_driver_id",
+        filterArchived: true,
+        filterCreatedAtTimestampGte: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+        filterCreatedAtTimestampLte: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)
     )
 }
 
@@ -9607,7 +9623,7 @@ try await main()
 <dl>
 <dd>
 
-**invoiceType:** `InvoiceTypeEnum1?` 
+**sortBy:** `RateSheetSortByEnum?` — Field to sort by
     
 </dd>
 </dl>
@@ -9615,7 +9631,7 @@ try await main()
 <dl>
 <dd>
 
-**taskGroupType:** `TaskGroupTypeEnum1?` 
+**sortOrder:** `SortOrderEnum?` — Sort order (asc or desc)
     
 </dd>
 </dl>
@@ -9623,7 +9639,87 @@ try await main()
 <dl>
 <dd>
 
-**includeArchived:** `Bool?` 
+**page:** `Int?` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**pageSize:** `Int?` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**filterRateSheetId:** `[String]?` — Only these rate sheet IDs
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**filterInvoiceType:** `[InvoiceTypeEnum1]?` — Filter by direction(s)
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**filterTaskGroupType:** `[TaskGroupTypeEnum1]?` — Filter by the leg type(s) the sheet prices
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**filterCounterpartyOrgId:** `String?` — Filter by on-chrt counterparty org ID
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**filterCounterpartyOffChrtOrgDataId:** `String?` — Filter by off-chrt counterparty ID
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**filterCounterpartyDriverId:** `String?` — Filter by counterparty driver ID
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**filterArchived:** `Bool?` — true: archived only; false: active only
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**filterCreatedAtTimestampGte:** `Date?` — Filter created_at >= value
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**filterCreatedAtTimestampLte:** `Date?` — Filter created_at <= value
     
 </dd>
 </dl>
@@ -9714,7 +9810,7 @@ try await main()
 </dl>
 </details>
 
-<details><summary><code>client.billingNew.rateSheets.<a href="/Sources/Resources/BillingNew/RateSheets/RateSheetsClient.swift">listV1</a>(invoiceType: InvoiceTypeEnum1?, taskGroupType: TaskGroupTypeEnum1?, includeArchived: Bool?, requestOptions: RequestOptions?) -> [RateSheet1]</code></summary>
+<details><summary><code>client.billingNew.rateSheets.<a href="/Sources/Resources/BillingNew/RateSheets/RateSheetsClient.swift">listV1</a>(sortBy: RateSheetSortByEnum?, sortOrder: SortOrderEnum?, page: Int?, pageSize: Int?, filterRateSheetId: [String]?, filterInvoiceType: [InvoiceTypeEnum1]?, filterTaskGroupType: [TaskGroupTypeEnum1]?, filterCounterpartyOrgId: String?, filterCounterpartyOffChrtOrgDataId: String?, filterCounterpartyDriverId: String?, filterArchived: Bool?, filterCreatedAtTimestampGte: Date?, filterCreatedAtTimestampLte: Date?, requestOptions: RequestOptions?) -> RateSheetListRes</code></summary>
 <dl>
 <dd>
 
@@ -9726,7 +9822,7 @@ try await main()
 <dl>
 <dd>
 
-Lists the caller organization's rate sheets by name, optionally for one direction or segment type, active only unless archived ones are requested. | () -> (list[RateSheet1])
+Lists the caller organization's rate sheets with direction, leg type, counterparty (at most one), archive and date filters, sorting, and pagination. | () -> (RateSheetListRes)
 </dd>
 </dl>
 </dd>
@@ -9748,9 +9844,25 @@ private func main() async throws {
     let client = ChrtClient(token: "<token>")
 
     _ = try await client.billingNew.rateSheets.listV1(
-        invoiceType: .accountsReceivable,
-        taskGroupType: .chrtGroundProvider,
-        includeArchived: true
+        sortBy: .name,
+        sortOrder: .asc,
+        page: 1,
+        pageSize: 1,
+        filterRateSheetId: [
+            "filter_rate_sheet_id"
+        ],
+        filterInvoiceType: [
+            .accountsReceivable
+        ],
+        filterTaskGroupType: [
+            .chrtGroundProvider
+        ],
+        filterCounterpartyOrgId: "filter_counterparty_org_id",
+        filterCounterpartyOffChrtOrgDataId: "filter_counterparty_off_chrt_org_data_id",
+        filterCounterpartyDriverId: "filter_counterparty_driver_id",
+        filterArchived: true,
+        filterCreatedAtTimestampGte: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+        filterCreatedAtTimestampLte: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)
     )
 }
 
@@ -9769,7 +9881,7 @@ try await main()
 <dl>
 <dd>
 
-**invoiceType:** `InvoiceTypeEnum1?` 
+**sortBy:** `RateSheetSortByEnum?` — Field to sort by
     
 </dd>
 </dl>
@@ -9777,7 +9889,7 @@ try await main()
 <dl>
 <dd>
 
-**taskGroupType:** `TaskGroupTypeEnum1?` 
+**sortOrder:** `SortOrderEnum?` — Sort order (asc or desc)
     
 </dd>
 </dl>
@@ -9785,7 +9897,87 @@ try await main()
 <dl>
 <dd>
 
-**includeArchived:** `Bool?` 
+**page:** `Int?` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**pageSize:** `Int?` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**filterRateSheetId:** `[String]?` — Only these rate sheet IDs
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**filterInvoiceType:** `[InvoiceTypeEnum1]?` — Filter by direction(s)
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**filterTaskGroupType:** `[TaskGroupTypeEnum1]?` — Filter by the leg type(s) the sheet prices
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**filterCounterpartyOrgId:** `String?` — Filter by on-chrt counterparty org ID
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**filterCounterpartyOffChrtOrgDataId:** `String?` — Filter by off-chrt counterparty ID
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**filterCounterpartyDriverId:** `String?` — Filter by counterparty driver ID
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**filterArchived:** `Bool?` — true: archived only; false: active only
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**filterCreatedAtTimestampGte:** `Date?` — Filter created_at >= value
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**filterCreatedAtTimestampLte:** `Date?` — Filter created_at <= value
     
 </dd>
 </dl>
@@ -27023,7 +27215,7 @@ try await main()
 </details>
 
 ## Orgs Members
-<details><summary><code>client.orgs.members.<a href="/Sources/Resources/Orgs/Members/MembersClient.swift">createInvitationV1</a>(request: Requests.OrgMemberInvitationCreateReq, requestOptions: RequestOptions?) -> WorkOsInvitation</code></summary>
+<details><summary><code>client.orgs.members.<a href="/Sources/Resources/Orgs/Members/MembersClient.swift">createAdminInvitationV1</a>(request: OrgMemberInvitationCreateReq, requestOptions: RequestOptions?) -> WorkOsInvitation</code></summary>
 <dl>
 <dd>
 
@@ -27035,7 +27227,7 @@ try await main()
 <dl>
 <dd>
 
-Sends a WorkOS organization invitation with the requested WorkOS role. The driver role is for provider organizations only. | authz: cedar=inviteMember | (OrgMemberInvitationCreateReq) -> (WorkOSInvitation)
+Sends a WorkOS organization invitation with the admin WorkOS role. | authz: cedar=inviteAdmin | (OrgMemberInvitationCreateReq) -> (WorkOSInvitation)
 </dd>
 </dl>
 </dd>
@@ -27056,9 +27248,8 @@ import Chrt
 private func main() async throws {
     let client = ChrtClient(token: "<token>")
 
-    _ = try await client.orgs.members.createInvitationV1(request: .init(
-        emailAddress: "email_address",
-        role: .admin
+    _ = try await client.orgs.members.createAdminInvitationV1(request: OrgMemberInvitationCreateReq(
+        emailAddress: "email_address"
     ))
 }
 
@@ -27077,7 +27268,153 @@ try await main()
 <dl>
 <dd>
 
-**request:** `Requests.OrgMemberInvitationCreateReq` 
+**request:** `OrgMemberInvitationCreateReq` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.orgs.members.<a href="/Sources/Resources/Orgs/Members/MembersClient.swift">createDriverInvitationV1</a>(request: OrgMemberInvitationCreateReq, requestOptions: RequestOptions?) -> WorkOsInvitation</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Sends a WorkOS organization invitation with the driver WorkOS role. Provider organizations only. | authz: cedar=inviteDriver | (OrgMemberInvitationCreateReq) -> (WorkOSInvitation)
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Chrt
+
+private func main() async throws {
+    let client = ChrtClient(token: "<token>")
+
+    _ = try await client.orgs.members.createDriverInvitationV1(request: OrgMemberInvitationCreateReq(
+        emailAddress: "email_address"
+    ))
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `OrgMemberInvitationCreateReq` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.orgs.members.<a href="/Sources/Resources/Orgs/Members/MembersClient.swift">createMemberInvitationV1</a>(request: OrgMemberInvitationCreateReq, requestOptions: RequestOptions?) -> WorkOsInvitation</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Sends a WorkOS organization invitation with the member WorkOS role. | authz: cedar=inviteMember | (OrgMemberInvitationCreateReq) -> (WorkOSInvitation)
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Chrt
+
+private func main() async throws {
+    let client = ChrtClient(token: "<token>")
+
+    _ = try await client.orgs.members.createMemberInvitationV1(request: OrgMemberInvitationCreateReq(
+        emailAddress: "email_address"
+    ))
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `OrgMemberInvitationCreateReq` 
     
 </dd>
 </dl>
@@ -27180,7 +27517,7 @@ try await main()
 <dl>
 <dd>
 
-Resends a pending WorkOS invitation belonging to the caller's organization. | authz: cedar=inviteMember | () -> (WorkOSInvitation)
+Resends a pending member or driver WorkOS invitation belonging to the caller's organization; an admin or legacy-role invitation must be revoked and replaced with a new invitation. | authz: cedar=resendInvitation | () -> (WorkOSInvitation)
 </dd>
 </dl>
 </dd>
@@ -27913,6 +28250,69 @@ try await main()
 </details>
 
 ## Orgs PrivateData
+<details><summary><code>client.orgs.privateData.<a href="/Sources/Resources/Orgs/PrivateData/PrivateDataClient.swift">getIacV1</a>(requestOptions: RequestOptions?) -> OrgIacRes</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieves the IAC legal name and TSA assigned number printed on the caller's provider organization's tender security forms. Readable by anyone who can read orders; the full private data stays with compliance managers. | () -> (OrgIacRes)
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Chrt
+
+private func main() async throws {
+    let client = ChrtClient(token: "<token>")
+
+    _ = try await client.orgs.privateData.getIacV1()
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.orgs.privateData.<a href="/Sources/Resources/Orgs/PrivateData/PrivateDataClient.swift">getV1</a>(requestOptions: RequestOptions?) -> OrgPrivateData1</code></summary>
 <dl>
 <dd>

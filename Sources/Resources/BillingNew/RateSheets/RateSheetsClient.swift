@@ -72,7 +72,7 @@ public final class RateSheetsClient: Sendable {
         )
     }
 
-    /// Lists the caller organization's rate sheets like the plain list, with each counterparty org, off-chrt org and driver the sheets name, so a list can show counterparty names without a lookup per sheet. | () -> (RateSheetsExpandedListRes)
+    /// Lists the caller organization's rate sheets like the plain list, with each counterparty org, off-chrt org and driver the page's sheets name, so a list can show counterparty names without a lookup per sheet. | () -> (RateSheetExpandedListRes)
     ///
     /// ```swift
     /// import Foundation
@@ -82,27 +82,64 @@ public final class RateSheetsClient: Sendable {
     ///     let client = ChrtClient(token: "<token>")
     ///
     ///     _ = try await client.billingNew.rateSheets.listExpandedV1(
-    ///         invoiceType: .accountsReceivable,
-    ///         taskGroupType: .chrtGroundProvider,
-    ///         includeArchived: true
+    ///         sortBy: .name,
+    ///         sortOrder: .asc,
+    ///         page: 1,
+    ///         pageSize: 1,
+    ///         filterRateSheetId: [
+    ///             "filter_rate_sheet_id"
+    ///         ],
+    ///         filterInvoiceType: [
+    ///             .accountsReceivable
+    ///         ],
+    ///         filterTaskGroupType: [
+    ///             .chrtGroundProvider
+    ///         ],
+    ///         filterCounterpartyOrgId: "filter_counterparty_org_id",
+    ///         filterCounterpartyOffChrtOrgDataId: "filter_counterparty_off_chrt_org_data_id",
+    ///         filterCounterpartyDriverId: "filter_counterparty_driver_id",
+    ///         filterArchived: true,
+    ///         filterCreatedAtTimestampGte: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+    ///         filterCreatedAtTimestampLte: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)
     ///     )
     /// }
     ///
     /// try await main()
     /// ```
     ///
+    /// - Parameter sortBy: Field to sort by
+    /// - Parameter sortOrder: Sort order (asc or desc)
+    /// - Parameter filterRateSheetId: Only these rate sheet IDs
+    /// - Parameter filterInvoiceType: Filter by direction(s)
+    /// - Parameter filterTaskGroupType: Filter by the leg type(s) the sheet prices
+    /// - Parameter filterCounterpartyOrgId: Filter by on-chrt counterparty org ID
+    /// - Parameter filterCounterpartyOffChrtOrgDataId: Filter by off-chrt counterparty ID
+    /// - Parameter filterCounterpartyDriverId: Filter by counterparty driver ID
+    /// - Parameter filterArchived: true: archived only; false: active only
+    /// - Parameter filterCreatedAtTimestampGte: Filter created_at >= value
+    /// - Parameter filterCreatedAtTimestampLte: Filter created_at <= value
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func listExpandedV1(invoiceType: InvoiceTypeEnum1? = nil, taskGroupType: TaskGroupTypeEnum1? = nil, includeArchived: Bool? = nil, requestOptions: RequestOptions? = nil) async throws -> RateSheetsExpandedListRes {
+    public func listExpandedV1(sortBy: RateSheetSortByEnum? = nil, sortOrder: SortOrderEnum? = nil, page: Int? = nil, pageSize: Int? = nil, filterRateSheetId: [String]? = nil, filterInvoiceType: [InvoiceTypeEnum1]? = nil, filterTaskGroupType: [TaskGroupTypeEnum1]? = nil, filterCounterpartyOrgId: String? = nil, filterCounterpartyOffChrtOrgDataId: String? = nil, filterCounterpartyDriverId: String? = nil, filterArchived: Bool? = nil, filterCreatedAtTimestampGte: Date? = nil, filterCreatedAtTimestampLte: Date? = nil, requestOptions: RequestOptions? = nil) async throws -> RateSheetExpandedListRes {
         return try await httpClient.performRequest(
             method: .get,
             path: "/billing_new/rate_sheets/expanded/list/v1",
             queryParams: [
-                "invoice_type": invoiceType.map { .string($0.rawValue) }, 
-                "task_group_type": taskGroupType.map { .string($0.rawValue) }, 
-                "include_archived": includeArchived.map { .bool($0) }
+                "sort_by": sortBy.map { .string($0.rawValue) }, 
+                "sort_order": sortOrder.map { .string($0.rawValue) }, 
+                "page": page.map { .int($0) }, 
+                "page_size": pageSize.map { .int($0) }, 
+                "filter_rate_sheet_id": filterRateSheetId.map { .stringArray($0) }, 
+                "filter_invoice_type": filterInvoiceType.map { .unknown($0) }, 
+                "filter_task_group_type": filterTaskGroupType.map { .unknown($0) }, 
+                "filter_counterparty_org_id": filterCounterpartyOrgId.map { .string($0) }, 
+                "filter_counterparty_off_chrt_org_data_id": filterCounterpartyOffChrtOrgDataId.map { .string($0) }, 
+                "filter_counterparty_driver_id": filterCounterpartyDriverId.map { .string($0) }, 
+                "filter_archived": filterArchived.map { .bool($0) }, 
+                "filter_created_at_timestamp_gte": filterCreatedAtTimestampGte.map { .date($0) }, 
+                "filter_created_at_timestamp_lte": filterCreatedAtTimestampLte.map { .date($0) }
             ],
             requestOptions: requestOptions,
-            responseType: RateSheetsExpandedListRes.self
+            responseType: RateSheetExpandedListRes.self
         )
     }
 
@@ -131,7 +168,7 @@ public final class RateSheetsClient: Sendable {
         )
     }
 
-    /// Lists the caller organization's rate sheets by name, optionally for one direction or segment type, active only unless archived ones are requested. | () -> (list[RateSheet1])
+    /// Lists the caller organization's rate sheets with direction, leg type, counterparty (at most one), archive and date filters, sorting, and pagination. | () -> (RateSheetListRes)
     ///
     /// ```swift
     /// import Foundation
@@ -141,27 +178,64 @@ public final class RateSheetsClient: Sendable {
     ///     let client = ChrtClient(token: "<token>")
     ///
     ///     _ = try await client.billingNew.rateSheets.listV1(
-    ///         invoiceType: .accountsReceivable,
-    ///         taskGroupType: .chrtGroundProvider,
-    ///         includeArchived: true
+    ///         sortBy: .name,
+    ///         sortOrder: .asc,
+    ///         page: 1,
+    ///         pageSize: 1,
+    ///         filterRateSheetId: [
+    ///             "filter_rate_sheet_id"
+    ///         ],
+    ///         filterInvoiceType: [
+    ///             .accountsReceivable
+    ///         ],
+    ///         filterTaskGroupType: [
+    ///             .chrtGroundProvider
+    ///         ],
+    ///         filterCounterpartyOrgId: "filter_counterparty_org_id",
+    ///         filterCounterpartyOffChrtOrgDataId: "filter_counterparty_off_chrt_org_data_id",
+    ///         filterCounterpartyDriverId: "filter_counterparty_driver_id",
+    ///         filterArchived: true,
+    ///         filterCreatedAtTimestampGte: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+    ///         filterCreatedAtTimestampLte: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)
     ///     )
     /// }
     ///
     /// try await main()
     /// ```
     ///
+    /// - Parameter sortBy: Field to sort by
+    /// - Parameter sortOrder: Sort order (asc or desc)
+    /// - Parameter filterRateSheetId: Only these rate sheet IDs
+    /// - Parameter filterInvoiceType: Filter by direction(s)
+    /// - Parameter filterTaskGroupType: Filter by the leg type(s) the sheet prices
+    /// - Parameter filterCounterpartyOrgId: Filter by on-chrt counterparty org ID
+    /// - Parameter filterCounterpartyOffChrtOrgDataId: Filter by off-chrt counterparty ID
+    /// - Parameter filterCounterpartyDriverId: Filter by counterparty driver ID
+    /// - Parameter filterArchived: true: archived only; false: active only
+    /// - Parameter filterCreatedAtTimestampGte: Filter created_at >= value
+    /// - Parameter filterCreatedAtTimestampLte: Filter created_at <= value
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func listV1(invoiceType: InvoiceTypeEnum1? = nil, taskGroupType: TaskGroupTypeEnum1? = nil, includeArchived: Bool? = nil, requestOptions: RequestOptions? = nil) async throws -> [RateSheet1] {
+    public func listV1(sortBy: RateSheetSortByEnum? = nil, sortOrder: SortOrderEnum? = nil, page: Int? = nil, pageSize: Int? = nil, filterRateSheetId: [String]? = nil, filterInvoiceType: [InvoiceTypeEnum1]? = nil, filterTaskGroupType: [TaskGroupTypeEnum1]? = nil, filterCounterpartyOrgId: String? = nil, filterCounterpartyOffChrtOrgDataId: String? = nil, filterCounterpartyDriverId: String? = nil, filterArchived: Bool? = nil, filterCreatedAtTimestampGte: Date? = nil, filterCreatedAtTimestampLte: Date? = nil, requestOptions: RequestOptions? = nil) async throws -> RateSheetListRes {
         return try await httpClient.performRequest(
             method: .get,
             path: "/billing_new/rate_sheets/list/v1",
             queryParams: [
-                "invoice_type": invoiceType.map { .string($0.rawValue) }, 
-                "task_group_type": taskGroupType.map { .string($0.rawValue) }, 
-                "include_archived": includeArchived.map { .bool($0) }
+                "sort_by": sortBy.map { .string($0.rawValue) }, 
+                "sort_order": sortOrder.map { .string($0.rawValue) }, 
+                "page": page.map { .int($0) }, 
+                "page_size": pageSize.map { .int($0) }, 
+                "filter_rate_sheet_id": filterRateSheetId.map { .stringArray($0) }, 
+                "filter_invoice_type": filterInvoiceType.map { .unknown($0) }, 
+                "filter_task_group_type": filterTaskGroupType.map { .unknown($0) }, 
+                "filter_counterparty_org_id": filterCounterpartyOrgId.map { .string($0) }, 
+                "filter_counterparty_off_chrt_org_data_id": filterCounterpartyOffChrtOrgDataId.map { .string($0) }, 
+                "filter_counterparty_driver_id": filterCounterpartyDriverId.map { .string($0) }, 
+                "filter_archived": filterArchived.map { .bool($0) }, 
+                "filter_created_at_timestamp_gte": filterCreatedAtTimestampGte.map { .date($0) }, 
+                "filter_created_at_timestamp_lte": filterCreatedAtTimestampLte.map { .date($0) }
             ],
             requestOptions: requestOptions,
-            responseType: [RateSheet1].self
+            responseType: RateSheetListRes.self
         )
     }
 

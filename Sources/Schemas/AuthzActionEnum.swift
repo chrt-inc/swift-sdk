@@ -21,7 +21,10 @@ public enum AuthzActionEnum: String, Codable, Hashable, CaseIterable, Sendable {
     case createServiceAccountApiKey
     case linkServiceAccountApiKey
     case revokeServiceAccountApiKey
+    case inviteAdmin
     case inviteMember
+    case inviteDriver
+    case resendInvitation
     case revokeInvitation
     case updateMemberRole
     case removeMember

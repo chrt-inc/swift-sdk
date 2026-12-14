@@ -7,7 +7,7 @@ public final class MembersClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Sends a WorkOS organization invitation with the requested WorkOS role. The driver role is for provider organizations only. | authz: cedar=inviteMember | (OrgMemberInvitationCreateReq) -> (WorkOSInvitation)
+    /// Sends a WorkOS organization invitation with the admin WorkOS role. | authz: cedar=inviteAdmin | (OrgMemberInvitationCreateReq) -> (WorkOSInvitation)
     ///
     /// ```swift
     /// import Foundation
@@ -16,9 +16,8 @@ public final class MembersClient: Sendable {
     /// private func main() async throws {
     ///     let client = ChrtClient(token: "<token>")
     ///
-    ///     _ = try await client.orgs.members.createInvitationV1(request: .init(
-    ///         emailAddress: "email_address",
-    ///         role: .admin
+    ///     _ = try await client.orgs.members.createAdminInvitationV1(request: OrgMemberInvitationCreateReq(
+    ///         emailAddress: "email_address"
     ///     ))
     /// }
     ///
@@ -26,10 +25,66 @@ public final class MembersClient: Sendable {
     /// ```
     ///
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func createInvitationV1(request: Requests.OrgMemberInvitationCreateReq, requestOptions: RequestOptions? = nil) async throws -> WorkOsInvitation {
+    public func createAdminInvitationV1(request: OrgMemberInvitationCreateReq, requestOptions: RequestOptions? = nil) async throws -> WorkOsInvitation {
         return try await httpClient.performRequest(
             method: .post,
-            path: "/orgs/members/invitations/create/v1",
+            path: "/orgs/members/invitations/create/admin/v1",
+            body: request,
+            requestOptions: requestOptions,
+            responseType: WorkOsInvitation.self
+        )
+    }
+
+    /// Sends a WorkOS organization invitation with the driver WorkOS role. Provider organizations only. | authz: cedar=inviteDriver | (OrgMemberInvitationCreateReq) -> (WorkOSInvitation)
+    ///
+    /// ```swift
+    /// import Foundation
+    /// import Chrt
+    ///
+    /// private func main() async throws {
+    ///     let client = ChrtClient(token: "<token>")
+    ///
+    ///     _ = try await client.orgs.members.createDriverInvitationV1(request: OrgMemberInvitationCreateReq(
+    ///         emailAddress: "email_address"
+    ///     ))
+    /// }
+    ///
+    /// try await main()
+    /// ```
+    ///
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func createDriverInvitationV1(request: OrgMemberInvitationCreateReq, requestOptions: RequestOptions? = nil) async throws -> WorkOsInvitation {
+        return try await httpClient.performRequest(
+            method: .post,
+            path: "/orgs/members/invitations/create/driver/v1",
+            body: request,
+            requestOptions: requestOptions,
+            responseType: WorkOsInvitation.self
+        )
+    }
+
+    /// Sends a WorkOS organization invitation with the member WorkOS role. | authz: cedar=inviteMember | (OrgMemberInvitationCreateReq) -> (WorkOSInvitation)
+    ///
+    /// ```swift
+    /// import Foundation
+    /// import Chrt
+    ///
+    /// private func main() async throws {
+    ///     let client = ChrtClient(token: "<token>")
+    ///
+    ///     _ = try await client.orgs.members.createMemberInvitationV1(request: OrgMemberInvitationCreateReq(
+    ///         emailAddress: "email_address"
+    ///     ))
+    /// }
+    ///
+    /// try await main()
+    /// ```
+    ///
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func createMemberInvitationV1(request: OrgMemberInvitationCreateReq, requestOptions: RequestOptions? = nil) async throws -> WorkOsInvitation {
+        return try await httpClient.performRequest(
+            method: .post,
+            path: "/orgs/members/invitations/create/member/v1",
             body: request,
             requestOptions: requestOptions,
             responseType: WorkOsInvitation.self
@@ -65,7 +120,7 @@ public final class MembersClient: Sendable {
         )
     }
 
-    /// Resends a pending WorkOS invitation belonging to the caller's organization. | authz: cedar=inviteMember | () -> (WorkOSInvitation)
+    /// Resends a pending member or driver WorkOS invitation belonging to the caller's organization; an admin or legacy-role invitation must be revoked and replaced with a new invitation. | authz: cedar=resendInvitation | () -> (WorkOSInvitation)
     ///
     /// ```swift
     /// import Foundation

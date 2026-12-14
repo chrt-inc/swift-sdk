@@ -2,6 +2,7 @@ import Foundation
 
 public enum OrgsActionEnum: String, Codable, Hashable, CaseIterable, Sendable {
     case readOrgPrivateData
+    case readOrgIac
     case updateOrgPrivateData
     case listOrgComplianceDocuments
     case createOrgComplianceDocument

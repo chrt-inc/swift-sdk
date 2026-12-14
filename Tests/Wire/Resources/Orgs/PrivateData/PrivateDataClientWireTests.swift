@@ -3,6 +3,31 @@ import Testing
 import Chrt
 
 @Suite("PrivateDataClient Wire Tests") struct PrivateDataClientWireTests {
+    @Test func getIacV11() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Foundation.Data(
+                #"""
+                {
+                  "iac_legal_name": "iac_legal_name",
+                  "tsa_assigned_number": "tsa_assigned_number"
+                }
+                """#.utf8
+            )
+        )
+        let client = ChrtClient(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = OrgIacRes(
+            iacLegalName: Optional("iac_legal_name"),
+            tsaAssignedNumber: Optional("tsa_assigned_number")
+        )
+        let response = try await client.orgs.privateData.getIacV1(requestOptions: RequestOptions(additionalHeaders: stub.headers))
+        try #require(response == expectedResponse)
+    }
+
     @Test func getV11() async throws -> Void {
         let stub = HTTPStub()
         stub.setResponse(

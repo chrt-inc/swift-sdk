@@ -3,6 +3,7 @@ import Foundation
 public enum PermissionEnum1: String, Codable, Hashable, CaseIterable, Sendable {
     case authzReadAccess = "authz.readAccess"
     case authzManageRoles = "authz.manageRoles"
+    case authzInviteMembers = "authz.inviteMembers"
     case shippingReadOrders = "shipping.readOrders"
     case shippingManageOrders = "shipping.manageOrders"
     case shippingRecordTaskProgress = "shipping.recordTaskProgress"

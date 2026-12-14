@@ -293,7 +293,7 @@ import Chrt
                       }
                     }
                   ],
-                  "rate_sheets": [
+                  "items": [
                     {
                       "_id": "_id",
                       "applies_to_service_lines": [
@@ -326,7 +326,8 @@ import Chrt
                       "schema_version": 1,
                       "task_group_type": "chrt_ground_provider"
                     }
-                  ]
+                  ],
+                  "total_count": 1
                 }
                 """#.utf8
             )
@@ -336,7 +337,7 @@ import Chrt
             token: "<token>",
             urlSession: stub.urlSession
         )
-        let expectedResponse = RateSheetsExpandedListRes(
+        let expectedResponse = RateSheetExpandedListRes(
             counterpartyDrivers: [
                 Driver1(
                     id: "_id",
@@ -439,7 +440,7 @@ import Chrt
                     ))
                 )
             ],
-            rateSheets: [
+            items: [
                 RateSheet1(
                     id: "_id",
                     appliesToServiceLines: Optional([
@@ -476,12 +477,29 @@ import Chrt
                     schemaVersion: 1,
                     taskGroupType: TaskGroupTypeEnum1.chrtGroundProvider
                 )
-            ]
+            ],
+            totalCount: 1
         )
         let response = try await client.billingNew.rateSheets.listExpandedV1(
-            invoiceType: .accountsReceivable,
-            taskGroupType: .chrtGroundProvider,
-            includeArchived: true,
+            sortBy: .name,
+            sortOrder: .asc,
+            page: 1,
+            pageSize: 1,
+            filterRateSheetId: [
+                "filter_rate_sheet_id"
+            ],
+            filterInvoiceType: [
+                .accountsReceivable
+            ],
+            filterTaskGroupType: [
+                .chrtGroundProvider
+            ],
+            filterCounterpartyOrgId: "filter_counterparty_org_id",
+            filterCounterpartyOffChrtOrgDataId: "filter_counterparty_off_chrt_org_data_id",
+            filterCounterpartyDriverId: "filter_counterparty_driver_id",
+            filterArchived: true,
+            filterCreatedAtTimestampGte: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+            filterCreatedAtTimestampLte: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
         )
         try #require(response == expectedResponse)
@@ -586,40 +604,43 @@ import Chrt
         stub.setResponse(
             body: Foundation.Data(
                 #"""
-                [
-                  {
-                    "_id": "_id",
-                    "applies_to_service_lines": [
-                      "on_demand"
-                    ],
-                    "archived_at_timestamp": "2024-01-15T09:30:00Z",
-                    "archived_by_user_id": "archived_by_user_id",
-                    "counterparty_driver_id": "counterparty_driver_id",
-                    "counterparty_off_chrt_org_data_id": "counterparty_off_chrt_org_data_id",
-                    "counterparty_org_id": "counterparty_org_id",
-                    "created_at_timestamp": "2024-01-15T09:30:00Z",
-                    "created_by_user_id": "created_by_user_id",
-                    "currency_code": "USD",
-                    "effective_ends_at_timestamp": "2024-01-15T09:30:00Z",
-                    "effective_starts_at_timestamp": "2024-01-15T09:30:00Z",
-                    "effective_time_zone_name": "America/New_York",
-                    "invoice_type": "accounts_receivable",
-                    "last_edited_at_timestamp": "2024-01-15T09:30:00Z",
-                    "last_edited_by_user_id": "last_edited_by_user_id",
-                    "name": "name",
-                    "owned_by_org_id": "owned_by_org_id",
-                    "revision": 1,
-                    "rules": [
-                      {
-                        "flat_rate": 1.1,
-                        "line_item_description": "line_item_description",
-                        "rule_type": "after_hours"
-                      }
-                    ],
-                    "schema_version": 1,
-                    "task_group_type": "chrt_ground_provider"
-                  }
-                ]
+                {
+                  "items": [
+                    {
+                      "_id": "_id",
+                      "applies_to_service_lines": [
+                        "on_demand"
+                      ],
+                      "archived_at_timestamp": "2024-01-15T09:30:00Z",
+                      "archived_by_user_id": "archived_by_user_id",
+                      "counterparty_driver_id": "counterparty_driver_id",
+                      "counterparty_off_chrt_org_data_id": "counterparty_off_chrt_org_data_id",
+                      "counterparty_org_id": "counterparty_org_id",
+                      "created_at_timestamp": "2024-01-15T09:30:00Z",
+                      "created_by_user_id": "created_by_user_id",
+                      "currency_code": "USD",
+                      "effective_ends_at_timestamp": "2024-01-15T09:30:00Z",
+                      "effective_starts_at_timestamp": "2024-01-15T09:30:00Z",
+                      "effective_time_zone_name": "America/New_York",
+                      "invoice_type": "accounts_receivable",
+                      "last_edited_at_timestamp": "2024-01-15T09:30:00Z",
+                      "last_edited_by_user_id": "last_edited_by_user_id",
+                      "name": "name",
+                      "owned_by_org_id": "owned_by_org_id",
+                      "revision": 1,
+                      "rules": [
+                        {
+                          "flat_rate": 1.1,
+                          "line_item_description": "line_item_description",
+                          "rule_type": "after_hours"
+                        }
+                      ],
+                      "schema_version": 1,
+                      "task_group_type": "chrt_ground_provider"
+                    }
+                  ],
+                  "total_count": 1
+                }
                 """#.utf8
             )
         )
@@ -628,48 +649,67 @@ import Chrt
             token: "<token>",
             urlSession: stub.urlSession
         )
-        let expectedResponse = [
-            RateSheet1(
-                id: "_id",
-                appliesToServiceLines: Optional([
-                    ServiceLineEnum.onDemand
-                ]),
-                archivedAtTimestamp: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
-                archivedByUserId: Optional("archived_by_user_id"),
-                counterpartyDriverId: Optional("counterparty_driver_id"),
-                counterpartyOffChrtOrgDataId: Optional("counterparty_off_chrt_org_data_id"),
-                counterpartyOrgId: Optional("counterparty_org_id"),
-                createdAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
-                createdByUserId: "created_by_user_id",
-                currencyCode: BillingCurrencyCodeEnum1.usd,
-                effectiveEndsAtTimestamp: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
-                effectiveStartsAtTimestamp: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
-                effectiveTimeZoneName: Optional("America/New_York"),
-                invoiceType: InvoiceTypeEnum1.accountsReceivable,
-                lastEditedAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
-                lastEditedByUserId: "last_edited_by_user_id",
-                name: "name",
-                ownedByOrgId: "owned_by_org_id",
-                revision: Optional(1),
-                rules: [
-                    RulesItem.afterHours(
-                        .init(
-                            flatRate: 1.1,
-                            lineItemDescription: "line_item_description",
-                            additionalProperties: [
-                                "rule_type": JSONValue.string("after_hours")
-                            ]
+        let expectedResponse = RateSheetListRes(
+            items: [
+                RateSheet1(
+                    id: "_id",
+                    appliesToServiceLines: Optional([
+                        ServiceLineEnum.onDemand
+                    ]),
+                    archivedAtTimestamp: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
+                    archivedByUserId: Optional("archived_by_user_id"),
+                    counterpartyDriverId: Optional("counterparty_driver_id"),
+                    counterpartyOffChrtOrgDataId: Optional("counterparty_off_chrt_org_data_id"),
+                    counterpartyOrgId: Optional("counterparty_org_id"),
+                    createdAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+                    createdByUserId: "created_by_user_id",
+                    currencyCode: BillingCurrencyCodeEnum1.usd,
+                    effectiveEndsAtTimestamp: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
+                    effectiveStartsAtTimestamp: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
+                    effectiveTimeZoneName: Optional("America/New_York"),
+                    invoiceType: InvoiceTypeEnum1.accountsReceivable,
+                    lastEditedAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+                    lastEditedByUserId: "last_edited_by_user_id",
+                    name: "name",
+                    ownedByOrgId: "owned_by_org_id",
+                    revision: Optional(1),
+                    rules: [
+                        RulesItem.afterHours(
+                            .init(
+                                flatRate: 1.1,
+                                lineItemDescription: "line_item_description",
+                                additionalProperties: [
+                                    "rule_type": JSONValue.string("after_hours")
+                                ]
+                            )
                         )
-                    )
-                ],
-                schemaVersion: 1,
-                taskGroupType: TaskGroupTypeEnum1.chrtGroundProvider
-            )
-        ]
+                    ],
+                    schemaVersion: 1,
+                    taskGroupType: TaskGroupTypeEnum1.chrtGroundProvider
+                )
+            ],
+            totalCount: 1
+        )
         let response = try await client.billingNew.rateSheets.listV1(
-            invoiceType: .accountsReceivable,
-            taskGroupType: .chrtGroundProvider,
-            includeArchived: true,
+            sortBy: .name,
+            sortOrder: .asc,
+            page: 1,
+            pageSize: 1,
+            filterRateSheetId: [
+                "filter_rate_sheet_id"
+            ],
+            filterInvoiceType: [
+                .accountsReceivable
+            ],
+            filterTaskGroupType: [
+                .chrtGroundProvider
+            ],
+            filterCounterpartyOrgId: "filter_counterparty_org_id",
+            filterCounterpartyOffChrtOrgDataId: "filter_counterparty_off_chrt_org_data_id",
+            filterCounterpartyDriverId: "filter_counterparty_driver_id",
+            filterArchived: true,
+            filterCreatedAtTimestampGte: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+            filterCreatedAtTimestampLte: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
         )
         try #require(response == expectedResponse)

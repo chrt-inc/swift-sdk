@@ -3,7 +3,7 @@ import Testing
 import Chrt
 
 @Suite("MembersClient Wire Tests") struct MembersClientWireTests {
-    @Test func createInvitationV11() async throws -> Void {
+    @Test func createAdminInvitationV11() async throws -> Void {
         let stub = HTTPStub()
         stub.setResponse(
             body: Foundation.Data(
@@ -44,10 +44,109 @@ import Chrt
             state: "state",
             updatedAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)
         )
-        let response = try await client.orgs.members.createInvitationV1(
-            request: .init(
-                emailAddress: "email_address",
-                role: .admin
+        let response = try await client.orgs.members.createAdminInvitationV1(
+            request: OrgMemberInvitationCreateReq(
+                emailAddress: "email_address"
+            ),
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
+    @Test func createDriverInvitationV11() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Foundation.Data(
+                #"""
+                {
+                  "accepted_at": "2024-01-15T09:30:00Z",
+                  "accepted_user_id": "accepted_user_id",
+                  "created_at": "2024-01-15T09:30:00Z",
+                  "email": "email",
+                  "expires_at": "2024-01-15T09:30:00Z",
+                  "id": "id",
+                  "inviter_user_id": "inviter_user_id",
+                  "organization_id": "organization_id",
+                  "revoked_at": "2024-01-15T09:30:00Z",
+                  "role_slug": "role_slug",
+                  "state": "state",
+                  "updated_at": "2024-01-15T09:30:00Z"
+                }
+                """#.utf8
+            )
+        )
+        let client = ChrtClient(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = WorkOsInvitation(
+            acceptedAt: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
+            acceptedUserId: Optional("accepted_user_id"),
+            createdAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+            email: "email",
+            expiresAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+            id: "id",
+            inviterUserId: Optional("inviter_user_id"),
+            organizationId: Optional("organization_id"),
+            revokedAt: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
+            roleSlug: Optional("role_slug"),
+            state: "state",
+            updatedAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)
+        )
+        let response = try await client.orgs.members.createDriverInvitationV1(
+            request: OrgMemberInvitationCreateReq(
+                emailAddress: "email_address"
+            ),
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
+    @Test func createMemberInvitationV11() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Foundation.Data(
+                #"""
+                {
+                  "accepted_at": "2024-01-15T09:30:00Z",
+                  "accepted_user_id": "accepted_user_id",
+                  "created_at": "2024-01-15T09:30:00Z",
+                  "email": "email",
+                  "expires_at": "2024-01-15T09:30:00Z",
+                  "id": "id",
+                  "inviter_user_id": "inviter_user_id",
+                  "organization_id": "organization_id",
+                  "revoked_at": "2024-01-15T09:30:00Z",
+                  "role_slug": "role_slug",
+                  "state": "state",
+                  "updated_at": "2024-01-15T09:30:00Z"
+                }
+                """#.utf8
+            )
+        )
+        let client = ChrtClient(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = WorkOsInvitation(
+            acceptedAt: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
+            acceptedUserId: Optional("accepted_user_id"),
+            createdAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+            email: "email",
+            expiresAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+            id: "id",
+            inviterUserId: Optional("inviter_user_id"),
+            organizationId: Optional("organization_id"),
+            revokedAt: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
+            roleSlug: Optional("role_slug"),
+            state: "state",
+            updatedAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)
+        )
+        let response = try await client.orgs.members.createMemberInvitationV1(
+            request: OrgMemberInvitationCreateReq(
+                emailAddress: "email_address"
             ),
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
         )
