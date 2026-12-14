@@ -1,14 +1,3 @@
-## 2.0.0 - 2026-12-14
-### Breaking Changes
-* **`AuthzActionEnum`**, **`OrgsActionEnum`**, and **`PermissionEnum1`** — new cases added (`inviteAdmin`, `inviteDriver`, `resendInvitation`, `readOrgIac`, `authzInviteMembers`); exhaustive `switch` statements without a `default` branch will fail to compile — add a `default` case or handle the new values explicitly.
-* **`NotificationEventsForAdHocEnum`**, **`NotificationEventsForOrgsEnum`**, and **`NotificationEventsForUsersEnum`** — 16 new `shippingAirWaybill.*` cases added; exhaustive `switch` statements without a `default` branch will fail to compile — add a `default` case or handle the new values explicitly.
-### Added
-* **`PrivateDataClient.getIacV1()`** — new method that retrieves the IAC legal name and TSA assigned number from the caller's provider organization's tender security forms, returning an `OrgIacRes`.
-* **`OrgIacRes`** — new schema representing the IAC slice of org private data (fields: `iacLegalName`, `tsaAssignedNumber`).
-* **`ShippingAirWaybillTrackingEvent1`** and **`ShippingAirWaybillTrackingEventsReceivedWebhookPayload`** — new schemas for receiving and processing air waybill lifecycle tracking events via webhook.
-* **`RateSheetListRes`** and **`RateSheetSortByEnum`** — new schemas for paginated rate sheet listing and sort order selection.
-* **`OrgMemberInvitationCreateReq`** — new request schema for creating org member invitations by email address.
-
 ## 9.0.0 - 2026-12-01
 ### Breaking Changes
 * **`Requests.AnalyticsTimePeriodReq`** — struct renamed to `Requests.AnalyticsOrdersCountReq`; update all references to use the new name.
