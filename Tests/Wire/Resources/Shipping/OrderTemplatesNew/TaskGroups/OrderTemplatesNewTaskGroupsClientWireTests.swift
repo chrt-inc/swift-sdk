@@ -48,6 +48,21 @@ import Chrt
                   "last_edited_at_timestamp": "2024-01-15T09:30:00Z",
                   "last_used_at_timestamp": "2024-01-15T09:30:00Z",
                   "name": "name",
+                  "notification_intents_ad_hoc": [
+                    {
+                      "contact_id": "contact_id",
+                      "email_events": [
+                        "shipping.order.staged"
+                      ],
+                      "push_events": [
+                        "shipping.order.staged"
+                      ],
+                      "schema_version": 1,
+                      "sms_events": [
+                        "shipping.order.staged"
+                      ]
+                    }
+                  ],
                   "off_chrt_reference_id": "off_chrt_reference_id",
                   "off_chrt_shipper_org_data_id": "off_chrt_shipper_org_data_id",
                   "owned_by_org_id": "owned_by_org_id",
@@ -150,6 +165,21 @@ import Chrt
             lastEditedAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
             lastUsedAtTimestamp: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
             name: "name",
+            notificationIntentsAdHoc: Optional([
+                OrderTemplateNewNotificationIntentAdHoc1(
+                    contactId: "contact_id",
+                    emailEvents: Optional([
+                        NotificationEventsForAdHocEnum.shippingOrderStaged
+                    ]),
+                    pushEvents: Optional([
+                        NotificationEventsForAdHocEnum.shippingOrderStaged
+                    ]),
+                    schemaVersion: Optional(1),
+                    smsEvents: Optional([
+                        NotificationEventsForAdHocEnum.shippingOrderStaged
+                    ])
+                )
+            ]),
             offChrtReferenceId: Optional("off_chrt_reference_id"),
             offChrtShipperOrgDataId: Optional("off_chrt_shipper_org_data_id"),
             ownedByOrgId: "owned_by_org_id",
@@ -257,6 +287,21 @@ import Chrt
                   "last_edited_at_timestamp": "2024-01-15T09:30:00Z",
                   "last_used_at_timestamp": "2024-01-15T09:30:00Z",
                   "name": "name",
+                  "notification_intents_ad_hoc": [
+                    {
+                      "contact_id": "contact_id",
+                      "email_events": [
+                        "shipping.order.staged"
+                      ],
+                      "push_events": [
+                        "shipping.order.staged"
+                      ],
+                      "schema_version": 1,
+                      "sms_events": [
+                        "shipping.order.staged"
+                      ]
+                    }
+                  ],
                   "off_chrt_reference_id": "off_chrt_reference_id",
                   "off_chrt_shipper_org_data_id": "off_chrt_shipper_org_data_id",
                   "owned_by_org_id": "owned_by_org_id",
@@ -359,6 +404,21 @@ import Chrt
             lastEditedAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
             lastUsedAtTimestamp: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
             name: "name",
+            notificationIntentsAdHoc: Optional([
+                OrderTemplateNewNotificationIntentAdHoc1(
+                    contactId: "contact_id",
+                    emailEvents: Optional([
+                        NotificationEventsForAdHocEnum.shippingOrderStaged
+                    ]),
+                    pushEvents: Optional([
+                        NotificationEventsForAdHocEnum.shippingOrderStaged
+                    ]),
+                    schemaVersion: Optional(1),
+                    smsEvents: Optional([
+                        NotificationEventsForAdHocEnum.shippingOrderStaged
+                    ])
+                )
+            ]),
             offChrtReferenceId: Optional("off_chrt_reference_id"),
             offChrtShipperOrgDataId: Optional("off_chrt_shipper_org_data_id"),
             ownedByOrgId: "owned_by_org_id",
@@ -466,6 +526,21 @@ import Chrt
                   "last_edited_at_timestamp": "2024-01-15T09:30:00Z",
                   "last_used_at_timestamp": "2024-01-15T09:30:00Z",
                   "name": "name",
+                  "notification_intents_ad_hoc": [
+                    {
+                      "contact_id": "contact_id",
+                      "email_events": [
+                        "shipping.order.staged"
+                      ],
+                      "push_events": [
+                        "shipping.order.staged"
+                      ],
+                      "schema_version": 1,
+                      "sms_events": [
+                        "shipping.order.staged"
+                      ]
+                    }
+                  ],
                   "off_chrt_reference_id": "off_chrt_reference_id",
                   "off_chrt_shipper_org_data_id": "off_chrt_shipper_org_data_id",
                   "owned_by_org_id": "owned_by_org_id",
@@ -568,6 +643,21 @@ import Chrt
             lastEditedAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
             lastUsedAtTimestamp: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
             name: "name",
+            notificationIntentsAdHoc: Optional([
+                OrderTemplateNewNotificationIntentAdHoc1(
+                    contactId: "contact_id",
+                    emailEvents: Optional([
+                        NotificationEventsForAdHocEnum.shippingOrderStaged
+                    ]),
+                    pushEvents: Optional([
+                        NotificationEventsForAdHocEnum.shippingOrderStaged
+                    ]),
+                    schemaVersion: Optional(1),
+                    smsEvents: Optional([
+                        NotificationEventsForAdHocEnum.shippingOrderStaged
+                    ])
+                )
+            ]),
             offChrtReferenceId: Optional("off_chrt_reference_id"),
             offChrtShipperOrgDataId: Optional("off_chrt_shipper_org_data_id"),
             ownedByOrgId: "owned_by_org_id",
@@ -675,6 +765,21 @@ import Chrt
                   "last_edited_at_timestamp": "2024-01-15T09:30:00Z",
                   "last_used_at_timestamp": "2024-01-15T09:30:00Z",
                   "name": "name",
+                  "notification_intents_ad_hoc": [
+                    {
+                      "contact_id": "contact_id",
+                      "email_events": [
+                        "shipping.order.staged"
+                      ],
+                      "push_events": [
+                        "shipping.order.staged"
+                      ],
+                      "schema_version": 1,
+                      "sms_events": [
+                        "shipping.order.staged"
+                      ]
+                    }
+                  ],
                   "off_chrt_reference_id": "off_chrt_reference_id",
                   "off_chrt_shipper_org_data_id": "off_chrt_shipper_org_data_id",
                   "owned_by_org_id": "owned_by_org_id",
@@ -777,6 +882,21 @@ import Chrt
             lastEditedAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
             lastUsedAtTimestamp: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
             name: "name",
+            notificationIntentsAdHoc: Optional([
+                OrderTemplateNewNotificationIntentAdHoc1(
+                    contactId: "contact_id",
+                    emailEvents: Optional([
+                        NotificationEventsForAdHocEnum.shippingOrderStaged
+                    ]),
+                    pushEvents: Optional([
+                        NotificationEventsForAdHocEnum.shippingOrderStaged
+                    ]),
+                    schemaVersion: Optional(1),
+                    smsEvents: Optional([
+                        NotificationEventsForAdHocEnum.shippingOrderStaged
+                    ])
+                )
+            ]),
             offChrtReferenceId: Optional("off_chrt_reference_id"),
             offChrtShipperOrgDataId: Optional("off_chrt_shipper_org_data_id"),
             ownedByOrgId: "owned_by_org_id",

@@ -17,6 +17,7 @@ public struct OrderTemplateNewExpanded1: Codable, Hashable, Sendable {
     public let lastEditedAtTimestamp: Date
     public let lastUsedAtTimestamp: Date?
     public let name: String
+    public let notificationIntentsAdHoc: [OrderTemplateNewNotificationIntentAdHoc1]?
     /// Must be a URL-safe string of 1-64 characters. Allowed characters: A-Z, a-z, 0-9, '.', '_', '~', '-' (RFC 3986 unreserved).
     public let offChrtReferenceId: String?
     public let offChrtShipperOrg: OffChrtOrgData1?
@@ -53,6 +54,7 @@ public struct OrderTemplateNewExpanded1: Codable, Hashable, Sendable {
         lastEditedAtTimestamp: Date,
         lastUsedAtTimestamp: Date? = nil,
         name: String,
+        notificationIntentsAdHoc: [OrderTemplateNewNotificationIntentAdHoc1]? = nil,
         offChrtReferenceId: String? = nil,
         offChrtShipperOrg: OffChrtOrgData1? = nil,
         offChrtShipperOrgDataId: String? = nil,
@@ -83,6 +85,7 @@ public struct OrderTemplateNewExpanded1: Codable, Hashable, Sendable {
         self.lastEditedAtTimestamp = lastEditedAtTimestamp
         self.lastUsedAtTimestamp = lastUsedAtTimestamp
         self.name = name
+        self.notificationIntentsAdHoc = notificationIntentsAdHoc
         self.offChrtReferenceId = offChrtReferenceId
         self.offChrtShipperOrg = offChrtShipperOrg
         self.offChrtShipperOrgDataId = offChrtShipperOrgDataId
@@ -116,6 +119,7 @@ public struct OrderTemplateNewExpanded1: Codable, Hashable, Sendable {
         self.lastEditedAtTimestamp = try container.decode(Date.self, forKey: .lastEditedAtTimestamp)
         self.lastUsedAtTimestamp = try container.decodeIfPresent(Date.self, forKey: .lastUsedAtTimestamp)
         self.name = try container.decode(String.self, forKey: .name)
+        self.notificationIntentsAdHoc = try container.decodeIfPresent([OrderTemplateNewNotificationIntentAdHoc1].self, forKey: .notificationIntentsAdHoc)
         self.offChrtReferenceId = try container.decodeIfPresent(String.self, forKey: .offChrtReferenceId)
         self.offChrtShipperOrg = try container.decodeIfPresent(OffChrtOrgData1.self, forKey: .offChrtShipperOrg)
         self.offChrtShipperOrgDataId = try container.decodeIfPresent(String.self, forKey: .offChrtShipperOrgDataId)
@@ -150,6 +154,7 @@ public struct OrderTemplateNewExpanded1: Codable, Hashable, Sendable {
         try container.encode(self.lastEditedAtTimestamp, forKey: .lastEditedAtTimestamp)
         try container.encodeIfPresent(self.lastUsedAtTimestamp, forKey: .lastUsedAtTimestamp)
         try container.encode(self.name, forKey: .name)
+        try container.encodeIfPresent(self.notificationIntentsAdHoc, forKey: .notificationIntentsAdHoc)
         try container.encodeIfPresent(self.offChrtReferenceId, forKey: .offChrtReferenceId)
         try container.encodeIfPresent(self.offChrtShipperOrg, forKey: .offChrtShipperOrg)
         try container.encodeIfPresent(self.offChrtShipperOrgDataId, forKey: .offChrtShipperOrgDataId)
@@ -182,6 +187,7 @@ public struct OrderTemplateNewExpanded1: Codable, Hashable, Sendable {
         case lastEditedAtTimestamp = "last_edited_at_timestamp"
         case lastUsedAtTimestamp = "last_used_at_timestamp"
         case name
+        case notificationIntentsAdHoc = "notification_intents_ad_hoc"
         case offChrtReferenceId = "off_chrt_reference_id"
         case offChrtShipperOrg = "off_chrt_shipper_org"
         case offChrtShipperOrgDataId = "off_chrt_shipper_org_data_id"

@@ -12,6 +12,7 @@ extension Requests {
         public let descriptionSetToNone: Bool?
         public let enabledSurchargeTypes: [OrderBillingSurchargeTypeEnum1]?
         public let name: String?
+        public let notificationIntentsAdHoc: [OrderTemplateNewNotificationIntentAdHoc1]?
         /// Must be a URL-safe string of 1-64 characters. Allowed characters: A-Z, a-z, 0-9, '.', '_', '~', '-' (RFC 3986 unreserved).
         public let offChrtReferenceId: String?
         public let offChrtReferenceIdSetToNone: Bool?
@@ -36,6 +37,7 @@ extension Requests {
             descriptionSetToNone: Bool? = nil,
             enabledSurchargeTypes: [OrderBillingSurchargeTypeEnum1]? = nil,
             name: String? = nil,
+            notificationIntentsAdHoc: [OrderTemplateNewNotificationIntentAdHoc1]? = nil,
             offChrtReferenceId: String? = nil,
             offChrtReferenceIdSetToNone: Bool? = nil,
             offChrtShipperOrgDataId: String? = nil,
@@ -56,6 +58,7 @@ extension Requests {
             self.descriptionSetToNone = descriptionSetToNone
             self.enabledSurchargeTypes = enabledSurchargeTypes
             self.name = name
+            self.notificationIntentsAdHoc = notificationIntentsAdHoc
             self.offChrtReferenceId = offChrtReferenceId
             self.offChrtReferenceIdSetToNone = offChrtReferenceIdSetToNone
             self.offChrtShipperOrgDataId = offChrtShipperOrgDataId
@@ -79,6 +82,7 @@ extension Requests {
             self.descriptionSetToNone = try container.decodeIfPresent(Bool.self, forKey: .descriptionSetToNone)
             self.enabledSurchargeTypes = try container.decodeIfPresent([OrderBillingSurchargeTypeEnum1].self, forKey: .enabledSurchargeTypes)
             self.name = try container.decodeIfPresent(String.self, forKey: .name)
+            self.notificationIntentsAdHoc = try container.decodeIfPresent([OrderTemplateNewNotificationIntentAdHoc1].self, forKey: .notificationIntentsAdHoc)
             self.offChrtReferenceId = try container.decodeIfPresent(String.self, forKey: .offChrtReferenceId)
             self.offChrtReferenceIdSetToNone = try container.decodeIfPresent(Bool.self, forKey: .offChrtReferenceIdSetToNone)
             self.offChrtShipperOrgDataId = try container.decodeIfPresent(String.self, forKey: .offChrtShipperOrgDataId)
@@ -103,6 +107,7 @@ extension Requests {
             try container.encodeIfPresent(self.descriptionSetToNone, forKey: .descriptionSetToNone)
             try container.encodeIfPresent(self.enabledSurchargeTypes, forKey: .enabledSurchargeTypes)
             try container.encodeIfPresent(self.name, forKey: .name)
+            try container.encodeIfPresent(self.notificationIntentsAdHoc, forKey: .notificationIntentsAdHoc)
             try container.encodeIfPresent(self.offChrtReferenceId, forKey: .offChrtReferenceId)
             try container.encodeIfPresent(self.offChrtReferenceIdSetToNone, forKey: .offChrtReferenceIdSetToNone)
             try container.encodeIfPresent(self.offChrtShipperOrgDataId, forKey: .offChrtShipperOrgDataId)
@@ -125,6 +130,7 @@ extension Requests {
             case descriptionSetToNone = "description__set_to_None"
             case enabledSurchargeTypes = "enabled_surcharge_types"
             case name
+            case notificationIntentsAdHoc = "notification_intents_ad_hoc"
             case offChrtReferenceId = "off_chrt_reference_id"
             case offChrtReferenceIdSetToNone = "off_chrt_reference_id__set_to_None"
             case offChrtShipperOrgDataId = "off_chrt_shipper_org_data_id"
