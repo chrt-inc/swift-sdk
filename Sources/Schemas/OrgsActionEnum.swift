@@ -68,4 +68,9 @@ public enum OrgsActionEnum: String, Codable, Hashable, CaseIterable, Sendable {
     case setShipperCoordinatorDefaultDepartment
     case setShipperCoordinatorKnownShipper
     case setCoordinatorExecutorAutoAssign
+    case listSavedViews
+    case createSavedView
+    case readSavedView
+    case updateSavedView
+    case deleteSavedView
 }

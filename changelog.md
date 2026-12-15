@@ -1,3 +1,14 @@
+## 2.0.0 - 2026-12-15
+### Breaking Changes
+* **`*AllowedActionsItem` enums** — a new `usersActionEnum(UsersActionEnum)` case was added to all `*AllowedActionsItem` enums (e.g., `AuthzUserSelfResAllowedActionsItem`, `BidThreadExpandedResAllowedActionsItem`, and ~10 others); exhaustive `switch` statements without a `default` branch will fail to compile — add a `case .usersActionEnum` arm or a `default` branch at every switch site.
+* **`OrgsActionEnum`** — five new cases added (`listSavedViews`, `createSavedView`, `readSavedView`, `updateSavedView`, `deleteSavedView`); exhaustive `switch` statements without a `default` branch will fail to compile — add the new cases or a `default` branch at every switch site.
+### Added
+* **`SavedViewsClient`** — new client at `client.orgs.savedViews` with `createV1`, `getV1`, `listV1`, `updateV1`, and `deleteV1` for managing organization-scoped saved UI table views.
+* **`SettingsClient`** — new client at `client.users.settings` with `createV1`, `getV1`, `updateV1`, and `resetV1` for managing per-user settings.
+* **`UsersActionEnum`** — new enum representing user-settings permission actions (`readUserSettings`, `createUserSettings`, `updateUserSettings`, `resetUserSettings`).
+* **New saved-view schema types** — `SavedView1`, `SavedViewListRes`, `SavedViewAgGridColumnState1`, `SavedViewQueryParam1`, `SavedViewSortByEnum`, `SavedViewTableEnum1`, `Pinned`, and `Sort` added to support saved-view management.
+* **New user-settings schema and request types** — `UserSettings1`, `UserSettingsThemeEnum1`, `Requests.UserSettingsClientCreate1`, `Requests.UserSettingsClientUpdate1`, `Requests.SavedViewClientCreate1`, and `Requests.SavedViewClientUpdate1` added to support per-user settings and saved-view mutations.
+
 ## 1.1149.0 - 2026-12-14
 ### Added
 * **`OrderTemplateNewNotificationIntentAdHoc1`** — new schema type representing an ad-hoc notification intent with a `contactId` and optional per-channel event arrays (`emailEvents`, `pushEvents`, `smsEvents`).

@@ -12,6 +12,7 @@ public enum TaskGroupExpandedAllowedActionsItem: Codable, Hashable, Sendable {
     case billingActionEnum(BillingActionEnum)
     case integrationsActionEnum(IntegrationsActionEnum)
     case shippingIntegrationsActionEnum(ShippingIntegrationsActionEnum)
+    case usersActionEnum(UsersActionEnum)
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -37,6 +38,8 @@ public enum TaskGroupExpandedAllowedActionsItem: Codable, Hashable, Sendable {
             self = .integrationsActionEnum(value)
         } else if let value = try? container.decode(ShippingIntegrationsActionEnum.self) {
             self = .shippingIntegrationsActionEnum(value)
+        } else if let value = try? container.decode(UsersActionEnum.self) {
+            self = .usersActionEnum(value)
         } else {
             throw DecodingError.dataCorruptedError(
                 in: container,
@@ -69,6 +72,8 @@ public enum TaskGroupExpandedAllowedActionsItem: Codable, Hashable, Sendable {
         case .integrationsActionEnum(let value):
             try container.encode(value)
         case .shippingIntegrationsActionEnum(let value):
+            try container.encode(value)
+        case .usersActionEnum(let value):
             try container.encode(value)
         }
     }

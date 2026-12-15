@@ -13,6 +13,7 @@ public final class OrgsClient: Sendable {
     public let offChrtOrgData: OffChrtOrgDataClient
     public let privateData: PrivateDataClient
     public let publicData: PublicDataClient
+    public let savedViews: SavedViewsClient
     private let httpClient: HTTPClient
 
     init(config: ClientConfig) {
@@ -28,6 +29,7 @@ public final class OrgsClient: Sendable {
         self.offChrtOrgData = OffChrtOrgDataClient(config: config)
         self.privateData = PrivateDataClient(config: config)
         self.publicData = PublicDataClient(config: config)
+        self.savedViews = SavedViewsClient(config: config)
         self.httpClient = HTTPClient(config: config)
     }
 
