@@ -6,6 +6,7 @@ public enum InvoiceLineItemUnitEnum1: String, Codable, Hashable, CaseIterable, S
     case minute
     case hour
     case day
+    case night
     case mile
     case kilometer
     case pound

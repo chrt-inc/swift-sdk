@@ -75,6 +75,7 @@ public enum BillingActionEnum: String, Codable, Hashable, CaseIterable, Sendable
     case refreshOrderPricing
     case setOrderRateSheetSelections
     case setOrderSurcharges
+    case setOrderOnboardCourierServiceDurations
     case setOrderAirWaybillBillingSelections
     case listOrderBillingQuotes
     case createOrderBillingQuote

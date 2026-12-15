@@ -7,6 +7,8 @@ public struct OrgBiddingGroupListItemRes: Codable, Hashable, Sendable {
     public let createdByUserId: String
     public let groupName: String
     public let lastEditedAtTimestamp: Date
+    public let offChrtProviderOrgDataIds: [String]?
+    public let offChrtProviders: [OffChrtOrgData1]?
     /// Must be a string starting with `org_`
     public let ownerOrgId: String
     public let providerOrgIds: [String]?
@@ -21,6 +23,8 @@ public struct OrgBiddingGroupListItemRes: Codable, Hashable, Sendable {
         createdByUserId: String,
         groupName: String,
         lastEditedAtTimestamp: Date,
+        offChrtProviderOrgDataIds: [String]? = nil,
+        offChrtProviders: [OffChrtOrgData1]? = nil,
         ownerOrgId: String,
         providerOrgIds: [String]? = nil,
         providers: [OrgPublicData1]? = nil,
@@ -32,6 +36,8 @@ public struct OrgBiddingGroupListItemRes: Codable, Hashable, Sendable {
         self.createdByUserId = createdByUserId
         self.groupName = groupName
         self.lastEditedAtTimestamp = lastEditedAtTimestamp
+        self.offChrtProviderOrgDataIds = offChrtProviderOrgDataIds
+        self.offChrtProviders = offChrtProviders
         self.ownerOrgId = ownerOrgId
         self.providerOrgIds = providerOrgIds
         self.providers = providers
@@ -46,6 +52,8 @@ public struct OrgBiddingGroupListItemRes: Codable, Hashable, Sendable {
         self.createdByUserId = try container.decode(String.self, forKey: .createdByUserId)
         self.groupName = try container.decode(String.self, forKey: .groupName)
         self.lastEditedAtTimestamp = try container.decode(Date.self, forKey: .lastEditedAtTimestamp)
+        self.offChrtProviderOrgDataIds = try container.decodeIfPresent([String].self, forKey: .offChrtProviderOrgDataIds)
+        self.offChrtProviders = try container.decodeIfPresent([OffChrtOrgData1].self, forKey: .offChrtProviders)
         self.ownerOrgId = try container.decode(String.self, forKey: .ownerOrgId)
         self.providerOrgIds = try container.decodeIfPresent([String].self, forKey: .providerOrgIds)
         self.providers = try container.decodeIfPresent([OrgPublicData1].self, forKey: .providers)
@@ -61,6 +69,8 @@ public struct OrgBiddingGroupListItemRes: Codable, Hashable, Sendable {
         try container.encode(self.createdByUserId, forKey: .createdByUserId)
         try container.encode(self.groupName, forKey: .groupName)
         try container.encode(self.lastEditedAtTimestamp, forKey: .lastEditedAtTimestamp)
+        try container.encodeIfPresent(self.offChrtProviderOrgDataIds, forKey: .offChrtProviderOrgDataIds)
+        try container.encodeIfPresent(self.offChrtProviders, forKey: .offChrtProviders)
         try container.encode(self.ownerOrgId, forKey: .ownerOrgId)
         try container.encodeIfPresent(self.providerOrgIds, forKey: .providerOrgIds)
         try container.encodeIfPresent(self.providers, forKey: .providers)
@@ -74,6 +84,8 @@ public struct OrgBiddingGroupListItemRes: Codable, Hashable, Sendable {
         case createdByUserId = "created_by_user_id"
         case groupName = "group_name"
         case lastEditedAtTimestamp = "last_edited_at_timestamp"
+        case offChrtProviderOrgDataIds = "off_chrt_provider_org_data_ids"
+        case offChrtProviders = "off_chrt_providers"
         case ownerOrgId = "owner_org_id"
         case providerOrgIds = "provider_org_ids"
         case providers

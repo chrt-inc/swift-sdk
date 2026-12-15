@@ -5,6 +5,8 @@ public struct BidThreadForListing1: Codable, Hashable, Sendable {
     public let acceptedProFormaLineItems: [ProFormaLineItem1]?
     public let bidderDriver: Driver1?
     public let bidderDriverId: String?
+    public let bidderOffChrtProviderOrg: OffChrtOrgData1?
+    public let bidderOffChrtProviderOrgDataId: String?
     public let bidderProviderOrg: OrgPublicData1?
     /// Must be a string starting with `org_`
     public let bidderProviderOrgId: String?
@@ -22,6 +24,8 @@ public struct BidThreadForListing1: Codable, Hashable, Sendable {
         acceptedProFormaLineItems: [ProFormaLineItem1]? = nil,
         bidderDriver: Driver1? = nil,
         bidderDriverId: String? = nil,
+        bidderOffChrtProviderOrg: OffChrtOrgData1? = nil,
+        bidderOffChrtProviderOrgDataId: String? = nil,
         bidderProviderOrg: OrgPublicData1? = nil,
         bidderProviderOrgId: String? = nil,
         bids: [Bid],
@@ -36,6 +40,8 @@ public struct BidThreadForListing1: Codable, Hashable, Sendable {
         self.acceptedProFormaLineItems = acceptedProFormaLineItems
         self.bidderDriver = bidderDriver
         self.bidderDriverId = bidderDriverId
+        self.bidderOffChrtProviderOrg = bidderOffChrtProviderOrg
+        self.bidderOffChrtProviderOrgDataId = bidderOffChrtProviderOrgDataId
         self.bidderProviderOrg = bidderProviderOrg
         self.bidderProviderOrgId = bidderProviderOrgId
         self.bids = bids
@@ -53,6 +59,8 @@ public struct BidThreadForListing1: Codable, Hashable, Sendable {
         self.acceptedProFormaLineItems = try container.decodeIfPresent([ProFormaLineItem1].self, forKey: .acceptedProFormaLineItems)
         self.bidderDriver = try container.decodeIfPresent(Driver1.self, forKey: .bidderDriver)
         self.bidderDriverId = try container.decodeIfPresent(String.self, forKey: .bidderDriverId)
+        self.bidderOffChrtProviderOrg = try container.decodeIfPresent(OffChrtOrgData1.self, forKey: .bidderOffChrtProviderOrg)
+        self.bidderOffChrtProviderOrgDataId = try container.decodeIfPresent(String.self, forKey: .bidderOffChrtProviderOrgDataId)
         self.bidderProviderOrg = try container.decodeIfPresent(OrgPublicData1.self, forKey: .bidderProviderOrg)
         self.bidderProviderOrgId = try container.decodeIfPresent(String.self, forKey: .bidderProviderOrgId)
         self.bids = try container.decode([Bid].self, forKey: .bids)
@@ -71,6 +79,8 @@ public struct BidThreadForListing1: Codable, Hashable, Sendable {
         try container.encodeIfPresent(self.acceptedProFormaLineItems, forKey: .acceptedProFormaLineItems)
         try container.encodeIfPresent(self.bidderDriver, forKey: .bidderDriver)
         try container.encodeIfPresent(self.bidderDriverId, forKey: .bidderDriverId)
+        try container.encodeIfPresent(self.bidderOffChrtProviderOrg, forKey: .bidderOffChrtProviderOrg)
+        try container.encodeIfPresent(self.bidderOffChrtProviderOrgDataId, forKey: .bidderOffChrtProviderOrgDataId)
         try container.encodeIfPresent(self.bidderProviderOrg, forKey: .bidderProviderOrg)
         try container.encodeIfPresent(self.bidderProviderOrgId, forKey: .bidderProviderOrgId)
         try container.encode(self.bids, forKey: .bids)
@@ -87,6 +97,8 @@ public struct BidThreadForListing1: Codable, Hashable, Sendable {
         case acceptedProFormaLineItems = "accepted_pro_forma_line_items"
         case bidderDriver = "bidder_driver"
         case bidderDriverId = "bidder_driver_id"
+        case bidderOffChrtProviderOrg = "bidder_off_chrt_provider_org"
+        case bidderOffChrtProviderOrgDataId = "bidder_off_chrt_provider_org_data_id"
         case bidderProviderOrg = "bidder_provider_org"
         case bidderProviderOrgId = "bidder_provider_org_id"
         case bids

@@ -4,6 +4,7 @@ public struct BidThread1: Codable, Hashable, Sendable {
     public let id: String
     public let acceptedProFormaLineItems: [ProFormaLineItem1]?
     public let bidderDriverId: String?
+    public let bidderOffChrtProviderOrgDataId: String?
     /// Must be a string starting with `org_`
     public let bidderProviderOrgId: String?
     public let bids: [Bid]
@@ -19,6 +20,7 @@ public struct BidThread1: Codable, Hashable, Sendable {
         id: String,
         acceptedProFormaLineItems: [ProFormaLineItem1]? = nil,
         bidderDriverId: String? = nil,
+        bidderOffChrtProviderOrgDataId: String? = nil,
         bidderProviderOrgId: String? = nil,
         bids: [Bid],
         createdAtTimestamp: Date,
@@ -31,6 +33,7 @@ public struct BidThread1: Codable, Hashable, Sendable {
         self.id = id
         self.acceptedProFormaLineItems = acceptedProFormaLineItems
         self.bidderDriverId = bidderDriverId
+        self.bidderOffChrtProviderOrgDataId = bidderOffChrtProviderOrgDataId
         self.bidderProviderOrgId = bidderProviderOrgId
         self.bids = bids
         self.createdAtTimestamp = createdAtTimestamp
@@ -46,6 +49,7 @@ public struct BidThread1: Codable, Hashable, Sendable {
         self.id = try container.decode(String.self, forKey: .id)
         self.acceptedProFormaLineItems = try container.decodeIfPresent([ProFormaLineItem1].self, forKey: .acceptedProFormaLineItems)
         self.bidderDriverId = try container.decodeIfPresent(String.self, forKey: .bidderDriverId)
+        self.bidderOffChrtProviderOrgDataId = try container.decodeIfPresent(String.self, forKey: .bidderOffChrtProviderOrgDataId)
         self.bidderProviderOrgId = try container.decodeIfPresent(String.self, forKey: .bidderProviderOrgId)
         self.bids = try container.decode([Bid].self, forKey: .bids)
         self.createdAtTimestamp = try container.decode(Date.self, forKey: .createdAtTimestamp)
@@ -62,6 +66,7 @@ public struct BidThread1: Codable, Hashable, Sendable {
         try container.encode(self.id, forKey: .id)
         try container.encodeIfPresent(self.acceptedProFormaLineItems, forKey: .acceptedProFormaLineItems)
         try container.encodeIfPresent(self.bidderDriverId, forKey: .bidderDriverId)
+        try container.encodeIfPresent(self.bidderOffChrtProviderOrgDataId, forKey: .bidderOffChrtProviderOrgDataId)
         try container.encodeIfPresent(self.bidderProviderOrgId, forKey: .bidderProviderOrgId)
         try container.encode(self.bids, forKey: .bids)
         try container.encode(self.createdAtTimestamp, forKey: .createdAtTimestamp)
@@ -76,6 +81,7 @@ public struct BidThread1: Codable, Hashable, Sendable {
         case id = "_id"
         case acceptedProFormaLineItems = "accepted_pro_forma_line_items"
         case bidderDriverId = "bidder_driver_id"
+        case bidderOffChrtProviderOrgDataId = "bidder_off_chrt_provider_org_data_id"
         case bidderProviderOrgId = "bidder_provider_org_id"
         case bids
         case createdAtTimestamp = "created_at_timestamp"

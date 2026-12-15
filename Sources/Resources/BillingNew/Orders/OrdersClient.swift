@@ -204,6 +204,39 @@ public final class OrdersClient: Sendable {
         )
     }
 
+    /// Records the whole days and nights of an onboard courier task group's service, replacing any earlier count, then re-prices so its sheets' day and night rates generate line items. | (OrderOnboardCourierServiceDurationUpdateReq) -> (OrderPricingRes)
+    ///
+    /// ```swift
+    /// import Foundation
+    /// import Chrt
+    ///
+    /// private func main() async throws {
+    ///     let client = ChrtClient(token: "<token>")
+    ///
+    ///     _ = try await client.billingNew.orders.updateOnboardCourierServiceDurationV1(
+    ///         orderId: "order_id",
+    ///         request: .init(
+    ///             days: 1,
+    ///             nights: 1,
+    ///             taskGroupId: "task_group_id"
+    ///         )
+    ///     )
+    /// }
+    ///
+    /// try await main()
+    /// ```
+    ///
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func updateOnboardCourierServiceDurationV1(orderId: String, request: Requests.OrderOnboardCourierServiceDurationUpdateReq, requestOptions: RequestOptions? = nil) async throws -> OrderPricingRes {
+        return try await httpClient.performRequest(
+            method: .put,
+            path: "/billing_new/orders/pricing/onboard_courier_service_duration/v1/\(orderId)",
+            body: request,
+            requestOptions: requestOptions,
+            responseType: OrderPricingRes.self
+        )
+    }
+
     /// Chooses the rate sheet for one billing relationship on one segment of an order, overriding the default, or marks it not billed (billing_type not_billed, rate_sheet_id null), then re-prices. | (OrderRateSheetSelectionUpdateReq) -> (OrderPricingRes)
     ///
     /// ```swift

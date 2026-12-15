@@ -17,4 +17,5 @@ public enum UnpricedReasonCodeEnum1: String, Codable, Hashable, CaseIterable, Se
     case noReceivableLinesToShare = "no_receivable_lines_to_share"
     case orderWideChargesLeftOut = "order_wide_charges_left_out"
     case noFuelSurchargeConfiguration = "no_fuel_surcharge_configuration"
+    case noOnboardCourierServiceDuration = "no_onboard_courier_service_duration"
 }

@@ -9,6 +9,7 @@ public struct ListingClientCreate1: Codable, Hashable, Sendable {
     public let listingDescription: String
     public let orgBiddingGroupIds: [String]?
     public let participantDriverIds: [String]?
+    public let participantOffChrtProviderOrgDataIds: [String]?
     public let participantProviderOrgIds: [String]?
     public let proFormaLineItems: [ProFormaLineItem1]?
     public let schemaVersion: Int?
@@ -28,6 +29,7 @@ public struct ListingClientCreate1: Codable, Hashable, Sendable {
         listingDescription: String,
         orgBiddingGroupIds: [String]? = nil,
         participantDriverIds: [String]? = nil,
+        participantOffChrtProviderOrgDataIds: [String]? = nil,
         participantProviderOrgIds: [String]? = nil,
         proFormaLineItems: [ProFormaLineItem1]? = nil,
         schemaVersion: Int? = nil,
@@ -45,6 +47,7 @@ public struct ListingClientCreate1: Codable, Hashable, Sendable {
         self.listingDescription = listingDescription
         self.orgBiddingGroupIds = orgBiddingGroupIds
         self.participantDriverIds = participantDriverIds
+        self.participantOffChrtProviderOrgDataIds = participantOffChrtProviderOrgDataIds
         self.participantProviderOrgIds = participantProviderOrgIds
         self.proFormaLineItems = proFormaLineItems
         self.schemaVersion = schemaVersion
@@ -65,6 +68,7 @@ public struct ListingClientCreate1: Codable, Hashable, Sendable {
         self.listingDescription = try container.decode(String.self, forKey: .listingDescription)
         self.orgBiddingGroupIds = try container.decodeIfPresent([String].self, forKey: .orgBiddingGroupIds)
         self.participantDriverIds = try container.decodeIfPresent([String].self, forKey: .participantDriverIds)
+        self.participantOffChrtProviderOrgDataIds = try container.decodeIfPresent([String].self, forKey: .participantOffChrtProviderOrgDataIds)
         self.participantProviderOrgIds = try container.decodeIfPresent([String].self, forKey: .participantProviderOrgIds)
         self.proFormaLineItems = try container.decodeIfPresent([ProFormaLineItem1].self, forKey: .proFormaLineItems)
         self.schemaVersion = try container.decodeIfPresent(Int.self, forKey: .schemaVersion)
@@ -86,6 +90,7 @@ public struct ListingClientCreate1: Codable, Hashable, Sendable {
         try container.encode(self.listingDescription, forKey: .listingDescription)
         try container.encodeIfPresent(self.orgBiddingGroupIds, forKey: .orgBiddingGroupIds)
         try container.encodeIfPresent(self.participantDriverIds, forKey: .participantDriverIds)
+        try container.encodeIfPresent(self.participantOffChrtProviderOrgDataIds, forKey: .participantOffChrtProviderOrgDataIds)
         try container.encodeIfPresent(self.participantProviderOrgIds, forKey: .participantProviderOrgIds)
         try container.encodeIfPresent(self.proFormaLineItems, forKey: .proFormaLineItems)
         try container.encodeIfPresent(self.schemaVersion, forKey: .schemaVersion)
@@ -105,6 +110,7 @@ public struct ListingClientCreate1: Codable, Hashable, Sendable {
         case listingDescription = "listing_description"
         case orgBiddingGroupIds = "org_bidding_group_ids"
         case participantDriverIds = "participant_driver_ids"
+        case participantOffChrtProviderOrgDataIds = "participant_off_chrt_provider_org_data_ids"
         case participantProviderOrgIds = "participant_provider_org_ids"
         case proFormaLineItems = "pro_forma_line_items"
         case schemaVersion = "schema_version"

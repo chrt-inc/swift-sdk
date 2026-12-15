@@ -21,6 +21,7 @@ public enum ListingActionEnum: String, Codable, Hashable, CaseIterable, Sendable
     case removeProviderParticipants
     case removeDriverParticipants
     case cancelListing
+    case recordOffChrtProviderBid
     case readListingForBidder
     case createBidThread
     case readBidThread
@@ -33,6 +34,8 @@ public enum ListingActionEnum: String, Codable, Hashable, CaseIterable, Sendable
     case updateOrgBiddingGroupName
     case addOrgBiddingGroupProvider
     case removeOrgBiddingGroupProvider
+    case addOrgBiddingGroupOffChrtProvider
+    case removeOrgBiddingGroupOffChrtProvider
     case deleteOrgBiddingGroup
     case readDriverBiddingGroup
     case updateDriverBiddingGroupName

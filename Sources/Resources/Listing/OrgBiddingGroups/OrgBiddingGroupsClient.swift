@@ -7,6 +7,34 @@ public final class OrgBiddingGroupsClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
+    /// Adds an off-chrt provider to a bidding group. It must be a provider off-chrt org record owned by the caller's org. Duplicate adds are idempotent ($addToSet). | () -> (bool)
+    ///
+    /// ```swift
+    /// import Foundation
+    /// import Chrt
+    ///
+    /// private func main() async throws {
+    ///     let client = ChrtClient(token: "<token>")
+    ///
+    ///     _ = try await client.listing.orgBiddingGroups.addOffChrtProviderMemberV1(
+    ///         groupId: "group_id",
+    ///         offChrtOrgDataId: "off_chrt_org_data_id"
+    ///     )
+    /// }
+    ///
+    /// try await main()
+    /// ```
+    ///
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func addOffChrtProviderMemberV1(groupId: String, offChrtOrgDataId: String, requestOptions: RequestOptions? = nil) async throws -> Bool {
+        return try await httpClient.performRequest(
+            method: .post,
+            path: "/listing/org_bidding_groups/add_off_chrt_provider_member/v1/\(groupId)/\(offChrtOrgDataId)",
+            requestOptions: requestOptions,
+            responseType: Bool.self
+        )
+    }
+
     /// Adds an on-chrt provider org to a bidding group. The provider must have a live provider -> provider connection to the caller's org. Duplicate adds are idempotent ($addToSet). | () -> (bool)
     ///
     /// ```swift
@@ -61,7 +89,7 @@ public final class OrgBiddingGroupsClient: Sendable {
         )
     }
 
-    /// Creates an org bidding group owned by the caller's org. The group starts empty — add members via /add_provider_member. | (OrgBiddingGroupClientCreate1) -> (PydanticObjectId)
+    /// Creates an org bidding group owned by the caller's org. The group starts empty — add members via /add_provider_member or /add_off_chrt_provider_member. | (OrgBiddingGroupClientCreate1) -> (PydanticObjectId)
     ///
     /// ```swift
     /// import Foundation
@@ -90,7 +118,7 @@ public final class OrgBiddingGroupsClient: Sendable {
         )
     }
 
-    /// Hard-deletes an org bidding group. Live Listings that used this group as a source are unaffected — they hold their own snapshotted `participant_provider_org_ids`. | () -> (bool)
+    /// Hard-deletes an org bidding group. Live Listings that used this group as a source are unaffected — they hold their own snapshotted `participant_provider_org_ids` and `participant_off_chrt_provider_org_data_ids`. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -115,7 +143,7 @@ public final class OrgBiddingGroupsClient: Sendable {
         )
     }
 
-    /// Lists org bidding groups owned by the caller's org with filtering, sorting, pagination, and member organization public data. | () -> (OrgBiddingGroupListRes)
+    /// Lists org bidding groups owned by the caller's org with filtering, sorting, pagination, member organization public data, and off-chrt provider records. | () -> (OrgBiddingGroupListRes)
     ///
     /// ```swift
     /// import Foundation
@@ -168,6 +196,34 @@ public final class OrgBiddingGroupsClient: Sendable {
             ],
             requestOptions: requestOptions,
             responseType: OrgBiddingGroupListRes.self
+        )
+    }
+
+    /// Removes an off-chrt provider from a bidding group. No-op if not a member. Live Listings retain their snapshotted members. | () -> (bool)
+    ///
+    /// ```swift
+    /// import Foundation
+    /// import Chrt
+    ///
+    /// private func main() async throws {
+    ///     let client = ChrtClient(token: "<token>")
+    ///
+    ///     _ = try await client.listing.orgBiddingGroups.removeOffChrtProviderMemberV1(
+    ///         groupId: "group_id",
+    ///         offChrtOrgDataId: "off_chrt_org_data_id"
+    ///     )
+    /// }
+    ///
+    /// try await main()
+    /// ```
+    ///
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func removeOffChrtProviderMemberV1(groupId: String, offChrtOrgDataId: String, requestOptions: RequestOptions? = nil) async throws -> Bool {
+        return try await httpClient.performRequest(
+            method: .delete,
+            path: "/listing/org_bidding_groups/remove_off_chrt_provider_member/v1/\(groupId)/\(offChrtOrgDataId)",
+            requestOptions: requestOptions,
+            responseType: Bool.self
         )
     }
 

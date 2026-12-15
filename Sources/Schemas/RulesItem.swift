@@ -14,7 +14,9 @@ public enum RulesItem: Codable, Hashable, Sendable {
     case locationRate(LocationRateChargeRule1)
     case longDistanceMileage(LongDistanceMileageChargeRule1)
     case mileage(MileageChargeRule1)
+    case onboardCourierDayRate(OnboardCourierDayRateChargeRule1)
     case onboardCourierMissionBase(OnboardCourierMissionBaseChargeRule1)
+    case onboardCourierNightRate(OnboardCourierNightRateChargeRule1)
     case orderMinimum(OrderMinimumChargeRule1)
     case pickAndHold(PickAndHoldChargeRule1)
     case pieceCount(PieceCountChargeRule1)
@@ -57,8 +59,12 @@ public enum RulesItem: Codable, Hashable, Sendable {
             self = .longDistanceMileage(try LongDistanceMileageChargeRule1(from: decoder))
         case "mileage":
             self = .mileage(try MileageChargeRule1(from: decoder))
+        case "onboard_courier_day_rate":
+            self = .onboardCourierDayRate(try OnboardCourierDayRateChargeRule1(from: decoder))
         case "onboard_courier_mission_base":
             self = .onboardCourierMissionBase(try OnboardCourierMissionBaseChargeRule1(from: decoder))
+        case "onboard_courier_night_rate":
+            self = .onboardCourierNightRate(try OnboardCourierNightRateChargeRule1(from: decoder))
         case "order_minimum":
             self = .orderMinimum(try OrderMinimumChargeRule1(from: decoder))
         case "pick_and_hold":
@@ -133,8 +139,14 @@ public enum RulesItem: Codable, Hashable, Sendable {
         case .mileage(let data):
             try container.encode("mileage", forKey: .ruleType)
             try data.encode(to: encoder)
+        case .onboardCourierDayRate(let data):
+            try container.encode("onboard_courier_day_rate", forKey: .ruleType)
+            try data.encode(to: encoder)
         case .onboardCourierMissionBase(let data):
             try container.encode("onboard_courier_mission_base", forKey: .ruleType)
+            try data.encode(to: encoder)
+        case .onboardCourierNightRate(let data):
+            try container.encode("onboard_courier_night_rate", forKey: .ruleType)
             try data.encode(to: encoder)
         case .orderMinimum(let data):
             try container.encode("order_minimum", forKey: .ruleType)

@@ -243,7 +243,7 @@ public final class BidThreadsClient: Sendable {
         )
     }
 
-    /// Lists bid threads with bidder driver/provider profiles, filtering, sorting, and pagination for the listing's owner. | () -> (BidThreadForListingListRes)
+    /// Lists bid threads with bidder driver, provider, and off-chrt provider profiles, filtering, sorting, and pagination for the listing's owner. | () -> (BidThreadForListingListRes)
     ///
     /// ```swift
     /// import Foundation
@@ -369,6 +369,47 @@ public final class BidThreadsClient: Sendable {
             ],
             requestOptions: requestOptions,
             responseType: BidThreadListRes.self
+        )
+    }
+
+    /// Records a quote an off-chrt provider sent the lister, opening its bid thread or adding a counteroffer. | (BidThreadsRecordOffChrtProviderBidReq) -> (PydanticObjectId)
+    ///
+    /// ```swift
+    /// import Foundation
+    /// import Chrt
+    ///
+    /// private func main() async throws {
+    ///     let client = ChrtClient(token: "<token>")
+    ///
+    ///     _ = try await client.listing.bidThreads.recordOffChrtProviderBidV1(
+    ///         listingId: "listing_id",
+    ///         request: .init(
+    ///             offChrtProviderOrgDataId: "off_chrt_provider_org_data_id",
+    ///             proFormaLineItems: [
+    ///                 ProFormaLineItem1(
+    ///                     currencyCode: .usd,
+    ///                     description: "description",
+    ///                     lineItemType: .baseRate,
+    ///                     provenance: .rateSheet,
+    ///                     quantity: 1.1,
+    ///                     unitPrice: 1.1
+    ///                 )
+    ///             ]
+    ///         )
+    ///     )
+    /// }
+    ///
+    /// try await main()
+    /// ```
+    ///
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func recordOffChrtProviderBidV1(listingId: String, request: Requests.BidThreadsRecordOffChrtProviderBidReq, requestOptions: RequestOptions? = nil) async throws -> String {
+        return try await httpClient.performRequest(
+            method: .post,
+            path: "/listing/bid_threads/record_off_chrt_provider_bid/v1/\(listingId)",
+            body: request,
+            requestOptions: requestOptions,
+            responseType: String.self
         )
     }
 

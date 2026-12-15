@@ -50,6 +50,7 @@ import Chrt
                       }
                     ],
                     "bidder_driver_id": "bidder_driver_id",
+                    "bidder_off_chrt_provider_org_data_id": "bidder_off_chrt_provider_org_data_id",
                     "bidder_provider_org_id": "bidder_provider_org_id",
                     "bids": [
                       {
@@ -93,6 +94,7 @@ import Chrt
                     )
                 ]),
                 bidderDriverId: Optional("bidder_driver_id"),
+                bidderOffChrtProviderOrgDataId: Optional("bidder_off_chrt_provider_org_data_id"),
                 bidderProviderOrgId: Optional("bidder_provider_org_id"),
                 bids: [
                     Bid(
@@ -233,6 +235,7 @@ import Chrt
                         }
                       ],
                       "bidder_driver_id": "bidder_driver_id",
+                      "bidder_off_chrt_provider_org_data_id": "bidder_off_chrt_provider_org_data_id",
                       "bidder_provider_org_id": "bidder_provider_org_id",
                       "bids": [
                         {
@@ -274,6 +277,7 @@ import Chrt
                         )
                     ]),
                     bidderDriverId: Optional("bidder_driver_id"),
+                    bidderOffChrtProviderOrgDataId: Optional("bidder_off_chrt_provider_org_data_id"),
                     bidderProviderOrgId: Optional("bidder_provider_org_id"),
                     bids: [
                         Bid(
@@ -338,6 +342,15 @@ import Chrt
                         "user_id": "user_id"
                       },
                       "bidder_driver_id": "bidder_driver_id",
+                      "bidder_off_chrt_provider_org": {
+                        "_id": "_id",
+                        "created_by_user_id": "created_by_user_id",
+                        "name": "name",
+                        "org_type": "provider",
+                        "owned_by_org_id": "owned_by_org_id",
+                        "schema_version": 1
+                      },
+                      "bidder_off_chrt_provider_org_data_id": "bidder_off_chrt_provider_org_data_id",
                       "bidder_provider_org": {
                         "_id": "_id",
                         "name": "name",
@@ -392,6 +405,15 @@ import Chrt
                         userId: "user_id"
                     )),
                     bidderDriverId: Optional("bidder_driver_id"),
+                    bidderOffChrtProviderOrg: Optional(OffChrtOrgData1(
+                        id: "_id",
+                        createdByUserId: "created_by_user_id",
+                        name: "name",
+                        orgType: OrgTypeEnum.provider,
+                        ownedByOrgId: "owned_by_org_id",
+                        schemaVersion: 1
+                    )),
+                    bidderOffChrtProviderOrgDataId: Optional("bidder_off_chrt_provider_org_data_id"),
                     bidderProviderOrg: Optional(OrgPublicData1(
                         id: "_id",
                         name: "name",
@@ -458,6 +480,7 @@ import Chrt
                         }
                       ],
                       "bidder_driver_id": "bidder_driver_id",
+                      "bidder_off_chrt_provider_org_data_id": "bidder_off_chrt_provider_org_data_id",
                       "bidder_provider_org_id": "bidder_provider_org_id",
                       "bids": [
                         {
@@ -499,6 +522,7 @@ import Chrt
                         )
                     ]),
                     bidderDriverId: Optional("bidder_driver_id"),
+                    bidderOffChrtProviderOrgDataId: Optional("bidder_off_chrt_provider_org_data_id"),
                     bidderProviderOrgId: Optional("bidder_provider_org_id"),
                     bids: [
                         Bid(
@@ -532,6 +556,41 @@ import Chrt
             filterCreatedAtTimestampLte: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
             filterStatusChangedAtTimestampGte: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
             filterStatusChangedAtTimestampLte: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
+    @Test func recordOffChrtProviderBidV11() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Foundation.Data(
+                #"""
+                string
+                """#.utf8
+            )
+        )
+        let client = ChrtClient(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = "string"
+        let response = try await client.listing.bidThreads.recordOffChrtProviderBidV1(
+            listingId: "listing_id",
+            request: .init(
+                offChrtProviderOrgDataId: "off_chrt_provider_org_data_id",
+                proFormaLineItems: [
+                    ProFormaLineItem1(
+                        currencyCode: .usd,
+                        description: "description",
+                        lineItemType: .baseRate,
+                        provenance: .rateSheet,
+                        quantity: 1.1,
+                        unitPrice: 1.1
+                    )
+                ]
+            ),
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
         )
         try #require(response == expectedResponse)

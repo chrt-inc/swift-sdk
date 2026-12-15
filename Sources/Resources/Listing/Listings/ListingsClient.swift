@@ -36,7 +36,7 @@ public final class ListingsClient: Sendable {
         )
     }
 
-    /// Expands the audience of an OPEN PROVIDERS listing. Ad-hoc provider picks are unioned with expanded org bidding groups, then `$addToSet` onto the listing. Rejected for DRIVERS listings. | (ListingAddProviderParticipantsReq) -> (bool)
+    /// Expands the audience of an OPEN PROVIDERS listing. Ad-hoc on-chrt and off-chrt provider picks are unioned with expanded org bidding groups, then `$addToSet` onto the listing. Newly added off-chrt providers are emailed. Rejected for DRIVERS listings. | (ListingAddProviderParticipantsReq) -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -196,7 +196,7 @@ public final class ListingsClient: Sendable {
         )
     }
 
-    /// Creates a provider listing for a task group on an order that the caller's org coordinates. The request audience must be providers. | (ListingClientCreate1) -> (PydanticObjectId)
+    /// Creates a provider listing for a task group on an order that the caller's org coordinates. The request audience must be providers. Off-chrt providers (ad-hoc or via org bidding groups) are emailed the listing with reply-to set to the caller. | (ListingClientCreate1) -> (PydanticObjectId)
     ///
     /// ```swift
     /// import Foundation
@@ -475,7 +475,7 @@ public final class ListingsClient: Sendable {
         )
     }
 
-    /// Narrows the audience of an OPEN PROVIDERS listing. Rejected for any participant with a live (OPEN) BidThread. Rejected for DRIVERS listings. | (ListingRemoveProviderParticipantsReq) -> (bool)
+    /// Narrows the audience of an OPEN PROVIDERS listing. Rejected for any participant, on or off chrt, with a live (OPEN) BidThread. Rejected for DRIVERS listings. | (ListingRemoveProviderParticipantsReq) -> (bool)
     ///
     /// ```swift
     /// import Foundation

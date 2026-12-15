@@ -24,6 +24,7 @@ public enum InvoiceLineItemTypeEnum1: String, Codable, Hashable, CaseIterable, S
     case insurance
     case offNetworkCarrier = "off_network_carrier"
     case obcDayRate = "obc_day_rate"
+    case obcNightRate = "obc_night_rate"
     case flightTicket = "flight_ticket"
     case pieceCount = "piece_count"
     case weight

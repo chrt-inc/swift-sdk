@@ -220,6 +220,9 @@ import Chrt
                     "participant_driver_ids": [
                       "participant_driver_ids"
                     ],
+                    "participant_off_chrt_provider_org_data_ids": [
+                      "participant_off_chrt_provider_org_data_ids"
+                    ],
                     "participant_provider_org_ids": [
                       "participant_provider_org_ids"
                     ],
@@ -279,6 +282,9 @@ import Chrt
                 participantDriverIds: Optional([
                     "participant_driver_ids"
                 ]),
+                participantOffChrtProviderOrgDataIds: Optional([
+                    "participant_off_chrt_provider_org_data_ids"
+                ]),
                 participantProviderOrgIds: Optional([
                     "participant_provider_org_ids"
                 ]),
@@ -337,6 +343,9 @@ import Chrt
                     "participant_driver_ids": [
                       "participant_driver_ids"
                     ],
+                    "participant_off_chrt_provider_org_data_ids": [
+                      "participant_off_chrt_provider_org_data_ids"
+                    ],
                     "participant_provider_org_ids": [
                       "participant_provider_org_ids"
                     ],
@@ -390,6 +399,9 @@ import Chrt
                 ]),
                 participantDriverIds: Optional([
                     "participant_driver_ids"
+                ]),
+                participantOffChrtProviderOrgDataIds: Optional([
+                    "participant_off_chrt_provider_org_data_ids"
                 ]),
                 participantProviderOrgIds: Optional([
                     "participant_provider_org_ids"
@@ -526,6 +538,9 @@ import Chrt
                       "participant_driver_ids": [
                         "participant_driver_ids"
                       ],
+                      "participant_off_chrt_provider_org_data_ids": [
+                        "participant_off_chrt_provider_org_data_ids"
+                      ],
                       "participant_provider_org_ids": [
                         "participant_provider_org_ids"
                       ],
@@ -582,6 +597,9 @@ import Chrt
                     ]),
                     participantDriverIds: Optional([
                         "participant_driver_ids"
+                    ]),
+                    participantOffChrtProviderOrgDataIds: Optional([
+                        "participant_off_chrt_provider_org_data_ids"
                     ]),
                     participantProviderOrgIds: Optional([
                         "participant_provider_org_ids"

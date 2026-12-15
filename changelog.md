@@ -1,3 +1,14 @@
+## 2.0.0 - 2026-12-15
+### Breaking Changes
+* **`RulesItem`** — two new cases (`onboardCourierDayRate` and `onboardCourierNightRate`) added to this enum; exhaustive `switch` statements without a `default` branch will fail to compile — add a `default` case or handle the new variants.
+* **`UnpricedReasonCodeEnum1`** — new case `noOnboardCourierServiceDuration` added; exhaustive `switch` statements without a `default` branch will fail to compile — add a `default` case or handle the new variant.
+### Added
+* **`OnboardCourierDayRateChargeRule1`** and **`OnboardCourierNightRateChargeRule1`** — new schema types representing day-rate and night-rate charge rules for onboard courier services.
+* **`OnboardCourierServiceDuration1`** and **`OrderBillingState1.onboardCourierServiceDurations`** — new type and optional field tracking onboard courier service durations (days/nights per task group) on order billing state responses.
+* **`BillingNew.OrdersClient.updateOnboardCourierServiceDurationV1`** — new endpoint for updating the onboard courier service duration (days, nights, task group) on a billing order.
+* **`Listing.BidThreadsClient.recordOffChrtProviderBidV1`**, **`Listing.OrgBiddingGroupsClient.addOffChrtProviderMemberV1`**, and **`removeOffChrtProviderMemberV1`** — new endpoints for recording off-platform provider bids and managing off-chrt provider membership in org bidding groups.
+* **Off-chrt provider fields** — new optional fields (`offChrtProviderOrgDataIds`, `offChrtProviders`, `participantOffChrtProviderOrgDataIds`, `bidderOffChrtProviderOrgDataId`, `bidderOffChrtProviderOrg`) added across `OrgBiddingGroup1`, `OrgBiddingGroupListItemRes`, `ListingClientCreate1`, and `BidThread` to surface off-platform provider data.
+
 ## 1.1149.0 - 2026-12-14
 ### Added
 * **`OrderTemplateNewNotificationIntentAdHoc1`** — new schema type representing an ad-hoc notification intent with a `contactId` and optional per-channel event arrays (`emailEvents`, `pushEvents`, `smsEvents`).

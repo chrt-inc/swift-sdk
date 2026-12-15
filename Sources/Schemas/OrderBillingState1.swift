@@ -10,6 +10,7 @@ public struct OrderBillingState1: Codable, Hashable, Sendable {
     public let lastEditedAtTimestamp: Date
     /// Must be a string starting with `user_`
     public let lastEditedByUserId: String?
+    public let onboardCourierServiceDurations: [OnboardCourierServiceDuration1]?
     public let orderId: String
     /// Must be a string starting with `org_`
     public let ownedByOrgId: String
@@ -27,6 +28,7 @@ public struct OrderBillingState1: Codable, Hashable, Sendable {
         enabledSurchargeTypes: [OrderBillingSurchargeTypeEnum1]? = nil,
         lastEditedAtTimestamp: Date,
         lastEditedByUserId: String? = nil,
+        onboardCourierServiceDurations: [OnboardCourierServiceDuration1]? = nil,
         orderId: String,
         ownedByOrgId: String,
         rateSheetSelections: [RateSheetSelection1]? = nil,
@@ -41,6 +43,7 @@ public struct OrderBillingState1: Codable, Hashable, Sendable {
         self.enabledSurchargeTypes = enabledSurchargeTypes
         self.lastEditedAtTimestamp = lastEditedAtTimestamp
         self.lastEditedByUserId = lastEditedByUserId
+        self.onboardCourierServiceDurations = onboardCourierServiceDurations
         self.orderId = orderId
         self.ownedByOrgId = ownedByOrgId
         self.rateSheetSelections = rateSheetSelections
@@ -58,6 +61,7 @@ public struct OrderBillingState1: Codable, Hashable, Sendable {
         self.enabledSurchargeTypes = try container.decodeIfPresent([OrderBillingSurchargeTypeEnum1].self, forKey: .enabledSurchargeTypes)
         self.lastEditedAtTimestamp = try container.decode(Date.self, forKey: .lastEditedAtTimestamp)
         self.lastEditedByUserId = try container.decodeIfPresent(String.self, forKey: .lastEditedByUserId)
+        self.onboardCourierServiceDurations = try container.decodeIfPresent([OnboardCourierServiceDuration1].self, forKey: .onboardCourierServiceDurations)
         self.orderId = try container.decode(String.self, forKey: .orderId)
         self.ownedByOrgId = try container.decode(String.self, forKey: .ownedByOrgId)
         self.rateSheetSelections = try container.decodeIfPresent([RateSheetSelection1].self, forKey: .rateSheetSelections)
@@ -76,6 +80,7 @@ public struct OrderBillingState1: Codable, Hashable, Sendable {
         try container.encodeIfPresent(self.enabledSurchargeTypes, forKey: .enabledSurchargeTypes)
         try container.encode(self.lastEditedAtTimestamp, forKey: .lastEditedAtTimestamp)
         try container.encodeIfPresent(self.lastEditedByUserId, forKey: .lastEditedByUserId)
+        try container.encodeIfPresent(self.onboardCourierServiceDurations, forKey: .onboardCourierServiceDurations)
         try container.encode(self.orderId, forKey: .orderId)
         try container.encode(self.ownedByOrgId, forKey: .ownedByOrgId)
         try container.encodeIfPresent(self.rateSheetSelections, forKey: .rateSheetSelections)
@@ -92,6 +97,7 @@ public struct OrderBillingState1: Codable, Hashable, Sendable {
         case enabledSurchargeTypes = "enabled_surcharge_types"
         case lastEditedAtTimestamp = "last_edited_at_timestamp"
         case lastEditedByUserId = "last_edited_by_user_id"
+        case onboardCourierServiceDurations = "onboard_courier_service_durations"
         case orderId = "order_id"
         case ownedByOrgId = "owned_by_org_id"
         case rateSheetSelections = "rate_sheet_selections"

@@ -7916,6 +7916,92 @@ try await main()
 </dl>
 </details>
 
+<details><summary><code>client.billingNew.orders.<a href="/Sources/Resources/BillingNew/Orders/OrdersClient.swift">updateOnboardCourierServiceDurationV1</a>(orderId: String, request: Requests.OrderOnboardCourierServiceDurationUpdateReq, requestOptions: RequestOptions?) -> OrderPricingRes</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Records the whole days and nights of an onboard courier task group's service, replacing any earlier count, then re-prices so its sheets' day and night rates generate line items. | (OrderOnboardCourierServiceDurationUpdateReq) -> (OrderPricingRes)
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Chrt
+
+private func main() async throws {
+    let client = ChrtClient(token: "<token>")
+
+    _ = try await client.billingNew.orders.updateOnboardCourierServiceDurationV1(
+        orderId: "order_id",
+        request: .init(
+            days: 1,
+            nights: 1,
+            taskGroupId: "task_group_id"
+        )
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**orderId:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Requests.OrderOnboardCourierServiceDurationUpdateReq` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.billingNew.orders.<a href="/Sources/Resources/BillingNew/Orders/OrdersClient.swift">updateRateSheetSelectionV1</a>(orderId: String, request: Requests.OrderRateSheetSelectionUpdateReq, requestOptions: RequestOptions?) -> OrderPricingRes</code></summary>
 <dl>
 <dd>
@@ -14038,7 +14124,7 @@ try await main()
 <dl>
 <dd>
 
-Lists bid threads with bidder driver/provider profiles, filtering, sorting, and pagination for the listing's owner. | () -> (BidThreadForListingListRes)
+Lists bid threads with bidder driver, provider, and off-chrt provider profiles, filtering, sorting, and pagination for the listing's owner. | () -> (BidThreadForListingListRes)
 </dd>
 </dl>
 </dd>
@@ -14364,6 +14450,100 @@ try await main()
 <dd>
 
 **filterStatusChangedAtTimestampLte:** `Date?` — Filter status_changed_at_timestamp <= value (inclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.listing.bidThreads.<a href="/Sources/Resources/Listing/BidThreads/BidThreadsClient.swift">recordOffChrtProviderBidV1</a>(listingId: String, request: Requests.BidThreadsRecordOffChrtProviderBidReq, requestOptions: RequestOptions?) -> String</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Records a quote an off-chrt provider sent the lister, opening its bid thread or adding a counteroffer. | (BidThreadsRecordOffChrtProviderBidReq) -> (PydanticObjectId)
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Chrt
+
+private func main() async throws {
+    let client = ChrtClient(token: "<token>")
+
+    _ = try await client.listing.bidThreads.recordOffChrtProviderBidV1(
+        listingId: "listing_id",
+        request: .init(
+            offChrtProviderOrgDataId: "off_chrt_provider_org_data_id",
+            proFormaLineItems: [
+                ProFormaLineItem1(
+                    currencyCode: .usd,
+                    description: "description",
+                    lineItemType: .baseRate,
+                    provenance: .rateSheet,
+                    quantity: 1.1,
+                    unitPrice: 1.1
+                )
+            ]
+        )
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**listingId:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Requests.BidThreadsRecordOffChrtProviderBidReq` 
     
 </dd>
 </dl>
@@ -15179,7 +15359,7 @@ try await main()
 <dl>
 <dd>
 
-Expands the audience of an OPEN PROVIDERS listing. Ad-hoc provider picks are unioned with expanded org bidding groups, then `$addToSet` onto the listing. Rejected for DRIVERS listings. | (ListingAddProviderParticipantsReq) -> (bool)
+Expands the audience of an OPEN PROVIDERS listing. Ad-hoc on-chrt and off-chrt provider picks are unioned with expanded org bidding groups, then `$addToSet` onto the listing. Newly added off-chrt providers are emailed. Rejected for DRIVERS listings. | (ListingAddProviderParticipantsReq) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -15621,7 +15801,7 @@ try await main()
 <dl>
 <dd>
 
-Creates a provider listing for a task group on an order that the caller's org coordinates. The request audience must be providers. | (ListingClientCreate1) -> (PydanticObjectId)
+Creates a provider listing for a task group on an order that the caller's org coordinates. The request audience must be providers. Off-chrt providers (ad-hoc or via org bidding groups) are emailed the listing with reply-to set to the caller. | (ListingClientCreate1) -> (PydanticObjectId)
 </dd>
 </dl>
 </dd>
@@ -16370,7 +16550,7 @@ try await main()
 <dl>
 <dd>
 
-Narrows the audience of an OPEN PROVIDERS listing. Rejected for any participant with a live (OPEN) BidThread. Rejected for DRIVERS listings. | (ListingRemoveProviderParticipantsReq) -> (bool)
+Narrows the audience of an OPEN PROVIDERS listing. Rejected for any participant, on or off chrt, with a live (OPEN) BidThread. Rejected for DRIVERS listings. | (ListingRemoveProviderParticipantsReq) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -16523,6 +16703,88 @@ try await main()
 </details>
 
 ## Listing OrgBiddingGroups
+<details><summary><code>client.listing.orgBiddingGroups.<a href="/Sources/Resources/Listing/OrgBiddingGroups/OrgBiddingGroupsClient.swift">addOffChrtProviderMemberV1</a>(groupId: String, offChrtOrgDataId: String, requestOptions: RequestOptions?) -> Bool</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Adds an off-chrt provider to a bidding group. It must be a provider off-chrt org record owned by the caller's org. Duplicate adds are idempotent ($addToSet). | () -> (bool)
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Chrt
+
+private func main() async throws {
+    let client = ChrtClient(token: "<token>")
+
+    _ = try await client.listing.orgBiddingGroups.addOffChrtProviderMemberV1(
+        groupId: "group_id",
+        offChrtOrgDataId: "off_chrt_org_data_id"
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**groupId:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**offChrtOrgDataId:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.listing.orgBiddingGroups.<a href="/Sources/Resources/Listing/OrgBiddingGroups/OrgBiddingGroupsClient.swift">addProviderMemberV1</a>(groupId: String, providerOrgId: String, requestOptions: RequestOptions?) -> Bool</code></summary>
 <dl>
 <dd>
@@ -16688,7 +16950,7 @@ try await main()
 <dl>
 <dd>
 
-Creates an org bidding group owned by the caller's org. The group starts empty — add members via /add_provider_member. | (OrgBiddingGroupClientCreate1) -> (PydanticObjectId)
+Creates an org bidding group owned by the caller's org. The group starts empty — add members via /add_provider_member or /add_off_chrt_provider_member. | (OrgBiddingGroupClientCreate1) -> (PydanticObjectId)
 </dd>
 </dl>
 </dd>
@@ -16762,7 +17024,7 @@ try await main()
 <dl>
 <dd>
 
-Hard-deletes an org bidding group. Live Listings that used this group as a source are unaffected — they hold their own snapshotted `participant_provider_org_ids`. | () -> (bool)
+Hard-deletes an org bidding group. Live Listings that used this group as a source are unaffected — they hold their own snapshotted `participant_provider_org_ids` and `participant_off_chrt_provider_org_data_ids`. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -16833,7 +17095,7 @@ try await main()
 <dl>
 <dd>
 
-Lists org bidding groups owned by the caller's org with filtering, sorting, pagination, and member organization public data. | () -> (OrgBiddingGroupListRes)
+Lists org bidding groups owned by the caller's org with filtering, sorting, pagination, member organization public data, and off-chrt provider records. | () -> (OrgBiddingGroupListRes)
 </dd>
 </dl>
 </dd>
@@ -16956,6 +17218,88 @@ try await main()
 <dd>
 
 **filterLastEditedAtTimestampLte:** `Date?` — Filter last_edited_at_timestamp <= value (inclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.listing.orgBiddingGroups.<a href="/Sources/Resources/Listing/OrgBiddingGroups/OrgBiddingGroupsClient.swift">removeOffChrtProviderMemberV1</a>(groupId: String, offChrtOrgDataId: String, requestOptions: RequestOptions?) -> Bool</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Removes an off-chrt provider from a bidding group. No-op if not a member. Live Listings retain their snapshotted members. | () -> (bool)
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Chrt
+
+private func main() async throws {
+    let client = ChrtClient(token: "<token>")
+
+    _ = try await client.listing.orgBiddingGroups.removeOffChrtProviderMemberV1(
+        groupId: "group_id",
+        offChrtOrgDataId: "off_chrt_org_data_id"
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**groupId:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**offChrtOrgDataId:** `String` 
     
 </dd>
 </dl>

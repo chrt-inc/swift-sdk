@@ -7,6 +7,7 @@ public struct OrgBiddingGroup1: Codable, Hashable, Sendable {
     public let createdByUserId: String
     public let groupName: String
     public let lastEditedAtTimestamp: Date
+    public let offChrtProviderOrgDataIds: [String]?
     /// Must be a string starting with `org_`
     public let ownerOrgId: String
     public let providerOrgIds: [String]?
@@ -20,6 +21,7 @@ public struct OrgBiddingGroup1: Codable, Hashable, Sendable {
         createdByUserId: String,
         groupName: String,
         lastEditedAtTimestamp: Date,
+        offChrtProviderOrgDataIds: [String]? = nil,
         ownerOrgId: String,
         providerOrgIds: [String]? = nil,
         schemaVersion: Int,
@@ -30,6 +32,7 @@ public struct OrgBiddingGroup1: Codable, Hashable, Sendable {
         self.createdByUserId = createdByUserId
         self.groupName = groupName
         self.lastEditedAtTimestamp = lastEditedAtTimestamp
+        self.offChrtProviderOrgDataIds = offChrtProviderOrgDataIds
         self.ownerOrgId = ownerOrgId
         self.providerOrgIds = providerOrgIds
         self.schemaVersion = schemaVersion
@@ -43,6 +46,7 @@ public struct OrgBiddingGroup1: Codable, Hashable, Sendable {
         self.createdByUserId = try container.decode(String.self, forKey: .createdByUserId)
         self.groupName = try container.decode(String.self, forKey: .groupName)
         self.lastEditedAtTimestamp = try container.decode(Date.self, forKey: .lastEditedAtTimestamp)
+        self.offChrtProviderOrgDataIds = try container.decodeIfPresent([String].self, forKey: .offChrtProviderOrgDataIds)
         self.ownerOrgId = try container.decode(String.self, forKey: .ownerOrgId)
         self.providerOrgIds = try container.decodeIfPresent([String].self, forKey: .providerOrgIds)
         self.schemaVersion = try container.decode(Int.self, forKey: .schemaVersion)
@@ -57,6 +61,7 @@ public struct OrgBiddingGroup1: Codable, Hashable, Sendable {
         try container.encode(self.createdByUserId, forKey: .createdByUserId)
         try container.encode(self.groupName, forKey: .groupName)
         try container.encode(self.lastEditedAtTimestamp, forKey: .lastEditedAtTimestamp)
+        try container.encodeIfPresent(self.offChrtProviderOrgDataIds, forKey: .offChrtProviderOrgDataIds)
         try container.encode(self.ownerOrgId, forKey: .ownerOrgId)
         try container.encodeIfPresent(self.providerOrgIds, forKey: .providerOrgIds)
         try container.encode(self.schemaVersion, forKey: .schemaVersion)
@@ -69,6 +74,7 @@ public struct OrgBiddingGroup1: Codable, Hashable, Sendable {
         case createdByUserId = "created_by_user_id"
         case groupName = "group_name"
         case lastEditedAtTimestamp = "last_edited_at_timestamp"
+        case offChrtProviderOrgDataIds = "off_chrt_provider_org_data_ids"
         case ownerOrgId = "owner_org_id"
         case providerOrgIds = "provider_org_ids"
         case schemaVersion = "schema_version"

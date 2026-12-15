@@ -3,6 +3,29 @@ import Testing
 import Chrt
 
 @Suite("OrgBiddingGroupsClient Wire Tests") struct OrgBiddingGroupsClientWireTests {
+    @Test func addOffChrtProviderMemberV11() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Foundation.Data(
+                #"""
+                true
+                """#.utf8
+            )
+        )
+        let client = ChrtClient(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = true
+        let response = try await client.listing.orgBiddingGroups.addOffChrtProviderMemberV1(
+            groupId: "group_id",
+            offChrtOrgDataId: "off_chrt_org_data_id",
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
     @Test func addProviderMemberV11() async throws -> Void {
         let stub = HTTPStub()
         stub.setResponse(
@@ -37,6 +60,9 @@ import Chrt
                   "created_by_user_id": "created_by_user_id",
                   "group_name": "group_name",
                   "last_edited_at_timestamp": "2024-01-15T09:30:00Z",
+                  "off_chrt_provider_org_data_ids": [
+                    "off_chrt_provider_org_data_ids"
+                  ],
                   "owner_org_id": "owner_org_id",
                   "provider_org_ids": [
                     "provider_org_ids"
@@ -57,6 +83,9 @@ import Chrt
             createdByUserId: "created_by_user_id",
             groupName: "group_name",
             lastEditedAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+            offChrtProviderOrgDataIds: Optional([
+                "off_chrt_provider_org_data_ids"
+            ]),
             ownerOrgId: "owner_org_id",
             providerOrgIds: Optional([
                 "provider_org_ids"
@@ -130,6 +159,19 @@ import Chrt
                       "created_by_user_id": "created_by_user_id",
                       "group_name": "group_name",
                       "last_edited_at_timestamp": "2024-01-15T09:30:00Z",
+                      "off_chrt_provider_org_data_ids": [
+                        "off_chrt_provider_org_data_ids"
+                      ],
+                      "off_chrt_providers": [
+                        {
+                          "_id": "_id",
+                          "created_by_user_id": "created_by_user_id",
+                          "name": "name",
+                          "org_type": "provider",
+                          "owned_by_org_id": "owned_by_org_id",
+                          "schema_version": 1
+                        }
+                      ],
                       "owner_org_id": "owner_org_id",
                       "provider_org_ids": [
                         "provider_org_ids"
@@ -164,6 +206,19 @@ import Chrt
                     createdByUserId: "created_by_user_id",
                     groupName: "group_name",
                     lastEditedAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+                    offChrtProviderOrgDataIds: Optional([
+                        "off_chrt_provider_org_data_ids"
+                    ]),
+                    offChrtProviders: Optional([
+                        OffChrtOrgData1(
+                            id: "_id",
+                            createdByUserId: "created_by_user_id",
+                            name: "name",
+                            orgType: OrgTypeEnum.provider,
+                            ownedByOrgId: "owned_by_org_id",
+                            schemaVersion: 1
+                        )
+                    ]),
                     ownerOrgId: "owner_org_id",
                     providerOrgIds: Optional([
                         "provider_org_ids"
@@ -193,6 +248,29 @@ import Chrt
             filterCreatedAtTimestampLte: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
             filterLastEditedAtTimestampGte: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
             filterLastEditedAtTimestampLte: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
+    @Test func removeOffChrtProviderMemberV11() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Foundation.Data(
+                #"""
+                true
+                """#.utf8
+            )
+        )
+        let client = ChrtClient(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = true
+        let response = try await client.listing.orgBiddingGroups.removeOffChrtProviderMemberV1(
+            groupId: "group_id",
+            offChrtOrgDataId: "off_chrt_org_data_id",
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
         )
         try #require(response == expectedResponse)
