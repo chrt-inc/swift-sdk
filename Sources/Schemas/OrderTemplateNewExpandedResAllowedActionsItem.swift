@@ -12,6 +12,7 @@ public enum OrderTemplateNewExpandedResAllowedActionsItem: Codable, Hashable, Se
     case billingActionEnum(BillingActionEnum)
     case integrationsActionEnum(IntegrationsActionEnum)
     case shippingIntegrationsActionEnum(ShippingIntegrationsActionEnum)
+    case libraryActionEnum(LibraryActionEnum)
     case usersActionEnum(UsersActionEnum)
 
     public init(from decoder: Decoder) throws {
@@ -38,6 +39,8 @@ public enum OrderTemplateNewExpandedResAllowedActionsItem: Codable, Hashable, Se
             self = .integrationsActionEnum(value)
         } else if let value = try? container.decode(ShippingIntegrationsActionEnum.self) {
             self = .shippingIntegrationsActionEnum(value)
+        } else if let value = try? container.decode(LibraryActionEnum.self) {
+            self = .libraryActionEnum(value)
         } else if let value = try? container.decode(UsersActionEnum.self) {
             self = .usersActionEnum(value)
         } else {
@@ -72,6 +75,8 @@ public enum OrderTemplateNewExpandedResAllowedActionsItem: Codable, Hashable, Se
         case .integrationsActionEnum(let value):
             try container.encode(value)
         case .shippingIntegrationsActionEnum(let value):
+            try container.encode(value)
+        case .libraryActionEnum(let value):
             try container.encode(value)
         case .usersActionEnum(let value):
             try container.encode(value)

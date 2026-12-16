@@ -14,6 +14,7 @@ public final class ChrtClient: Sendable {
     public let billingNew: BillingNewClient
     public let cargoOnFlightIntegrations: CargoOnFlightIntegrationsClient
     public let integrations: IntegrationsClient
+    public let library: LibraryClient
     public let listing: ListingClient
     public let notifications: NotificationsClient
     public let operations: OperationsClient
@@ -116,6 +117,7 @@ public final class ChrtClient: Sendable {
         self.billingNew = BillingNewClient(config: config)
         self.cargoOnFlightIntegrations = CargoOnFlightIntegrationsClient(config: config)
         self.integrations = IntegrationsClient(config: config)
+        self.library = LibraryClient(config: config)
         self.listing = ListingClient(config: config)
         self.notifications = NotificationsClient(config: config)
         self.operations = OperationsClient(config: config)

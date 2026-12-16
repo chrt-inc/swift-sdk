@@ -13469,6 +13469,482 @@ try await main()
 </dl>
 </details>
 
+## Library TableViews
+<details><summary><code>client.library.tableViews.<a href="/Sources/Resources/Library/TableViews/TableViewsClient.swift">createV1</a>(request: Requests.TableViewClientCreate1, requestOptions: RequestOptions?) -> TableView1</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates a table view for a UI table in the caller's organization. | (TableViewClientCreate1) -> (TableView1)
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Chrt
+
+private func main() async throws {
+    let client = ChrtClient(token: "<token>")
+
+    _ = try await client.library.tableViews.createV1(request: .init(
+        name: "name",
+        schemaVersion: 1,
+        table: .ordersForShipperOperators
+    ))
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Requests.TableViewClientCreate1` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.library.tableViews.<a href="/Sources/Resources/Library/TableViews/TableViewsClient.swift">deleteV1</a>(tableViewId: String, requestOptions: RequestOptions?) -> Bool</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes a table view created by the caller. | () -> (bool)
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Chrt
+
+private func main() async throws {
+    let client = ChrtClient(token: "<token>")
+
+    _ = try await client.library.tableViews.deleteV1(tableViewId: "table_view_id")
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**tableViewId:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.library.tableViews.<a href="/Sources/Resources/Library/TableViews/TableViewsClient.swift">listV1</a>(sortBy: TableViewSortByEnum?, sortOrder: SortOrderEnum?, page: Int?, pageSize: Int?, filterTable: [TableViewTableEnum1]?, filterCreatedByUserId: String?, filterLastEditedByUserId: String?, filterCreatedAtTimestampGte: Date?, filterCreatedAtTimestampLte: Date?, filterLastEditedAtTimestampGte: Date?, filterLastEditedAtTimestampLte: Date?, requestOptions: RequestOptions?) -> TableViewListRes</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists table views for the caller's organization with filtering, sorting, and pagination. | () -> (TableViewListRes)
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Chrt
+
+private func main() async throws {
+    let client = ChrtClient(token: "<token>")
+
+    _ = try await client.library.tableViews.listV1(
+        sortBy: .name,
+        sortOrder: .asc,
+        page: 1,
+        pageSize: 1,
+        filterTable: [
+            .ordersForShipperOperators
+        ],
+        filterCreatedByUserId: "filter_created_by_user_id",
+        filterLastEditedByUserId: "filter_last_edited_by_user_id",
+        filterCreatedAtTimestampGte: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+        filterCreatedAtTimestampLte: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+        filterLastEditedAtTimestampGte: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+        filterLastEditedAtTimestampLte: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**sortBy:** `TableViewSortByEnum?` — Field to sort by
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sortOrder:** `SortOrderEnum?` — Sort order (asc or desc)
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**page:** `Int?` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**pageSize:** `Int?` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**filterTable:** `[TableViewTableEnum1]?` — Filter by target UI table(s)
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**filterCreatedByUserId:** `String?` — Filter by creator user ID
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**filterLastEditedByUserId:** `String?` — Filter by last editor user ID
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**filterCreatedAtTimestampGte:** `Date?` — Filter created_at_timestamp >= value
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**filterCreatedAtTimestampLte:** `Date?` — Filter created_at_timestamp <= value
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**filterLastEditedAtTimestampGte:** `Date?` — Filter last_edited_at_timestamp >= value
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**filterLastEditedAtTimestampLte:** `Date?` — Filter last_edited_at_timestamp <= value
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.library.tableViews.<a href="/Sources/Resources/Library/TableViews/TableViewsClient.swift">updateV1</a>(tableViewId: String, request: Requests.TableViewClientUpdate1, requestOptions: RequestOptions?) -> TableView1</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Updates a table view created by the caller. | (TableViewClientUpdate1) -> (TableView1)
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Chrt
+
+private func main() async throws {
+    let client = ChrtClient(token: "<token>")
+
+    _ = try await client.library.tableViews.updateV1(
+        tableViewId: "table_view_id",
+        request: .init()
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**tableViewId:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Requests.TableViewClientUpdate1` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.library.tableViews.<a href="/Sources/Resources/Library/TableViews/TableViewsClient.swift">getV1</a>(tableViewId: String, table: TableViewTableEnum1?, requestOptions: RequestOptions?) -> TableView1</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieves a table view for the caller's organization, optionally requiring it to match a UI table. | () -> (TableView1)
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Chrt
+
+private func main() async throws {
+    let client = ChrtClient(token: "<token>")
+
+    _ = try await client.library.tableViews.getV1(
+        tableViewId: "table_view_id",
+        table: .ordersForShipperOperators
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**tableViewId:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**table:** `TableViewTableEnum1?` — Expected UI table for the table view; returns 404 on mismatch
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Listing BidThreads
 <details><summary><code>client.listing.bidThreads.<a href="/Sources/Resources/Listing/BidThreads/BidThreadsClient.swift">acceptV1</a>(bidThreadId: String, request: BidAppendReq, requestOptions: RequestOptions?) -> Bool</code></summary>
 <dl>
@@ -29191,471 +29667,6 @@ try await main()
 <dd>
 
 **orgId:** `String` — Must be a string starting with `org_`
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-## Orgs SavedViews
-<details><summary><code>client.orgs.savedViews.<a href="/Sources/Resources/Orgs/SavedViews/SavedViewsClient.swift">createV1</a>(request: Requests.SavedViewClientCreate1, requestOptions: RequestOptions?) -> SavedView1</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Creates a saved view for a UI table in the caller's organization. | (SavedViewClientCreate1) -> (SavedView1)
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```swift
-import Foundation
-import Chrt
-
-private func main() async throws {
-    let client = ChrtClient(token: "<token>")
-
-    _ = try await client.orgs.savedViews.createV1(request: .init(
-        name: "name",
-        schemaVersion: 1,
-        table: .ordersForShipperOperators
-    ))
-}
-
-try await main()
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**request:** `Requests.SavedViewClientCreate1` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.orgs.savedViews.<a href="/Sources/Resources/Orgs/SavedViews/SavedViewsClient.swift">deleteV1</a>(savedViewId: String, requestOptions: RequestOptions?) -> Bool</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Deletes a saved view created by the caller. | () -> (bool)
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```swift
-import Foundation
-import Chrt
-
-private func main() async throws {
-    let client = ChrtClient(token: "<token>")
-
-    _ = try await client.orgs.savedViews.deleteV1(savedViewId: "saved_view_id")
-}
-
-try await main()
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**savedViewId:** `String` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.orgs.savedViews.<a href="/Sources/Resources/Orgs/SavedViews/SavedViewsClient.swift">listV1</a>(sortBy: SavedViewSortByEnum?, sortOrder: SortOrderEnum?, page: Int?, pageSize: Int?, filterTable: [SavedViewTableEnum1]?, filterCreatedByUserId: String?, filterLastEditedByUserId: String?, filterCreatedAtTimestampGte: Date?, filterCreatedAtTimestampLte: Date?, filterLastEditedAtTimestampGte: Date?, filterLastEditedAtTimestampLte: Date?, requestOptions: RequestOptions?) -> SavedViewListRes</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Lists saved views for the caller's organization with filtering, sorting, and pagination. | () -> (SavedViewListRes)
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```swift
-import Foundation
-import Chrt
-
-private func main() async throws {
-    let client = ChrtClient(token: "<token>")
-
-    _ = try await client.orgs.savedViews.listV1(
-        sortBy: .name,
-        sortOrder: .asc,
-        page: 1,
-        pageSize: 1,
-        filterTable: [
-            .ordersForShipperOperators
-        ],
-        filterCreatedByUserId: "filter_created_by_user_id",
-        filterLastEditedByUserId: "filter_last_edited_by_user_id",
-        filterCreatedAtTimestampGte: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
-        filterCreatedAtTimestampLte: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
-        filterLastEditedAtTimestampGte: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
-        filterLastEditedAtTimestampLte: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)
-    )
-}
-
-try await main()
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**sortBy:** `SavedViewSortByEnum?` — Field to sort by
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**sortOrder:** `SortOrderEnum?` — Sort order (asc or desc)
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**page:** `Int?` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**pageSize:** `Int?` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**filterTable:** `[SavedViewTableEnum1]?` — Filter by target UI table(s)
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**filterCreatedByUserId:** `String?` — Filter by creator user ID
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**filterLastEditedByUserId:** `String?` — Filter by last editor user ID
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**filterCreatedAtTimestampGte:** `Date?` — Filter created_at_timestamp >= value
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**filterCreatedAtTimestampLte:** `Date?` — Filter created_at_timestamp <= value
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**filterLastEditedAtTimestampGte:** `Date?` — Filter last_edited_at_timestamp >= value
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**filterLastEditedAtTimestampLte:** `Date?` — Filter last_edited_at_timestamp <= value
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.orgs.savedViews.<a href="/Sources/Resources/Orgs/SavedViews/SavedViewsClient.swift">updateV1</a>(savedViewId: String, request: Requests.SavedViewClientUpdate1, requestOptions: RequestOptions?) -> SavedView1</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Updates a saved view created by the caller. | (SavedViewClientUpdate1) -> (SavedView1)
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```swift
-import Foundation
-import Chrt
-
-private func main() async throws {
-    let client = ChrtClient(token: "<token>")
-
-    _ = try await client.orgs.savedViews.updateV1(
-        savedViewId: "saved_view_id",
-        request: .init()
-    )
-}
-
-try await main()
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**savedViewId:** `String` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `Requests.SavedViewClientUpdate1` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.orgs.savedViews.<a href="/Sources/Resources/Orgs/SavedViews/SavedViewsClient.swift">getV1</a>(savedViewId: String, requestOptions: RequestOptions?) -> SavedView1</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Retrieves a saved view for the caller's organization. | () -> (SavedView1)
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```swift
-import Foundation
-import Chrt
-
-private func main() async throws {
-    let client = ChrtClient(token: "<token>")
-
-    _ = try await client.orgs.savedViews.getV1(savedViewId: "saved_view_id")
-}
-
-try await main()
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**savedViewId:** `String` 
     
 </dd>
 </dl>
@@ -61789,7 +61800,7 @@ try await main()
 <dl>
 <dd>
 
-Resets user settings for the caller back to their default values. | () -> (UserSettings1)
+Resets user settings for the caller back to their default values, creating them if none exist. | () -> (UserSettings1)
 </dd>
 </dl>
 </dd>
@@ -61986,7 +61997,7 @@ try await main()
 <dl>
 <dd>
 
-Updates user settings for the caller. | (UserSettingsClientUpdate1) -> (UserSettings1)
+Updates user settings for the caller, creating them from defaults if none exist. | (UserSettingsClientUpdate1) -> (UserSettings1)
 </dd>
 </dl>
 </dd>

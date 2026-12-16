@@ -1,7 +1,7 @@
 import Foundation
 
 /// AG Grid `ColumnState` entry returned by `gridApi.getColumnState()`.
-public struct SavedViewAgGridColumnState1: Codable, Hashable, Sendable {
+public struct TableViewAgGridColumnState1: Codable, Hashable, Sendable {
     public let aggFunc: String?
     public let colId: String
     public let flex: Double?

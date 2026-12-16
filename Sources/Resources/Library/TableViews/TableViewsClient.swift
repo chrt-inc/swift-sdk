@@ -1,13 +1,13 @@
 import Foundation
 
-public final class SavedViewsClient: Sendable {
+public final class TableViewsClient: Sendable {
     private let httpClient: HTTPClient
 
     init(config: ClientConfig) {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Creates a saved view for a UI table in the caller's organization. | (SavedViewClientCreate1) -> (SavedView1)
+    /// Creates a table view for a UI table in the caller's organization. | (TableViewClientCreate1) -> (TableView1)
     ///
     /// ```swift
     /// import Foundation
@@ -16,7 +16,7 @@ public final class SavedViewsClient: Sendable {
     /// private func main() async throws {
     ///     let client = ChrtClient(token: "<token>")
     ///
-    ///     _ = try await client.orgs.savedViews.createV1(request: .init(
+    ///     _ = try await client.library.tableViews.createV1(request: .init(
     ///         name: "name",
     ///         schemaVersion: 1,
     ///         table: .ordersForShipperOperators
@@ -27,17 +27,17 @@ public final class SavedViewsClient: Sendable {
     /// ```
     ///
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func createV1(request: Requests.SavedViewClientCreate1, requestOptions: RequestOptions? = nil) async throws -> SavedView1 {
+    public func createV1(request: Requests.TableViewClientCreate1, requestOptions: RequestOptions? = nil) async throws -> TableView1 {
         return try await httpClient.performRequest(
             method: .post,
-            path: "/orgs/saved_views/create/v1",
+            path: "/library/table_views/create/v1",
             body: request,
             requestOptions: requestOptions,
-            responseType: SavedView1.self
+            responseType: TableView1.self
         )
     }
 
-    /// Deletes a saved view created by the caller. | () -> (bool)
+    /// Deletes a table view created by the caller. | () -> (bool)
     ///
     /// ```swift
     /// import Foundation
@@ -46,23 +46,23 @@ public final class SavedViewsClient: Sendable {
     /// private func main() async throws {
     ///     let client = ChrtClient(token: "<token>")
     ///
-    ///     _ = try await client.orgs.savedViews.deleteV1(savedViewId: "saved_view_id")
+    ///     _ = try await client.library.tableViews.deleteV1(tableViewId: "table_view_id")
     /// }
     ///
     /// try await main()
     /// ```
     ///
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func deleteV1(savedViewId: String, requestOptions: RequestOptions? = nil) async throws -> Bool {
+    public func deleteV1(tableViewId: String, requestOptions: RequestOptions? = nil) async throws -> Bool {
         return try await httpClient.performRequest(
             method: .delete,
-            path: "/orgs/saved_views/delete/v1/\(savedViewId)",
+            path: "/library/table_views/delete/v1/\(tableViewId)",
             requestOptions: requestOptions,
             responseType: Bool.self
         )
     }
 
-    /// Lists saved views for the caller's organization with filtering, sorting, and pagination. | () -> (SavedViewListRes)
+    /// Lists table views for the caller's organization with filtering, sorting, and pagination. | () -> (TableViewListRes)
     ///
     /// ```swift
     /// import Foundation
@@ -71,7 +71,7 @@ public final class SavedViewsClient: Sendable {
     /// private func main() async throws {
     ///     let client = ChrtClient(token: "<token>")
     ///
-    ///     _ = try await client.orgs.savedViews.listV1(
+    ///     _ = try await client.library.tableViews.listV1(
     ///         sortBy: .name,
     ///         sortOrder: .asc,
     ///         page: 1,
@@ -101,10 +101,10 @@ public final class SavedViewsClient: Sendable {
     /// - Parameter filterLastEditedAtTimestampGte: Filter last_edited_at_timestamp >= value
     /// - Parameter filterLastEditedAtTimestampLte: Filter last_edited_at_timestamp <= value
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func listV1(sortBy: SavedViewSortByEnum? = nil, sortOrder: SortOrderEnum? = nil, page: Int? = nil, pageSize: Int? = nil, filterTable: [SavedViewTableEnum1]? = nil, filterCreatedByUserId: String? = nil, filterLastEditedByUserId: String? = nil, filterCreatedAtTimestampGte: Date? = nil, filterCreatedAtTimestampLte: Date? = nil, filterLastEditedAtTimestampGte: Date? = nil, filterLastEditedAtTimestampLte: Date? = nil, requestOptions: RequestOptions? = nil) async throws -> SavedViewListRes {
+    public func listV1(sortBy: TableViewSortByEnum? = nil, sortOrder: SortOrderEnum? = nil, page: Int? = nil, pageSize: Int? = nil, filterTable: [TableViewTableEnum1]? = nil, filterCreatedByUserId: String? = nil, filterLastEditedByUserId: String? = nil, filterCreatedAtTimestampGte: Date? = nil, filterCreatedAtTimestampLte: Date? = nil, filterLastEditedAtTimestampGte: Date? = nil, filterLastEditedAtTimestampLte: Date? = nil, requestOptions: RequestOptions? = nil) async throws -> TableViewListRes {
         return try await httpClient.performRequest(
             method: .get,
-            path: "/orgs/saved_views/list/v1",
+            path: "/library/table_views/list/v1",
             queryParams: [
                 "sort_by": sortBy.map { .string($0.rawValue) }, 
                 "sort_order": sortOrder.map { .string($0.rawValue) }, 
@@ -119,11 +119,11 @@ public final class SavedViewsClient: Sendable {
                 "filter_last_edited_at_timestamp_lte": filterLastEditedAtTimestampLte.map { .date($0) }
             ],
             requestOptions: requestOptions,
-            responseType: SavedViewListRes.self
+            responseType: TableViewListRes.self
         )
     }
 
-    /// Updates a saved view created by the caller. | (SavedViewClientUpdate1) -> (SavedView1)
+    /// Updates a table view created by the caller. | (TableViewClientUpdate1) -> (TableView1)
     ///
     /// ```swift
     /// import Foundation
@@ -132,8 +132,8 @@ public final class SavedViewsClient: Sendable {
     /// private func main() async throws {
     ///     let client = ChrtClient(token: "<token>")
     ///
-    ///     _ = try await client.orgs.savedViews.updateV1(
-    ///         savedViewId: "saved_view_id",
+    ///     _ = try await client.library.tableViews.updateV1(
+    ///         tableViewId: "table_view_id",
     ///         request: .init()
     ///     )
     /// }
@@ -142,17 +142,17 @@ public final class SavedViewsClient: Sendable {
     /// ```
     ///
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func updateV1(savedViewId: String, request: Requests.SavedViewClientUpdate1, requestOptions: RequestOptions? = nil) async throws -> SavedView1 {
+    public func updateV1(tableViewId: String, request: Requests.TableViewClientUpdate1, requestOptions: RequestOptions? = nil) async throws -> TableView1 {
         return try await httpClient.performRequest(
             method: .patch,
-            path: "/orgs/saved_views/update/v1/\(savedViewId)",
+            path: "/library/table_views/update/v1/\(tableViewId)",
             body: request,
             requestOptions: requestOptions,
-            responseType: SavedView1.self
+            responseType: TableView1.self
         )
     }
 
-    /// Retrieves a saved view for the caller's organization. | () -> (SavedView1)
+    /// Retrieves a table view for the caller's organization, optionally requiring it to match a UI table. | () -> (TableView1)
     ///
     /// ```swift
     /// import Foundation
@@ -161,19 +161,26 @@ public final class SavedViewsClient: Sendable {
     /// private func main() async throws {
     ///     let client = ChrtClient(token: "<token>")
     ///
-    ///     _ = try await client.orgs.savedViews.getV1(savedViewId: "saved_view_id")
+    ///     _ = try await client.library.tableViews.getV1(
+    ///         tableViewId: "table_view_id",
+    ///         table: .ordersForShipperOperators
+    ///     )
     /// }
     ///
     /// try await main()
     /// ```
     ///
+    /// - Parameter table: Expected UI table for the table view; returns 404 on mismatch
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func getV1(savedViewId: String, requestOptions: RequestOptions? = nil) async throws -> SavedView1 {
+    public func getV1(tableViewId: String, table: TableViewTableEnum1? = nil, requestOptions: RequestOptions? = nil) async throws -> TableView1 {
         return try await httpClient.performRequest(
             method: .get,
-            path: "/orgs/saved_views/v1/\(savedViewId)",
+            path: "/library/table_views/v1/\(tableViewId)",
+            queryParams: [
+                "table": table.map { .string($0.rawValue) }
+            ],
             requestOptions: requestOptions,
-            responseType: SavedView1.self
+            responseType: TableView1.self
         )
     }
 }

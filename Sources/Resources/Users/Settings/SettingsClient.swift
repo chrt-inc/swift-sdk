@@ -7,7 +7,7 @@ public final class SettingsClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Resets user settings for the caller back to their default values. | () -> (UserSettings1)
+    /// Resets user settings for the caller back to their default values, creating them if none exist. | () -> (UserSettings1)
     ///
     /// ```swift
     /// import Foundation
@@ -83,7 +83,7 @@ public final class SettingsClient: Sendable {
         )
     }
 
-    /// Updates user settings for the caller. | (UserSettingsClientUpdate1) -> (UserSettings1)
+    /// Updates user settings for the caller, creating them from defaults if none exist. | (UserSettingsClientUpdate1) -> (UserSettings1)
     ///
     /// ```swift
     /// import Foundation

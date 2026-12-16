@@ -1,8 +1,8 @@
 import Foundation
 
-public struct SavedView1: Codable, Hashable, Sendable {
+public struct TableView1: Codable, Hashable, Sendable {
     public let id: String
-    public let agGridColumnState: [SavedViewAgGridColumnState1]?
+    public let agGridColumnState: [TableViewAgGridColumnState1]?
     public let createdAtTimestamp: Date
     /// Must be a string starting with `user_`
     public let createdByUserId: String
@@ -13,15 +13,15 @@ public struct SavedView1: Codable, Hashable, Sendable {
     public let name: String
     /// Must be a string starting with `org_`
     public let orgId: String
-    public let queryParams: [SavedViewQueryParam1]?
+    public let queryParams: [TableViewQueryParam1]?
     public let schemaVersion: Int
-    public let table: SavedViewTableEnum1
+    public let table: TableViewTableEnum1
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
     public init(
         id: String,
-        agGridColumnState: [SavedViewAgGridColumnState1]? = nil,
+        agGridColumnState: [TableViewAgGridColumnState1]? = nil,
         createdAtTimestamp: Date,
         createdByUserId: String,
         description: String? = nil,
@@ -29,9 +29,9 @@ public struct SavedView1: Codable, Hashable, Sendable {
         lastEditedByUserId: String,
         name: String,
         orgId: String,
-        queryParams: [SavedViewQueryParam1]? = nil,
+        queryParams: [TableViewQueryParam1]? = nil,
         schemaVersion: Int,
-        table: SavedViewTableEnum1,
+        table: TableViewTableEnum1,
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.id = id
@@ -52,7 +52,7 @@ public struct SavedView1: Codable, Hashable, Sendable {
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.id = try container.decode(String.self, forKey: .id)
-        self.agGridColumnState = try container.decodeIfPresent([SavedViewAgGridColumnState1].self, forKey: .agGridColumnState)
+        self.agGridColumnState = try container.decodeIfPresent([TableViewAgGridColumnState1].self, forKey: .agGridColumnState)
         self.createdAtTimestamp = try container.decode(Date.self, forKey: .createdAtTimestamp)
         self.createdByUserId = try container.decode(String.self, forKey: .createdByUserId)
         self.description = try container.decodeIfPresent(String.self, forKey: .description)
@@ -60,9 +60,9 @@ public struct SavedView1: Codable, Hashable, Sendable {
         self.lastEditedByUserId = try container.decode(String.self, forKey: .lastEditedByUserId)
         self.name = try container.decode(String.self, forKey: .name)
         self.orgId = try container.decode(String.self, forKey: .orgId)
-        self.queryParams = try container.decodeIfPresent([SavedViewQueryParam1].self, forKey: .queryParams)
+        self.queryParams = try container.decodeIfPresent([TableViewQueryParam1].self, forKey: .queryParams)
         self.schemaVersion = try container.decode(Int.self, forKey: .schemaVersion)
-        self.table = try container.decode(SavedViewTableEnum1.self, forKey: .table)
+        self.table = try container.decode(TableViewTableEnum1.self, forKey: .table)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
 

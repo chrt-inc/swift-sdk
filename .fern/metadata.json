@@ -1,5 +1,5 @@
 {
-  "cliVersion": "5.231.1",
+  "cliVersion": "5.252.0",
   "generatorName": "fernapi/fern-swift-sdk",
   "generatorVersion": "0.37.2",
   "generatorConfig": {
@@ -8,10 +8,10 @@
     "environmentEnumName": "ChrtEnvironment",
     "nullableAsOptional": true
   },
-  "originGitCommit": "2388ab8e816aaf9ac5ecc4f35b72d08bfcaea74c",
-  "originGitCommitIsDirty": false,
+  "originGitCommit": "80217e10faf14d358d442041f5222b422b84586c",
+  "originGitCommitIsDirty": true,
   "invokedBy": "ci",
-  "requestedVersion": "1.1155.0",
-  "ciProvider": "github",
-  "sdkVersion": "1.1155.0"
+  "requestedVersion": "AUTO",
+  "ciProvider": "unknown",
+  "sdkVersion": "2.0.0"
 }

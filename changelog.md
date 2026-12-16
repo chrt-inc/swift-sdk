@@ -1,3 +1,15 @@
+## 2.0.0 - 2026-12-16
+### Breaking Changes
+* **`OrgsClient.savedViews`** — property removed; migrate to `ChrtClient.library.tableViews` via the new `LibraryClient`.
+* **`SavedView*` types** — `SavedView1`, `SavedViewListRes`, `SavedViewAgGridColumnState1`, `SavedViewQueryParam1`, `SavedViewSortByEnum`, and `SavedViewTableEnum1` renamed to their `TableView*` equivalents; update all type references.
+* **`Requests.SavedViewClientCreate1` / `Requests.SavedViewClientUpdate1`** — renamed to `Requests.TableViewClientCreate1` and `Requests.TableViewClientUpdate1`; update all call sites.
+* **`TableViewsClient.deleteV1`, `updateV1`, `getV1`** — parameter `savedViewId` renamed to `tableViewId`; update all call sites.
+* **`OrgsActionEnum` and `*AllowedActionsItem` enums** — `SavedView`-related cases removed from `OrgsActionEnum` and a new `.libraryActionEnum(LibraryActionEnum)` case added to all `*AllowedActionsItem` enums; exhaustive `switch` statements without a `default` branch will fail to compile — remove obsolete cases and add a `default` branch or handle the new case at every switch site.
+### Added
+* **`LibraryClient`** — new client accessible at `client.library` with a `tableViews` sub-client (`TableViewsClient`) exposing `createV1`, `deleteV1`, `listV1`, `updateV1`, and `getV1` for managing table views.
+* **`LibraryActionEnum`** — new enum with cases `listTableViews`, `createTableView`, `readTableView`, `updateTableView`, and `deleteTableView` representing library resource permissions.
+* **`TableViewsClient.getV1`** — new optional `table` parameter (`TableViewTableEnum1?`) that filters the retrieved view by UI table and returns 404 on mismatch.
+
 ## 1.1149.0 - 2026-12-14
 ### Added
 * **`OrderTemplateNewNotificationIntentAdHoc1`** — new schema type representing an ad-hoc notification intent with a `contactId` and optional per-channel event arrays (`emailEvents`, `pushEvents`, `smsEvents`).

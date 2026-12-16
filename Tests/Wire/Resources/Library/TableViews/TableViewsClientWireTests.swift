@@ -2,7 +2,7 @@ import Foundation
 import Testing
 import Chrt
 
-@Suite("SavedViewsClient Wire Tests") struct SavedViewsClientWireTests {
+@Suite("TableViewsClient Wire Tests") struct TableViewsClientWireTests {
     @Test func createV11() async throws -> Void {
         let stub = HTTPStub()
         stub.setResponse(
@@ -50,10 +50,10 @@ import Chrt
             token: "<token>",
             urlSession: stub.urlSession
         )
-        let expectedResponse = SavedView1(
+        let expectedResponse = TableView1(
             id: "_id",
             agGridColumnState: Optional([
-                SavedViewAgGridColumnState1(
+                TableViewAgGridColumnState1(
                     aggFunc: Optional("aggFunc"),
                     colId: "colId",
                     flex: Optional(1.1),
@@ -76,15 +76,15 @@ import Chrt
             name: "name",
             orgId: "org_id",
             queryParams: Optional([
-                SavedViewQueryParam1(
+                TableViewQueryParam1(
                     key: "key",
                     value: "value"
                 )
             ]),
             schemaVersion: 1,
-            table: SavedViewTableEnum1.ordersForShipperOperators
+            table: TableViewTableEnum1.ordersForShipperOperators
         )
-        let response = try await client.orgs.savedViews.createV1(
+        let response = try await client.library.tableViews.createV1(
             request: .init(
                 name: "name",
                 schemaVersion: 1,
@@ -110,8 +110,8 @@ import Chrt
             urlSession: stub.urlSession
         )
         let expectedResponse = true
-        let response = try await client.orgs.savedViews.deleteV1(
-            savedViewId: "saved_view_id",
+        let response = try await client.library.tableViews.deleteV1(
+            tableViewId: "table_view_id",
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
         )
         try #require(response == expectedResponse)
@@ -158,12 +158,12 @@ import Chrt
             token: "<token>",
             urlSession: stub.urlSession
         )
-        let expectedResponse = SavedViewListRes(
+        let expectedResponse = TableViewListRes(
             items: [
-                SavedView1(
+                TableView1(
                     id: "_id",
                     agGridColumnState: Optional([
-                        SavedViewAgGridColumnState1(
+                        TableViewAgGridColumnState1(
                             colId: "colId"
                         )
                     ]),
@@ -175,18 +175,18 @@ import Chrt
                     name: "name",
                     orgId: "org_id",
                     queryParams: Optional([
-                        SavedViewQueryParam1(
+                        TableViewQueryParam1(
                             key: "key",
                             value: "value"
                         )
                     ]),
                     schemaVersion: 1,
-                    table: SavedViewTableEnum1.ordersForShipperOperators
+                    table: TableViewTableEnum1.ordersForShipperOperators
                 )
             ],
             totalCount: 1
         )
-        let response = try await client.orgs.savedViews.listV1(
+        let response = try await client.library.tableViews.listV1(
             sortBy: .name,
             sortOrder: .asc,
             page: 1,
@@ -252,10 +252,10 @@ import Chrt
             token: "<token>",
             urlSession: stub.urlSession
         )
-        let expectedResponse = SavedView1(
+        let expectedResponse = TableView1(
             id: "_id",
             agGridColumnState: Optional([
-                SavedViewAgGridColumnState1(
+                TableViewAgGridColumnState1(
                     aggFunc: Optional("aggFunc"),
                     colId: "colId",
                     flex: Optional(1.1),
@@ -278,16 +278,16 @@ import Chrt
             name: "name",
             orgId: "org_id",
             queryParams: Optional([
-                SavedViewQueryParam1(
+                TableViewQueryParam1(
                     key: "key",
                     value: "value"
                 )
             ]),
             schemaVersion: 1,
-            table: SavedViewTableEnum1.ordersForShipperOperators
+            table: TableViewTableEnum1.ordersForShipperOperators
         )
-        let response = try await client.orgs.savedViews.updateV1(
-            savedViewId: "saved_view_id",
+        let response = try await client.library.tableViews.updateV1(
+            tableViewId: "table_view_id",
             request: .init(),
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
         )
@@ -341,10 +341,10 @@ import Chrt
             token: "<token>",
             urlSession: stub.urlSession
         )
-        let expectedResponse = SavedView1(
+        let expectedResponse = TableView1(
             id: "_id",
             agGridColumnState: Optional([
-                SavedViewAgGridColumnState1(
+                TableViewAgGridColumnState1(
                     aggFunc: Optional("aggFunc"),
                     colId: "colId",
                     flex: Optional(1.1),
@@ -367,16 +367,17 @@ import Chrt
             name: "name",
             orgId: "org_id",
             queryParams: Optional([
-                SavedViewQueryParam1(
+                TableViewQueryParam1(
                     key: "key",
                     value: "value"
                 )
             ]),
             schemaVersion: 1,
-            table: SavedViewTableEnum1.ordersForShipperOperators
+            table: TableViewTableEnum1.ordersForShipperOperators
         )
-        let response = try await client.orgs.savedViews.getV1(
-            savedViewId: "saved_view_id",
+        let response = try await client.library.tableViews.getV1(
+            tableViewId: "table_view_id",
+            table: .ordersForShipperOperators,
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
         )
         try #require(response == expectedResponse)
