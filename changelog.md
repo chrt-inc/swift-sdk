@@ -1,13 +1,3 @@
-## 2.0.0 - 2026-12-16
-### Breaking Changes
-* **`OperationsActionEnum`** — new case `retryOrderInternalMessageAudioTranscript` added; exhaustive `switch` statements without a `default` branch will fail to compile — add a `default` case or handle the new value explicitly.
-* **`ShippingActionEnum`** — new case `retryTaskGroupAudioTranscript` added; exhaustive `switch` statements without a `default` branch will fail to compile — add a `default` case or handle the new value explicitly.
-### Added
-* **`AudioTranscript1`** — new schema struct representing the verbatim transcript state (model, schema version, status, text) stored on an audio or video attachment's metadata.
-* **`AudioTranscriptStatusEnum1`** — new enum with `completed` and `failed` cases representing the transcription status.
-* **`OrderInternalMessagesS3ObjectsClient.retryAudioTranscriptV1`** and **`TaskGroupsS3ObjectClient.retryAudioTranscriptV1`** — new methods to re-trigger transcription of a failed audio/video attachment, returning updated metadata.
-* **`audioTranscript`** — new optional `AudioTranscript1?` field added to `OrderInternalMessageS3ObjectMetadata1` and `TaskGroupS3ObjectMetadata1` response schemas.
-
 ## 1.1149.0 - 2026-12-14
 ### Added
 * **`OrderTemplateNewNotificationIntentAdHoc1`** — new schema type representing an ad-hoc notification intent with a `contactId` and optional per-channel event arrays (`emailEvents`, `pushEvents`, `smsEvents`).
