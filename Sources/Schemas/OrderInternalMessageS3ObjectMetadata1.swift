@@ -3,6 +3,7 @@ import Foundation
 public struct OrderInternalMessageS3ObjectMetadata1: Codable, Hashable, Sendable {
     public let id: String
     public let aiGeneratedDescription: String?
+    public let audioTranscript: AudioTranscript1?
     public let blurhash: String?
     /// MIME type of the uploaded file (e.g., 'image/jpeg', 'application/pdf')
     public let contentType: String?
@@ -23,6 +24,7 @@ public struct OrderInternalMessageS3ObjectMetadata1: Codable, Hashable, Sendable
     public init(
         id: String,
         aiGeneratedDescription: String? = nil,
+        audioTranscript: AudioTranscript1? = nil,
         blurhash: String? = nil,
         contentType: String? = nil,
         filename: String? = nil,
@@ -37,6 +39,7 @@ public struct OrderInternalMessageS3ObjectMetadata1: Codable, Hashable, Sendable
     ) {
         self.id = id
         self.aiGeneratedDescription = aiGeneratedDescription
+        self.audioTranscript = audioTranscript
         self.blurhash = blurhash
         self.contentType = contentType
         self.filename = filename
@@ -54,6 +57,7 @@ public struct OrderInternalMessageS3ObjectMetadata1: Codable, Hashable, Sendable
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.id = try container.decode(String.self, forKey: .id)
         self.aiGeneratedDescription = try container.decodeIfPresent(String.self, forKey: .aiGeneratedDescription)
+        self.audioTranscript = try container.decodeIfPresent(AudioTranscript1.self, forKey: .audioTranscript)
         self.blurhash = try container.decodeIfPresent(String.self, forKey: .blurhash)
         self.contentType = try container.decodeIfPresent(String.self, forKey: .contentType)
         self.filename = try container.decodeIfPresent(String.self, forKey: .filename)
@@ -72,6 +76,7 @@ public struct OrderInternalMessageS3ObjectMetadata1: Codable, Hashable, Sendable
         try encoder.encodeAdditionalProperties(self.additionalProperties)
         try container.encode(self.id, forKey: .id)
         try container.encodeIfPresent(self.aiGeneratedDescription, forKey: .aiGeneratedDescription)
+        try container.encodeIfPresent(self.audioTranscript, forKey: .audioTranscript)
         try container.encodeIfPresent(self.blurhash, forKey: .blurhash)
         try container.encodeIfPresent(self.contentType, forKey: .contentType)
         try container.encodeIfPresent(self.filename, forKey: .filename)
@@ -92,6 +97,7 @@ public struct OrderInternalMessageS3ObjectMetadata1: Codable, Hashable, Sendable
     enum CodingKeys: String, CodingKey, CaseIterable {
         case id = "_id"
         case aiGeneratedDescription = "ai_generated_description"
+        case audioTranscript = "audio_transcript"
         case blurhash
         case contentType = "content_type"
         case filename

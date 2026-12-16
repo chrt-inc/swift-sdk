@@ -48,4 +48,5 @@ public enum OperationsActionEnum: String, Codable, Hashable, CaseIterable, Senda
     case readOrderInternalMessageS3ObjectMetadata
     case readOrderInternalMessageS3Object
     case deleteOrderInternalMessageS3Object
+    case retryOrderInternalMessageAudioTranscript
 }

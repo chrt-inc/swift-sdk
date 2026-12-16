@@ -98,6 +98,7 @@ public enum ShippingActionEnum: String, Codable, Hashable, CaseIterable, Sendabl
     case readTaskGroupS3ObjectMetadata
     case readTaskGroupS3Object
     case deleteTaskGroupS3Object
+    case retryTaskGroupAudioTranscript
     case readTaskArtifactS3ObjectMetadata
     case readTaskArtifactS3Object
     case deleteTaskArtifactS3Object

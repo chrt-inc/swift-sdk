@@ -37,6 +37,31 @@ public final class OrderInternalMessagesS3ObjectsClient: Sendable {
         )
     }
 
+    /// Transcribes an audio or video file again after its transcript failed. Returns the metadata with the new transcript, still failed if this attempt failed too. | () -> (OrderInternalMessageS3ObjectMetadata1)
+    ///
+    /// ```swift
+    /// import Foundation
+    /// import Chrt
+    ///
+    /// private func main() async throws {
+    ///     let client = ChrtClient(token: "<token>")
+    ///
+    ///     _ = try await client.operations.orderInternalMessages.s3Objects.retryAudioTranscriptV1(orderInternalMessageS3ObjectMetadataId: "order_internal_message_s3_object_metadata_id")
+    /// }
+    ///
+    /// try await main()
+    /// ```
+    ///
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func retryAudioTranscriptV1(orderInternalMessageS3ObjectMetadataId: String, requestOptions: RequestOptions? = nil) async throws -> OrderInternalMessageS3ObjectMetadata1 {
+        return try await httpClient.performRequest(
+            method: .post,
+            path: "/operations/order_internal_messages/s3_objects/audio_transcript/retry/v1/\(orderInternalMessageS3ObjectMetadataId)",
+            requestOptions: requestOptions,
+            responseType: OrderInternalMessageS3ObjectMetadata1.self
+        )
+    }
+
     /// Deletes an S3 object metadata and the associated S3 object from order internal messages. Only the uploader or an operator from the uploading org can delete. | () -> (bool)
     ///
     /// ```swift
