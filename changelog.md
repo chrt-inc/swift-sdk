@@ -1,11 +1,3 @@
-## 1.1161.0 - 2026-12-17
-### Added
-* **`GooglePlacesClient`** — new client at `client.integrations.googlePlaces` with `autocompleteV1`, `getPlaceDetailsV1`, and `textSearchV1` methods for Google Maps place search and autocomplete.
-* **`Requests.GooglePlacesAutocompleteReq`** and **`Requests.GooglePlacesTextSearchReq`** — new request structs for the Google Places autocomplete and text search endpoints.
-* **`GooglePlacesAutocompleteRes`**, **`GooglePlacesAutocompleteSuggestion`**, **`GooglePlacesTextSearchRes`**, **`GooglePlacesTextSearchResult`**, and **`GooglePlaceLatLng1`** — new response and supporting schema types for Google Places results.
-* **`TaskGroupsClient.getTaskMilesV1`** — new method that returns driving miles to each task in a ground task group, measured from either the first task or the previous task (`TaskMilesMeasuredFromEnum`).
-* **`TaskMilesListItem`** and **`TaskMilesMeasuredFromEnum`** — new schema types supporting the task miles endpoint; **`ShippingActionEnum.readTaskGroupTaskMiles`** — new enum case added.
-
 ## 1.1149.0 - 2026-12-14
 ### Added
 * **`OrderTemplateNewNotificationIntentAdHoc1`** — new schema type representing an ad-hoc notification intent with a `contactId` and optional per-channel event arrays (`emailEvents`, `pushEvents`, `smsEvents`).
