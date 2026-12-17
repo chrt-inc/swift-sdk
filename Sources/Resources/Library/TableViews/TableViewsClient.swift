@@ -7,7 +7,7 @@ public final class TableViewsClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Creates a table view for a UI table in the caller's organization. | (TableViewClientCreate1) -> (TableView1)
+    /// Saves a provider orders query and column layout for the caller's organization. | (TableViewClientCreate1) -> (TableView1)
     ///
     /// ```swift
     /// import Foundation
@@ -18,8 +18,16 @@ public final class TableViewsClient: Sendable {
     ///
     ///     _ = try await client.library.tableViews.createV1(request: .init(
     ///         name: "name",
+    ///         query: OrdersForProvidersQuery(
+    ///             expand: OrderAndTaskGroupExpandedReq(
+    ///
+    ///             ),
+    ///             page: OrdersForProvidersPage(
+    ///
+    ///             )
+    ///         ),
     ///         schemaVersion: 1,
-    ///         table: .ordersForShipperOperators
+    ///         table: .ordersForProviderOperators
     ///     ))
     /// }
     ///
@@ -77,7 +85,7 @@ public final class TableViewsClient: Sendable {
     ///         page: 1,
     ///         pageSize: 1,
     ///         filterTable: [
-    ///             .ordersForShipperOperators
+    ///             .ordersForProviderOperators
     ///         ],
     ///         filterCreatedByUserId: "filter_created_by_user_id",
     ///         filterLastEditedByUserId: "filter_last_edited_by_user_id",
@@ -123,7 +131,7 @@ public final class TableViewsClient: Sendable {
         )
     }
 
-    /// Updates a table view created by the caller. | (TableViewClientUpdate1) -> (TableView1)
+    /// Updates a table view created by the caller and replaces its query when provided. | (TableViewClientUpdate1) -> (TableView1)
     ///
     /// ```swift
     /// import Foundation
@@ -163,7 +171,7 @@ public final class TableViewsClient: Sendable {
     ///
     ///     _ = try await client.library.tableViews.getV1(
     ///         tableViewId: "table_view_id",
-    ///         table: .ordersForShipperOperators
+    ///         table: .ordersForProviderOperators
     ///     )
     /// }
     ///
@@ -177,7 +185,7 @@ public final class TableViewsClient: Sendable {
             method: .get,
             path: "/library/table_views/v1/\(tableViewId)",
             queryParams: [
-                "table": table.map { .string($0.rawValue) }
+                "table": table.map { .unknown($0) }
             ],
             requestOptions: requestOptions,
             responseType: TableView1.self

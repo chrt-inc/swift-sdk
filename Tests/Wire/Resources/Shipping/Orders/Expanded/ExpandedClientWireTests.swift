@@ -1384,6 +1384,317 @@ import Chrt
         try #require(response == expectedResponse)
     }
 
+    @Test func listForProviderOperatorsV21() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Foundation.Data(
+                #"""
+                {
+                  "items": [
+                    {
+                      "allowed_actions": [
+                        "readOrderForShipper"
+                      ],
+                      "coordinator_departments": [
+                        {
+                          "_id": "_id",
+                          "created_at": "2024-01-15T09:30:00Z",
+                          "created_by_user_id": "created_by_user_id",
+                          "department_type": "aerospace",
+                          "name": "name",
+                          "org_id": "org_id",
+                          "schema_version": 1,
+                          "short_id": "123-456"
+                        }
+                      ],
+                      "coordinator_org_company_name": "coordinator_org_company_name",
+                      "coordinator_org_handle": "coordinator_org_handle",
+                      "coordinator_shipper_accounts": [
+                        {
+                          "_id": "_id",
+                          "created_by_org_id": "created_by_org_id",
+                          "created_by_user_id": "created_by_user_id",
+                          "name": "name",
+                          "schema_version": 1
+                        }
+                      ],
+                      "coordinator_task_lists_to_apply_at_order_staging_expanded": [
+                        {
+                          "task_list_to_apply": {
+                            "task_list_id": "task_list_id"
+                          }
+                        }
+                      ],
+                      "notification_intents_ad_hoc": [
+                        {
+                          "_id": "_id",
+                          "contact_id": "contact_id",
+                          "created_at_timestamp": "2024-01-15T09:30:00Z",
+                          "created_by_org_id": "created_by_org_id",
+                          "created_by_user_id": "created_by_user_id",
+                          "schema_version": 1
+                        }
+                      ],
+                      "off_chrt_shipper_org_company_name": "off_chrt_shipper_org_company_name",
+                      "order": {
+                        "_id": "_id",
+                        "created_by_org_id": "created_by_org_id",
+                        "draft_started_at_timestamp": "2024-01-15T09:30:00Z",
+                        "schema_version": 1,
+                        "short_id": "1234-5678"
+                      },
+                      "provider_roles": [
+                        "coordinator"
+                      ],
+                      "shipper_org_company_name": "shipper_org_company_name",
+                      "task_groups_expanded": [
+                        {
+                          "executor_departments": [
+                            {
+                              "_id": "_id",
+                              "created_at": "2024-01-15T09:30:00Z",
+                              "created_by_user_id": "created_by_user_id",
+                              "department_type": "aerospace",
+                              "name": "name",
+                              "org_id": "org_id",
+                              "schema_version": 1,
+                              "short_id": "123-456"
+                            }
+                          ],
+                          "task_group": {
+                            "_id": "_id",
+                            "created_by_org_id": "created_by_org_id",
+                            "draft_started_at_timestamp": "2024-01-15T09:30:00Z",
+                            "order_id": "order_id",
+                            "order_short_id": "1234-5678",
+                            "schema_version": 1,
+                            "short_id": "123-456-789",
+                            "task_group_type": "chrt_ground_provider"
+                          },
+                          "tasks_expanded": [
+                            {
+                              "cargos": [
+                                {
+                                  "cargo": {
+                                    "_id": "_id",
+                                    "cargo_type": "spare_parts",
+                                    "created_by_org_id": "created_by_org_id",
+                                    "draft_started_at_timestamp": "2024-01-15T09:30:00Z",
+                                    "order_id": "order_id",
+                                    "order_short_id": "1234-5678",
+                                    "schema_version": 1
+                                  }
+                                }
+                              ],
+                              "task": {
+                                "_id": "_id",
+                                "created_by_org_id": "created_by_org_id",
+                                "draft_started_at_timestamp": "2024-01-15T09:30:00Z",
+                                "order_id": "order_id",
+                                "order_short_id": "1234-5678",
+                                "schema_version": 1,
+                                "short_id": "12345-67890",
+                                "task_group_id": "task_group_id"
+                              },
+                              "task_artifacts": [
+                                {
+                                  "_id": "_id",
+                                  "created_by_org_id": "created_by_org_id",
+                                  "draft_started_at_timestamp": "2024-01-15T09:30:00Z",
+                                  "order_id": "order_id",
+                                  "order_short_id": "1234-5678",
+                                  "schema_version": 1,
+                                  "task_group_id": "task_group_id",
+                                  "task_id": "task_id",
+                                  "type": "image"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "unassigned_cargos": [
+                        {
+                          "cargo": {
+                            "_id": "_id",
+                            "cargo_type": "spare_parts",
+                            "created_by_org_id": "created_by_org_id",
+                            "draft_started_at_timestamp": "2024-01-15T09:30:00Z",
+                            "order_id": "order_id",
+                            "order_short_id": "1234-5678",
+                            "schema_version": 1
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "total_count": 1
+                }
+                """#.utf8
+            )
+        )
+        let client = ChrtClient(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = OrdersExpandedListForProviderRes(
+            items: [
+                OrderExpandedForProvider(
+                    allowedActions: Optional([
+                        OrderExpandedForProviderAllowedActionsItem.shippingActionEnum(
+                            ShippingActionEnum.readOrderForShipper
+                        )
+                    ]),
+                    coordinatorDepartments: Optional([
+                        Department1(
+                            id: "_id",
+                            createdAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+                            createdByUserId: "created_by_user_id",
+                            departmentType: DepartmentTypeEnum.aerospace,
+                            name: "name",
+                            orgId: "org_id",
+                            schemaVersion: 1,
+                            shortId: "123-456"
+                        )
+                    ]),
+                    coordinatorOrgCompanyName: Optional("coordinator_org_company_name"),
+                    coordinatorOrgHandle: Optional("coordinator_org_handle"),
+                    coordinatorShipperAccounts: Optional([
+                        Account1(
+                            id: "_id",
+                            createdByOrgId: "created_by_org_id",
+                            createdByUserId: "created_by_user_id",
+                            name: "name",
+                            schemaVersion: 1
+                        )
+                    ]),
+                    coordinatorTaskListsToApplyAtOrderStagingExpanded: Optional([
+                        TaskListToApplyToOrderExpanded(
+                            taskListToApply: TaskListToApplyToOrder1(
+                                taskListId: "task_list_id"
+                            )
+                        )
+                    ]),
+                    notificationIntentsAdHoc: Optional([
+                        NotificationIntentAdHoc1(
+                            id: "_id",
+                            contactId: "contact_id",
+                            createdAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+                            createdByOrgId: "created_by_org_id",
+                            createdByUserId: "created_by_user_id",
+                            schemaVersion: 1
+                        )
+                    ]),
+                    offChrtShipperOrgCompanyName: Optional("off_chrt_shipper_org_company_name"),
+                    order: OrderLimitedForProvider1(
+                        id: "_id",
+                        createdByOrgId: "created_by_org_id",
+                        draftStartedAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+                        schemaVersion: 1,
+                        shortId: "1234-5678"
+                    ),
+                    providerRoles: [
+                        OrderProviderRoleEnum.coordinator
+                    ],
+                    shipperOrgCompanyName: Optional("shipper_org_company_name"),
+                    taskGroupsExpanded: Optional([
+                        TaskGroupExpanded(
+                            executorDepartments: Optional([
+                                Department1(
+                                    id: "_id",
+                                    createdAt: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+                                    createdByUserId: "created_by_user_id",
+                                    departmentType: DepartmentTypeEnum.aerospace,
+                                    name: "name",
+                                    orgId: "org_id",
+                                    schemaVersion: 1,
+                                    shortId: "123-456"
+                                )
+                            ]),
+                            taskGroup: TaskGroup1(
+                                id: "_id",
+                                createdByOrgId: "created_by_org_id",
+                                draftStartedAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+                                orderId: "order_id",
+                                orderShortId: "1234-5678",
+                                schemaVersion: 1,
+                                shortId: "123-456-789",
+                                taskGroupType: TaskGroupTypeEnum1.chrtGroundProvider
+                            ),
+                            tasksExpanded: Optional([
+                                TaskExpanded(
+                                    cargos: Optional([
+                                        CargoExpanded(
+                                            cargo: Cargo1(
+                                                id: "_id",
+                                                cargoType: CargoTypeEnum1.spareParts,
+                                                createdByOrgId: "created_by_org_id",
+                                                draftStartedAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+                                                orderId: "order_id",
+                                                orderShortId: "1234-5678",
+                                                schemaVersion: 1
+                                            )
+                                        )
+                                    ]),
+                                    task: Task1(
+                                        id: "_id",
+                                        createdByOrgId: "created_by_org_id",
+                                        draftStartedAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+                                        orderId: "order_id",
+                                        orderShortId: "1234-5678",
+                                        schemaVersion: 1,
+                                        shortId: "12345-67890",
+                                        taskGroupId: "task_group_id"
+                                    ),
+                                    taskArtifacts: Optional([
+                                        TaskArtifact1(
+                                            id: "_id",
+                                            createdByOrgId: "created_by_org_id",
+                                            draftStartedAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+                                            orderId: "order_id",
+                                            orderShortId: "1234-5678",
+                                            schemaVersion: 1,
+                                            taskGroupId: "task_group_id",
+                                            taskId: "task_id",
+                                            type: TaskArtifactTypeEnum1.image
+                                        )
+                                    ])
+                                )
+                            ])
+                        )
+                    ]),
+                    unassignedCargos: Optional([
+                        CargoExpanded(
+                            cargo: Cargo1(
+                                id: "_id",
+                                cargoType: CargoTypeEnum1.spareParts,
+                                createdByOrgId: "created_by_org_id",
+                                draftStartedAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+                                orderId: "order_id",
+                                orderShortId: "1234-5678",
+                                schemaVersion: 1
+                            )
+                        )
+                    ])
+                )
+            ],
+            totalCount: 1
+        )
+        let response = try await client.shipping.orders.expanded.listForProviderOperatorsV2(
+            request: OrdersForProvidersQuery(
+                expand: OrderAndTaskGroupExpandedReq(
+
+                ),
+                page: OrdersForProvidersPage(
+
+                )
+            ),
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
     @Test func listForShipperOperatorsV11() async throws -> Void {
         let stub = HTTPStub()
         stub.setResponse(

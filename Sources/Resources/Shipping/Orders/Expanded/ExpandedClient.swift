@@ -71,6 +71,42 @@ public final class ExpandedClient: Sendable {
         )
     }
 
+    /// Proposes a change to the provider Orders table from a prompt without running the list query. | (TableQueryPreflightReq) -> (stream[TableQueryPreflightEvent])
+    ///
+    /// ```swift
+    /// import Foundation
+    /// import Chrt
+    ///
+    /// private func main() async throws {
+    ///     let client = ChrtClient(token: "<token>")
+    ///
+    ///     _ = try await client.shipping.orders.expanded.listForProviderOperatorsPreflightV1(request: .init(
+    ///         currentQuery: OrdersForProvidersQuery(
+    ///             expand: OrderAndTaskGroupExpandedReq(
+    ///
+    ///             ),
+    ///             page: OrdersForProvidersPage(
+    ///
+    ///             )
+    ///         ),
+    ///         prompt: "prompt"
+    ///     ))
+    /// }
+    ///
+    /// try await main()
+    /// ```
+    ///
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func listForProviderOperatorsPreflightV1(request: Requests.TableQueryPreflightReq, requestOptions: RequestOptions? = nil) async throws -> JSONValue {
+        return try await httpClient.performRequest(
+            method: .post,
+            path: "/shipping/orders/expanded/list/for_provider_operators/preflight/v1",
+            body: request,
+            requestOptions: requestOptions,
+            responseType: JSONValue.self
+        )
+    }
+
     /// Lists expanded orders where the caller's provider org is the coordinator, an executor, or both. Each order appears once with role-filtered task-group details. filter_status matches the order status where the caller coordinates and the caller's own task group statuses where it only executes. | (OrderAndTaskGroupExpandedReq) -> (OrdersExpandedListForProviderRes)
     ///
     /// ```swift
@@ -206,6 +242,39 @@ public final class ExpandedClient: Sendable {
                 "filter_coordinator_assigned_user_ids": filterCoordinatorAssignedUserIds.map { .stringArray($0) }, 
                 "filter_coordinator_labels": filterCoordinatorLabels.map { .stringArray($0) }
             ],
+            body: request,
+            requestOptions: requestOptions,
+            responseType: OrdersExpandedListForProviderRes.self
+        )
+    }
+
+    /// Lists orders visible to the caller's provider organization with filters, search, multi-column sorting, pagination, and optional expansion. | (OrdersForProvidersQuery) -> (OrdersExpandedListForProviderRes)
+    ///
+    /// ```swift
+    /// import Foundation
+    /// import Chrt
+    ///
+    /// private func main() async throws {
+    ///     let client = ChrtClient(token: "<token>")
+    ///
+    ///     _ = try await client.shipping.orders.expanded.listForProviderOperatorsV2(request: OrdersForProvidersQuery(
+    ///         expand: OrderAndTaskGroupExpandedReq(
+    ///
+    ///         ),
+    ///         page: OrdersForProvidersPage(
+    ///
+    ///         )
+    ///     ))
+    /// }
+    ///
+    /// try await main()
+    /// ```
+    ///
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func listForProviderOperatorsV2(request: OrdersForProvidersQuery, requestOptions: RequestOptions? = nil) async throws -> OrdersExpandedListForProviderRes {
+        return try await httpClient.performRequest(
+            method: .post,
+            path: "/shipping/orders/expanded/list/for_provider_operators/v2",
             body: request,
             requestOptions: requestOptions,
             responseType: OrdersExpandedListForProviderRes.self

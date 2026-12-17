@@ -6,7 +6,7 @@ extension Requests {
         public let description: String?
         public let descriptionSetToNone: Bool?
         public let name: String?
-        public let queryParams: [TableViewQueryParam1]?
+        public let query: OrdersForProvidersQuery?
         /// Additional properties that are not explicitly defined in the schema
         public let additionalProperties: [String: JSONValue]
 
@@ -15,14 +15,14 @@ extension Requests {
             description: String? = nil,
             descriptionSetToNone: Bool? = nil,
             name: String? = nil,
-            queryParams: [TableViewQueryParam1]? = nil,
+            query: OrdersForProvidersQuery? = nil,
             additionalProperties: [String: JSONValue] = .init()
         ) {
             self.agGridColumnState = agGridColumnState
             self.description = description
             self.descriptionSetToNone = descriptionSetToNone
             self.name = name
-            self.queryParams = queryParams
+            self.query = query
             self.additionalProperties = additionalProperties
         }
 
@@ -32,7 +32,7 @@ extension Requests {
             self.description = try container.decodeIfPresent(String.self, forKey: .description)
             self.descriptionSetToNone = try container.decodeIfPresent(Bool.self, forKey: .descriptionSetToNone)
             self.name = try container.decodeIfPresent(String.self, forKey: .name)
-            self.queryParams = try container.decodeIfPresent([TableViewQueryParam1].self, forKey: .queryParams)
+            self.query = try container.decodeIfPresent(OrdersForProvidersQuery.self, forKey: .query)
             self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
         }
 
@@ -43,7 +43,7 @@ extension Requests {
             try container.encodeIfPresent(self.description, forKey: .description)
             try container.encodeIfPresent(self.descriptionSetToNone, forKey: .descriptionSetToNone)
             try container.encodeIfPresent(self.name, forKey: .name)
-            try container.encodeIfPresent(self.queryParams, forKey: .queryParams)
+            try container.encodeIfPresent(self.query, forKey: .query)
         }
 
         /// Keys for encoding/decoding struct properties.
@@ -52,7 +52,7 @@ extension Requests {
             case description
             case descriptionSetToNone = "description__set_to_None"
             case name
-            case queryParams = "query_params"
+            case query
         }
     }
 }

@@ -13,7 +13,7 @@ public struct TableView1: Codable, Hashable, Sendable {
     public let name: String
     /// Must be a string starting with `org_`
     public let orgId: String
-    public let queryParams: [TableViewQueryParam1]?
+    public let query: OrdersForProvidersQuery
     public let schemaVersion: Int
     public let table: TableViewTableEnum1
     /// Additional properties that are not explicitly defined in the schema
@@ -29,7 +29,7 @@ public struct TableView1: Codable, Hashable, Sendable {
         lastEditedByUserId: String,
         name: String,
         orgId: String,
-        queryParams: [TableViewQueryParam1]? = nil,
+        query: OrdersForProvidersQuery,
         schemaVersion: Int,
         table: TableViewTableEnum1,
         additionalProperties: [String: JSONValue] = .init()
@@ -43,7 +43,7 @@ public struct TableView1: Codable, Hashable, Sendable {
         self.lastEditedByUserId = lastEditedByUserId
         self.name = name
         self.orgId = orgId
-        self.queryParams = queryParams
+        self.query = query
         self.schemaVersion = schemaVersion
         self.table = table
         self.additionalProperties = additionalProperties
@@ -60,7 +60,7 @@ public struct TableView1: Codable, Hashable, Sendable {
         self.lastEditedByUserId = try container.decode(String.self, forKey: .lastEditedByUserId)
         self.name = try container.decode(String.self, forKey: .name)
         self.orgId = try container.decode(String.self, forKey: .orgId)
-        self.queryParams = try container.decodeIfPresent([TableViewQueryParam1].self, forKey: .queryParams)
+        self.query = try container.decode(OrdersForProvidersQuery.self, forKey: .query)
         self.schemaVersion = try container.decode(Int.self, forKey: .schemaVersion)
         self.table = try container.decode(TableViewTableEnum1.self, forKey: .table)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
@@ -78,7 +78,7 @@ public struct TableView1: Codable, Hashable, Sendable {
         try container.encode(self.lastEditedByUserId, forKey: .lastEditedByUserId)
         try container.encode(self.name, forKey: .name)
         try container.encode(self.orgId, forKey: .orgId)
-        try container.encodeIfPresent(self.queryParams, forKey: .queryParams)
+        try container.encode(self.query, forKey: .query)
         try container.encode(self.schemaVersion, forKey: .schemaVersion)
         try container.encode(self.table, forKey: .table)
     }
@@ -94,7 +94,7 @@ public struct TableView1: Codable, Hashable, Sendable {
         case lastEditedByUserId = "last_edited_by_user_id"
         case name
         case orgId = "org_id"
-        case queryParams = "query_params"
+        case query
         case schemaVersion = "schema_version"
         case table
     }

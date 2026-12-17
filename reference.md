@@ -13710,7 +13710,7 @@ try await main()
 <dl>
 <dd>
 
-Creates a table view for a UI table in the caller's organization. | (TableViewClientCreate1) -> (TableView1)
+Saves a provider orders query and column layout for the caller's organization. | (TableViewClientCreate1) -> (TableView1)
 </dd>
 </dl>
 </dd>
@@ -13733,8 +13733,16 @@ private func main() async throws {
 
     _ = try await client.library.tableViews.createV1(request: .init(
         name: "name",
+        query: OrdersForProvidersQuery(
+            expand: OrderAndTaskGroupExpandedReq(
+
+            ),
+            page: OrdersForProvidersPage(
+
+            )
+        ),
         schemaVersion: 1,
-        table: .ordersForShipperOperators
+        table: .ordersForProviderOperators
     ))
 }
 
@@ -13883,7 +13891,7 @@ private func main() async throws {
         page: 1,
         pageSize: 1,
         filterTable: [
-            .ordersForShipperOperators
+            .ordersForProviderOperators
         ],
         filterCreatedByUserId: "filter_created_by_user_id",
         filterLastEditedByUserId: "filter_last_edited_by_user_id",
@@ -14021,7 +14029,7 @@ try await main()
 <dl>
 <dd>
 
-Updates a table view created by the caller. | (TableViewClientUpdate1) -> (TableView1)
+Updates a table view created by the caller and replaces its query when provided. | (TableViewClientUpdate1) -> (TableView1)
 </dd>
 </dl>
 </dd>
@@ -14126,7 +14134,7 @@ private func main() async throws {
 
     _ = try await client.library.tableViews.getV1(
         tableViewId: "table_view_id",
-        table: .ordersForShipperOperators
+        table: .ordersForProviderOperators
     )
 }
 
@@ -42140,6 +42148,87 @@ try await main()
 </dl>
 </details>
 
+<details><summary><code>client.shipping.orders.expanded.<a href="/Sources/Resources/Shipping/Orders/Expanded/ExpandedClient.swift">listForProviderOperatorsPreflightV1</a>(request: Requests.TableQueryPreflightReq, requestOptions: RequestOptions?) -> JSONValue</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Proposes a change to the provider Orders table from a prompt without running the list query. | (TableQueryPreflightReq) -> (stream[TableQueryPreflightEvent])
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Chrt
+
+private func main() async throws {
+    let client = ChrtClient(token: "<token>")
+
+    _ = try await client.shipping.orders.expanded.listForProviderOperatorsPreflightV1(request: .init(
+        currentQuery: OrdersForProvidersQuery(
+            expand: OrderAndTaskGroupExpandedReq(
+
+            ),
+            page: OrdersForProvidersPage(
+
+            )
+        ),
+        prompt: "prompt"
+    ))
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Requests.TableQueryPreflightReq` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.shipping.orders.expanded.<a href="/Sources/Resources/Shipping/Orders/Expanded/ExpandedClient.swift">listForProviderOperatorsV1</a>(providerRole: OrderProviderRoleFilterEnum?, filterExecutorTaskGroupStatus: [TaskGroupStatusEnum1]?, sortBy: OrderSortByEnum?, sortOrder: SortOrderEnum?, page: Int?, pageSize: Int?, search: String?, filterOrderIds: [String]?, filterStatus: [OrderStatusEnum1]?, filterServiceLine: [ServiceLineEnum]?, filterOrderClassificationByTaskGroupType: [TaskGroupTypeEnum1]?, filterAwbNumber: String?, filterHasInvoice: Bool?, filterDraftStartedAtTimestampLte: Date?, filterDraftStartedAtTimestampGte: Date?, filterStagedAtTimestampLte: Date?, filterStagedAtTimestampGte: Date?, filterInProgressAtTimestampLte: Date?, filterInProgressAtTimestampGte: Date?, filterCompletedAtTimestampLte: Date?, filterCompletedAtTimestampGte: Date?, filterLastDeliveryTaskCompletedAtTimestampLte: Date?, filterLastDeliveryTaskCompletedAtTimestampGte: Date?, filterCancelledAtTimestampLte: Date?, filterCancelledAtTimestampGte: Date?, filterExceptionAtTimestampLte: Date?, filterExceptionAtTimestampGte: Date?, filterExecutorOrgId: String?, filterExecutorDepartmentIds: [String]?, filterOffChrtExecutorOrgDataId: String?, filterCoordinatorOrgId: String?, filterShipperOrgId: String?, filterOffChrtShipperOrgDataId: String?, filterCoordinatorShipperAccountIds: [String]?, filterCoordinatorDepartmentIds: [String]?, filterCoordinatorAssignedUserIds: [String]?, filterCoordinatorLabels: [String]?, request: OrderAndTaskGroupExpandedReq, requestOptions: RequestOptions?) -> OrdersExpandedListForProviderRes</code></summary>
 <dl>
 <dd>
@@ -42549,6 +42638,84 @@ try await main()
 <dd>
 
 **request:** `OrderAndTaskGroupExpandedReq` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.shipping.orders.expanded.<a href="/Sources/Resources/Shipping/Orders/Expanded/ExpandedClient.swift">listForProviderOperatorsV2</a>(request: OrdersForProvidersQuery, requestOptions: RequestOptions?) -> OrdersExpandedListForProviderRes</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists orders visible to the caller's provider organization with filters, search, multi-column sorting, pagination, and optional expansion. | (OrdersForProvidersQuery) -> (OrdersExpandedListForProviderRes)
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Chrt
+
+private func main() async throws {
+    let client = ChrtClient(token: "<token>")
+
+    _ = try await client.shipping.orders.expanded.listForProviderOperatorsV2(request: OrdersForProvidersQuery(
+        expand: OrderAndTaskGroupExpandedReq(
+
+        ),
+        page: OrdersForProvidersPage(
+
+        )
+    ))
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `OrdersForProvidersQuery` 
     
 </dd>
 </dl>
