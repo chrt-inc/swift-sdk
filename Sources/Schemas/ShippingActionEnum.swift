@@ -33,6 +33,7 @@ public enum ShippingActionEnum: String, Codable, Hashable, CaseIterable, Sendabl
     case readTaskGroupForProvider
     case readTaskGroupForDriver
     case readTaskGroupForShipper
+    case readTaskGroupTaskMiles
     case readTaskGroupFlightLegs
     case readFlightLegStatus
     case readFlightLegTrack

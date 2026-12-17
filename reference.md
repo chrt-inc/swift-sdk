@@ -13238,6 +13238,234 @@ try await main()
 </dl>
 </details>
 
+## Integrations GooglePlaces
+<details><summary><code>client.integrations.googlePlaces.<a href="/Sources/Resources/Integrations/GooglePlaces/GooglePlacesClient.swift">autocompleteV1</a>(request: Requests.GooglePlacesAutocompleteReq, requestOptions: RequestOptions?) -> GooglePlacesAutocompleteRes</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Suggests up to five Google Maps places for partly typed text, best match first. Get the picked one's location from the place details route. | (GooglePlacesAutocompleteReq) -> (GooglePlacesAutocompleteRes)
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Chrt
+
+private func main() async throws {
+    let client = ChrtClient(token: "<token>")
+
+    _ = try await client.integrations.googlePlaces.autocompleteV1(request: .init(
+        query: "query",
+        sessionToken: "session_token"
+    ))
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Requests.GooglePlacesAutocompleteReq` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.integrations.googlePlaces.<a href="/Sources/Resources/Integrations/GooglePlaces/GooglePlacesClient.swift">getPlaceDetailsV1</a>(googlePlaceId: String, sessionToken: String, requestOptions: RequestOptions?) -> LocationFeature</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Gets the location of a suggested Google Maps place, ready to save on a task. The location has no place name; use the suggestion's main_text. | () -> (LocationFeature)
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Chrt
+
+private func main() async throws {
+    let client = ChrtClient(token: "<token>")
+
+    _ = try await client.integrations.googlePlaces.getPlaceDetailsV1(
+        googlePlaceId: "google_place_id",
+        sessionToken: "session_token"
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**googlePlaceId:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sessionToken:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.integrations.googlePlaces.<a href="/Sources/Resources/Integrations/GooglePlaces/GooglePlacesClient.swift">textSearchV1</a>(request: Requests.GooglePlacesTextSearchReq, requestOptions: RequestOptions?) -> GooglePlacesTextSearchRes</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Searches Google Maps for places by name or address, best match first, each with a location ready to save on a task. | (GooglePlacesTextSearchReq) -> (GooglePlacesTextSearchRes)
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Chrt
+
+private func main() async throws {
+    let client = ChrtClient(token: "<token>")
+
+    _ = try await client.integrations.googlePlaces.textSearchV1(request: .init(query: "query"))
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Requests.GooglePlacesTextSearchReq` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Integrations WebcargoBookings
 <details><summary><code>client.integrations.webcargoBookings.<a href="/Sources/Resources/Integrations/WebcargoBookings/WebcargoBookingsClient.swift">retrieveV1</a>(taskGroupId: String, requestOptions: RequestOptions?) -> WebcargoBookingRecord1</code></summary>
 <dl>
@@ -37429,6 +37657,88 @@ try await main()
 <dd>
 
 **taskGroupId:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.shipping.taskGroups.<a href="/Sources/Resources/Shipping/TaskGroups/TaskGroupsClient.swift">getTaskMilesV1</a>(taskGroupId: String, measuredFrom: TaskMilesMeasuredFromEnum, requestOptions: RequestOptions?) -> [TaskMilesListItem]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists driving miles to each task in a ground task group, in task order, measured from the previous task or directly from the first task. Miles are null when there is nothing to measure from, a location is missing, or the distance lookup fails. | () -> (list[TaskMilesListItem])
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Chrt
+
+private func main() async throws {
+    let client = ChrtClient(token: "<token>")
+
+    _ = try await client.shipping.taskGroups.getTaskMilesV1(
+        taskGroupId: "task_group_id",
+        measuredFrom: .firstTask
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**taskGroupId:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**measuredFrom:** `TaskMilesMeasuredFromEnum` 
     
 </dd>
 </dl>

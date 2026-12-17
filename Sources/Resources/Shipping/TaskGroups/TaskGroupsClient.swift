@@ -67,6 +67,37 @@ public final class TaskGroupsClient: Sendable {
         )
     }
 
+    /// Lists driving miles to each task in a ground task group, in task order, measured from the previous task or directly from the first task. Miles are null when there is nothing to measure from, a location is missing, or the distance lookup fails. | () -> (list[TaskMilesListItem])
+    ///
+    /// ```swift
+    /// import Foundation
+    /// import Chrt
+    ///
+    /// private func main() async throws {
+    ///     let client = ChrtClient(token: "<token>")
+    ///
+    ///     _ = try await client.shipping.taskGroups.getTaskMilesV1(
+    ///         taskGroupId: "task_group_id",
+    ///         measuredFrom: .firstTask
+    ///     )
+    /// }
+    ///
+    /// try await main()
+    /// ```
+    ///
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func getTaskMilesV1(taskGroupId: String, measuredFrom: TaskMilesMeasuredFromEnum, requestOptions: RequestOptions? = nil) async throws -> [TaskMilesListItem] {
+        return try await httpClient.performRequest(
+            method: .get,
+            path: "/shipping/task_groups/task_miles/v1/\(taskGroupId)",
+            queryParams: [
+                "measured_from": .string(measuredFrom.rawValue)
+            ],
+            requestOptions: requestOptions,
+            responseType: [TaskMilesListItem].self
+        )
+    }
+
     /// Returns matching task group short IDs, order short IDs, and off-CHRT order references. Searches non-draft task groups where the caller's provider org is the executor or the coordinator. | () -> (list[TaskGroupTypeaheadResult])
     ///
     /// ```swift
