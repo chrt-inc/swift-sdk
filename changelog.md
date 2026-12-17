@@ -1,16 +1,3 @@
-## 2.0.0 - 2026-12-17
-### Breaking Changes
-* **`TableViewTableEnum1.ordersForShipperOperators`** — enum case removed; migrate all `switch` statements and call sites to `.ordersForProviderOperators`.
-* **`TableView1.queryParams`** and **`Requests.TableViewClientCreate1.queryParams`** — optional `[TableViewQueryParam1]?` replaced by required `query: OrdersForProvidersQuery`; update all initializers and decoding logic to supply an `OrdersForProvidersQuery` value.
-* **`Requests.TableViewClientUpdate1.queryParams`** — replaced by `query: OrdersForProvidersQuery?`; update all call sites to use the new parameter name and type.
-* **`TableViewQueryParam1`** — struct removed; remove all references to this type and its `key`/`value` properties.
-### Added
-* **`ExpandedClient.listForProviderOperatorsV2`** — new method for listing orders visible to the caller's provider organization with filters, search, sorting, and pagination via `OrdersForProvidersQuery`.
-* **`ExpandedClient.listForProviderOperatorsPreflightV1`** — new streaming method that proposes a provider orders table query change from a natural-language prompt without executing the full list query.
-* **`OrdersForProvidersQuery`**, **`OrdersForProvidersFilters`**, **`OrdersForProvidersPage`**, and **`OrdersForProvidersSort`** — new request schema types supporting the v2 provider operators listing endpoint.
-* **`TableQueryPreflightEvent`**, **`TableQueryPreflightCompletedEvent`**, **`TableQueryPreflightDecisionEvent`**, **`TableQueryPreflightStartedEvent`**, and **`TableQueryPreflightErrorEvent`** — new streaming event types returned by the preflight endpoint, discriminated by a `type` field.
-* **`Requests.TableQueryPreflightReq`** — new request type for AI-assisted table query preflight, accepting a `currentQuery`, a `prompt`, and an optional IANA `timeZone`.
-
 ## 1.1149.0 - 2026-12-14
 ### Added
 * **`OrderTemplateNewNotificationIntentAdHoc1`** — new schema type representing an ad-hoc notification intent with a `contactId` and optional per-channel event arrays (`emailEvents`, `pushEvents`, `smsEvents`).
