@@ -1,3 +1,16 @@
+## 2.0.0 - 2026-12-18
+### Breaking Changes
+* **`OrdersForProvidersQuery`** — changed from a plain struct to a discriminated enum; replace direct initializer calls (e.g. `OrdersForProvidersQuery(expand:filters:page:search:sort:)`) with the appropriate enum case such as `.shippingOrdersExpandedListForProviderOperatorsV2(...)`.
+* **`ExpandedClient.listForProviderOperatorsV2`** — request parameter type changed from `OrdersForProvidersQuery` to `Requests.OrdersForProvidersListExecutionReq` and return type changed from `OrdersExpandedListForProviderRes` to `OrdersForProvidersExecutionRes`; update all call sites accordingly.
+* **`OrdersForProvidersFilters` timestamp properties** — all timestamp filter fields (e.g. `cancelledAtTimestampGte`, `completedAtTimestampLte`) changed from `Date?` to `OrdersForProvidersFilterTime?`; update all construction and decoding sites to use the new type.
+* **Wire serialization of `OrdersForProvidersQuery`** — JSON shape changed from flat `expand`/`filters`/`page`/`sort` keys to `{ "request": {...}, "method": "..." }`; any code that manually constructs or parses this JSON must be updated.
+### Added
+* **`ExpandedClient.listByTaskForProviderOperatorsV1`**, **`searchByTaskForProviderOperatorsV1`**, and **`searchForProviderOperatorsV1`** — three new provider-operator endpoints for task-based listing and full-text order search.
+* **`OrdersForProvidersExecutionRes`** — new response type returned by execution-mode endpoints, including `appliedTimeBounds` (`OrdersForProvidersExecutionTimes`), a paginated `items` array of `OrderExpandedForProvider`, and `totalCount`.
+* **New execution-mode request types** — `Requests.OrdersForProvidersListExecutionReq`, `OrdersForProvidersListByTaskExecutionReq`, `OrdersForProvidersSearchExecutionReq`, and `OrdersForProvidersSearchByTaskExecutionReq` added for listing and searching orders with optional time overrides and task filters.
+* **New task-filter and time-bound schema types** — `OrdersForProvidersTaskFilter`, `OrdersForProvidersFilterTime`, `OrdersForProvidersFixedTime`, `OrdersForProvidersExecutionTimes`, `OrdersForProvidersOrderTimeOverrides`, `OrdersForProvidersOrderTimes`, and several supporting filter types (`OrdersForProvidersPlannedWindowFilter`, `OrdersForProvidersTaskEventFilter`, `OrdersForProvidersTaskRadius`, `OrdersForProvidersTaskSelector`, etc.) added.
+* **`OrderExpandedForProvider`** — new optional fields `coordinatorDepartments`, `coordinatorTaskListsToApplyAtOrderStagingExpanded`, and `providerRoles` added.
+
 ## 1.1149.0 - 2026-12-14
 ### Added
 * **`OrderTemplateNewNotificationIntentAdHoc1`** — new schema type representing an ad-hoc notification intent with a `contactId` and optional per-channel event arrays (`emailEvents`, `pushEvents`, `smsEvents`).
