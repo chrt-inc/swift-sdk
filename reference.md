@@ -13733,12 +13733,19 @@ private func main() async throws {
 
     _ = try await client.library.tableViews.createV1(request: .init(
         name: "name",
-        query: OrdersForProvidersQuery(
-            expand: OrderAndTaskGroupExpandedReq(
+        query: OrdersForProvidersQuery.shippingOrdersExpandedListByTaskForProviderOperatorsV1(
+            OrdersForProvidersListByTaskQuery(
+                request: OrdersForProvidersListByTaskReq(
+                    expand: OrderAndTaskGroupExpandedReq(
 
-            ),
-            page: OrdersForProvidersPage(
+                    ),
+                    page: OrdersForProvidersPage(
 
+                    ),
+                    taskFilter: OrdersForProvidersTaskFilter(
+
+                    )
+                )
             )
         ),
         schemaVersion: 1,
@@ -42148,6 +42155,87 @@ try await main()
 </dl>
 </details>
 
+<details><summary><code>client.shipping.orders.expanded.<a href="/Sources/Resources/Shipping/Orders/Expanded/ExpandedClient.swift">listByTaskForProviderOperatorsV1</a>(request: Requests.OrdersForProvidersListByTaskExecutionReq, requestOptions: RequestOptions?) -> OrdersForProvidersExecutionRes</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists visible provider orders with a task matching structured stop filters. | (OrdersForProvidersListByTaskExecutionReq) -> (OrdersForProvidersExecutionRes)
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Chrt
+
+private func main() async throws {
+    let client = ChrtClient(token: "<token>")
+
+    _ = try await client.shipping.orders.expanded.listByTaskForProviderOperatorsV1(request: .init(
+        expand: OrderAndTaskGroupExpandedReq(
+
+        ),
+        page: OrdersForProvidersPage(
+
+        ),
+        taskFilter: OrdersForProvidersTaskFilter(
+
+        )
+    ))
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Requests.OrdersForProvidersListByTaskExecutionReq` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.shipping.orders.expanded.<a href="/Sources/Resources/Shipping/Orders/Expanded/ExpandedClient.swift">listForProviderOperatorsPreflightV1</a>(request: Requests.TableQueryPreflightReq, requestOptions: RequestOptions?) -> JSONValue</code></summary>
 <dl>
 <dd>
@@ -42182,12 +42270,19 @@ private func main() async throws {
     let client = ChrtClient(token: "<token>")
 
     _ = try await client.shipping.orders.expanded.listForProviderOperatorsPreflightV1(request: .init(
-        currentQuery: OrdersForProvidersQuery(
-            expand: OrderAndTaskGroupExpandedReq(
+        currentQuery: OrdersForProvidersQuery.shippingOrdersExpandedListByTaskForProviderOperatorsV1(
+            OrdersForProvidersListByTaskQuery(
+                request: OrdersForProvidersListByTaskReq(
+                    expand: OrderAndTaskGroupExpandedReq(
 
-            ),
-            page: OrdersForProvidersPage(
+                    ),
+                    page: OrdersForProvidersPage(
 
+                    ),
+                    taskFilter: OrdersForProvidersTaskFilter(
+
+                    )
+                )
             )
         ),
         prompt: "prompt"
@@ -42241,7 +42336,7 @@ try await main()
 <dl>
 <dd>
 
-Lists expanded orders where the caller's provider org is the coordinator, an executor, or both. Each order appears once with role-filtered task-group details. filter_status matches the order status where the caller coordinates and the caller's own task group statuses where it only executes. | (OrderAndTaskGroupExpandedReq) -> (OrdersExpandedListForProviderRes)
+(DEPRECATED) Lists expanded orders where the caller's provider org is the coordinator, an executor, or both. Each order appears once with role-filtered task-group details. filter_status matches the order status where the caller coordinates and the caller's own task group statuses where it only executes. | (OrderAndTaskGroupExpandedReq) -> (OrdersExpandedListForProviderRes)
 </dd>
 </dl>
 </dd>
@@ -42657,7 +42752,7 @@ try await main()
 </dl>
 </details>
 
-<details><summary><code>client.shipping.orders.expanded.<a href="/Sources/Resources/Shipping/Orders/Expanded/ExpandedClient.swift">listForProviderOperatorsV2</a>(request: OrdersForProvidersQuery, requestOptions: RequestOptions?) -> OrdersExpandedListForProviderRes</code></summary>
+<details><summary><code>client.shipping.orders.expanded.<a href="/Sources/Resources/Shipping/Orders/Expanded/ExpandedClient.swift">listForProviderOperatorsV2</a>(request: Requests.OrdersForProvidersListExecutionReq, requestOptions: RequestOptions?) -> OrdersForProvidersExecutionRes</code></summary>
 <dl>
 <dd>
 
@@ -42669,7 +42764,7 @@ try await main()
 <dl>
 <dd>
 
-Lists orders visible to the caller's provider organization with filters, search, multi-column sorting, pagination, and optional expansion. | (OrdersForProvidersQuery) -> (OrdersExpandedListForProviderRes)
+Lists visible provider orders using structured order filters, with sorting, pagination, and optional expansion. | (OrdersForProvidersListExecutionReq) -> (OrdersForProvidersExecutionRes)
 </dd>
 </dl>
 </dd>
@@ -42690,7 +42785,7 @@ import Chrt
 private func main() async throws {
     let client = ChrtClient(token: "<token>")
 
-    _ = try await client.shipping.orders.expanded.listForProviderOperatorsV2(request: OrdersForProvidersQuery(
+    _ = try await client.shipping.orders.expanded.listForProviderOperatorsV2(request: .init(
         expand: OrderAndTaskGroupExpandedReq(
 
         ),
@@ -42715,7 +42810,7 @@ try await main()
 <dl>
 <dd>
 
-**request:** `OrdersForProvidersQuery` 
+**request:** `Requests.OrdersForProvidersListExecutionReq` 
     
 </dd>
 </dl>
@@ -43042,6 +43137,164 @@ try await main()
 <dd>
 
 **request:** `OrderAndTaskGroupExpandedReq` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.shipping.orders.expanded.<a href="/Sources/Resources/Shipping/Orders/Expanded/ExpandedClient.swift">searchByTaskForProviderOperatorsV1</a>(request: Requests.OrdersForProvidersSearchByTaskExecutionReq, requestOptions: RequestOptions?) -> OrdersForProvidersExecutionRes</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Searches stop names and addresses on visible tasks, optionally narrowed by structured stop filters. | (OrdersForProvidersSearchByTaskExecutionReq) -> (OrdersForProvidersExecutionRes)
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Chrt
+
+private func main() async throws {
+    let client = ChrtClient(token: "<token>")
+
+    _ = try await client.shipping.orders.expanded.searchByTaskForProviderOperatorsV1(request: .init(
+        expand: OrderAndTaskGroupExpandedReq(
+
+        ),
+        page: OrdersForProvidersPage(
+
+        ),
+        search: "search"
+    ))
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Requests.OrdersForProvidersSearchByTaskExecutionReq` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.shipping.orders.expanded.<a href="/Sources/Resources/Shipping/Orders/Expanded/ExpandedClient.swift">searchForProviderOperatorsV1</a>(request: Requests.OrdersForProvidersSearchExecutionReq, requestOptions: RequestOptions?) -> OrdersForProvidersExecutionRes</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Searches order identifiers, visible labels, and shipper names. Exact references rank first unless a sort is supplied. | (OrdersForProvidersSearchExecutionReq) -> (OrdersForProvidersExecutionRes)
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Chrt
+
+private func main() async throws {
+    let client = ChrtClient(token: "<token>")
+
+    _ = try await client.shipping.orders.expanded.searchForProviderOperatorsV1(request: .init(
+        expand: OrderAndTaskGroupExpandedReq(
+
+        ),
+        page: OrdersForProvidersPage(
+
+        ),
+        search: "search"
+    ))
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Requests.OrdersForProvidersSearchExecutionReq` 
     
 </dd>
 </dl>

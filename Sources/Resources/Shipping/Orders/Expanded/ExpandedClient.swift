@@ -71,6 +71,42 @@ public final class ExpandedClient: Sendable {
         )
     }
 
+    /// Lists visible provider orders with a task matching structured stop filters. | (OrdersForProvidersListByTaskExecutionReq) -> (OrdersForProvidersExecutionRes)
+    ///
+    /// ```swift
+    /// import Foundation
+    /// import Chrt
+    ///
+    /// private func main() async throws {
+    ///     let client = ChrtClient(token: "<token>")
+    ///
+    ///     _ = try await client.shipping.orders.expanded.listByTaskForProviderOperatorsV1(request: .init(
+    ///         expand: OrderAndTaskGroupExpandedReq(
+    ///
+    ///         ),
+    ///         page: OrdersForProvidersPage(
+    ///
+    ///         ),
+    ///         taskFilter: OrdersForProvidersTaskFilter(
+    ///
+    ///         )
+    ///     ))
+    /// }
+    ///
+    /// try await main()
+    /// ```
+    ///
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func listByTaskForProviderOperatorsV1(request: Requests.OrdersForProvidersListByTaskExecutionReq, requestOptions: RequestOptions? = nil) async throws -> OrdersForProvidersExecutionRes {
+        return try await httpClient.performRequest(
+            method: .post,
+            path: "/shipping/orders/expanded/list/by_task/for_provider_operators/v1",
+            body: request,
+            requestOptions: requestOptions,
+            responseType: OrdersForProvidersExecutionRes.self
+        )
+    }
+
     /// Proposes a change to the provider Orders table from a prompt without running the list query. | (TableQueryPreflightReq) -> (stream[TableQueryPreflightEvent])
     ///
     /// ```swift
@@ -81,12 +117,19 @@ public final class ExpandedClient: Sendable {
     ///     let client = ChrtClient(token: "<token>")
     ///
     ///     _ = try await client.shipping.orders.expanded.listForProviderOperatorsPreflightV1(request: .init(
-    ///         currentQuery: OrdersForProvidersQuery(
-    ///             expand: OrderAndTaskGroupExpandedReq(
+    ///         currentQuery: OrdersForProvidersQuery.shippingOrdersExpandedListByTaskForProviderOperatorsV1(
+    ///             OrdersForProvidersListByTaskQuery(
+    ///                 request: OrdersForProvidersListByTaskReq(
+    ///                     expand: OrderAndTaskGroupExpandedReq(
     ///
-    ///             ),
-    ///             page: OrdersForProvidersPage(
+    ///                     ),
+    ///                     page: OrdersForProvidersPage(
     ///
+    ///                     ),
+    ///                     taskFilter: OrdersForProvidersTaskFilter(
+    ///
+    ///                     )
+    ///                 )
     ///             )
     ///         ),
     ///         prompt: "prompt"
@@ -107,7 +150,7 @@ public final class ExpandedClient: Sendable {
         )
     }
 
-    /// Lists expanded orders where the caller's provider org is the coordinator, an executor, or both. Each order appears once with role-filtered task-group details. filter_status matches the order status where the caller coordinates and the caller's own task group statuses where it only executes. | (OrderAndTaskGroupExpandedReq) -> (OrdersExpandedListForProviderRes)
+    /// (DEPRECATED) Lists expanded orders where the caller's provider org is the coordinator, an executor, or both. Each order appears once with role-filtered task-group details. filter_status matches the order status where the caller coordinates and the caller's own task group statuses where it only executes. | (OrderAndTaskGroupExpandedReq) -> (OrdersExpandedListForProviderRes)
     ///
     /// ```swift
     /// import Foundation
@@ -248,7 +291,7 @@ public final class ExpandedClient: Sendable {
         )
     }
 
-    /// Lists orders visible to the caller's provider organization with filters, search, multi-column sorting, pagination, and optional expansion. | (OrdersForProvidersQuery) -> (OrdersExpandedListForProviderRes)
+    /// Lists visible provider orders using structured order filters, with sorting, pagination, and optional expansion. | (OrdersForProvidersListExecutionReq) -> (OrdersForProvidersExecutionRes)
     ///
     /// ```swift
     /// import Foundation
@@ -257,7 +300,7 @@ public final class ExpandedClient: Sendable {
     /// private func main() async throws {
     ///     let client = ChrtClient(token: "<token>")
     ///
-    ///     _ = try await client.shipping.orders.expanded.listForProviderOperatorsV2(request: OrdersForProvidersQuery(
+    ///     _ = try await client.shipping.orders.expanded.listForProviderOperatorsV2(request: .init(
     ///         expand: OrderAndTaskGroupExpandedReq(
     ///
     ///         ),
@@ -271,13 +314,13 @@ public final class ExpandedClient: Sendable {
     /// ```
     ///
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func listForProviderOperatorsV2(request: OrdersForProvidersQuery, requestOptions: RequestOptions? = nil) async throws -> OrdersExpandedListForProviderRes {
+    public func listForProviderOperatorsV2(request: Requests.OrdersForProvidersListExecutionReq, requestOptions: RequestOptions? = nil) async throws -> OrdersForProvidersExecutionRes {
         return try await httpClient.performRequest(
             method: .post,
             path: "/shipping/orders/expanded/list/for_provider_operators/v2",
             body: request,
             requestOptions: requestOptions,
-            responseType: OrdersExpandedListForProviderRes.self
+            responseType: OrdersForProvidersExecutionRes.self
         )
     }
 
@@ -381,6 +424,74 @@ public final class ExpandedClient: Sendable {
             body: request,
             requestOptions: requestOptions,
             responseType: OrdersExpandedListForShipperRes.self
+        )
+    }
+
+    /// Searches stop names and addresses on visible tasks, optionally narrowed by structured stop filters. | (OrdersForProvidersSearchByTaskExecutionReq) -> (OrdersForProvidersExecutionRes)
+    ///
+    /// ```swift
+    /// import Foundation
+    /// import Chrt
+    ///
+    /// private func main() async throws {
+    ///     let client = ChrtClient(token: "<token>")
+    ///
+    ///     _ = try await client.shipping.orders.expanded.searchByTaskForProviderOperatorsV1(request: .init(
+    ///         expand: OrderAndTaskGroupExpandedReq(
+    ///
+    ///         ),
+    ///         page: OrdersForProvidersPage(
+    ///
+    ///         ),
+    ///         search: "search"
+    ///     ))
+    /// }
+    ///
+    /// try await main()
+    /// ```
+    ///
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func searchByTaskForProviderOperatorsV1(request: Requests.OrdersForProvidersSearchByTaskExecutionReq, requestOptions: RequestOptions? = nil) async throws -> OrdersForProvidersExecutionRes {
+        return try await httpClient.performRequest(
+            method: .post,
+            path: "/shipping/orders/expanded/search/by_task/for_provider_operators/v1",
+            body: request,
+            requestOptions: requestOptions,
+            responseType: OrdersForProvidersExecutionRes.self
+        )
+    }
+
+    /// Searches order identifiers, visible labels, and shipper names. Exact references rank first unless a sort is supplied. | (OrdersForProvidersSearchExecutionReq) -> (OrdersForProvidersExecutionRes)
+    ///
+    /// ```swift
+    /// import Foundation
+    /// import Chrt
+    ///
+    /// private func main() async throws {
+    ///     let client = ChrtClient(token: "<token>")
+    ///
+    ///     _ = try await client.shipping.orders.expanded.searchForProviderOperatorsV1(request: .init(
+    ///         expand: OrderAndTaskGroupExpandedReq(
+    ///
+    ///         ),
+    ///         page: OrdersForProvidersPage(
+    ///
+    ///         ),
+    ///         search: "search"
+    ///     ))
+    /// }
+    ///
+    /// try await main()
+    /// ```
+    ///
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func searchForProviderOperatorsV1(request: Requests.OrdersForProvidersSearchExecutionReq, requestOptions: RequestOptions? = nil) async throws -> OrdersForProvidersExecutionRes {
+        return try await httpClient.performRequest(
+            method: .post,
+            path: "/shipping/orders/expanded/search/for_provider_operators/v1",
+            body: request,
+            requestOptions: requestOptions,
+            responseType: OrdersForProvidersExecutionRes.self
         )
     }
 }

@@ -6,7 +6,7 @@ public struct TableQueryPreflightDecisionEvent: Codable, Hashable, Sendable {
     /// The model's confidence that the proposed query fully satisfies the user's intent.
     public let confidence: Double
     public let outcome: TableQueryPreflightOutcomeEnum
-    /// Full v2 list request on resolved, optional preview on partial. Null means no replacement is proposed.
+    /// Complete versioned Orders query on resolved, optional preview on partial. Null means no replacement is proposed.
     public let query: OrdersForProvidersQuery?
     /// Server time from the start of preflight processing until this decision is ready to stream. Does not include running the table query.
     public let resolutionLatencyMs: Int
