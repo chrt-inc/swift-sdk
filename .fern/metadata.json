@@ -9,10 +9,10 @@
     "nullableAsOptional": true,
     "enableForwardCompatibleEnums": true
   },
-  "originGitCommit": "ec6eca223fdadadf2f47343d2ee2c00a0d18b03c",
+  "originGitCommit": "f921c53b838a34e3ff2eec9e4c881d0354a54085",
   "originGitCommitIsDirty": false,
   "invokedBy": "ci",
-  "requestedVersion": "1.1163.0",
+  "requestedVersion": "1.1166.0",
   "ciProvider": "github",
-  "sdkVersion": "1.1163.0"
+  "sdkVersion": "1.1166.0"
 }
