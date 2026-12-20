@@ -21,7 +21,6 @@ public struct OrderBillingQuote1: Codable, Hashable, Sendable {
     public let ownedByOrgId: String
     public let quoteType: OrderBillingQuoteTypeEnum1
     public let schemaVersion: Int
-    public let shipperAccountId: String?
     public let status: OrderBillingQuoteStatusEnum1?
     public let supersededAtTimestamp: Date?
     public let supersededByOrderBillingQuoteId: String?
@@ -47,7 +46,6 @@ public struct OrderBillingQuote1: Codable, Hashable, Sendable {
         ownedByOrgId: String,
         quoteType: OrderBillingQuoteTypeEnum1,
         schemaVersion: Int,
-        shipperAccountId: String? = nil,
         status: OrderBillingQuoteStatusEnum1? = nil,
         supersededAtTimestamp: Date? = nil,
         supersededByOrderBillingQuoteId: String? = nil,
@@ -70,7 +68,6 @@ public struct OrderBillingQuote1: Codable, Hashable, Sendable {
         self.ownedByOrgId = ownedByOrgId
         self.quoteType = quoteType
         self.schemaVersion = schemaVersion
-        self.shipperAccountId = shipperAccountId
         self.status = status
         self.supersededAtTimestamp = supersededAtTimestamp
         self.supersededByOrderBillingQuoteId = supersededByOrderBillingQuoteId
@@ -96,7 +93,6 @@ public struct OrderBillingQuote1: Codable, Hashable, Sendable {
         self.ownedByOrgId = try container.decode(String.self, forKey: .ownedByOrgId)
         self.quoteType = try container.decode(OrderBillingQuoteTypeEnum1.self, forKey: .quoteType)
         self.schemaVersion = try container.decode(Int.self, forKey: .schemaVersion)
-        self.shipperAccountId = try container.decodeIfPresent(String.self, forKey: .shipperAccountId)
         self.status = try container.decodeIfPresent(OrderBillingQuoteStatusEnum1.self, forKey: .status)
         self.supersededAtTimestamp = try container.decodeIfPresent(Date.self, forKey: .supersededAtTimestamp)
         self.supersededByOrderBillingQuoteId = try container.decodeIfPresent(String.self, forKey: .supersededByOrderBillingQuoteId)
@@ -123,7 +119,6 @@ public struct OrderBillingQuote1: Codable, Hashable, Sendable {
         try container.encode(self.ownedByOrgId, forKey: .ownedByOrgId)
         try container.encode(self.quoteType, forKey: .quoteType)
         try container.encode(self.schemaVersion, forKey: .schemaVersion)
-        try container.encodeIfPresent(self.shipperAccountId, forKey: .shipperAccountId)
         try container.encodeIfPresent(self.status, forKey: .status)
         try container.encodeIfPresent(self.supersededAtTimestamp, forKey: .supersededAtTimestamp)
         try container.encodeIfPresent(self.supersededByOrderBillingQuoteId, forKey: .supersededByOrderBillingQuoteId)
@@ -148,7 +143,6 @@ public struct OrderBillingQuote1: Codable, Hashable, Sendable {
         case ownedByOrgId = "owned_by_org_id"
         case quoteType = "quote_type"
         case schemaVersion = "schema_version"
-        case shipperAccountId = "shipper_account_id"
         case status
         case supersededAtTimestamp = "superseded_at_timestamp"
         case supersededByOrderBillingQuoteId = "superseded_by_order_billing_quote_id"

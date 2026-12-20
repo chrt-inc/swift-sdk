@@ -22,7 +22,6 @@ public struct FuelSurchargeConfiguration1: Codable, Hashable, Sendable {
     public let ownedByOrgId: String
     public let rates: [FuelSurchargeConfigurationRate1]
     public let schemaVersion: Int
-    public let shipperAccountId: String?
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
@@ -43,7 +42,6 @@ public struct FuelSurchargeConfiguration1: Codable, Hashable, Sendable {
         ownedByOrgId: String,
         rates: [FuelSurchargeConfigurationRate1],
         schemaVersion: Int,
-        shipperAccountId: String? = nil,
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.id = id
@@ -62,7 +60,6 @@ public struct FuelSurchargeConfiguration1: Codable, Hashable, Sendable {
         self.ownedByOrgId = ownedByOrgId
         self.rates = rates
         self.schemaVersion = schemaVersion
-        self.shipperAccountId = shipperAccountId
         self.additionalProperties = additionalProperties
     }
 
@@ -84,7 +81,6 @@ public struct FuelSurchargeConfiguration1: Codable, Hashable, Sendable {
         self.ownedByOrgId = try container.decode(String.self, forKey: .ownedByOrgId)
         self.rates = try container.decode([FuelSurchargeConfigurationRate1].self, forKey: .rates)
         self.schemaVersion = try container.decode(Int.self, forKey: .schemaVersion)
-        self.shipperAccountId = try container.decodeIfPresent(String.self, forKey: .shipperAccountId)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
 
@@ -107,7 +103,6 @@ public struct FuelSurchargeConfiguration1: Codable, Hashable, Sendable {
         try container.encode(self.ownedByOrgId, forKey: .ownedByOrgId)
         try container.encode(self.rates, forKey: .rates)
         try container.encode(self.schemaVersion, forKey: .schemaVersion)
-        try container.encodeIfPresent(self.shipperAccountId, forKey: .shipperAccountId)
     }
 
     /// Keys for encoding/decoding struct properties.
@@ -128,6 +123,5 @@ public struct FuelSurchargeConfiguration1: Codable, Hashable, Sendable {
         case ownedByOrgId = "owned_by_org_id"
         case rates
         case schemaVersion = "schema_version"
-        case shipperAccountId = "shipper_account_id"
     }
 }

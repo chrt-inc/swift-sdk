@@ -1,12 +1,51 @@
 import Foundation
 
 /// https://github.com/champ-cargosystems-gmbh/cargojson.champ.aero/blob/master/src/main/java/aero/champ/cargojson/common/ParticipantAddressType.java
-public enum CargojsonParticipantAddressType: String, Codable, Hashable, CaseIterable, Sendable {
-    case pima = "PIMA"
-    case tty = "TTY"
-    case carrierCode3N = "CARRIER_CODE_3N"
-    case iataCarrierCode = "IATA_CARRIER_CODE"
-    case email = "EMAIL"
-    case website = "WEBSITE"
-    case unnkown = "UNNKOWN"
+public enum CargojsonParticipantAddressType: RawRepresentable, Codable, Hashable, CaseIterable, Sendable {
+    case pima
+    case tty
+    case carrierCode3N
+    case iataCarrierCode
+    case email
+    case website
+    case unnkown
+    /// A value this version of the SDK does not recognize, such as one the API added later.
+    case __unknown(String)
+
+    public static let allCases: [Self] = [.pima, .tty, .carrierCode3N, .iataCarrierCode, .email, .website, .unnkown]
+
+    public init(rawValue: String) {
+        switch rawValue {
+        case "PIMA": self = .pima
+        case "TTY": self = .tty
+        case "CARRIER_CODE_3N": self = .carrierCode3N
+        case "IATA_CARRIER_CODE": self = .iataCarrierCode
+        case "EMAIL": self = .email
+        case "WEBSITE": self = .website
+        case "UNNKOWN": self = .unnkown
+        default: self = .__unknown(rawValue)
+        }
+    }
+
+    public var rawValue: String {
+        switch self {
+        case .pima: return "PIMA"
+        case .tty: return "TTY"
+        case .carrierCode3N: return "CARRIER_CODE_3N"
+        case .iataCarrierCode: return "IATA_CARRIER_CODE"
+        case .email: return "EMAIL"
+        case .website: return "WEBSITE"
+        case .unnkown: return "UNNKOWN"
+        case .__unknown(let rawValue): return rawValue
+        }
+    }
+
+    public init(from decoder: Decoder) throws {
+        self.init(rawValue: try decoder.singleValueContainer().decode(String.self))
+    }
+
+    public func encode(to encoder: Encoder) throws {
+        var container = encoder.singleValueContainer()
+        try container.encode(rawValue)
+    }
 }

@@ -35,10 +35,7 @@ import Chrt
                   "postal_codes": [
                     "postal_codes"
                   ],
-                  "schema_version": 1,
-                  "shipper_account_ids": [
-                    "shipper_account_ids"
-                  ]
+                  "schema_version": 1
                 }
                 """#.utf8
             )
@@ -81,10 +78,7 @@ import Chrt
             postalCodes: Optional([
                 "postal_codes"
             ]),
-            schemaVersion: 1,
-            shipperAccountIds: Optional([
-                "shipper_account_ids"
-            ])
+            schemaVersion: 1
         )
         let response = try await client.billingNew.pricingZones.archiveV1(
             pricingZoneId: "pricing_zone_id",
@@ -125,10 +119,7 @@ import Chrt
                   "postal_codes": [
                     "postal_codes"
                   ],
-                  "schema_version": 1,
-                  "shipper_account_ids": [
-                    "shipper_account_ids"
-                  ]
+                  "schema_version": 1
                 }
                 """#.utf8
             )
@@ -171,10 +162,7 @@ import Chrt
             postalCodes: Optional([
                 "postal_codes"
             ]),
-            schemaVersion: 1,
-            shipperAccountIds: Optional([
-                "shipper_account_ids"
-            ])
+            schemaVersion: 1
         )
         let response = try await client.billingNew.pricingZones.createV1(
             request: .init(
@@ -218,10 +206,7 @@ import Chrt
                   "postal_codes": [
                     "postal_codes"
                   ],
-                  "schema_version": 1,
-                  "shipper_account_ids": [
-                    "shipper_account_ids"
-                  ]
+                  "schema_version": 1
                 }
                 """#.utf8
             )
@@ -264,10 +249,7 @@ import Chrt
             postalCodes: Optional([
                 "postal_codes"
             ]),
-            schemaVersion: 1,
-            shipperAccountIds: Optional([
-                "shipper_account_ids"
-            ])
+            schemaVersion: 1
         )
         let response = try await client.billingNew.pricingZones.getV1(
             pricingZoneId: "pricing_zone_id",
@@ -304,10 +286,7 @@ import Chrt
                     "postal_codes": [
                       "postal_codes"
                     ],
-                    "schema_version": 1,
-                    "shipper_account_ids": [
-                      "shipper_account_ids"
-                    ]
+                    "schema_version": 1
                   }
                 ]
                 """#.utf8
@@ -345,10 +324,7 @@ import Chrt
                 postalCodes: Optional([
                     "postal_codes"
                 ]),
-                schemaVersion: 1,
-                shipperAccountIds: Optional([
-                    "shipper_account_ids"
-                ])
+                schemaVersion: 1
             )
         ]
         let response = try await client.billingNew.pricingZones.listV1(
@@ -390,10 +366,7 @@ import Chrt
                   "postal_codes": [
                     "postal_codes"
                   ],
-                  "schema_version": 1,
-                  "shipper_account_ids": [
-                    "shipper_account_ids"
-                  ]
+                  "schema_version": 1
                 }
                 """#.utf8
             )
@@ -436,10 +409,7 @@ import Chrt
             postalCodes: Optional([
                 "postal_codes"
             ]),
-            schemaVersion: 1,
-            shipperAccountIds: Optional([
-                "shipper_account_ids"
-            ])
+            schemaVersion: 1
         )
         let response = try await client.billingNew.pricingZones.updateV1(
             pricingZoneId: "pricing_zone_id",

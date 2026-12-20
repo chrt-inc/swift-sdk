@@ -16,8 +16,8 @@ public struct TaxConfiguration1: Codable, Hashable, Sendable {
     public let name: String
     /// Must be a string starting with `org_`
     public let ownedByOrgId: String
+    public let pricingZoneId: String?
     public let schemaVersion: Int
-    public let shipperAccountId: String?
     public let taxRules: [TaxRule1]?
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
@@ -34,8 +34,8 @@ public struct TaxConfiguration1: Codable, Hashable, Sendable {
         lastEditedByUserId: String,
         name: String,
         ownedByOrgId: String,
+        pricingZoneId: String? = nil,
         schemaVersion: Int,
-        shipperAccountId: String? = nil,
         taxRules: [TaxRule1]? = nil,
         additionalProperties: [String: JSONValue] = .init()
     ) {
@@ -50,8 +50,8 @@ public struct TaxConfiguration1: Codable, Hashable, Sendable {
         self.lastEditedByUserId = lastEditedByUserId
         self.name = name
         self.ownedByOrgId = ownedByOrgId
+        self.pricingZoneId = pricingZoneId
         self.schemaVersion = schemaVersion
-        self.shipperAccountId = shipperAccountId
         self.taxRules = taxRules
         self.additionalProperties = additionalProperties
     }
@@ -69,8 +69,8 @@ public struct TaxConfiguration1: Codable, Hashable, Sendable {
         self.lastEditedByUserId = try container.decode(String.self, forKey: .lastEditedByUserId)
         self.name = try container.decode(String.self, forKey: .name)
         self.ownedByOrgId = try container.decode(String.self, forKey: .ownedByOrgId)
+        self.pricingZoneId = try container.decodeIfPresent(String.self, forKey: .pricingZoneId)
         self.schemaVersion = try container.decode(Int.self, forKey: .schemaVersion)
-        self.shipperAccountId = try container.decodeIfPresent(String.self, forKey: .shipperAccountId)
         self.taxRules = try container.decodeIfPresent([TaxRule1].self, forKey: .taxRules)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
@@ -89,8 +89,8 @@ public struct TaxConfiguration1: Codable, Hashable, Sendable {
         try container.encode(self.lastEditedByUserId, forKey: .lastEditedByUserId)
         try container.encode(self.name, forKey: .name)
         try container.encode(self.ownedByOrgId, forKey: .ownedByOrgId)
+        try container.encodeIfPresent(self.pricingZoneId, forKey: .pricingZoneId)
         try container.encode(self.schemaVersion, forKey: .schemaVersion)
-        try container.encodeIfPresent(self.shipperAccountId, forKey: .shipperAccountId)
         try container.encodeIfPresent(self.taxRules, forKey: .taxRules)
     }
 
@@ -107,8 +107,8 @@ public struct TaxConfiguration1: Codable, Hashable, Sendable {
         case lastEditedByUserId = "last_edited_by_user_id"
         case name
         case ownedByOrgId = "owned_by_org_id"
+        case pricingZoneId = "pricing_zone_id"
         case schemaVersion = "schema_version"
-        case shipperAccountId = "shipper_account_id"
         case taxRules = "tax_rules"
     }
 }

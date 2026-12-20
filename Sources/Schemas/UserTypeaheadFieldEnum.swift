@@ -1,6 +1,35 @@
 import Foundation
 
-public enum UserTypeaheadFieldEnum: String, Codable, Hashable, CaseIterable, Sendable {
-    case displayName = "display_name"
-    case emailAddress = "email_address"
+public enum UserTypeaheadFieldEnum: RawRepresentable, Codable, Hashable, CaseIterable, Sendable {
+    case displayName
+    case emailAddress
+    /// A value this version of the SDK does not recognize, such as one the API added later.
+    case __unknown(String)
+
+    public static let allCases: [Self] = [.displayName, .emailAddress]
+
+    public init(rawValue: String) {
+        switch rawValue {
+        case "display_name": self = .displayName
+        case "email_address": self = .emailAddress
+        default: self = .__unknown(rawValue)
+        }
+    }
+
+    public var rawValue: String {
+        switch self {
+        case .displayName: return "display_name"
+        case .emailAddress: return "email_address"
+        case .__unknown(let rawValue): return rawValue
+        }
+    }
+
+    public init(from decoder: Decoder) throws {
+        self.init(rawValue: try decoder.singleValueContainer().decode(String.self))
+    }
+
+    public func encode(to encoder: Encoder) throws {
+        var container = encoder.singleValueContainer()
+        try container.encode(rawValue)
+    }
 }

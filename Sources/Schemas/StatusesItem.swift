@@ -6,10 +6,12 @@ public enum StatusesItem: Codable, Hashable, Sendable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let value = try? container.decode(OrderStatusEnum1.self) {
+        if let value = try? container.decode(OrderStatusEnum1.self), OrderStatusEnum1.allCases.contains(value) {
             self = .orderStatusEnum1(value)
-        } else if let value = try? container.decode(TaskGroupStatusEnum1.self) {
+        } else if let value = try? container.decode(TaskGroupStatusEnum1.self), TaskGroupStatusEnum1.allCases.contains(value) {
             self = .taskGroupStatusEnum1(value)
+        } else if let value = try? container.decode(OrderStatusEnum1.self) {
+            self = .orderStatusEnum1(value)
         } else {
             throw DecodingError.dataCorruptedError(
                 in: container,

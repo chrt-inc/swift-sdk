@@ -31,8 +31,7 @@ import Chrt
                       "surcharge_percentage": 1.1
                     }
                   ],
-                  "schema_version": 1,
-                  "shipper_account_id": "shipper_account_id"
+                  "schema_version": 1
                 }
                 """#.utf8
             )
@@ -65,8 +64,7 @@ import Chrt
                     surchargePercentage: 1.1
                 )
             ],
-            schemaVersion: 1,
-            shipperAccountId: Optional("shipper_account_id")
+            schemaVersion: 1
         )
         let response = try await client.billingNew.fuelSurchargeConfigurations.archiveV1(
             fuelSurchargeConfigurationId: "fuel_surcharge_configuration_id",
@@ -103,8 +101,7 @@ import Chrt
                       "surcharge_percentage": 1.1
                     }
                   ],
-                  "schema_version": 1,
-                  "shipper_account_id": "shipper_account_id"
+                  "schema_version": 1
                 }
                 """#.utf8
             )
@@ -137,8 +134,7 @@ import Chrt
                     surchargePercentage: 1.1
                 )
             ],
-            schemaVersion: 1,
-            shipperAccountId: Optional("shipper_account_id")
+            schemaVersion: 1
         )
         let response = try await client.billingNew.fuelSurchargeConfigurations.createV1(
             request: .init(
@@ -188,8 +184,7 @@ import Chrt
                       "surcharge_percentage": 1.1
                     }
                   ],
-                  "schema_version": 1,
-                  "shipper_account_id": "shipper_account_id"
+                  "schema_version": 1
                 }
                 """#.utf8
             )
@@ -222,8 +217,7 @@ import Chrt
                     surchargePercentage: 1.1
                 )
             ],
-            schemaVersion: 1,
-            shipperAccountId: Optional("shipper_account_id")
+            schemaVersion: 1
         )
         let response = try await client.billingNew.fuelSurchargeConfigurations.getV1(
             fuelSurchargeConfigurationId: "fuel_surcharge_configuration_id",
@@ -262,8 +256,7 @@ import Chrt
                           "surcharge_percentage": 1.1
                         }
                       ],
-                      "schema_version": 1,
-                      "shipper_account_id": "shipper_account_id"
+                      "schema_version": 1
                     }
                   ],
                   "total_count": 1
@@ -301,8 +294,7 @@ import Chrt
                             surchargePercentage: 1.1
                         )
                     ],
-                    schemaVersion: 1,
-                    shipperAccountId: Optional("shipper_account_id")
+                    schemaVersion: 1
                 )
             ]),
             totalCount: 1
@@ -312,7 +304,6 @@ import Chrt
             filterCounterpartyOrgId: "filter_counterparty_org_id",
             filterCounterpartyOffChrtOrgDataId: "filter_counterparty_off_chrt_org_data_id",
             filterCounterpartyDriverId: "filter_counterparty_driver_id",
-            filterShipperAccountId: "filter_shipper_account_id",
             filterArchived: true,
             sortBy: .name,
             sortOrder: .asc,
@@ -351,8 +342,7 @@ import Chrt
                       "surcharge_percentage": 1.1
                     }
                   ],
-                  "schema_version": 1,
-                  "shipper_account_id": "shipper_account_id"
+                  "schema_version": 1
                 }
                 """#.utf8
             )
@@ -385,8 +375,7 @@ import Chrt
                     surchargePercentage: 1.1
                 )
             ],
-            schemaVersion: 1,
-            shipperAccountId: Optional("shipper_account_id")
+            schemaVersion: 1
         )
         let response = try await client.billingNew.fuelSurchargeConfigurations.updateV1(
             fuelSurchargeConfigurationId: "fuel_surcharge_configuration_id",

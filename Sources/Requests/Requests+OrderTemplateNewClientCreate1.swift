@@ -8,6 +8,7 @@ extension Requests {
         public let coordinatorLabels: [String]?
         /// Must be a string starting with `org_`
         public let coordinatorOrgId: String?
+        public let coordinatorShipperAccountId: String?
         public let description: String?
         public let enabledSurchargeTypes: [OrderBillingSurchargeTypeEnum1]?
         public let name: String
@@ -31,6 +32,7 @@ extension Requests {
             coordinatorDepartmentIds: [String]? = nil,
             coordinatorLabels: [String]? = nil,
             coordinatorOrgId: String? = nil,
+            coordinatorShipperAccountId: String? = nil,
             description: String? = nil,
             enabledSurchargeTypes: [OrderBillingSurchargeTypeEnum1]? = nil,
             name: String,
@@ -50,6 +52,7 @@ extension Requests {
             self.coordinatorDepartmentIds = coordinatorDepartmentIds
             self.coordinatorLabels = coordinatorLabels
             self.coordinatorOrgId = coordinatorOrgId
+            self.coordinatorShipperAccountId = coordinatorShipperAccountId
             self.description = description
             self.enabledSurchargeTypes = enabledSurchargeTypes
             self.name = name
@@ -72,6 +75,7 @@ extension Requests {
             self.coordinatorDepartmentIds = try container.decodeIfPresent([String].self, forKey: .coordinatorDepartmentIds)
             self.coordinatorLabels = try container.decodeIfPresent([String].self, forKey: .coordinatorLabels)
             self.coordinatorOrgId = try container.decodeIfPresent(String.self, forKey: .coordinatorOrgId)
+            self.coordinatorShipperAccountId = try container.decodeIfPresent(String.self, forKey: .coordinatorShipperAccountId)
             self.description = try container.decodeIfPresent(String.self, forKey: .description)
             self.enabledSurchargeTypes = try container.decodeIfPresent([OrderBillingSurchargeTypeEnum1].self, forKey: .enabledSurchargeTypes)
             self.name = try container.decode(String.self, forKey: .name)
@@ -95,6 +99,7 @@ extension Requests {
             try container.encodeIfPresent(self.coordinatorDepartmentIds, forKey: .coordinatorDepartmentIds)
             try container.encodeIfPresent(self.coordinatorLabels, forKey: .coordinatorLabels)
             try container.encodeIfPresent(self.coordinatorOrgId, forKey: .coordinatorOrgId)
+            try container.encodeIfPresent(self.coordinatorShipperAccountId, forKey: .coordinatorShipperAccountId)
             try container.encodeIfPresent(self.description, forKey: .description)
             try container.encodeIfPresent(self.enabledSurchargeTypes, forKey: .enabledSurchargeTypes)
             try container.encode(self.name, forKey: .name)
@@ -116,6 +121,7 @@ extension Requests {
             case coordinatorDepartmentIds = "coordinator_department_ids"
             case coordinatorLabels = "coordinator_labels"
             case coordinatorOrgId = "coordinator_org_id"
+            case coordinatorShipperAccountId = "coordinator_shipper_account_id"
             case description
             case enabledSurchargeTypes = "enabled_surcharge_types"
             case name

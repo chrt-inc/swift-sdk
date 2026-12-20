@@ -32,7 +32,7 @@ public final class FuelSurchargeConfigurationsClient: Sendable {
         )
     }
 
-    /// Creates a counterparty fuel surcharge default or store (account) override with dated percentages. | (FuelSurchargeConfigurationClientCreate1) -> (FuelSurchargeConfiguration1)
+    /// Creates a counterparty's fuel surcharge configuration with dated percentages. | (FuelSurchargeConfigurationClientCreate1) -> (FuelSurchargeConfiguration1)
     ///
     /// ```swift
     /// import Foundation
@@ -96,7 +96,7 @@ public final class FuelSurchargeConfigurationsClient: Sendable {
         )
     }
 
-    /// Lists owner-scoped fuel surcharge configurations with direction, counterparty, account and archive filters, sorting and pagination. | () -> (FuelSurchargeConfigurationListRes)
+    /// Lists owner-scoped fuel surcharge configurations with direction, counterparty and archive filters, sorting and pagination. | () -> (FuelSurchargeConfigurationListRes)
     ///
     /// ```swift
     /// import Foundation
@@ -110,7 +110,6 @@ public final class FuelSurchargeConfigurationsClient: Sendable {
     ///         filterCounterpartyOrgId: "filter_counterparty_org_id",
     ///         filterCounterpartyOffChrtOrgDataId: "filter_counterparty_off_chrt_org_data_id",
     ///         filterCounterpartyDriverId: "filter_counterparty_driver_id",
-    ///         filterShipperAccountId: "filter_shipper_account_id",
     ///         filterArchived: true,
     ///         sortBy: .name,
     ///         sortOrder: .asc,
@@ -123,7 +122,7 @@ public final class FuelSurchargeConfigurationsClient: Sendable {
     /// ```
     ///
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func listV1(filterInvoiceType: InvoiceTypeEnum1? = nil, filterCounterpartyOrgId: String? = nil, filterCounterpartyOffChrtOrgDataId: String? = nil, filterCounterpartyDriverId: String? = nil, filterShipperAccountId: String? = nil, filterArchived: Bool? = nil, sortBy: FuelSurchargeConfigurationSortByEnum? = nil, sortOrder: SortOrderEnum? = nil, page: Int? = nil, pageSize: Int? = nil, requestOptions: RequestOptions? = nil) async throws -> FuelSurchargeConfigurationListRes {
+    public func listV1(filterInvoiceType: InvoiceTypeEnum1? = nil, filterCounterpartyOrgId: String? = nil, filterCounterpartyOffChrtOrgDataId: String? = nil, filterCounterpartyDriverId: String? = nil, filterArchived: Bool? = nil, sortBy: FuelSurchargeConfigurationSortByEnum? = nil, sortOrder: SortOrderEnum? = nil, page: Int? = nil, pageSize: Int? = nil, requestOptions: RequestOptions? = nil) async throws -> FuelSurchargeConfigurationListRes {
         return try await httpClient.performRequest(
             method: .get,
             path: "/billing_new/fuel_surcharge_configurations/list/v1",
@@ -132,7 +131,6 @@ public final class FuelSurchargeConfigurationsClient: Sendable {
                 "filter_counterparty_org_id": filterCounterpartyOrgId.map { .string($0) }, 
                 "filter_counterparty_off_chrt_org_data_id": filterCounterpartyOffChrtOrgDataId.map { .string($0) }, 
                 "filter_counterparty_driver_id": filterCounterpartyDriverId.map { .string($0) }, 
-                "filter_shipper_account_id": filterShipperAccountId.map { .string($0) }, 
                 "filter_archived": filterArchived.map { .bool($0) }, 
                 "sort_by": sortBy.map { .string($0.rawValue) }, 
                 "sort_order": sortOrder.map { .string($0.rawValue) }, 

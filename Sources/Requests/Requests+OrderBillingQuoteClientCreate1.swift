@@ -10,7 +10,6 @@ extension Requests {
         public let orderId: String
         public let quoteType: OrderBillingQuoteTypeEnum1
         public let schemaVersion: Int
-        public let shipperAccountId: String?
         /// Additional properties that are not explicitly defined in the schema
         public let additionalProperties: [String: JSONValue]
 
@@ -22,7 +21,6 @@ extension Requests {
             orderId: String,
             quoteType: OrderBillingQuoteTypeEnum1,
             schemaVersion: Int,
-            shipperAccountId: String? = nil,
             additionalProperties: [String: JSONValue] = .init()
         ) {
             self.counterpartyOffChrtOrgDataId = counterpartyOffChrtOrgDataId
@@ -32,7 +30,6 @@ extension Requests {
             self.orderId = orderId
             self.quoteType = quoteType
             self.schemaVersion = schemaVersion
-            self.shipperAccountId = shipperAccountId
             self.additionalProperties = additionalProperties
         }
 
@@ -45,7 +42,6 @@ extension Requests {
             self.orderId = try container.decode(String.self, forKey: .orderId)
             self.quoteType = try container.decode(OrderBillingQuoteTypeEnum1.self, forKey: .quoteType)
             self.schemaVersion = try container.decode(Int.self, forKey: .schemaVersion)
-            self.shipperAccountId = try container.decodeIfPresent(String.self, forKey: .shipperAccountId)
             self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
         }
 
@@ -59,7 +55,6 @@ extension Requests {
             try container.encode(self.orderId, forKey: .orderId)
             try container.encode(self.quoteType, forKey: .quoteType)
             try container.encode(self.schemaVersion, forKey: .schemaVersion)
-            try container.encodeIfPresent(self.shipperAccountId, forKey: .shipperAccountId)
         }
 
         /// Keys for encoding/decoding struct properties.
@@ -71,7 +66,6 @@ extension Requests {
             case orderId = "order_id"
             case quoteType = "quote_type"
             case schemaVersion = "schema_version"
-            case shipperAccountId = "shipper_account_id"
         }
     }
 }

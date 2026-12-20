@@ -8,6 +8,8 @@ extension Requests {
         /// Must be a string starting with `org_`
         public let coordinatorOrgId: String?
         public let coordinatorOrgIdSetToNone: Bool?
+        public let coordinatorShipperAccountId: String?
+        public let coordinatorShipperAccountIdSetToNone: Bool?
         public let description: String?
         public let descriptionSetToNone: Bool?
         public let enabledSurchargeTypes: [OrderBillingSurchargeTypeEnum1]?
@@ -33,6 +35,8 @@ extension Requests {
             coordinatorLabels: [String]? = nil,
             coordinatorOrgId: String? = nil,
             coordinatorOrgIdSetToNone: Bool? = nil,
+            coordinatorShipperAccountId: String? = nil,
+            coordinatorShipperAccountIdSetToNone: Bool? = nil,
             description: String? = nil,
             descriptionSetToNone: Bool? = nil,
             enabledSurchargeTypes: [OrderBillingSurchargeTypeEnum1]? = nil,
@@ -54,6 +58,8 @@ extension Requests {
             self.coordinatorLabels = coordinatorLabels
             self.coordinatorOrgId = coordinatorOrgId
             self.coordinatorOrgIdSetToNone = coordinatorOrgIdSetToNone
+            self.coordinatorShipperAccountId = coordinatorShipperAccountId
+            self.coordinatorShipperAccountIdSetToNone = coordinatorShipperAccountIdSetToNone
             self.description = description
             self.descriptionSetToNone = descriptionSetToNone
             self.enabledSurchargeTypes = enabledSurchargeTypes
@@ -78,6 +84,8 @@ extension Requests {
             self.coordinatorLabels = try container.decodeIfPresent([String].self, forKey: .coordinatorLabels)
             self.coordinatorOrgId = try container.decodeIfPresent(String.self, forKey: .coordinatorOrgId)
             self.coordinatorOrgIdSetToNone = try container.decodeIfPresent(Bool.self, forKey: .coordinatorOrgIdSetToNone)
+            self.coordinatorShipperAccountId = try container.decodeIfPresent(String.self, forKey: .coordinatorShipperAccountId)
+            self.coordinatorShipperAccountIdSetToNone = try container.decodeIfPresent(Bool.self, forKey: .coordinatorShipperAccountIdSetToNone)
             self.description = try container.decodeIfPresent(String.self, forKey: .description)
             self.descriptionSetToNone = try container.decodeIfPresent(Bool.self, forKey: .descriptionSetToNone)
             self.enabledSurchargeTypes = try container.decodeIfPresent([OrderBillingSurchargeTypeEnum1].self, forKey: .enabledSurchargeTypes)
@@ -103,6 +111,8 @@ extension Requests {
             try container.encodeIfPresent(self.coordinatorLabels, forKey: .coordinatorLabels)
             try container.encodeIfPresent(self.coordinatorOrgId, forKey: .coordinatorOrgId)
             try container.encodeIfPresent(self.coordinatorOrgIdSetToNone, forKey: .coordinatorOrgIdSetToNone)
+            try container.encodeIfPresent(self.coordinatorShipperAccountId, forKey: .coordinatorShipperAccountId)
+            try container.encodeIfPresent(self.coordinatorShipperAccountIdSetToNone, forKey: .coordinatorShipperAccountIdSetToNone)
             try container.encodeIfPresent(self.description, forKey: .description)
             try container.encodeIfPresent(self.descriptionSetToNone, forKey: .descriptionSetToNone)
             try container.encodeIfPresent(self.enabledSurchargeTypes, forKey: .enabledSurchargeTypes)
@@ -126,6 +136,8 @@ extension Requests {
             case coordinatorLabels = "coordinator_labels"
             case coordinatorOrgId = "coordinator_org_id"
             case coordinatorOrgIdSetToNone = "coordinator_org_id__set_to_None"
+            case coordinatorShipperAccountId = "coordinator_shipper_account_id"
+            case coordinatorShipperAccountIdSetToNone = "coordinator_shipper_account_id__set_to_None"
             case description
             case descriptionSetToNone = "description__set_to_None"
             case enabledSurchargeTypes = "enabled_surcharge_types"

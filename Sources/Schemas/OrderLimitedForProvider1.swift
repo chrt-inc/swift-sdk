@@ -13,7 +13,7 @@ public struct OrderLimitedForProvider1: Codable, Hashable, Sendable {
     public let coordinatorLabels: [String]?
     /// Must be a string starting with `org_`
     public let coordinatorOrgId: String?
-    public let coordinatorShipperAccountIds: [String]?
+    public let coordinatorShipperAccountId: String?
     public let coordinatorTaskListsToApplyAtOrderStaging: [TaskListToApplyToOrder1]?
     /// Must be a string starting with `org_`
     public let createdByOrgId: String
@@ -52,7 +52,7 @@ public struct OrderLimitedForProvider1: Codable, Hashable, Sendable {
         coordinatorDepartmentIds: [String]? = nil,
         coordinatorLabels: [String]? = nil,
         coordinatorOrgId: String? = nil,
-        coordinatorShipperAccountIds: [String]? = nil,
+        coordinatorShipperAccountId: String? = nil,
         coordinatorTaskListsToApplyAtOrderStaging: [TaskListToApplyToOrder1]? = nil,
         createdByOrgId: String,
         createdByUserId: String? = nil,
@@ -85,7 +85,7 @@ public struct OrderLimitedForProvider1: Codable, Hashable, Sendable {
         self.coordinatorDepartmentIds = coordinatorDepartmentIds
         self.coordinatorLabels = coordinatorLabels
         self.coordinatorOrgId = coordinatorOrgId
-        self.coordinatorShipperAccountIds = coordinatorShipperAccountIds
+        self.coordinatorShipperAccountId = coordinatorShipperAccountId
         self.coordinatorTaskListsToApplyAtOrderStaging = coordinatorTaskListsToApplyAtOrderStaging
         self.createdByOrgId = createdByOrgId
         self.createdByUserId = createdByUserId
@@ -121,7 +121,7 @@ public struct OrderLimitedForProvider1: Codable, Hashable, Sendable {
         self.coordinatorDepartmentIds = try container.decodeIfPresent([String].self, forKey: .coordinatorDepartmentIds)
         self.coordinatorLabels = try container.decodeIfPresent([String].self, forKey: .coordinatorLabels)
         self.coordinatorOrgId = try container.decodeIfPresent(String.self, forKey: .coordinatorOrgId)
-        self.coordinatorShipperAccountIds = try container.decodeIfPresent([String].self, forKey: .coordinatorShipperAccountIds)
+        self.coordinatorShipperAccountId = try container.decodeIfPresent(String.self, forKey: .coordinatorShipperAccountId)
         self.coordinatorTaskListsToApplyAtOrderStaging = try container.decodeIfPresent([TaskListToApplyToOrder1].self, forKey: .coordinatorTaskListsToApplyAtOrderStaging)
         self.createdByOrgId = try container.decode(String.self, forKey: .createdByOrgId)
         self.createdByUserId = try container.decodeIfPresent(String.self, forKey: .createdByUserId)
@@ -158,7 +158,7 @@ public struct OrderLimitedForProvider1: Codable, Hashable, Sendable {
         try container.encodeIfPresent(self.coordinatorDepartmentIds, forKey: .coordinatorDepartmentIds)
         try container.encodeIfPresent(self.coordinatorLabels, forKey: .coordinatorLabels)
         try container.encodeIfPresent(self.coordinatorOrgId, forKey: .coordinatorOrgId)
-        try container.encodeIfPresent(self.coordinatorShipperAccountIds, forKey: .coordinatorShipperAccountIds)
+        try container.encodeIfPresent(self.coordinatorShipperAccountId, forKey: .coordinatorShipperAccountId)
         try container.encodeIfPresent(self.coordinatorTaskListsToApplyAtOrderStaging, forKey: .coordinatorTaskListsToApplyAtOrderStaging)
         try container.encode(self.createdByOrgId, forKey: .createdByOrgId)
         try container.encodeIfPresent(self.createdByUserId, forKey: .createdByUserId)
@@ -193,7 +193,7 @@ public struct OrderLimitedForProvider1: Codable, Hashable, Sendable {
         case coordinatorDepartmentIds = "coordinator_department_ids"
         case coordinatorLabels = "coordinator_labels"
         case coordinatorOrgId = "coordinator_org_id"
-        case coordinatorShipperAccountIds = "coordinator_shipper_account_ids"
+        case coordinatorShipperAccountId = "coordinator_shipper_account_id"
         case coordinatorTaskListsToApplyAtOrderStaging = "coordinator_task_lists_to_apply_at_order_staging"
         case createdByOrgId = "created_by_org_id"
         case createdByUserId = "created_by_user_id"

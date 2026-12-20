@@ -38,7 +38,7 @@ public final class TaskGroupsExpandedClient: Sendable {
         )
     }
 
-    /// Retrieves an expanded task group when the caller's provider org is its coordinator, executor, or both. Coordinator-only callers receive empty executor_org_notes; executor-only callers receive empty coordinator_shipper_account_ids. Executor notes are limited to the caller's org. | (OrderAndTaskGroupExpandedReq) -> (TaskGroupExpanded)
+    /// Retrieves an expanded task group when the caller's provider org is its coordinator, executor, or both. Coordinator-only callers receive empty executor_org_notes; executor notes are limited to the caller's org. | (OrderAndTaskGroupExpandedReq) -> (TaskGroupExpanded)
     ///
     /// ```swift
     /// import Foundation

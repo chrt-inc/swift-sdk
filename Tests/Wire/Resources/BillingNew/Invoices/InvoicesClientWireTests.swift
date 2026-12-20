@@ -1787,8 +1787,8 @@ import Chrt
                       "last_edited_by_user_id": "last_edited_by_user_id",
                       "name": "name",
                       "owned_by_org_id": "owned_by_org_id",
+                      "pricing_zone_id": "pricing_zone_id",
                       "schema_version": 1,
-                      "shipper_account_id": "shipper_account_id",
                       "tax_rules": [
                         {
                           "applies_to_line_item_types": [
@@ -1799,7 +1799,21 @@ import Chrt
                         }
                       ]
                     }
-                  }
+                  },
+                  "unresolved_tax_charges": [
+                    {
+                      "invoice_line_item_id": "invoice_line_item_id",
+                      "task_ids": [
+                        "task_ids"
+                      ],
+                      "task_short_ids": [
+                        "task_short_ids"
+                      ],
+                      "tax_configuration_ids": [
+                        "tax_configuration_ids"
+                      ]
+                    }
+                  ]
                 }
                 """#.utf8
             )
@@ -1907,8 +1921,8 @@ import Chrt
                     lastEditedByUserId: "last_edited_by_user_id",
                     name: "name",
                     ownedByOrgId: "owned_by_org_id",
+                    pricingZoneId: Optional("pricing_zone_id"),
                     schemaVersion: 1,
-                    shipperAccountId: Optional("shipper_account_id"),
                     taxRules: Optional([
                         TaxRule1(
                             appliesToLineItemTypes: [
@@ -1919,6 +1933,20 @@ import Chrt
                         )
                     ])
                 ))
+            ]),
+            unresolvedTaxCharges: Optional([
+                UnresolvedTaxCharge1(
+                    invoiceLineItemId: "invoice_line_item_id",
+                    taskIds: Optional([
+                        "task_ids"
+                    ]),
+                    taskShortIds: Optional([
+                        "task_short_ids"
+                    ]),
+                    taxConfigurationIds: Optional([
+                        "tax_configuration_ids"
+                    ])
+                )
             ])
         )
         let response = try await client.billingNew.invoices.previewV1(
@@ -2044,8 +2072,8 @@ import Chrt
                       "last_edited_by_user_id": "last_edited_by_user_id",
                       "name": "name",
                       "owned_by_org_id": "owned_by_org_id",
+                      "pricing_zone_id": "pricing_zone_id",
                       "schema_version": 1,
-                      "shipper_account_id": "shipper_account_id",
                       "tax_rules": [
                         {
                           "applies_to_line_item_types": [
@@ -2062,6 +2090,20 @@ import Chrt
                   ],
                   "unmatched_line_item_ids": [
                     "unmatched_line_item_ids"
+                  ],
+                  "unresolved_tax_charges": [
+                    {
+                      "invoice_line_item_id": "invoice_line_item_id",
+                      "task_ids": [
+                        "task_ids"
+                      ],
+                      "task_short_ids": [
+                        "task_short_ids"
+                      ],
+                      "tax_configuration_ids": [
+                        "tax_configuration_ids"
+                      ]
+                    }
                   ]
                 }
                 """#.utf8
@@ -2179,8 +2221,8 @@ import Chrt
                     lastEditedByUserId: "last_edited_by_user_id",
                     name: "name",
                     ownedByOrgId: "owned_by_org_id",
+                    pricingZoneId: Optional("pricing_zone_id"),
                     schemaVersion: 1,
-                    shipperAccountId: Optional("shipper_account_id"),
                     taxRules: Optional([
                         TaxRule1(
                             appliesToLineItemTypes: [
@@ -2197,6 +2239,20 @@ import Chrt
             ]),
             unmatchedLineItemIds: Optional([
                 "unmatched_line_item_ids"
+            ]),
+            unresolvedTaxCharges: Optional([
+                UnresolvedTaxCharge1(
+                    invoiceLineItemId: "invoice_line_item_id",
+                    taskIds: Optional([
+                        "task_ids"
+                    ]),
+                    taskShortIds: Optional([
+                        "task_short_ids"
+                    ]),
+                    taxConfigurationIds: Optional([
+                        "tax_configuration_ids"
+                    ])
+                )
             ])
         )
         let response = try await client.billingNew.invoices.previewFromOrdersV1(

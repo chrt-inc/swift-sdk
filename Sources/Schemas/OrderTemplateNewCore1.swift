@@ -7,6 +7,7 @@ public struct OrderTemplateNewCore1: Codable, Hashable, Sendable {
     public let coordinatorLabels: [String]?
     /// Must be a string starting with `org_`
     public let coordinatorOrgId: String?
+    public let coordinatorShipperAccountId: String?
     public let enabledSurchargeTypes: [OrderBillingSurchargeTypeEnum1]?
     public let notificationIntentsAdHoc: [OrderTemplateNewNotificationIntentAdHoc1]?
     /// Must be a URL-safe string of 1-64 characters. Allowed characters: A-Z, a-z, 0-9, '.', '_', '~', '-' (RFC 3986 unreserved).
@@ -28,6 +29,7 @@ public struct OrderTemplateNewCore1: Codable, Hashable, Sendable {
         coordinatorDepartmentIds: [String]? = nil,
         coordinatorLabels: [String]? = nil,
         coordinatorOrgId: String? = nil,
+        coordinatorShipperAccountId: String? = nil,
         enabledSurchargeTypes: [OrderBillingSurchargeTypeEnum1]? = nil,
         notificationIntentsAdHoc: [OrderTemplateNewNotificationIntentAdHoc1]? = nil,
         offChrtReferenceId: String? = nil,
@@ -45,6 +47,7 @@ public struct OrderTemplateNewCore1: Codable, Hashable, Sendable {
         self.coordinatorDepartmentIds = coordinatorDepartmentIds
         self.coordinatorLabels = coordinatorLabels
         self.coordinatorOrgId = coordinatorOrgId
+        self.coordinatorShipperAccountId = coordinatorShipperAccountId
         self.enabledSurchargeTypes = enabledSurchargeTypes
         self.notificationIntentsAdHoc = notificationIntentsAdHoc
         self.offChrtReferenceId = offChrtReferenceId
@@ -65,6 +68,7 @@ public struct OrderTemplateNewCore1: Codable, Hashable, Sendable {
         self.coordinatorDepartmentIds = try container.decodeIfPresent([String].self, forKey: .coordinatorDepartmentIds)
         self.coordinatorLabels = try container.decodeIfPresent([String].self, forKey: .coordinatorLabels)
         self.coordinatorOrgId = try container.decodeIfPresent(String.self, forKey: .coordinatorOrgId)
+        self.coordinatorShipperAccountId = try container.decodeIfPresent(String.self, forKey: .coordinatorShipperAccountId)
         self.enabledSurchargeTypes = try container.decodeIfPresent([OrderBillingSurchargeTypeEnum1].self, forKey: .enabledSurchargeTypes)
         self.notificationIntentsAdHoc = try container.decodeIfPresent([OrderTemplateNewNotificationIntentAdHoc1].self, forKey: .notificationIntentsAdHoc)
         self.offChrtReferenceId = try container.decodeIfPresent(String.self, forKey: .offChrtReferenceId)
@@ -86,6 +90,7 @@ public struct OrderTemplateNewCore1: Codable, Hashable, Sendable {
         try container.encodeIfPresent(self.coordinatorDepartmentIds, forKey: .coordinatorDepartmentIds)
         try container.encodeIfPresent(self.coordinatorLabels, forKey: .coordinatorLabels)
         try container.encodeIfPresent(self.coordinatorOrgId, forKey: .coordinatorOrgId)
+        try container.encodeIfPresent(self.coordinatorShipperAccountId, forKey: .coordinatorShipperAccountId)
         try container.encodeIfPresent(self.enabledSurchargeTypes, forKey: .enabledSurchargeTypes)
         try container.encodeIfPresent(self.notificationIntentsAdHoc, forKey: .notificationIntentsAdHoc)
         try container.encodeIfPresent(self.offChrtReferenceId, forKey: .offChrtReferenceId)
@@ -105,6 +110,7 @@ public struct OrderTemplateNewCore1: Codable, Hashable, Sendable {
         case coordinatorDepartmentIds = "coordinator_department_ids"
         case coordinatorLabels = "coordinator_labels"
         case coordinatorOrgId = "coordinator_org_id"
+        case coordinatorShipperAccountId = "coordinator_shipper_account_id"
         case enabledSurchargeTypes = "enabled_surcharge_types"
         case notificationIntentsAdHoc = "notification_intents_ad_hoc"
         case offChrtReferenceId = "off_chrt_reference_id"

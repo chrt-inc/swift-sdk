@@ -6,7 +6,8 @@ extension Requests {
         public let counterpartyOffChrtOrgDataId: String?
         /// Must be a string starting with `org_`
         public let counterpartyOrgId: String?
-        public let shipperAccountId: String?
+        public let orderId: String?
+        public let taskId: String?
         /// Additional properties that are not explicitly defined in the schema
         public let additionalProperties: [String: JSONValue]
 
@@ -14,13 +15,15 @@ extension Requests {
             counterpartyDriverId: String? = nil,
             counterpartyOffChrtOrgDataId: String? = nil,
             counterpartyOrgId: String? = nil,
-            shipperAccountId: String? = nil,
+            orderId: String? = nil,
+            taskId: String? = nil,
             additionalProperties: [String: JSONValue] = .init()
         ) {
             self.counterpartyDriverId = counterpartyDriverId
             self.counterpartyOffChrtOrgDataId = counterpartyOffChrtOrgDataId
             self.counterpartyOrgId = counterpartyOrgId
-            self.shipperAccountId = shipperAccountId
+            self.orderId = orderId
+            self.taskId = taskId
             self.additionalProperties = additionalProperties
         }
 
@@ -29,7 +32,8 @@ extension Requests {
             self.counterpartyDriverId = try container.decodeIfPresent(String.self, forKey: .counterpartyDriverId)
             self.counterpartyOffChrtOrgDataId = try container.decodeIfPresent(String.self, forKey: .counterpartyOffChrtOrgDataId)
             self.counterpartyOrgId = try container.decodeIfPresent(String.self, forKey: .counterpartyOrgId)
-            self.shipperAccountId = try container.decodeIfPresent(String.self, forKey: .shipperAccountId)
+            self.orderId = try container.decodeIfPresent(String.self, forKey: .orderId)
+            self.taskId = try container.decodeIfPresent(String.self, forKey: .taskId)
             self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
         }
 
@@ -39,7 +43,8 @@ extension Requests {
             try container.encodeIfPresent(self.counterpartyDriverId, forKey: .counterpartyDriverId)
             try container.encodeIfPresent(self.counterpartyOffChrtOrgDataId, forKey: .counterpartyOffChrtOrgDataId)
             try container.encodeIfPresent(self.counterpartyOrgId, forKey: .counterpartyOrgId)
-            try container.encodeIfPresent(self.shipperAccountId, forKey: .shipperAccountId)
+            try container.encodeIfPresent(self.orderId, forKey: .orderId)
+            try container.encodeIfPresent(self.taskId, forKey: .taskId)
         }
 
         /// Keys for encoding/decoding struct properties.
@@ -47,7 +52,8 @@ extension Requests {
             case counterpartyDriverId = "counterparty_driver_id"
             case counterpartyOffChrtOrgDataId = "counterparty_off_chrt_org_data_id"
             case counterpartyOrgId = "counterparty_org_id"
-            case shipperAccountId = "shipper_account_id"
+            case orderId = "order_id"
+            case taskId = "task_id"
         }
     }
 }

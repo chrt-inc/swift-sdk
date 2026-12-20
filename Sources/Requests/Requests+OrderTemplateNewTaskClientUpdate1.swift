@@ -4,7 +4,6 @@ extension Requests {
     public struct OrderTemplateNewTaskClientUpdate1: Codable, Hashable, Sendable {
         public let action: Action?
         public let contactIds: [String]?
-        public let coordinatorShipperAccountIds: [String]?
         public let datetimeWindowsDateparserStr: [OrderTemplateNewDateTimeWindow1]?
         public let location: LocationFeature?
         public let locationSetToNone: Bool?
@@ -16,7 +15,6 @@ extension Requests {
         public init(
             action: Action? = nil,
             contactIds: [String]? = nil,
-            coordinatorShipperAccountIds: [String]? = nil,
             datetimeWindowsDateparserStr: [OrderTemplateNewDateTimeWindow1]? = nil,
             location: LocationFeature? = nil,
             locationSetToNone: Bool? = nil,
@@ -26,7 +24,6 @@ extension Requests {
         ) {
             self.action = action
             self.contactIds = contactIds
-            self.coordinatorShipperAccountIds = coordinatorShipperAccountIds
             self.datetimeWindowsDateparserStr = datetimeWindowsDateparserStr
             self.location = location
             self.locationSetToNone = locationSetToNone
@@ -39,7 +36,6 @@ extension Requests {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             self.action = try container.decodeIfPresent(Action.self, forKey: .action)
             self.contactIds = try container.decodeIfPresent([String].self, forKey: .contactIds)
-            self.coordinatorShipperAccountIds = try container.decodeIfPresent([String].self, forKey: .coordinatorShipperAccountIds)
             self.datetimeWindowsDateparserStr = try container.decodeIfPresent([OrderTemplateNewDateTimeWindow1].self, forKey: .datetimeWindowsDateparserStr)
             self.location = try container.decodeIfPresent(LocationFeature.self, forKey: .location)
             self.locationSetToNone = try container.decodeIfPresent(Bool.self, forKey: .locationSetToNone)
@@ -53,7 +49,6 @@ extension Requests {
             try encoder.encodeAdditionalProperties(self.additionalProperties)
             try container.encodeIfPresent(self.action, forKey: .action)
             try container.encodeIfPresent(self.contactIds, forKey: .contactIds)
-            try container.encodeIfPresent(self.coordinatorShipperAccountIds, forKey: .coordinatorShipperAccountIds)
             try container.encodeIfPresent(self.datetimeWindowsDateparserStr, forKey: .datetimeWindowsDateparserStr)
             try container.encodeIfPresent(self.location, forKey: .location)
             try container.encodeIfPresent(self.locationSetToNone, forKey: .locationSetToNone)
@@ -65,7 +60,6 @@ extension Requests {
         enum CodingKeys: String, CodingKey, CaseIterable {
             case action
             case contactIds = "contact_ids"
-            case coordinatorShipperAccountIds = "coordinator_shipper_account_ids"
             case datetimeWindowsDateparserStr = "datetime_windows_dateparser_str"
             case location
             case locationSetToNone = "location__set_to_None"

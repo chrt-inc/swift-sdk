@@ -7,7 +7,7 @@ public final class InvoiceLineItemsClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Creates account-split ad-hoc line items without assigning invoices; a line for an AWB marked tracked only is refused (409); a line can name one stop on the task group, and a receivable with no accounts goes to that stop's store when it has exactly one. | (AdHocInvoiceLineItemsReq) -> (list[InvoiceLineItem1])
+    /// Creates ad-hoc line items without assigning invoices; a line for an AWB marked tracked only is refused (409); so is a request racing a change to the order's shipper accounts (409); a line can name one stop on the task group, and the coordinator's receivable to the shipper takes the order's account. | (AdHocInvoiceLineItemsReq) -> (list[InvoiceLineItem1])
     ///
     /// ```swift
     /// import Foundation
@@ -48,7 +48,7 @@ public final class InvoiceLineItemsClient: Sendable {
         )
     }
 
-    /// Previews account-split ad-hoc line items without persisting them; a line for an AWB marked tracked only is refused (409); a line can name one stop on the task group, and a receivable with no accounts goes to that stop's store when it has exactly one. | (AdHocInvoiceLineItemsReq) -> (list[InvoiceLineItemServerCreate1])
+    /// Previews ad-hoc line items without persisting them; a line for an AWB marked tracked only is refused (409); a line can name one stop on the task group, and the coordinator's receivable to the shipper takes the order's account. | (AdHocInvoiceLineItemsReq) -> (list[InvoiceLineItemServerCreate1])
     ///
     /// ```swift
     /// import Foundation
@@ -142,7 +142,7 @@ public final class InvoiceLineItemsClient: Sendable {
         )
     }
 
-    /// Creates account-scoped airline payables from AWB costs; receivables remain rate-sheet-driven. AWBs marked tracked only are rejected. | (CreateInvoiceLineItemsFromAwbCostsReq) -> (CreateInvoiceLineItemsFromAwbCostsRes)
+    /// Creates one airline payable per AWB cost on any order but a draft, on the flight task group of the booking holding the AWB, or else of the flight tasks holding its cargo; receivables remain rate-sheet-driven. AWBs on no flight, marked tracked only, or on several flight task groups are rejected. | (CreateInvoiceLineItemsFromAwbCostsReq) -> (CreateInvoiceLineItemsFromAwbCostsRes)
     ///
     /// ```swift
     /// import Foundation
@@ -431,7 +431,7 @@ public final class InvoiceLineItemsClient: Sendable {
         )
     }
 
-    /// Updates an owner-scoped line item's source fields, including its caller-owned shipper account when not rate-sheet-derived, and rebuilds its draft invoice when attached. | (InvoiceLineItemClientUpdate1) -> (InvoiceLineItem1)
+    /// Updates an owner-scoped line item's source fields and rebuilds its draft invoice when attached. | (InvoiceLineItemClientUpdate1) -> (InvoiceLineItem1)
     ///
     /// ```swift
     /// import Foundation

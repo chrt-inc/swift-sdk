@@ -4,7 +4,6 @@ public struct OrderTemplateNewTask1: Codable, Hashable, Sendable {
     public let action: ActionModel?
     public let cargoKeys: [String]?
     public let contactIds: [String]?
-    public let coordinatorShipperAccountIds: [String]?
     public let datetimeWindowsDateparserStr: [OrderTemplateNewDateTimeWindow1]?
     public let flightLegId: String?
     public let geofenceDistanceMiles: Double?
@@ -20,7 +19,6 @@ public struct OrderTemplateNewTask1: Codable, Hashable, Sendable {
         action: ActionModel? = nil,
         cargoKeys: [String]? = nil,
         contactIds: [String]? = nil,
-        coordinatorShipperAccountIds: [String]? = nil,
         datetimeWindowsDateparserStr: [OrderTemplateNewDateTimeWindow1]? = nil,
         flightLegId: String? = nil,
         geofenceDistanceMiles: Double? = nil,
@@ -34,7 +32,6 @@ public struct OrderTemplateNewTask1: Codable, Hashable, Sendable {
         self.action = action
         self.cargoKeys = cargoKeys
         self.contactIds = contactIds
-        self.coordinatorShipperAccountIds = coordinatorShipperAccountIds
         self.datetimeWindowsDateparserStr = datetimeWindowsDateparserStr
         self.flightLegId = flightLegId
         self.geofenceDistanceMiles = geofenceDistanceMiles
@@ -51,7 +48,6 @@ public struct OrderTemplateNewTask1: Codable, Hashable, Sendable {
         self.action = try container.decodeIfPresent(ActionModel.self, forKey: .action)
         self.cargoKeys = try container.decodeIfPresent([String].self, forKey: .cargoKeys)
         self.contactIds = try container.decodeIfPresent([String].self, forKey: .contactIds)
-        self.coordinatorShipperAccountIds = try container.decodeIfPresent([String].self, forKey: .coordinatorShipperAccountIds)
         self.datetimeWindowsDateparserStr = try container.decodeIfPresent([OrderTemplateNewDateTimeWindow1].self, forKey: .datetimeWindowsDateparserStr)
         self.flightLegId = try container.decodeIfPresent(String.self, forKey: .flightLegId)
         self.geofenceDistanceMiles = try container.decodeIfPresent(Double.self, forKey: .geofenceDistanceMiles)
@@ -69,7 +65,6 @@ public struct OrderTemplateNewTask1: Codable, Hashable, Sendable {
         try container.encodeIfPresent(self.action, forKey: .action)
         try container.encodeIfPresent(self.cargoKeys, forKey: .cargoKeys)
         try container.encodeIfPresent(self.contactIds, forKey: .contactIds)
-        try container.encodeIfPresent(self.coordinatorShipperAccountIds, forKey: .coordinatorShipperAccountIds)
         try container.encodeIfPresent(self.datetimeWindowsDateparserStr, forKey: .datetimeWindowsDateparserStr)
         try container.encodeIfPresent(self.flightLegId, forKey: .flightLegId)
         try container.encodeIfPresent(self.geofenceDistanceMiles, forKey: .geofenceDistanceMiles)
@@ -85,7 +80,6 @@ public struct OrderTemplateNewTask1: Codable, Hashable, Sendable {
         case action
         case cargoKeys = "cargo_keys"
         case contactIds = "contact_ids"
-        case coordinatorShipperAccountIds = "coordinator_shipper_account_ids"
         case datetimeWindowsDateparserStr = "datetime_windows_dateparser_str"
         case flightLegId = "flight_leg_id"
         case geofenceDistanceMiles = "geofence_distance_miles"

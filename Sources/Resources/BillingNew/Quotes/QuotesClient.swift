@@ -141,7 +141,7 @@ public final class QuotesClient: Sendable {
         )
     }
 
-    /// Updates a draft quote's type, currency, store account or lines; lines sent replace the old ones. | (OrderBillingQuoteClientUpdate1) -> (OrderBillingQuote1)
+    /// Updates a draft quote's type, currency or lines; lines sent replace the old ones. | (OrderBillingQuoteClientUpdate1) -> (OrderBillingQuote1)
     ///
     /// ```swift
     /// import Foundation

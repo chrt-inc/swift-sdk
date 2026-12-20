@@ -7,7 +7,7 @@ public final class OrdersClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Lists completed, unbilled AWBs with delivery account allocations, leaving out AWBs marked tracked only. | () -> (OrderAwbBillingListRes)
+    /// Lists unbilled AWBs on orders in any status but draft, completed orders first, with the task group each AWB's cost goes on, leaving out AWBs marked tracked only, on no flight, or on several flight task groups. | () -> (OrderAwbBillingListRes)
     ///
     /// ```swift
     /// import Foundation
@@ -110,6 +110,8 @@ public final class OrdersClient: Sendable {
     ///         filterCancelledAtTimestampLte: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
     ///         filterExceptionAtTimestampGte: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
     ///         filterExceptionAtTimestampLte: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+    ///         filterHasUninvoicedReceivables: true,
+    ///         filterHasUninvoicedPayables: true,
     ///         request: .init()
     ///     )
     /// }
@@ -125,14 +127,16 @@ public final class OrdersClient: Sendable {
     /// - Parameter filterAwbNumber: Filter by an exact order AWB number.
     /// - Parameter filterShipperOrgId: Filter by an on-CHRT shipper organization.
     /// - Parameter filterOffChrtShipperOrgDataId: Filter by an off-CHRT shipper.
-    /// - Parameter filterCoordinatorShipperAccountIds: Filter by one or more coordinator shipper accounts.
+    /// - Parameter filterCoordinatorShipperAccountIds: Filter by one or more order shipper accounts.
     /// - Parameter filterExecutorOrgId: Filter by an on-CHRT executor organization.
     /// - Parameter filterOffChrtExecutorOrgDataId: Filter by an off-CHRT executor.
     /// - Parameter filterCoordinatorLabels: Filter by all supplied coordinator labels (exact matches).
     /// - Parameter filterLastDeliveryTaskCompletedAtTimestampGte: Filter by last delivery completion time, inclusive.
     /// - Parameter filterLastDeliveryTaskCompletedAtTimestampLte: Filter by last delivery completion time, inclusive.
+    /// - Parameter filterHasUninvoicedReceivables: True: orders with a receivable not on an invoice. False: orders with receivables, all on invoices (orders with none are left out).
+    /// - Parameter filterHasUninvoicedPayables: True: orders with a payable not on an invoice. False: orders with payables, all on invoices (orders with none are left out).
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func listExpandedForCoordinatorOperatorsV1(sortBy: OrderBillingSortByEnum? = nil, sortOrder: SortOrderEnum? = nil, page: Int? = nil, pageSize: Int? = nil, search: String? = nil, filterOrderIds: [String]? = nil, filterStatus: [OrderStatusEnum1]? = nil, filterAwbNumber: String? = nil, filterShipperOrgId: String? = nil, filterOffChrtShipperOrgDataId: String? = nil, filterCoordinatorShipperAccountIds: [String]? = nil, filterExecutorOrgId: String? = nil, filterOffChrtExecutorOrgDataId: String? = nil, filterCoordinatorLabels: [String]? = nil, filterDraftStartedAtTimestampGte: Date? = nil, filterDraftStartedAtTimestampLte: Date? = nil, filterStagedAtTimestampGte: Date? = nil, filterStagedAtTimestampLte: Date? = nil, filterInProgressAtTimestampGte: Date? = nil, filterInProgressAtTimestampLte: Date? = nil, filterCompletedAtTimestampGte: Date? = nil, filterCompletedAtTimestampLte: Date? = nil, filterLastDeliveryTaskCompletedAtTimestampGte: Date? = nil, filterLastDeliveryTaskCompletedAtTimestampLte: Date? = nil, filterCancelledAtTimestampGte: Date? = nil, filterCancelledAtTimestampLte: Date? = nil, filterExceptionAtTimestampGte: Date? = nil, filterExceptionAtTimestampLte: Date? = nil, request: Requests.OrderBillingExpandedListReq, requestOptions: RequestOptions? = nil) async throws -> OrderBillingExpandedListRes {
+    public func listExpandedForCoordinatorOperatorsV1(sortBy: OrderBillingSortByEnum? = nil, sortOrder: SortOrderEnum? = nil, page: Int? = nil, pageSize: Int? = nil, search: String? = nil, filterOrderIds: [String]? = nil, filterStatus: [OrderStatusEnum1]? = nil, filterAwbNumber: String? = nil, filterShipperOrgId: String? = nil, filterOffChrtShipperOrgDataId: String? = nil, filterCoordinatorShipperAccountIds: [String]? = nil, filterExecutorOrgId: String? = nil, filterOffChrtExecutorOrgDataId: String? = nil, filterCoordinatorLabels: [String]? = nil, filterDraftStartedAtTimestampGte: Date? = nil, filterDraftStartedAtTimestampLte: Date? = nil, filterStagedAtTimestampGte: Date? = nil, filterStagedAtTimestampLte: Date? = nil, filterInProgressAtTimestampGte: Date? = nil, filterInProgressAtTimestampLte: Date? = nil, filterCompletedAtTimestampGte: Date? = nil, filterCompletedAtTimestampLte: Date? = nil, filterLastDeliveryTaskCompletedAtTimestampGte: Date? = nil, filterLastDeliveryTaskCompletedAtTimestampLte: Date? = nil, filterCancelledAtTimestampGte: Date? = nil, filterCancelledAtTimestampLte: Date? = nil, filterExceptionAtTimestampGte: Date? = nil, filterExceptionAtTimestampLte: Date? = nil, filterHasUninvoicedReceivables: Bool? = nil, filterHasUninvoicedPayables: Bool? = nil, request: Requests.OrderBillingExpandedListReq, requestOptions: RequestOptions? = nil) async throws -> OrderBillingExpandedListRes {
         return try await httpClient.performRequest(
             method: .post,
             path: "/billing_new/orders/expanded/list/for_coordinator_operators/v1",
@@ -164,7 +168,9 @@ public final class OrdersClient: Sendable {
                 "filter_cancelled_at_timestamp_gte": filterCancelledAtTimestampGte.map { .date($0) }, 
                 "filter_cancelled_at_timestamp_lte": filterCancelledAtTimestampLte.map { .date($0) }, 
                 "filter_exception_at_timestamp_gte": filterExceptionAtTimestampGte.map { .date($0) }, 
-                "filter_exception_at_timestamp_lte": filterExceptionAtTimestampLte.map { .date($0) }
+                "filter_exception_at_timestamp_lte": filterExceptionAtTimestampLte.map { .date($0) }, 
+                "filter_has_uninvoiced_receivables": filterHasUninvoicedReceivables.map { .bool($0) }, 
+                "filter_has_uninvoiced_payables": filterHasUninvoicedPayables.map { .bool($0) }
             ],
             body: request,
             requestOptions: requestOptions,

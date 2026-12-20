@@ -62,6 +62,7 @@ import Chrt
                     "coordinator_labels"
                   ],
                   "coordinator_org_id": "coordinator_org_id",
+                  "coordinator_shipper_account_id": "coordinator_shipper_account_id",
                   "created_at_timestamp": "2024-01-15T09:30:00Z",
                   "description": "description",
                   "enabled_surcharge_types": [
@@ -179,6 +180,7 @@ import Chrt
                 "coordinator_labels"
             ]),
             coordinatorOrgId: Optional("coordinator_org_id"),
+            coordinatorShipperAccountId: Optional("coordinator_shipper_account_id"),
             createdAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
             description: Optional("description"),
             enabledSurchargeTypes: Optional([
@@ -439,6 +441,14 @@ import Chrt
                         "schema_version": 1
                       },
                       "coordinator_org_id": "coordinator_org_id",
+                      "coordinator_shipper_account": {
+                        "_id": "_id",
+                        "created_by_org_id": "created_by_org_id",
+                        "created_by_user_id": "created_by_user_id",
+                        "name": "name",
+                        "schema_version": 1
+                      },
+                      "coordinator_shipper_account_id": "coordinator_shipper_account_id",
                       "created_at_timestamp": "2024-01-15T09:30:00Z",
                       "description": "description",
                       "enabled_surcharge_types": [
@@ -570,6 +580,14 @@ import Chrt
                         schemaVersion: 1
                     )),
                     coordinatorOrgId: Optional("coordinator_org_id"),
+                    coordinatorShipperAccount: Optional(Account1(
+                        id: "_id",
+                        createdByOrgId: "created_by_org_id",
+                        createdByUserId: "created_by_user_id",
+                        name: "name",
+                        schemaVersion: 1
+                    )),
+                    coordinatorShipperAccountId: Optional("coordinator_shipper_account_id"),
                     createdAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
                     description: Optional("description"),
                     enabledSurchargeTypes: Optional([
@@ -791,6 +809,7 @@ import Chrt
                     "coordinator_labels"
                   ],
                   "coordinator_org_id": "coordinator_org_id",
+                  "coordinator_shipper_account_id": "coordinator_shipper_account_id",
                   "created_at_timestamp": "2024-01-15T09:30:00Z",
                   "description": "description",
                   "enabled_surcharge_types": [
@@ -908,6 +927,7 @@ import Chrt
                 "coordinator_labels"
             ]),
             coordinatorOrgId: Optional("coordinator_org_id"),
+            coordinatorShipperAccountId: Optional("coordinator_shipper_account_id"),
             createdAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
             description: Optional("description"),
             enabledSurchargeTypes: Optional([
@@ -1030,6 +1050,7 @@ import Chrt
                     "coordinator_labels"
                   ],
                   "coordinator_org_id": "coordinator_org_id",
+                  "coordinator_shipper_account_id": "coordinator_shipper_account_id",
                   "created_at_timestamp": "2024-01-15T09:30:00Z",
                   "description": "description",
                   "enabled_surcharge_types": [
@@ -1147,6 +1168,7 @@ import Chrt
                 "coordinator_labels"
             ]),
             coordinatorOrgId: Optional("coordinator_org_id"),
+            coordinatorShipperAccountId: Optional("coordinator_shipper_account_id"),
             createdAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
             description: Optional("description"),
             enabledSurchargeTypes: Optional([
@@ -1262,6 +1284,7 @@ import Chrt
                       "coordinator_labels"
                     ],
                     "coordinator_org_id": "coordinator_org_id",
+                    "coordinator_shipper_account_id": "coordinator_shipper_account_id",
                     "created_at_timestamp": "2024-01-15T09:30:00Z",
                     "description": "description",
                     "enabled_surcharge_types": [
@@ -1343,6 +1366,7 @@ import Chrt
                     "coordinator_labels"
                 ]),
                 coordinatorOrgId: Optional("coordinator_org_id"),
+                coordinatorShipperAccountId: Optional("coordinator_shipper_account_id"),
                 createdAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
                 description: Optional("description"),
                 enabledSurchargeTypes: Optional([

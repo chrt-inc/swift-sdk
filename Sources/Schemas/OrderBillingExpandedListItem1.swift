@@ -1,7 +1,7 @@
 import Foundation
 
 public struct OrderBillingExpandedListItem1: Codable, Hashable, Sendable {
-    public let accounts: [OrderBillingAccount1]?
+    public let account: OrderBillingAccount1?
     public let awbNumbers: [String]?
     public let billingPeriods: [OrderBillingPeriod1]?
     public let cancelledAtTimestamp: Date?
@@ -22,11 +22,13 @@ public struct OrderBillingExpandedListItem1: Codable, Hashable, Sendable {
     public let shipper: OrderBillingShipper1?
     public let stagedAtTimestamp: Date?
     public let totalsByCurrency: [OrderBillingCurrencyTotals1]?
+    public let uninvoicedPayableLineItemCount: Int
+    public let uninvoicedReceivableLineItemCount: Int
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
     public init(
-        accounts: [OrderBillingAccount1]? = nil,
+        account: OrderBillingAccount1? = nil,
         awbNumbers: [String]? = nil,
         billingPeriods: [OrderBillingPeriod1]? = nil,
         cancelledAtTimestamp: Date? = nil,
@@ -47,9 +49,11 @@ public struct OrderBillingExpandedListItem1: Codable, Hashable, Sendable {
         shipper: OrderBillingShipper1? = nil,
         stagedAtTimestamp: Date? = nil,
         totalsByCurrency: [OrderBillingCurrencyTotals1]? = nil,
+        uninvoicedPayableLineItemCount: Int,
+        uninvoicedReceivableLineItemCount: Int,
         additionalProperties: [String: JSONValue] = .init()
     ) {
-        self.accounts = accounts
+        self.account = account
         self.awbNumbers = awbNumbers
         self.billingPeriods = billingPeriods
         self.cancelledAtTimestamp = cancelledAtTimestamp
@@ -70,12 +74,14 @@ public struct OrderBillingExpandedListItem1: Codable, Hashable, Sendable {
         self.shipper = shipper
         self.stagedAtTimestamp = stagedAtTimestamp
         self.totalsByCurrency = totalsByCurrency
+        self.uninvoicedPayableLineItemCount = uninvoicedPayableLineItemCount
+        self.uninvoicedReceivableLineItemCount = uninvoicedReceivableLineItemCount
         self.additionalProperties = additionalProperties
     }
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.accounts = try container.decodeIfPresent([OrderBillingAccount1].self, forKey: .accounts)
+        self.account = try container.decodeIfPresent(OrderBillingAccount1.self, forKey: .account)
         self.awbNumbers = try container.decodeIfPresent([String].self, forKey: .awbNumbers)
         self.billingPeriods = try container.decodeIfPresent([OrderBillingPeriod1].self, forKey: .billingPeriods)
         self.cancelledAtTimestamp = try container.decodeIfPresent(Date.self, forKey: .cancelledAtTimestamp)
@@ -96,13 +102,15 @@ public struct OrderBillingExpandedListItem1: Codable, Hashable, Sendable {
         self.shipper = try container.decodeIfPresent(OrderBillingShipper1.self, forKey: .shipper)
         self.stagedAtTimestamp = try container.decodeIfPresent(Date.self, forKey: .stagedAtTimestamp)
         self.totalsByCurrency = try container.decodeIfPresent([OrderBillingCurrencyTotals1].self, forKey: .totalsByCurrency)
+        self.uninvoicedPayableLineItemCount = try container.decode(Int.self, forKey: .uninvoicedPayableLineItemCount)
+        self.uninvoicedReceivableLineItemCount = try container.decode(Int.self, forKey: .uninvoicedReceivableLineItemCount)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
 
     public func encode(to encoder: Encoder) throws -> Void {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try encoder.encodeAdditionalProperties(self.additionalProperties)
-        try container.encodeIfPresent(self.accounts, forKey: .accounts)
+        try container.encodeIfPresent(self.account, forKey: .account)
         try container.encodeIfPresent(self.awbNumbers, forKey: .awbNumbers)
         try container.encodeIfPresent(self.billingPeriods, forKey: .billingPeriods)
         try container.encodeIfPresent(self.cancelledAtTimestamp, forKey: .cancelledAtTimestamp)
@@ -123,11 +131,13 @@ public struct OrderBillingExpandedListItem1: Codable, Hashable, Sendable {
         try container.encodeIfPresent(self.shipper, forKey: .shipper)
         try container.encodeIfPresent(self.stagedAtTimestamp, forKey: .stagedAtTimestamp)
         try container.encodeIfPresent(self.totalsByCurrency, forKey: .totalsByCurrency)
+        try container.encode(self.uninvoicedPayableLineItemCount, forKey: .uninvoicedPayableLineItemCount)
+        try container.encode(self.uninvoicedReceivableLineItemCount, forKey: .uninvoicedReceivableLineItemCount)
     }
 
     /// Keys for encoding/decoding struct properties.
     enum CodingKeys: String, CodingKey, CaseIterable {
-        case accounts
+        case account
         case awbNumbers = "awb_numbers"
         case billingPeriods = "billing_periods"
         case cancelledAtTimestamp = "cancelled_at_timestamp"
@@ -148,5 +158,7 @@ public struct OrderBillingExpandedListItem1: Codable, Hashable, Sendable {
         case shipper
         case stagedAtTimestamp = "staged_at_timestamp"
         case totalsByCurrency = "totals_by_currency"
+        case uninvoicedPayableLineItemCount = "uninvoiced_payable_line_item_count"
+        case uninvoicedReceivableLineItemCount = "uninvoiced_receivable_line_item_count"
     }
 }

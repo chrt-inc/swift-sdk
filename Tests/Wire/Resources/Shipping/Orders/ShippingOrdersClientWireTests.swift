@@ -539,6 +539,29 @@ import Chrt
         try #require(response == expectedResponse)
     }
 
+    @Test func updateShipperAccountV11() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Foundation.Data(
+                #"""
+                true
+                """#.utf8
+            )
+        )
+        let client = ChrtClient(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = true
+        let response = try await client.shipping.orders.updateShipperAccountV1(
+            orderId: "order_id",
+            request: .init(),
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
     @Test func validateDraftV11() async throws -> Void {
         let stub = HTTPStub()
         stub.setResponse(
@@ -555,7 +578,7 @@ import Chrt
                     "all_entities_are_draft": true,
                     "at_least_one_task_has_time_window": true,
                     "cargos_have_valid_lifecycle": true,
-                    "coordinator_shipper_accounts_match_order": true,
+                    "coordinator_shipper_account_matches_order": true,
                     "order_has_coordinator": true,
                     "order_has_shipper": true,
                     "order_has_task_groups": true,
@@ -584,7 +607,7 @@ import Chrt
                 allEntitiesAreDraft: Optional(true),
                 atLeastOneTaskHasTimeWindow: Optional(true),
                 cargosHaveValidLifecycle: Optional(true),
-                coordinatorShipperAccountsMatchOrder: Optional(true),
+                coordinatorShipperAccountMatchesOrder: Optional(true),
                 orderHasCoordinator: Optional(true),
                 orderHasShipper: Optional(true),
                 orderHasTaskGroups: Optional(true),

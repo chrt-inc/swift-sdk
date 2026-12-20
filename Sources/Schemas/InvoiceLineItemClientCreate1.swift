@@ -14,7 +14,6 @@ public struct InvoiceLineItemClientCreate1: Codable, Hashable, Sendable {
     public let lineItemType: InvoiceLineItemTypeEnum1
     public let quantity: Double
     public let schemaVersion: Int
-    public let shipperAccountId: String?
     public let taxPercentage: Double?
     public let unit: InvoiceLineItemUnitEnum1?
     public let unitPrice: Double
@@ -33,7 +32,6 @@ public struct InvoiceLineItemClientCreate1: Codable, Hashable, Sendable {
         lineItemType: InvoiceLineItemTypeEnum1,
         quantity: Double,
         schemaVersion: Int,
-        shipperAccountId: String? = nil,
         taxPercentage: Double? = nil,
         unit: InvoiceLineItemUnitEnum1? = nil,
         unitPrice: Double,
@@ -50,7 +48,6 @@ public struct InvoiceLineItemClientCreate1: Codable, Hashable, Sendable {
         self.lineItemType = lineItemType
         self.quantity = quantity
         self.schemaVersion = schemaVersion
-        self.shipperAccountId = shipperAccountId
         self.taxPercentage = taxPercentage
         self.unit = unit
         self.unitPrice = unitPrice
@@ -70,7 +67,6 @@ public struct InvoiceLineItemClientCreate1: Codable, Hashable, Sendable {
         self.lineItemType = try container.decode(InvoiceLineItemTypeEnum1.self, forKey: .lineItemType)
         self.quantity = try container.decode(Double.self, forKey: .quantity)
         self.schemaVersion = try container.decode(Int.self, forKey: .schemaVersion)
-        self.shipperAccountId = try container.decodeIfPresent(String.self, forKey: .shipperAccountId)
         self.taxPercentage = try container.decodeIfPresent(Double.self, forKey: .taxPercentage)
         self.unit = try container.decodeIfPresent(InvoiceLineItemUnitEnum1.self, forKey: .unit)
         self.unitPrice = try container.decode(Double.self, forKey: .unitPrice)
@@ -91,7 +87,6 @@ public struct InvoiceLineItemClientCreate1: Codable, Hashable, Sendable {
         try container.encode(self.lineItemType, forKey: .lineItemType)
         try container.encode(self.quantity, forKey: .quantity)
         try container.encode(self.schemaVersion, forKey: .schemaVersion)
-        try container.encodeIfPresent(self.shipperAccountId, forKey: .shipperAccountId)
         try container.encodeIfPresent(self.taxPercentage, forKey: .taxPercentage)
         try container.encodeIfPresent(self.unit, forKey: .unit)
         try container.encode(self.unitPrice, forKey: .unitPrice)
@@ -110,7 +105,6 @@ public struct InvoiceLineItemClientCreate1: Codable, Hashable, Sendable {
         case lineItemType = "line_item_type"
         case quantity
         case schemaVersion = "schema_version"
-        case shipperAccountId = "shipper_account_id"
         case taxPercentage = "tax_percentage"
         case unit
         case unitPrice = "unit_price"

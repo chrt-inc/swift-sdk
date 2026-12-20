@@ -921,8 +921,9 @@ import Chrt
                   "created_awbs": [
                     {
                       "awb_number": "awb_number",
-                      "created_invoice_line_item_count": 1,
-                      "order_id": "order_id"
+                      "invoice_line_item_id": "invoice_line_item_id",
+                      "order_id": "order_id",
+                      "task_group_id": "task_group_id"
                     }
                   ],
                   "created_invoice_line_item_count": 1,
@@ -956,8 +957,9 @@ import Chrt
             createdAwbs: Optional([
                 CreateInvoiceLineItemsFromAwbCostsCreatedAwb1(
                     awbNumber: "awb_number",
-                    createdInvoiceLineItemCount: 1,
-                    orderId: "order_id"
+                    invoiceLineItemId: "invoice_line_item_id",
+                    orderId: "order_id",
+                    taskGroupId: "task_group_id"
                 )
             ]),
             createdInvoiceLineItemCount: 1,
@@ -1044,6 +1046,9 @@ import Chrt
                       "currency_code": "USD",
                       "currency_conversion_description": "currency_conversion_description",
                       "delivery_address": "delivery_address",
+                      "delivery_contact_names": [
+                        "delivery_contact_names"
+                      ],
                       "delivery_location_name": "delivery_location_name",
                       "delivery_status": "delivery_status",
                       "delivery_stop_number": 1,
@@ -1114,6 +1119,9 @@ import Chrt
                     currencyCode: BillingCurrencyCodeEnum1.usd,
                     currencyConversionDescription: Optional("currency_conversion_description"),
                     deliveryAddress: Optional("delivery_address"),
+                    deliveryContactNames: Optional([
+                        "delivery_contact_names"
+                    ]),
                     deliveryLocationName: Optional("delivery_location_name"),
                     deliveryStatus: Optional("delivery_status"),
                     deliveryStopNumber: Optional(1),

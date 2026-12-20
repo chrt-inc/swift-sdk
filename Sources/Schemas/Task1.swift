@@ -14,7 +14,6 @@ public struct Task1: Codable, Hashable, Sendable {
     public let completedByUserId: String?
     public let completionSubmittedAtTimestamp: Date?
     public let contactIds: [String]?
-    public let coordinatorShipperAccountIds: [String]?
     /// Must be a string starting with `org_`
     public let createdByOrgId: String
     /// Must be a string starting with `user_`
@@ -60,7 +59,6 @@ public struct Task1: Codable, Hashable, Sendable {
         completedByUserId: String? = nil,
         completionSubmittedAtTimestamp: Date? = nil,
         contactIds: [String]? = nil,
-        coordinatorShipperAccountIds: [String]? = nil,
         createdByOrgId: String,
         createdByUserId: String? = nil,
         datetimeWindows: [DateTimeWindow1]? = nil,
@@ -101,7 +99,6 @@ public struct Task1: Codable, Hashable, Sendable {
         self.completedByUserId = completedByUserId
         self.completionSubmittedAtTimestamp = completionSubmittedAtTimestamp
         self.contactIds = contactIds
-        self.coordinatorShipperAccountIds = coordinatorShipperAccountIds
         self.createdByOrgId = createdByOrgId
         self.createdByUserId = createdByUserId
         self.datetimeWindows = datetimeWindows
@@ -145,7 +142,6 @@ public struct Task1: Codable, Hashable, Sendable {
         self.completedByUserId = try container.decodeIfPresent(String.self, forKey: .completedByUserId)
         self.completionSubmittedAtTimestamp = try container.decodeIfPresent(Date.self, forKey: .completionSubmittedAtTimestamp)
         self.contactIds = try container.decodeIfPresent([String].self, forKey: .contactIds)
-        self.coordinatorShipperAccountIds = try container.decodeIfPresent([String].self, forKey: .coordinatorShipperAccountIds)
         self.createdByOrgId = try container.decode(String.self, forKey: .createdByOrgId)
         self.createdByUserId = try container.decodeIfPresent(String.self, forKey: .createdByUserId)
         self.datetimeWindows = try container.decodeIfPresent([DateTimeWindow1].self, forKey: .datetimeWindows)
@@ -190,7 +186,6 @@ public struct Task1: Codable, Hashable, Sendable {
         try container.encodeIfPresent(self.completedByUserId, forKey: .completedByUserId)
         try container.encodeIfPresent(self.completionSubmittedAtTimestamp, forKey: .completionSubmittedAtTimestamp)
         try container.encodeIfPresent(self.contactIds, forKey: .contactIds)
-        try container.encodeIfPresent(self.coordinatorShipperAccountIds, forKey: .coordinatorShipperAccountIds)
         try container.encode(self.createdByOrgId, forKey: .createdByOrgId)
         try container.encodeIfPresent(self.createdByUserId, forKey: .createdByUserId)
         try container.encodeIfPresent(self.datetimeWindows, forKey: .datetimeWindows)
@@ -233,7 +228,6 @@ public struct Task1: Codable, Hashable, Sendable {
         case completedByUserId = "completed_by_user_id"
         case completionSubmittedAtTimestamp = "completion_submitted_at_timestamp"
         case contactIds = "contact_ids"
-        case coordinatorShipperAccountIds = "coordinator_shipper_account_ids"
         case createdByOrgId = "created_by_org_id"
         case createdByUserId = "created_by_user_id"
         case datetimeWindows = "datetime_windows"

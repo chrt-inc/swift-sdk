@@ -9,6 +9,7 @@ public struct OrderTemplateNew1: Codable, Hashable, Sendable {
     public let coordinatorLabels: [String]?
     /// Must be a string starting with `org_`
     public let coordinatorOrgId: String?
+    public let coordinatorShipperAccountId: String?
     public let createdAtTimestamp: Date
     public let description: String?
     public let enabledSurchargeTypes: [OrderBillingSurchargeTypeEnum1]?
@@ -41,6 +42,7 @@ public struct OrderTemplateNew1: Codable, Hashable, Sendable {
         coordinatorDepartmentIds: [String]? = nil,
         coordinatorLabels: [String]? = nil,
         coordinatorOrgId: String? = nil,
+        coordinatorShipperAccountId: String? = nil,
         createdAtTimestamp: Date,
         description: String? = nil,
         enabledSurchargeTypes: [OrderBillingSurchargeTypeEnum1]? = nil,
@@ -67,6 +69,7 @@ public struct OrderTemplateNew1: Codable, Hashable, Sendable {
         self.coordinatorDepartmentIds = coordinatorDepartmentIds
         self.coordinatorLabels = coordinatorLabels
         self.coordinatorOrgId = coordinatorOrgId
+        self.coordinatorShipperAccountId = coordinatorShipperAccountId
         self.createdAtTimestamp = createdAtTimestamp
         self.description = description
         self.enabledSurchargeTypes = enabledSurchargeTypes
@@ -96,6 +99,7 @@ public struct OrderTemplateNew1: Codable, Hashable, Sendable {
         self.coordinatorDepartmentIds = try container.decodeIfPresent([String].self, forKey: .coordinatorDepartmentIds)
         self.coordinatorLabels = try container.decodeIfPresent([String].self, forKey: .coordinatorLabels)
         self.coordinatorOrgId = try container.decodeIfPresent(String.self, forKey: .coordinatorOrgId)
+        self.coordinatorShipperAccountId = try container.decodeIfPresent(String.self, forKey: .coordinatorShipperAccountId)
         self.createdAtTimestamp = try container.decode(Date.self, forKey: .createdAtTimestamp)
         self.description = try container.decodeIfPresent(String.self, forKey: .description)
         self.enabledSurchargeTypes = try container.decodeIfPresent([OrderBillingSurchargeTypeEnum1].self, forKey: .enabledSurchargeTypes)
@@ -126,6 +130,7 @@ public struct OrderTemplateNew1: Codable, Hashable, Sendable {
         try container.encodeIfPresent(self.coordinatorDepartmentIds, forKey: .coordinatorDepartmentIds)
         try container.encodeIfPresent(self.coordinatorLabels, forKey: .coordinatorLabels)
         try container.encodeIfPresent(self.coordinatorOrgId, forKey: .coordinatorOrgId)
+        try container.encodeIfPresent(self.coordinatorShipperAccountId, forKey: .coordinatorShipperAccountId)
         try container.encode(self.createdAtTimestamp, forKey: .createdAtTimestamp)
         try container.encodeIfPresent(self.description, forKey: .description)
         try container.encodeIfPresent(self.enabledSurchargeTypes, forKey: .enabledSurchargeTypes)
@@ -154,6 +159,7 @@ public struct OrderTemplateNew1: Codable, Hashable, Sendable {
         case coordinatorDepartmentIds = "coordinator_department_ids"
         case coordinatorLabels = "coordinator_labels"
         case coordinatorOrgId = "coordinator_org_id"
+        case coordinatorShipperAccountId = "coordinator_shipper_account_id"
         case createdAtTimestamp = "created_at_timestamp"
         case description
         case enabledSurchargeTypes = "enabled_surcharge_types"

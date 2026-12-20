@@ -11,16 +11,15 @@ import Chrt
                 {
                   "items": [
                     {
-                      "accounts": [
-                        {
-                          "account_id": "account_id",
-                          "task_group_id": "task_group_id"
-                        }
-                      ],
                       "awb_number": "awb_number",
                       "completed_at_timestamp": "2024-01-15T09:30:00Z",
+                      "last_delivery_task_completed_at_timestamp": "2024-01-15T09:30:00Z",
                       "order_id": "order_id",
-                      "order_short_id": "1234-5678"
+                      "order_short_id": "1234-5678",
+                      "order_status": "draft",
+                      "task_group_id": "task_group_id",
+                      "task_group_short_id": "123-456-789",
+                      "task_group_type": "chrt_ground_provider"
                     }
                   ],
                   "total_count": 1
@@ -36,16 +35,15 @@ import Chrt
         let expectedResponse = OrderAwbBillingListRes(
             items: Optional([
                 OrderAwbBillingListItem1(
-                    accounts: Optional([
-                        OrderAwbBillingAccount1(
-                            accountId: "account_id",
-                            taskGroupId: "task_group_id"
-                        )
-                    ]),
                     awbNumber: "awb_number",
                     completedAtTimestamp: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
+                    lastDeliveryTaskCompletedAtTimestamp: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
                     orderId: "order_id",
-                    orderShortId: "1234-5678"
+                    orderShortId: "1234-5678",
+                    orderStatus: OrderStatusEnum1.draft,
+                    taskGroupId: "task_group_id",
+                    taskGroupShortId: "123-456-789",
+                    taskGroupType: TaskGroupTypeEnum1.chrtGroundProvider
                 )
             ]),
             totalCount: 1
@@ -136,11 +134,9 @@ import Chrt
                 {
                   "items": [
                     {
-                      "accounts": [
-                        {
-                          "account_id": "account_id"
-                        }
-                      ],
+                      "account": {
+                        "account_id": "account_id"
+                      },
                       "awb_numbers": [
                         "awb_numbers"
                       ],
@@ -194,7 +190,9 @@ import Chrt
                           "accounts_receivable_total_amount": 1.1,
                           "currency_code": "USD"
                         }
-                      ]
+                      ],
+                      "uninvoiced_payable_line_item_count": 1,
+                      "uninvoiced_receivable_line_item_count": 1
                     }
                   ],
                   "total_count": 1
@@ -210,11 +208,9 @@ import Chrt
         let expectedResponse = OrderBillingExpandedListRes(
             items: [
                 OrderBillingExpandedListItem1(
-                    accounts: Optional([
-                        OrderBillingAccount1(
-                            accountId: "account_id"
-                        )
-                    ]),
+                    account: Optional(OrderBillingAccount1(
+                        accountId: "account_id"
+                    )),
                     awbNumbers: Optional([
                         "awb_numbers"
                     ]),
@@ -268,7 +264,9 @@ import Chrt
                             accountsReceivableTotalAmount: 1.1,
                             currencyCode: BillingCurrencyCodeEnum1.usd
                         )
-                    ])
+                    ]),
+                    uninvoicedPayableLineItemCount: 1,
+                    uninvoicedReceivableLineItemCount: 1
                 )
             ],
             totalCount: 1
@@ -310,6 +308,8 @@ import Chrt
             filterCancelledAtTimestampLte: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
             filterExceptionAtTimestampGte: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
             filterExceptionAtTimestampLte: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+            filterHasUninvoicedReceivables: true,
+            filterHasUninvoicedPayables: true,
             request: .init(),
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
         )
@@ -1940,7 +1940,12 @@ import Chrt
                         "owned_by_org_id": "owned_by_org_id",
                         "schema_version": 1
                       }
-                    }
+                    },
+                    "unresolved_tax_charges": [
+                      {
+                        "invoice_line_item_id": "invoice_line_item_id"
+                      }
+                    ]
                   }
                 ]
                 """#.utf8
@@ -2017,6 +2022,11 @@ import Chrt
                         ownedByOrgId: "owned_by_org_id",
                         schemaVersion: 1
                     ))
+                ]),
+                unresolvedTaxCharges: Optional([
+                    UnresolvedTaxCharge1(
+                        invoiceLineItemId: "invoice_line_item_id"
+                    )
                 ])
             )
         ]

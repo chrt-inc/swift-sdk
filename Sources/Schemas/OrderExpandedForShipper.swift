@@ -6,7 +6,7 @@ public struct OrderExpandedForShipper: Codable, Hashable, Sendable {
     public let coordinatorOrgCompanyName: String?
     /// Must be a string starting with `@`. May only contain a-z, A-Z, 0-9, _, -. May not be longer than 30 characters.
     public let coordinatorOrgHandle: String?
-    public let coordinatorShipperAccounts: [Account1]?
+    public let coordinatorShipperAccount: Account1?
     public let notificationIntentsAdHoc: [NotificationIntentAdHoc1]?
     public let offChrtShipperOrgCompanyName: String?
     public let order: OrderLimitedForShipper1
@@ -20,7 +20,7 @@ public struct OrderExpandedForShipper: Codable, Hashable, Sendable {
         allowedActions: [OrderExpandedForShipperAllowedActionsItem]? = nil,
         coordinatorOrgCompanyName: String? = nil,
         coordinatorOrgHandle: String? = nil,
-        coordinatorShipperAccounts: [Account1]? = nil,
+        coordinatorShipperAccount: Account1? = nil,
         notificationIntentsAdHoc: [NotificationIntentAdHoc1]? = nil,
         offChrtShipperOrgCompanyName: String? = nil,
         order: OrderLimitedForShipper1,
@@ -32,7 +32,7 @@ public struct OrderExpandedForShipper: Codable, Hashable, Sendable {
         self.allowedActions = allowedActions
         self.coordinatorOrgCompanyName = coordinatorOrgCompanyName
         self.coordinatorOrgHandle = coordinatorOrgHandle
-        self.coordinatorShipperAccounts = coordinatorShipperAccounts
+        self.coordinatorShipperAccount = coordinatorShipperAccount
         self.notificationIntentsAdHoc = notificationIntentsAdHoc
         self.offChrtShipperOrgCompanyName = offChrtShipperOrgCompanyName
         self.order = order
@@ -47,7 +47,7 @@ public struct OrderExpandedForShipper: Codable, Hashable, Sendable {
         self.allowedActions = try container.decodeIfPresent([OrderExpandedForShipperAllowedActionsItem].self, forKey: .allowedActions)
         self.coordinatorOrgCompanyName = try container.decodeIfPresent(String.self, forKey: .coordinatorOrgCompanyName)
         self.coordinatorOrgHandle = try container.decodeIfPresent(String.self, forKey: .coordinatorOrgHandle)
-        self.coordinatorShipperAccounts = try container.decodeIfPresent([Account1].self, forKey: .coordinatorShipperAccounts)
+        self.coordinatorShipperAccount = try container.decodeIfPresent(Account1.self, forKey: .coordinatorShipperAccount)
         self.notificationIntentsAdHoc = try container.decodeIfPresent([NotificationIntentAdHoc1].self, forKey: .notificationIntentsAdHoc)
         self.offChrtShipperOrgCompanyName = try container.decodeIfPresent(String.self, forKey: .offChrtShipperOrgCompanyName)
         self.order = try container.decode(OrderLimitedForShipper1.self, forKey: .order)
@@ -63,7 +63,7 @@ public struct OrderExpandedForShipper: Codable, Hashable, Sendable {
         try container.encodeIfPresent(self.allowedActions, forKey: .allowedActions)
         try container.encodeIfPresent(self.coordinatorOrgCompanyName, forKey: .coordinatorOrgCompanyName)
         try container.encodeIfPresent(self.coordinatorOrgHandle, forKey: .coordinatorOrgHandle)
-        try container.encodeIfPresent(self.coordinatorShipperAccounts, forKey: .coordinatorShipperAccounts)
+        try container.encodeIfPresent(self.coordinatorShipperAccount, forKey: .coordinatorShipperAccount)
         try container.encodeIfPresent(self.notificationIntentsAdHoc, forKey: .notificationIntentsAdHoc)
         try container.encodeIfPresent(self.offChrtShipperOrgCompanyName, forKey: .offChrtShipperOrgCompanyName)
         try container.encode(self.order, forKey: .order)
@@ -77,7 +77,7 @@ public struct OrderExpandedForShipper: Codable, Hashable, Sendable {
         case allowedActions = "allowed_actions"
         case coordinatorOrgCompanyName = "coordinator_org_company_name"
         case coordinatorOrgHandle = "coordinator_org_handle"
-        case coordinatorShipperAccounts = "coordinator_shipper_accounts"
+        case coordinatorShipperAccount = "coordinator_shipper_account"
         case notificationIntentsAdHoc = "notification_intents_ad_hoc"
         case offChrtShipperOrgCompanyName = "off_chrt_shipper_org_company_name"
         case order

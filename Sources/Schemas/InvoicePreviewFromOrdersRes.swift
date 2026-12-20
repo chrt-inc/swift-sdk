@@ -10,6 +10,7 @@ public struct InvoicePreviewFromOrdersRes: Codable, Hashable, Sendable {
     public let taxConfigurationsByLineItemId: [String: TaxConfiguration1?]?
     public let taxLineItemIds: [String]?
     public let unmatchedLineItemIds: [String]?
+    public let unresolvedTaxCharges: [UnresolvedTaxCharge1]?
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
@@ -23,6 +24,7 @@ public struct InvoicePreviewFromOrdersRes: Codable, Hashable, Sendable {
         taxConfigurationsByLineItemId: [String: TaxConfiguration1?]? = nil,
         taxLineItemIds: [String]? = nil,
         unmatchedLineItemIds: [String]? = nil,
+        unresolvedTaxCharges: [UnresolvedTaxCharge1]? = nil,
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.alreadyInvoicedLineItemIds = alreadyInvoicedLineItemIds
@@ -34,6 +36,7 @@ public struct InvoicePreviewFromOrdersRes: Codable, Hashable, Sendable {
         self.taxConfigurationsByLineItemId = taxConfigurationsByLineItemId
         self.taxLineItemIds = taxLineItemIds
         self.unmatchedLineItemIds = unmatchedLineItemIds
+        self.unresolvedTaxCharges = unresolvedTaxCharges
         self.additionalProperties = additionalProperties
     }
 
@@ -48,6 +51,7 @@ public struct InvoicePreviewFromOrdersRes: Codable, Hashable, Sendable {
         self.taxConfigurationsByLineItemId = try container.decodeIfPresent([String: TaxConfiguration1?].self, forKey: .taxConfigurationsByLineItemId)
         self.taxLineItemIds = try container.decodeIfPresent([String].self, forKey: .taxLineItemIds)
         self.unmatchedLineItemIds = try container.decodeIfPresent([String].self, forKey: .unmatchedLineItemIds)
+        self.unresolvedTaxCharges = try container.decodeIfPresent([UnresolvedTaxCharge1].self, forKey: .unresolvedTaxCharges)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
 
@@ -63,6 +67,7 @@ public struct InvoicePreviewFromOrdersRes: Codable, Hashable, Sendable {
         try container.encodeIfPresent(self.taxConfigurationsByLineItemId, forKey: .taxConfigurationsByLineItemId)
         try container.encodeIfPresent(self.taxLineItemIds, forKey: .taxLineItemIds)
         try container.encodeIfPresent(self.unmatchedLineItemIds, forKey: .unmatchedLineItemIds)
+        try container.encodeIfPresent(self.unresolvedTaxCharges, forKey: .unresolvedTaxCharges)
     }
 
     /// Keys for encoding/decoding struct properties.
@@ -76,5 +81,6 @@ public struct InvoicePreviewFromOrdersRes: Codable, Hashable, Sendable {
         case taxConfigurationsByLineItemId = "tax_configurations_by_line_item_id"
         case taxLineItemIds = "tax_line_item_ids"
         case unmatchedLineItemIds = "unmatched_line_item_ids"
+        case unresolvedTaxCharges = "unresolved_tax_charges"
     }
 }

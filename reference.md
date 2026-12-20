@@ -4522,7 +4522,7 @@ try await main()
 <dl>
 <dd>
 
-Creates a counterparty fuel surcharge default or store (account) override with dated percentages. | (FuelSurchargeConfigurationClientCreate1) -> (FuelSurchargeConfiguration1)
+Creates a counterparty's fuel surcharge configuration with dated percentages. | (FuelSurchargeConfigurationClientCreate1) -> (FuelSurchargeConfiguration1)
 </dd>
 </dl>
 </dd>
@@ -4665,7 +4665,7 @@ try await main()
 </dl>
 </details>
 
-<details><summary><code>client.billingNew.fuelSurchargeConfigurations.<a href="/Sources/Resources/BillingNew/FuelSurchargeConfigurations/FuelSurchargeConfigurationsClient.swift">listV1</a>(filterInvoiceType: InvoiceTypeEnum1?, filterCounterpartyOrgId: String?, filterCounterpartyOffChrtOrgDataId: String?, filterCounterpartyDriverId: String?, filterShipperAccountId: String?, filterArchived: Bool?, sortBy: FuelSurchargeConfigurationSortByEnum?, sortOrder: SortOrderEnum?, page: Int?, pageSize: Int?, requestOptions: RequestOptions?) -> FuelSurchargeConfigurationListRes</code></summary>
+<details><summary><code>client.billingNew.fuelSurchargeConfigurations.<a href="/Sources/Resources/BillingNew/FuelSurchargeConfigurations/FuelSurchargeConfigurationsClient.swift">listV1</a>(filterInvoiceType: InvoiceTypeEnum1?, filterCounterpartyOrgId: String?, filterCounterpartyOffChrtOrgDataId: String?, filterCounterpartyDriverId: String?, filterArchived: Bool?, sortBy: FuelSurchargeConfigurationSortByEnum?, sortOrder: SortOrderEnum?, page: Int?, pageSize: Int?, requestOptions: RequestOptions?) -> FuelSurchargeConfigurationListRes</code></summary>
 <dl>
 <dd>
 
@@ -4677,7 +4677,7 @@ try await main()
 <dl>
 <dd>
 
-Lists owner-scoped fuel surcharge configurations with direction, counterparty, account and archive filters, sorting and pagination. | () -> (FuelSurchargeConfigurationListRes)
+Lists owner-scoped fuel surcharge configurations with direction, counterparty and archive filters, sorting and pagination. | () -> (FuelSurchargeConfigurationListRes)
 </dd>
 </dl>
 </dd>
@@ -4703,7 +4703,6 @@ private func main() async throws {
         filterCounterpartyOrgId: "filter_counterparty_org_id",
         filterCounterpartyOffChrtOrgDataId: "filter_counterparty_off_chrt_org_data_id",
         filterCounterpartyDriverId: "filter_counterparty_driver_id",
-        filterShipperAccountId: "filter_shipper_account_id",
         filterArchived: true,
         sortBy: .name,
         sortOrder: .asc,
@@ -4752,14 +4751,6 @@ try await main()
 <dd>
 
 **filterCounterpartyDriverId:** `String?` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**filterShipperAccountId:** `String?` 
     
 </dd>
 </dl>
@@ -4914,7 +4905,7 @@ try await main()
 <dl>
 <dd>
 
-Creates account-split ad-hoc line items without assigning invoices; a line for an AWB marked tracked only is refused (409); a line can name one stop on the task group, and a receivable with no accounts goes to that stop's store when it has exactly one. | (AdHocInvoiceLineItemsReq) -> (list[InvoiceLineItem1])
+Creates ad-hoc line items without assigning invoices; a line for an AWB marked tracked only is refused (409); so is a request racing a change to the order's shipper accounts (409); a line can name one stop on the task group, and the coordinator's receivable to the shipper takes the order's account. | (AdHocInvoiceLineItemsReq) -> (list[InvoiceLineItem1])
 </dd>
 </dl>
 </dd>
@@ -5000,7 +4991,7 @@ try await main()
 <dl>
 <dd>
 
-Previews account-split ad-hoc line items without persisting them; a line for an AWB marked tracked only is refused (409); a line can name one stop on the task group, and a receivable with no accounts goes to that stop's store when it has exactly one. | (AdHocInvoiceLineItemsReq) -> (list[InvoiceLineItemServerCreate1])
+Previews ad-hoc line items without persisting them; a line for an AWB marked tracked only is refused (409); a line can name one stop on the task group, and the coordinator's receivable to the shipper takes the order's account. | (AdHocInvoiceLineItemsReq) -> (list[InvoiceLineItemServerCreate1])
 </dd>
 </dl>
 </dd>
@@ -5230,7 +5221,7 @@ try await main()
 <dl>
 <dd>
 
-Creates account-scoped airline payables from AWB costs; receivables remain rate-sheet-driven. AWBs marked tracked only are rejected. | (CreateInvoiceLineItemsFromAwbCostsReq) -> (CreateInvoiceLineItemsFromAwbCostsRes)
+Creates one airline payable per AWB cost on any order but a draft, on the flight task group of the booking holding the AWB, or else of the flight tasks holding its cargo; receivables remain rate-sheet-driven. AWBs on no flight, marked tracked only, or on several flight task groups are rejected. | (CreateInvoiceLineItemsFromAwbCostsReq) -> (CreateInvoiceLineItemsFromAwbCostsRes)
 </dd>
 </dl>
 </dd>
@@ -5959,7 +5950,7 @@ try await main()
 <dl>
 <dd>
 
-Updates an owner-scoped line item's source fields, including its caller-owned shipper account when not rate-sheet-derived, and rebuilds its draft invoice when attached. | (InvoiceLineItemClientUpdate1) -> (InvoiceLineItem1)
+Updates an owner-scoped line item's source fields and rebuilds its draft invoice when attached. | (InvoiceLineItemClientUpdate1) -> (InvoiceLineItem1)
 </dd>
 </dl>
 </dd>
@@ -7357,7 +7348,7 @@ try await main()
 <dl>
 <dd>
 
-Lists completed, unbilled AWBs with delivery account allocations, leaving out AWBs marked tracked only. | () -> (OrderAwbBillingListRes)
+Lists unbilled AWBs on orders in any status but draft, completed orders first, with the task group each AWB's cost goes on, leaving out AWBs marked tracked only, on no flight, or on several flight task groups. | () -> (OrderAwbBillingListRes)
 </dd>
 </dl>
 </dd>
@@ -7498,7 +7489,7 @@ try await main()
 </dl>
 </details>
 
-<details><summary><code>client.billingNew.orders.<a href="/Sources/Resources/BillingNew/Orders/OrdersClient.swift">listExpandedForCoordinatorOperatorsV1</a>(sortBy: OrderBillingSortByEnum?, sortOrder: SortOrderEnum?, page: Int?, pageSize: Int?, search: String?, filterOrderIds: [String]?, filterStatus: [OrderStatusEnum1]?, filterAwbNumber: String?, filterShipperOrgId: String?, filterOffChrtShipperOrgDataId: String?, filterCoordinatorShipperAccountIds: [String]?, filterExecutorOrgId: String?, filterOffChrtExecutorOrgDataId: String?, filterCoordinatorLabels: [String]?, filterDraftStartedAtTimestampGte: Date?, filterDraftStartedAtTimestampLte: Date?, filterStagedAtTimestampGte: Date?, filterStagedAtTimestampLte: Date?, filterInProgressAtTimestampGte: Date?, filterInProgressAtTimestampLte: Date?, filterCompletedAtTimestampGte: Date?, filterCompletedAtTimestampLte: Date?, filterLastDeliveryTaskCompletedAtTimestampGte: Date?, filterLastDeliveryTaskCompletedAtTimestampLte: Date?, filterCancelledAtTimestampGte: Date?, filterCancelledAtTimestampLte: Date?, filterExceptionAtTimestampGte: Date?, filterExceptionAtTimestampLte: Date?, request: Requests.OrderBillingExpandedListReq, requestOptions: RequestOptions?) -> OrderBillingExpandedListRes</code></summary>
+<details><summary><code>client.billingNew.orders.<a href="/Sources/Resources/BillingNew/Orders/OrdersClient.swift">listExpandedForCoordinatorOperatorsV1</a>(sortBy: OrderBillingSortByEnum?, sortOrder: SortOrderEnum?, page: Int?, pageSize: Int?, search: String?, filterOrderIds: [String]?, filterStatus: [OrderStatusEnum1]?, filterAwbNumber: String?, filterShipperOrgId: String?, filterOffChrtShipperOrgDataId: String?, filterCoordinatorShipperAccountIds: [String]?, filterExecutorOrgId: String?, filterOffChrtExecutorOrgDataId: String?, filterCoordinatorLabels: [String]?, filterDraftStartedAtTimestampGte: Date?, filterDraftStartedAtTimestampLte: Date?, filterStagedAtTimestampGte: Date?, filterStagedAtTimestampLte: Date?, filterInProgressAtTimestampGte: Date?, filterInProgressAtTimestampLte: Date?, filterCompletedAtTimestampGte: Date?, filterCompletedAtTimestampLte: Date?, filterLastDeliveryTaskCompletedAtTimestampGte: Date?, filterLastDeliveryTaskCompletedAtTimestampLte: Date?, filterCancelledAtTimestampGte: Date?, filterCancelledAtTimestampLte: Date?, filterExceptionAtTimestampGte: Date?, filterExceptionAtTimestampLte: Date?, filterHasUninvoicedReceivables: Bool?, filterHasUninvoicedPayables: Bool?, request: Requests.OrderBillingExpandedListReq, requestOptions: RequestOptions?) -> OrderBillingExpandedListRes</code></summary>
 <dl>
 <dd>
 
@@ -7568,6 +7559,8 @@ private func main() async throws {
         filterCancelledAtTimestampLte: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
         filterExceptionAtTimestampGte: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
         filterExceptionAtTimestampLte: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
+        filterHasUninvoicedReceivables: true,
+        filterHasUninvoicedPayables: true,
         request: .init()
     )
 }
@@ -7667,7 +7660,7 @@ try await main()
 <dl>
 <dd>
 
-**filterCoordinatorShipperAccountIds:** `[String]?` — Filter by one or more coordinator shipper accounts.
+**filterCoordinatorShipperAccountIds:** `[String]?` — Filter by one or more order shipper accounts.
     
 </dd>
 </dl>
@@ -7804,6 +7797,22 @@ try await main()
 <dd>
 
 **filterExceptionAtTimestampLte:** `Date?` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**filterHasUninvoicedReceivables:** `Bool?` — True: orders with a receivable not on an invoice. False: orders with receivables, all on invoices (orders with none are left out).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**filterHasUninvoicedPayables:** `Bool?` — True: orders with a payable not on an invoice. False: orders with payables, all on invoices (orders with none are left out).
     
 </dd>
 </dl>
@@ -8469,7 +8478,7 @@ try await main()
 <dl>
 <dd>
 
-Creates a pricing zone from stores, postal codes or a map area for zone rate-sheet rules. | (PricingZoneClientCreate1) -> (PricingZone1)
+Creates a pricing zone from postal codes or a map area for zone rate-sheet rules and tax. | (PricingZoneClientCreate1) -> (PricingZone1)
 </dd>
 </dl>
 </dd>
@@ -9128,7 +9137,7 @@ try await main()
 <dl>
 <dd>
 
-Updates a draft quote's type, currency, store account or lines; lines sent replace the old ones. | (OrderBillingQuoteClientUpdate1) -> (OrderBillingQuote1)
+Updates a draft quote's type, currency or lines; lines sent replace the old ones. | (OrderBillingQuoteClientUpdate1) -> (OrderBillingQuote1)
 </dd>
 </dl>
 </dd>
@@ -10425,7 +10434,7 @@ try await main()
 <dl>
 <dd>
 
-Creates a counterparty tax default or account override. Empty rules mean no tax. | (TaxConfigurationClientCreate1) -> (TaxConfiguration1)
+Creates a counterparty tax default, or a receivable override for charges delivered in one of the caller's pricing zones. Empty rules mean no tax. | (TaxConfigurationClientCreate1) -> (TaxConfiguration1)
 </dd>
 </dl>
 </dd>
@@ -10558,7 +10567,7 @@ try await main()
 </dl>
 </details>
 
-<details><summary><code>client.billingNew.taxConfigurations.<a href="/Sources/Resources/BillingNew/TaxConfigurations/TaxConfigurationsClient.swift">listV1</a>(sortBy: TaxConfigurationSortByEnum?, sortOrder: SortOrderEnum?, page: Int?, pageSize: Int?, filterCounterpartyOrgId: String?, filterCounterpartyOffChrtOrgDataId: String?, filterCounterpartyDriverId: String?, filterShipperAccountId: String?, filterArchived: Bool?, filterCreatedAtTimestampGte: Date?, filterCreatedAtTimestampLte: Date?, requestOptions: RequestOptions?) -> TaxConfigurationListRes</code></summary>
+<details><summary><code>client.billingNew.taxConfigurations.<a href="/Sources/Resources/BillingNew/TaxConfigurations/TaxConfigurationsClient.swift">listV1</a>(sortBy: TaxConfigurationSortByEnum?, sortOrder: SortOrderEnum?, page: Int?, pageSize: Int?, filterCounterpartyOrgId: String?, filterCounterpartyOffChrtOrgDataId: String?, filterCounterpartyDriverId: String?, filterPricingZoneId: String?, filterArchived: Bool?, filterCreatedAtTimestampGte: Date?, filterCreatedAtTimestampLte: Date?, requestOptions: RequestOptions?) -> TaxConfigurationListRes</code></summary>
 <dl>
 <dd>
 
@@ -10570,7 +10579,7 @@ try await main()
 <dl>
 <dd>
 
-Lists owner-scoped tax configurations with counterparty, account, archive, date, sorting, and pagination filters. | () -> (TaxConfigurationListRes)
+Lists owner-scoped tax configurations with counterparty, pricing zone, archive, date, sorting, and pagination filters. | () -> (TaxConfigurationListRes)
 </dd>
 </dl>
 </dd>
@@ -10599,7 +10608,7 @@ private func main() async throws {
         filterCounterpartyOrgId: "filter_counterparty_org_id",
         filterCounterpartyOffChrtOrgDataId: "filter_counterparty_off_chrt_org_data_id",
         filterCounterpartyDriverId: "filter_counterparty_driver_id",
-        filterShipperAccountId: "filter_shipper_account_id",
+        filterPricingZoneId: "filter_pricing_zone_id",
         filterArchived: true,
         filterCreatedAtTimestampGte: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
         filterCreatedAtTimestampLte: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)
@@ -10677,7 +10686,7 @@ try await main()
 <dl>
 <dd>
 
-**filterShipperAccountId:** `String?` 
+**filterPricingZoneId:** `String?` 
     
 </dd>
 </dl>
@@ -10733,7 +10742,7 @@ try await main()
 <dl>
 <dd>
 
-Resolves account taxes or the counterparty default; returns null when neither exists. Empty rules explicitly mean no tax. | (TaxConfigurationResolveReq) -> (TaxConfiguration1 | None)
+Resolves the taxes a receivable charge on the order (at the task, when given) would get: the zone configuration its delivery stops are in, else the counterparty default; returns null when neither exists, and 409 when the stops are in different or overlapping tax zones. Drivers resolve to their default. Empty rules explicitly mean no tax. | (TaxConfigurationResolveReq) -> (TaxConfiguration1 | None)
 </dd>
 </dl>
 </dd>
@@ -35214,7 +35223,7 @@ try await main()
 <dl>
 <dd>
 
-**filterCoordinatorShipperAccountIds:** `[String]?` — Filter by coordinator shipper account ID(s) assigned to template tasks.
+**filterCoordinatorShipperAccountIds:** `[String]?` — Filter by the template's coordinator shipper account (any of these IDs).
     
 </dd>
 </dl>
@@ -37241,6 +37250,88 @@ try await main()
 </dl>
 </details>
 
+<details><summary><code>client.shipping.orders.<a href="/Sources/Resources/Shipping/Orders/ShippingOrdersClient.swift">updateShipperAccountV1</a>(orderId: String, request: Requests.OrdersUpdateShipperAccountReq, requestOptions: RequestOptions?) -> Bool</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Sets or clears (null) the coordinator's shipper account the order is attributed to, in any status. The account must be the order shipper's, created by the caller's org; billing puts it on the coordinator's receivable lines to the shipper. | (OrdersUpdateShipperAccountReq) -> (bool)
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Chrt
+
+private func main() async throws {
+    let client = ChrtClient(token: "<token>")
+
+    _ = try await client.shipping.orders.updateShipperAccountV1(
+        orderId: "order_id",
+        request: .init()
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**orderId:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Requests.OrdersUpdateShipperAccountReq` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.shipping.orders.<a href="/Sources/Resources/Shipping/Orders/ShippingOrdersClient.swift">validateDraftV1</a>(orderId: String, requestOptions: RequestOptions?) -> OrderDraftValidationResult</code></summary>
 <dl>
 <dd>
@@ -38329,88 +38420,6 @@ try await main()
 <dd>
 
 **request:** `Requests.TaskLocationFromContactReq` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.shipping.tasks.<a href="/Sources/Resources/Shipping/Tasks/TasksClient.swift">locationFromCoordinatorShipperAccountV1</a>(taskId: String, request: Requests.TaskLocationFromCoordinatorShipperAccountReq, requestOptions: RequestOptions?) -> String</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Overrides a draft or staged task location from one of the coordinator's shipper accounts and associates the account. | (TaskLocationFromCoordinatorShipperAccountReq) -> (PydanticObjectId)
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```swift
-import Foundation
-import Chrt
-
-private func main() async throws {
-    let client = ChrtClient(token: "<token>")
-
-    _ = try await client.shipping.tasks.locationFromCoordinatorShipperAccountV1(
-        taskId: "task_id",
-        request: .init(coordinatorShipperAccountId: "coordinator_shipper_account_id")
-    )
-}
-
-try await main()
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**taskId:** `String` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `Requests.TaskLocationFromCoordinatorShipperAccountReq` 
     
 </dd>
 </dl>
@@ -43555,7 +43564,7 @@ try await main()
 <dl>
 <dd>
 
-Adds a task to an order task group. Draft tasks default to append and DRAFT status; operational tasks require an index and STAGED or COMPLETED status. Coordinator shipper accounts are set afterwards with update_accounts. | (OrdersAddTaskReq) -> (PydanticObjectId)
+Adds a task to an order task group. Draft tasks default to append and DRAFT status; operational tasks require an index and STAGED or COMPLETED status. | (OrdersAddTaskReq) -> (PydanticObjectId)
 </dd>
 </dl>
 </dd>
@@ -43671,88 +43680,6 @@ try await main()
 <dd>
 
 **taskId:** `String` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.shipping.orders.task.<a href="/Sources/Resources/Shipping/Orders/Task/TaskClient.swift">updateAccountsV1</a>(taskId: String, request: Requests.TaskClientUpdateAccounts1, requestOptions: RequestOptions?) -> String</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Replaces a task's coordinator shipper accounts and syncs the order's account references; a task without a location takes one from them. | (TaskClientUpdateAccounts1) -> (PydanticObjectId)
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```swift
-import Foundation
-import Chrt
-
-private func main() async throws {
-    let client = ChrtClient(token: "<token>")
-
-    _ = try await client.shipping.orders.task.updateAccountsV1(
-        taskId: "task_id",
-        request: .init()
-    )
-}
-
-try await main()
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**taskId:** `String` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `Requests.TaskClientUpdateAccounts1` 
     
 </dd>
 </dl>
@@ -45631,7 +45558,7 @@ try await main()
 <dl>
 <dd>
 
-Retrieves an expanded task group when the caller's provider org is its coordinator, executor, or both. Coordinator-only callers receive empty executor_org_notes; executor-only callers receive empty coordinator_shipper_account_ids. Executor notes are limited to the caller's org. | (OrderAndTaskGroupExpandedReq) -> (TaskGroupExpanded)
+Retrieves an expanded task group when the caller's provider org is its coordinator, executor, or both. Coordinator-only callers receive empty executor_org_notes; executor notes are limited to the caller's org. | (OrderAndTaskGroupExpandedReq) -> (TaskGroupExpanded)
 </dd>
 </dl>
 </dd>

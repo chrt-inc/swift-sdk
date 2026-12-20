@@ -11,7 +11,6 @@ extension Requests {
         public let name: String
         public let rates: [FuelSurchargeConfigurationRate1]
         public let schemaVersion: Int
-        public let shipperAccountId: String?
         /// Additional properties that are not explicitly defined in the schema
         public let additionalProperties: [String: JSONValue]
 
@@ -24,7 +23,6 @@ extension Requests {
             name: String,
             rates: [FuelSurchargeConfigurationRate1],
             schemaVersion: Int,
-            shipperAccountId: String? = nil,
             additionalProperties: [String: JSONValue] = .init()
         ) {
             self.appliesToLineItemTypes = appliesToLineItemTypes
@@ -35,7 +33,6 @@ extension Requests {
             self.name = name
             self.rates = rates
             self.schemaVersion = schemaVersion
-            self.shipperAccountId = shipperAccountId
             self.additionalProperties = additionalProperties
         }
 
@@ -49,7 +46,6 @@ extension Requests {
             self.name = try container.decode(String.self, forKey: .name)
             self.rates = try container.decode([FuelSurchargeConfigurationRate1].self, forKey: .rates)
             self.schemaVersion = try container.decode(Int.self, forKey: .schemaVersion)
-            self.shipperAccountId = try container.decodeIfPresent(String.self, forKey: .shipperAccountId)
             self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
         }
 
@@ -64,7 +60,6 @@ extension Requests {
             try container.encode(self.name, forKey: .name)
             try container.encode(self.rates, forKey: .rates)
             try container.encode(self.schemaVersion, forKey: .schemaVersion)
-            try container.encodeIfPresent(self.shipperAccountId, forKey: .shipperAccountId)
         }
 
         /// Keys for encoding/decoding struct properties.
@@ -77,7 +72,6 @@ extension Requests {
             case name
             case rates
             case schemaVersion = "schema_version"
-            case shipperAccountId = "shipper_account_id"
         }
     }
 }

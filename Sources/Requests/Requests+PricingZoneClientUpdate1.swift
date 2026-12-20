@@ -8,7 +8,6 @@ extension Requests {
         public let postalCodeCountryCode: String?
         public let postalCodeCountryCodeSetToNone: Bool?
         public let postalCodes: [String]?
-        public let shipperAccountIds: [String]?
         /// Additional properties that are not explicitly defined in the schema
         public let additionalProperties: [String: JSONValue]
 
@@ -19,7 +18,6 @@ extension Requests {
             postalCodeCountryCode: String? = nil,
             postalCodeCountryCodeSetToNone: Bool? = nil,
             postalCodes: [String]? = nil,
-            shipperAccountIds: [String]? = nil,
             additionalProperties: [String: JSONValue] = .init()
         ) {
             self.mapArea = mapArea
@@ -28,7 +26,6 @@ extension Requests {
             self.postalCodeCountryCode = postalCodeCountryCode
             self.postalCodeCountryCodeSetToNone = postalCodeCountryCodeSetToNone
             self.postalCodes = postalCodes
-            self.shipperAccountIds = shipperAccountIds
             self.additionalProperties = additionalProperties
         }
 
@@ -40,7 +37,6 @@ extension Requests {
             self.postalCodeCountryCode = try container.decodeIfPresent(String.self, forKey: .postalCodeCountryCode)
             self.postalCodeCountryCodeSetToNone = try container.decodeIfPresent(Bool.self, forKey: .postalCodeCountryCodeSetToNone)
             self.postalCodes = try container.decodeIfPresent([String].self, forKey: .postalCodes)
-            self.shipperAccountIds = try container.decodeIfPresent([String].self, forKey: .shipperAccountIds)
             self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
         }
 
@@ -53,7 +49,6 @@ extension Requests {
             try container.encodeIfPresent(self.postalCodeCountryCode, forKey: .postalCodeCountryCode)
             try container.encodeIfPresent(self.postalCodeCountryCodeSetToNone, forKey: .postalCodeCountryCodeSetToNone)
             try container.encodeIfPresent(self.postalCodes, forKey: .postalCodes)
-            try container.encodeIfPresent(self.shipperAccountIds, forKey: .shipperAccountIds)
         }
 
         /// Keys for encoding/decoding struct properties.
@@ -64,7 +59,6 @@ extension Requests {
             case postalCodeCountryCode = "postal_code_country_code"
             case postalCodeCountryCodeSetToNone = "postal_code_country_code__set_to_None"
             case postalCodes = "postal_codes"
-            case shipperAccountIds = "shipper_account_ids"
         }
     }
 }

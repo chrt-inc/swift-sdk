@@ -32,7 +32,7 @@ public final class PricingZonesClient: Sendable {
         )
     }
 
-    /// Creates a pricing zone from stores, postal codes or a map area for zone rate-sheet rules. | (PricingZoneClientCreate1) -> (PricingZone1)
+    /// Creates a pricing zone from postal codes or a map area for zone rate-sheet rules and tax. | (PricingZoneClientCreate1) -> (PricingZone1)
     ///
     /// ```swift
     /// import Foundation

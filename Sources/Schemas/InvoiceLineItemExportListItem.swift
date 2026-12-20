@@ -14,6 +14,7 @@ public struct InvoiceLineItemExportListItem: Codable, Hashable, Sendable {
     public let currencyCode: BillingCurrencyCodeEnum1
     public let currencyConversionDescription: String?
     public let deliveryAddress: String?
+    public let deliveryContactNames: [String]?
     public let deliveryLocationName: String?
     public let deliveryStatus: String?
     public let deliveryStopNumber: Int?
@@ -64,6 +65,7 @@ public struct InvoiceLineItemExportListItem: Codable, Hashable, Sendable {
         currencyCode: BillingCurrencyCodeEnum1,
         currencyConversionDescription: String? = nil,
         deliveryAddress: String? = nil,
+        deliveryContactNames: [String]? = nil,
         deliveryLocationName: String? = nil,
         deliveryStatus: String? = nil,
         deliveryStopNumber: Int? = nil,
@@ -111,6 +113,7 @@ public struct InvoiceLineItemExportListItem: Codable, Hashable, Sendable {
         self.currencyCode = currencyCode
         self.currencyConversionDescription = currencyConversionDescription
         self.deliveryAddress = deliveryAddress
+        self.deliveryContactNames = deliveryContactNames
         self.deliveryLocationName = deliveryLocationName
         self.deliveryStatus = deliveryStatus
         self.deliveryStopNumber = deliveryStopNumber
@@ -161,6 +164,7 @@ public struct InvoiceLineItemExportListItem: Codable, Hashable, Sendable {
         self.currencyCode = try container.decode(BillingCurrencyCodeEnum1.self, forKey: .currencyCode)
         self.currencyConversionDescription = try container.decodeIfPresent(String.self, forKey: .currencyConversionDescription)
         self.deliveryAddress = try container.decodeIfPresent(String.self, forKey: .deliveryAddress)
+        self.deliveryContactNames = try container.decodeIfPresent([String].self, forKey: .deliveryContactNames)
         self.deliveryLocationName = try container.decodeIfPresent(String.self, forKey: .deliveryLocationName)
         self.deliveryStatus = try container.decodeIfPresent(String.self, forKey: .deliveryStatus)
         self.deliveryStopNumber = try container.decodeIfPresent(Int.self, forKey: .deliveryStopNumber)
@@ -212,6 +216,7 @@ public struct InvoiceLineItemExportListItem: Codable, Hashable, Sendable {
         try container.encode(self.currencyCode, forKey: .currencyCode)
         try container.encodeIfPresent(self.currencyConversionDescription, forKey: .currencyConversionDescription)
         try container.encodeIfPresent(self.deliveryAddress, forKey: .deliveryAddress)
+        try container.encodeIfPresent(self.deliveryContactNames, forKey: .deliveryContactNames)
         try container.encodeIfPresent(self.deliveryLocationName, forKey: .deliveryLocationName)
         try container.encodeIfPresent(self.deliveryStatus, forKey: .deliveryStatus)
         try container.encodeIfPresent(self.deliveryStopNumber, forKey: .deliveryStopNumber)
@@ -261,6 +266,7 @@ public struct InvoiceLineItemExportListItem: Codable, Hashable, Sendable {
         case currencyCode = "currency_code"
         case currencyConversionDescription = "currency_conversion_description"
         case deliveryAddress = "delivery_address"
+        case deliveryContactNames = "delivery_contact_names"
         case deliveryLocationName = "delivery_location_name"
         case deliveryStatus = "delivery_status"
         case deliveryStopNumber = "delivery_stop_number"

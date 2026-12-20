@@ -18,7 +18,6 @@ public struct PricingZone1: Codable, Hashable, Sendable {
     public let postalCodeCountryCode: String?
     public let postalCodes: [String]?
     public let schemaVersion: Int
-    public let shipperAccountIds: [String]?
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
@@ -36,7 +35,6 @@ public struct PricingZone1: Codable, Hashable, Sendable {
         postalCodeCountryCode: String? = nil,
         postalCodes: [String]? = nil,
         schemaVersion: Int,
-        shipperAccountIds: [String]? = nil,
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.id = id
@@ -52,7 +50,6 @@ public struct PricingZone1: Codable, Hashable, Sendable {
         self.postalCodeCountryCode = postalCodeCountryCode
         self.postalCodes = postalCodes
         self.schemaVersion = schemaVersion
-        self.shipperAccountIds = shipperAccountIds
         self.additionalProperties = additionalProperties
     }
 
@@ -71,7 +68,6 @@ public struct PricingZone1: Codable, Hashable, Sendable {
         self.postalCodeCountryCode = try container.decodeIfPresent(String.self, forKey: .postalCodeCountryCode)
         self.postalCodes = try container.decodeIfPresent([String].self, forKey: .postalCodes)
         self.schemaVersion = try container.decode(Int.self, forKey: .schemaVersion)
-        self.shipperAccountIds = try container.decodeIfPresent([String].self, forKey: .shipperAccountIds)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
 
@@ -91,7 +87,6 @@ public struct PricingZone1: Codable, Hashable, Sendable {
         try container.encodeIfPresent(self.postalCodeCountryCode, forKey: .postalCodeCountryCode)
         try container.encodeIfPresent(self.postalCodes, forKey: .postalCodes)
         try container.encode(self.schemaVersion, forKey: .schemaVersion)
-        try container.encodeIfPresent(self.shipperAccountIds, forKey: .shipperAccountIds)
     }
 
     /// Keys for encoding/decoding struct properties.
@@ -109,6 +104,5 @@ public struct PricingZone1: Codable, Hashable, Sendable {
         case postalCodeCountryCode = "postal_code_country_code"
         case postalCodes = "postal_codes"
         case schemaVersion = "schema_version"
-        case shipperAccountIds = "shipper_account_ids"
     }
 }

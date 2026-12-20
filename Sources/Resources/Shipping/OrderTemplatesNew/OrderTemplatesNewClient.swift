@@ -212,7 +212,7 @@ public final class OrderTemplatesNewClient: Sendable {
     /// - Parameter filterOffChrtExecutorOrgDataId: Filter by an off-CHRT executor organization data ID.
     /// - Parameter filterShipperOrgId: Filter by an on-CHRT shipper organization ID.
     /// - Parameter filterOffChrtShipperOrgDataId: Filter by an off-CHRT shipper organization data ID.
-    /// - Parameter filterCoordinatorShipperAccountIds: Filter by coordinator shipper account ID(s) assigned to template tasks.
+    /// - Parameter filterCoordinatorShipperAccountIds: Filter by the template's coordinator shipper account (any of these IDs).
     /// - Parameter filterCreatedAtTimestampGte: Filter created_at_timestamp >= value (inclusive).
     /// - Parameter filterCreatedAtTimestampLte: Filter created_at_timestamp <= value (inclusive).
     /// - Parameter filterLastEditedAtTimestampGte: Filter last_edited_at_timestamp >= value (inclusive).

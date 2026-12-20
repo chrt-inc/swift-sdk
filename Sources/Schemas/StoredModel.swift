@@ -6,10 +6,12 @@ public enum StoredModel: Codable, Hashable, Sendable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let value = try? container.decode(Model.self) {
+        if let value = try? container.decode(Model.self), Model.allCases.contains(value) {
             self = .model(value)
-        } else if let value = try? container.decode(ArchivedModel.self) {
+        } else if let value = try? container.decode(ArchivedModel.self), ArchivedModel.allCases.contains(value) {
             self = .archivedModel(value)
+        } else if let value = try? container.decode(Model.self) {
+            self = .model(value)
         } else {
             throw DecodingError.dataCorruptedError(
                 in: container,

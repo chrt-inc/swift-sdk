@@ -571,6 +571,35 @@ public final class ShippingOrdersClient: Sendable {
         )
     }
 
+    /// Sets or clears (null) the coordinator's shipper account the order is attributed to, in any status. The account must be the order shipper's, created by the caller's org; billing puts it on the coordinator's receivable lines to the shipper. | (OrdersUpdateShipperAccountReq) -> (bool)
+    ///
+    /// ```swift
+    /// import Foundation
+    /// import Chrt
+    ///
+    /// private func main() async throws {
+    ///     let client = ChrtClient(token: "<token>")
+    ///
+    ///     _ = try await client.shipping.orders.updateShipperAccountV1(
+    ///         orderId: "order_id",
+    ///         request: .init()
+    ///     )
+    /// }
+    ///
+    /// try await main()
+    /// ```
+    ///
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func updateShipperAccountV1(orderId: String, request: Requests.OrdersUpdateShipperAccountReq, requestOptions: RequestOptions? = nil) async throws -> Bool {
+        return try await httpClient.performRequest(
+            method: .patch,
+            path: "/shipping/orders/update_shipper_account/v1/\(orderId)",
+            body: request,
+            requestOptions: requestOptions,
+            responseType: Bool.self
+        )
+    }
+
     /// Validates a draft order for staging and returns requirement results. | () -> (OrderDraftValidationResult)
     ///
     /// ```swift

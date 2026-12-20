@@ -183,35 +183,6 @@ public final class TasksClient: Sendable {
         )
     }
 
-    /// Overrides a draft or staged task location from one of the coordinator's shipper accounts and associates the account. | (TaskLocationFromCoordinatorShipperAccountReq) -> (PydanticObjectId)
-    ///
-    /// ```swift
-    /// import Foundation
-    /// import Chrt
-    ///
-    /// private func main() async throws {
-    ///     let client = ChrtClient(token: "<token>")
-    ///
-    ///     _ = try await client.shipping.tasks.locationFromCoordinatorShipperAccountV1(
-    ///         taskId: "task_id",
-    ///         request: .init(coordinatorShipperAccountId: "coordinator_shipper_account_id")
-    ///     )
-    /// }
-    ///
-    /// try await main()
-    /// ```
-    ///
-    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func locationFromCoordinatorShipperAccountV1(taskId: String, request: Requests.TaskLocationFromCoordinatorShipperAccountReq, requestOptions: RequestOptions? = nil) async throws -> String {
-        return try await httpClient.performRequest(
-            method: .put,
-            path: "/shipping/tasks/location/from_coordinator_shipper_account/v1/\(taskId)",
-            body: request,
-            requestOptions: requestOptions,
-            responseType: String.self
-        )
-    }
-
     /// Marks a task as SKIPPED at the supplied time or now; times more than five minutes ahead are rejected. | (TaskSkipReq) -> (bool)
     ///
     /// ```swift

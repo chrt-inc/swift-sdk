@@ -20,8 +20,8 @@ import Chrt
                   "last_edited_by_user_id": "last_edited_by_user_id",
                   "name": "name",
                   "owned_by_org_id": "owned_by_org_id",
+                  "pricing_zone_id": "pricing_zone_id",
                   "schema_version": 1,
-                  "shipper_account_id": "shipper_account_id",
                   "tax_rules": [
                     {
                       "applies_to_line_item_types": [
@@ -53,8 +53,8 @@ import Chrt
             lastEditedByUserId: "last_edited_by_user_id",
             name: "name",
             ownedByOrgId: "owned_by_org_id",
+            pricingZoneId: Optional("pricing_zone_id"),
             schemaVersion: 1,
-            shipperAccountId: Optional("shipper_account_id"),
             taxRules: Optional([
                 TaxRule1(
                     appliesToLineItemTypes: [
@@ -90,8 +90,8 @@ import Chrt
                   "last_edited_by_user_id": "last_edited_by_user_id",
                   "name": "name",
                   "owned_by_org_id": "owned_by_org_id",
+                  "pricing_zone_id": "pricing_zone_id",
                   "schema_version": 1,
-                  "shipper_account_id": "shipper_account_id",
                   "tax_rules": [
                     {
                       "applies_to_line_item_types": [
@@ -123,8 +123,8 @@ import Chrt
             lastEditedByUserId: "last_edited_by_user_id",
             name: "name",
             ownedByOrgId: "owned_by_org_id",
+            pricingZoneId: Optional("pricing_zone_id"),
             schemaVersion: 1,
-            shipperAccountId: Optional("shipper_account_id"),
             taxRules: Optional([
                 TaxRule1(
                     appliesToLineItemTypes: [
@@ -163,8 +163,8 @@ import Chrt
                   "last_edited_by_user_id": "last_edited_by_user_id",
                   "name": "name",
                   "owned_by_org_id": "owned_by_org_id",
+                  "pricing_zone_id": "pricing_zone_id",
                   "schema_version": 1,
-                  "shipper_account_id": "shipper_account_id",
                   "tax_rules": [
                     {
                       "applies_to_line_item_types": [
@@ -196,8 +196,8 @@ import Chrt
             lastEditedByUserId: "last_edited_by_user_id",
             name: "name",
             ownedByOrgId: "owned_by_org_id",
+            pricingZoneId: Optional("pricing_zone_id"),
             schemaVersion: 1,
-            shipperAccountId: Optional("shipper_account_id"),
             taxRules: Optional([
                 TaxRule1(
                     appliesToLineItemTypes: [
@@ -235,8 +235,8 @@ import Chrt
                       "last_edited_by_user_id": "last_edited_by_user_id",
                       "name": "name",
                       "owned_by_org_id": "owned_by_org_id",
+                      "pricing_zone_id": "pricing_zone_id",
                       "schema_version": 1,
-                      "shipper_account_id": "shipper_account_id",
                       "tax_rules": [
                         {
                           "applies_to_line_item_types": [
@@ -272,8 +272,8 @@ import Chrt
                     lastEditedByUserId: "last_edited_by_user_id",
                     name: "name",
                     ownedByOrgId: "owned_by_org_id",
+                    pricingZoneId: Optional("pricing_zone_id"),
                     schemaVersion: 1,
-                    shipperAccountId: Optional("shipper_account_id"),
                     taxRules: Optional([
                         TaxRule1(
                             appliesToLineItemTypes: [
@@ -295,7 +295,7 @@ import Chrt
             filterCounterpartyOrgId: "filter_counterparty_org_id",
             filterCounterpartyOffChrtOrgDataId: "filter_counterparty_off_chrt_org_data_id",
             filterCounterpartyDriverId: "filter_counterparty_driver_id",
-            filterShipperAccountId: "filter_shipper_account_id",
+            filterPricingZoneId: "filter_pricing_zone_id",
             filterArchived: true,
             filterCreatedAtTimestampGte: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
             filterCreatedAtTimestampLte: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
@@ -321,8 +321,8 @@ import Chrt
                   "last_edited_by_user_id": "last_edited_by_user_id",
                   "name": "name",
                   "owned_by_org_id": "owned_by_org_id",
+                  "pricing_zone_id": "pricing_zone_id",
                   "schema_version": 1,
-                  "shipper_account_id": "shipper_account_id",
                   "tax_rules": [
                     {
                       "applies_to_line_item_types": [
@@ -354,8 +354,8 @@ import Chrt
             lastEditedByUserId: "last_edited_by_user_id",
             name: "name",
             ownedByOrgId: "owned_by_org_id",
+            pricingZoneId: Optional("pricing_zone_id"),
             schemaVersion: 1,
-            shipperAccountId: Optional("shipper_account_id"),
             taxRules: Optional([
                 TaxRule1(
                     appliesToLineItemTypes: [
@@ -391,8 +391,8 @@ import Chrt
                   "last_edited_by_user_id": "last_edited_by_user_id",
                   "name": "name",
                   "owned_by_org_id": "owned_by_org_id",
+                  "pricing_zone_id": "pricing_zone_id",
                   "schema_version": 1,
-                  "shipper_account_id": "shipper_account_id",
                   "tax_rules": [
                     {
                       "applies_to_line_item_types": [
@@ -424,8 +424,8 @@ import Chrt
             lastEditedByUserId: "last_edited_by_user_id",
             name: "name",
             ownedByOrgId: "owned_by_org_id",
+            pricingZoneId: Optional("pricing_zone_id"),
             schemaVersion: 1,
-            shipperAccountId: Optional("shipper_account_id"),
             taxRules: Optional([
                 TaxRule1(
                     appliesToLineItemTypes: [

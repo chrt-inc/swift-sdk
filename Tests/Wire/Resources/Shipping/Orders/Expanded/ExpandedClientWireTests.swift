@@ -43,31 +43,30 @@ import Chrt
                   ],
                   "coordinator_org_company_name": "coordinator_org_company_name",
                   "coordinator_org_handle": "coordinator_org_handle",
-                  "coordinator_shipper_accounts": [
-                    {
-                      "_id": "_id",
-                      "created_by_org_id": "created_by_org_id",
-                      "created_by_user_id": "created_by_user_id",
-                      "location": {
-                        "geometry": {
-                          "geometries": [
-                            {
-                              "coordinates": [
-                                []
-                              ],
-                              "type": "LineString"
-                            }
-                          ],
-                          "type": "GeometryCollection"
-                        },
-                        "type": "Feature"
+                  "coordinator_shipper_account": {
+                    "_id": "_id",
+                    "created_by_org_id": "created_by_org_id",
+                    "created_by_user_id": "created_by_user_id",
+                    "location": {
+                      "geometry": {
+                        "geometries": [
+                          {
+                            "coordinates": [
+                              []
+                            ],
+                            "type": "LineString"
+                          }
+                        ],
+                        "type": "GeometryCollection"
                       },
-                      "name": "name",
-                      "off_chrt_org_data_id": "off_chrt_org_data_id",
-                      "org_id": "org_id",
-                      "schema_version": 1
-                    }
-                  ],
+                      "id": 1,
+                      "type": "Feature"
+                    },
+                    "name": "name",
+                    "off_chrt_org_data_id": "off_chrt_org_data_id",
+                    "org_id": "org_id",
+                    "schema_version": 1
+                  },
                   "coordinator_task_lists_to_apply_at_order_staging_expanded": [
                     {
                       "operations_task_list": {
@@ -123,9 +122,7 @@ import Chrt
                       "coordinator_labels"
                     ],
                     "coordinator_org_id": "coordinator_org_id",
-                    "coordinator_shipper_account_ids": [
-                      "coordinator_shipper_account_ids"
-                    ],
+                    "coordinator_shipper_account_id": "coordinator_shipper_account_id",
                     "coordinator_task_lists_to_apply_at_order_staging": [
                       {
                         "task_list_id": "task_list_id"
@@ -327,41 +324,42 @@ import Chrt
             ]),
             coordinatorOrgCompanyName: Optional("coordinator_org_company_name"),
             coordinatorOrgHandle: Optional("coordinator_org_handle"),
-            coordinatorShipperAccounts: Optional([
-                Account1(
-                    id: "_id",
-                    createdByOrgId: "created_by_org_id",
-                    createdByUserId: "created_by_user_id",
-                    location: Optional(LocationFeature(
-                        geometry: Geometry.geometryCollection(
-                            .init(
-                                geometries: [
-                                    GeometriesItem.lineString(
-                                        .init(
-                                            coordinates: [
-                                                CoordinatesItem.position2D(
-                                                    []
-                                                )
-                                            ],
-                                            additionalProperties: [
-                                                "type": JSONValue.string("LineString")
-                                            ]
-                                        )
+            coordinatorShipperAccount: Optional(Account1(
+                id: "_id",
+                createdByOrgId: "created_by_org_id",
+                createdByUserId: "created_by_user_id",
+                location: Optional(LocationFeature(
+                    geometry: Geometry.geometryCollection(
+                        .init(
+                            geometries: [
+                                GeometriesItem.lineString(
+                                    .init(
+                                        coordinates: [
+                                            CoordinatesItem.position2D(
+                                                []
+                                            )
+                                        ],
+                                        additionalProperties: [
+                                            "type": JSONValue.string("LineString")
+                                        ]
                                     )
-                                ],
-                                additionalProperties: [
-                                    "type": JSONValue.string("GeometryCollection")
-                                ]
-                            )
-                        ),
-                        type: .feature
+                                )
+                            ],
+                            additionalProperties: [
+                                "type": JSONValue.string("GeometryCollection")
+                            ]
+                        )
+                    ),
+                    id: Optional(Id.int(
+                        1
                     )),
-                    name: "name",
-                    offChrtOrgDataId: Optional("off_chrt_org_data_id"),
-                    orgId: Optional("org_id"),
-                    schemaVersion: 1
-                )
-            ]),
+                    type: .feature
+                )),
+                name: "name",
+                offChrtOrgDataId: Optional("off_chrt_org_data_id"),
+                orgId: Optional("org_id"),
+                schemaVersion: 1
+            )),
             coordinatorTaskListsToApplyAtOrderStagingExpanded: Optional([
                 TaskListToApplyToOrderExpanded(
                     operationsTaskList: Optional(OperationsTaskList1(
@@ -417,9 +415,7 @@ import Chrt
                     "coordinator_labels"
                 ]),
                 coordinatorOrgId: Optional("coordinator_org_id"),
-                coordinatorShipperAccountIds: Optional([
-                    "coordinator_shipper_account_ids"
-                ]),
+                coordinatorShipperAccountId: Optional("coordinator_shipper_account_id"),
                 coordinatorTaskListsToApplyAtOrderStaging: Optional([
                     TaskListToApplyToOrder1(
                         taskListId: "task_list_id"
@@ -593,31 +589,30 @@ import Chrt
                   ],
                   "coordinator_org_company_name": "coordinator_org_company_name",
                   "coordinator_org_handle": "coordinator_org_handle",
-                  "coordinator_shipper_accounts": [
-                    {
-                      "_id": "_id",
-                      "created_by_org_id": "created_by_org_id",
-                      "created_by_user_id": "created_by_user_id",
-                      "location": {
-                        "geometry": {
-                          "geometries": [
-                            {
-                              "coordinates": [
-                                []
-                              ],
-                              "type": "LineString"
-                            }
-                          ],
-                          "type": "GeometryCollection"
-                        },
-                        "type": "Feature"
+                  "coordinator_shipper_account": {
+                    "_id": "_id",
+                    "created_by_org_id": "created_by_org_id",
+                    "created_by_user_id": "created_by_user_id",
+                    "location": {
+                      "geometry": {
+                        "geometries": [
+                          {
+                            "coordinates": [
+                              []
+                            ],
+                            "type": "LineString"
+                          }
+                        ],
+                        "type": "GeometryCollection"
                       },
-                      "name": "name",
-                      "off_chrt_org_data_id": "off_chrt_org_data_id",
-                      "org_id": "org_id",
-                      "schema_version": 1
-                    }
-                  ],
+                      "id": 1,
+                      "type": "Feature"
+                    },
+                    "name": "name",
+                    "off_chrt_org_data_id": "off_chrt_org_data_id",
+                    "org_id": "org_id",
+                    "schema_version": 1
+                  },
                   "notification_intents_ad_hoc": [
                     {
                       "_id": "_id",
@@ -802,41 +797,42 @@ import Chrt
             ]),
             coordinatorOrgCompanyName: Optional("coordinator_org_company_name"),
             coordinatorOrgHandle: Optional("coordinator_org_handle"),
-            coordinatorShipperAccounts: Optional([
-                Account1(
-                    id: "_id",
-                    createdByOrgId: "created_by_org_id",
-                    createdByUserId: "created_by_user_id",
-                    location: Optional(LocationFeature(
-                        geometry: Geometry.geometryCollection(
-                            .init(
-                                geometries: [
-                                    GeometriesItem.lineString(
-                                        .init(
-                                            coordinates: [
-                                                CoordinatesItem.position2D(
-                                                    []
-                                                )
-                                            ],
-                                            additionalProperties: [
-                                                "type": JSONValue.string("LineString")
-                                            ]
-                                        )
+            coordinatorShipperAccount: Optional(Account1(
+                id: "_id",
+                createdByOrgId: "created_by_org_id",
+                createdByUserId: "created_by_user_id",
+                location: Optional(LocationFeature(
+                    geometry: Geometry.geometryCollection(
+                        .init(
+                            geometries: [
+                                GeometriesItem.lineString(
+                                    .init(
+                                        coordinates: [
+                                            CoordinatesItem.position2D(
+                                                []
+                                            )
+                                        ],
+                                        additionalProperties: [
+                                            "type": JSONValue.string("LineString")
+                                        ]
                                     )
-                                ],
-                                additionalProperties: [
-                                    "type": JSONValue.string("GeometryCollection")
-                                ]
-                            )
-                        ),
-                        type: .feature
+                                )
+                            ],
+                            additionalProperties: [
+                                "type": JSONValue.string("GeometryCollection")
+                            ]
+                        )
+                    ),
+                    id: Optional(Id.int(
+                        1
                     )),
-                    name: "name",
-                    offChrtOrgDataId: Optional("off_chrt_org_data_id"),
-                    orgId: Optional("org_id"),
-                    schemaVersion: 1
-                )
-            ]),
+                    type: .feature
+                )),
+                name: "name",
+                offChrtOrgDataId: Optional("off_chrt_org_data_id"),
+                orgId: Optional("org_id"),
+                schemaVersion: 1
+            )),
             notificationIntentsAdHoc: Optional([
                 NotificationIntentAdHoc1(
                     id: "_id",
@@ -1081,15 +1077,13 @@ import Chrt
                       ],
                       "coordinator_org_company_name": "coordinator_org_company_name",
                       "coordinator_org_handle": "coordinator_org_handle",
-                      "coordinator_shipper_accounts": [
-                        {
-                          "_id": "_id",
-                          "created_by_org_id": "created_by_org_id",
-                          "created_by_user_id": "created_by_user_id",
-                          "name": "name",
-                          "schema_version": 1
-                        }
-                      ],
+                      "coordinator_shipper_account": {
+                        "_id": "_id",
+                        "created_by_org_id": "created_by_org_id",
+                        "created_by_user_id": "created_by_user_id",
+                        "name": "name",
+                        "schema_version": 1
+                      },
                       "coordinator_task_lists_to_apply_at_order_staging_expanded": [
                         {
                           "task_list_to_apply": {
@@ -1267,15 +1261,13 @@ import Chrt
                     ]),
                     coordinatorOrgCompanyName: Optional("coordinator_org_company_name"),
                     coordinatorOrgHandle: Optional("coordinator_org_handle"),
-                    coordinatorShipperAccounts: Optional([
-                        Account1(
-                            id: "_id",
-                            createdByOrgId: "created_by_org_id",
-                            createdByUserId: "created_by_user_id",
-                            name: "name",
-                            schemaVersion: 1
-                        )
-                    ]),
+                    coordinatorShipperAccount: Optional(Account1(
+                        id: "_id",
+                        createdByOrgId: "created_by_org_id",
+                        createdByUserId: "created_by_user_id",
+                        name: "name",
+                        schemaVersion: 1
+                    )),
                     coordinatorTaskListsToApplyAtOrderStagingExpanded: Optional([
                         TaskListToApplyToOrderExpanded(
                             taskListToApply: TaskListToApplyToOrder1(
@@ -1430,15 +1422,13 @@ import Chrt
                       ],
                       "coordinator_org_company_name": "coordinator_org_company_name",
                       "coordinator_org_handle": "coordinator_org_handle",
-                      "coordinator_shipper_accounts": [
-                        {
-                          "_id": "_id",
-                          "created_by_org_id": "created_by_org_id",
-                          "created_by_user_id": "created_by_user_id",
-                          "name": "name",
-                          "schema_version": 1
-                        }
-                      ],
+                      "coordinator_shipper_account": {
+                        "_id": "_id",
+                        "created_by_org_id": "created_by_org_id",
+                        "created_by_user_id": "created_by_user_id",
+                        "name": "name",
+                        "schema_version": 1
+                      },
                       "coordinator_task_lists_to_apply_at_order_staging_expanded": [
                         {
                           "task_list_to_apply": {
@@ -1581,15 +1571,13 @@ import Chrt
                     ]),
                     coordinatorOrgCompanyName: Optional("coordinator_org_company_name"),
                     coordinatorOrgHandle: Optional("coordinator_org_handle"),
-                    coordinatorShipperAccounts: Optional([
-                        Account1(
-                            id: "_id",
-                            createdByOrgId: "created_by_org_id",
-                            createdByUserId: "created_by_user_id",
-                            name: "name",
-                            schemaVersion: 1
-                        )
-                    ]),
+                    coordinatorShipperAccount: Optional(Account1(
+                        id: "_id",
+                        createdByOrgId: "created_by_org_id",
+                        createdByUserId: "created_by_user_id",
+                        name: "name",
+                        schemaVersion: 1
+                    )),
                     coordinatorTaskListsToApplyAtOrderStagingExpanded: Optional([
                         TaskListToApplyToOrderExpanded(
                             taskListToApply: TaskListToApplyToOrder1(
@@ -1828,15 +1816,13 @@ import Chrt
                       ],
                       "coordinator_org_company_name": "coordinator_org_company_name",
                       "coordinator_org_handle": "coordinator_org_handle",
-                      "coordinator_shipper_accounts": [
-                        {
-                          "_id": "_id",
-                          "created_by_org_id": "created_by_org_id",
-                          "created_by_user_id": "created_by_user_id",
-                          "name": "name",
-                          "schema_version": 1
-                        }
-                      ],
+                      "coordinator_shipper_account": {
+                        "_id": "_id",
+                        "created_by_org_id": "created_by_org_id",
+                        "created_by_user_id": "created_by_user_id",
+                        "name": "name",
+                        "schema_version": 1
+                      },
                       "coordinator_task_lists_to_apply_at_order_staging_expanded": [
                         {
                           "task_list_to_apply": {
@@ -2014,15 +2000,13 @@ import Chrt
                     ]),
                     coordinatorOrgCompanyName: Optional("coordinator_org_company_name"),
                     coordinatorOrgHandle: Optional("coordinator_org_handle"),
-                    coordinatorShipperAccounts: Optional([
-                        Account1(
-                            id: "_id",
-                            createdByOrgId: "created_by_org_id",
-                            createdByUserId: "created_by_user_id",
-                            name: "name",
-                            schemaVersion: 1
-                        )
-                    ]),
+                    coordinatorShipperAccount: Optional(Account1(
+                        id: "_id",
+                        createdByOrgId: "created_by_org_id",
+                        createdByUserId: "created_by_user_id",
+                        name: "name",
+                        schemaVersion: 1
+                    )),
                     coordinatorTaskListsToApplyAtOrderStagingExpanded: Optional([
                         TaskListToApplyToOrderExpanded(
                             taskListToApply: TaskListToApplyToOrder1(
@@ -2162,15 +2146,13 @@ import Chrt
                       ],
                       "coordinator_org_company_name": "coordinator_org_company_name",
                       "coordinator_org_handle": "coordinator_org_handle",
-                      "coordinator_shipper_accounts": [
-                        {
-                          "_id": "_id",
-                          "created_by_org_id": "created_by_org_id",
-                          "created_by_user_id": "created_by_user_id",
-                          "name": "name",
-                          "schema_version": 1
-                        }
-                      ],
+                      "coordinator_shipper_account": {
+                        "_id": "_id",
+                        "created_by_org_id": "created_by_org_id",
+                        "created_by_user_id": "created_by_user_id",
+                        "name": "name",
+                        "schema_version": 1
+                      },
                       "notification_intents_ad_hoc": [
                         {
                           "_id": "_id",
@@ -2292,15 +2274,13 @@ import Chrt
                     ]),
                     coordinatorOrgCompanyName: Optional("coordinator_org_company_name"),
                     coordinatorOrgHandle: Optional("coordinator_org_handle"),
-                    coordinatorShipperAccounts: Optional([
-                        Account1(
-                            id: "_id",
-                            createdByOrgId: "created_by_org_id",
-                            createdByUserId: "created_by_user_id",
-                            name: "name",
-                            schemaVersion: 1
-                        )
-                    ]),
+                    coordinatorShipperAccount: Optional(Account1(
+                        id: "_id",
+                        createdByOrgId: "created_by_org_id",
+                        createdByUserId: "created_by_user_id",
+                        name: "name",
+                        schemaVersion: 1
+                    )),
                     notificationIntentsAdHoc: Optional([
                         NotificationIntentAdHoc1(
                             id: "_id",
@@ -2508,15 +2488,13 @@ import Chrt
                       ],
                       "coordinator_org_company_name": "coordinator_org_company_name",
                       "coordinator_org_handle": "coordinator_org_handle",
-                      "coordinator_shipper_accounts": [
-                        {
-                          "_id": "_id",
-                          "created_by_org_id": "created_by_org_id",
-                          "created_by_user_id": "created_by_user_id",
-                          "name": "name",
-                          "schema_version": 1
-                        }
-                      ],
+                      "coordinator_shipper_account": {
+                        "_id": "_id",
+                        "created_by_org_id": "created_by_org_id",
+                        "created_by_user_id": "created_by_user_id",
+                        "name": "name",
+                        "schema_version": 1
+                      },
                       "coordinator_task_lists_to_apply_at_order_staging_expanded": [
                         {
                           "task_list_to_apply": {
@@ -2694,15 +2672,13 @@ import Chrt
                     ]),
                     coordinatorOrgCompanyName: Optional("coordinator_org_company_name"),
                     coordinatorOrgHandle: Optional("coordinator_org_handle"),
-                    coordinatorShipperAccounts: Optional([
-                        Account1(
-                            id: "_id",
-                            createdByOrgId: "created_by_org_id",
-                            createdByUserId: "created_by_user_id",
-                            name: "name",
-                            schemaVersion: 1
-                        )
-                    ]),
+                    coordinatorShipperAccount: Optional(Account1(
+                        id: "_id",
+                        createdByOrgId: "created_by_org_id",
+                        createdByUserId: "created_by_user_id",
+                        name: "name",
+                        schemaVersion: 1
+                    )),
                     coordinatorTaskListsToApplyAtOrderStagingExpanded: Optional([
                         TaskListToApplyToOrderExpanded(
                             taskListToApply: TaskListToApplyToOrder1(
@@ -2890,15 +2866,13 @@ import Chrt
                       ],
                       "coordinator_org_company_name": "coordinator_org_company_name",
                       "coordinator_org_handle": "coordinator_org_handle",
-                      "coordinator_shipper_accounts": [
-                        {
-                          "_id": "_id",
-                          "created_by_org_id": "created_by_org_id",
-                          "created_by_user_id": "created_by_user_id",
-                          "name": "name",
-                          "schema_version": 1
-                        }
-                      ],
+                      "coordinator_shipper_account": {
+                        "_id": "_id",
+                        "created_by_org_id": "created_by_org_id",
+                        "created_by_user_id": "created_by_user_id",
+                        "name": "name",
+                        "schema_version": 1
+                      },
                       "coordinator_task_lists_to_apply_at_order_staging_expanded": [
                         {
                           "task_list_to_apply": {
@@ -3076,15 +3050,13 @@ import Chrt
                     ]),
                     coordinatorOrgCompanyName: Optional("coordinator_org_company_name"),
                     coordinatorOrgHandle: Optional("coordinator_org_handle"),
-                    coordinatorShipperAccounts: Optional([
-                        Account1(
-                            id: "_id",
-                            createdByOrgId: "created_by_org_id",
-                            createdByUserId: "created_by_user_id",
-                            name: "name",
-                            schemaVersion: 1
-                        )
-                    ]),
+                    coordinatorShipperAccount: Optional(Account1(
+                        id: "_id",
+                        createdByOrgId: "created_by_org_id",
+                        createdByUserId: "created_by_user_id",
+                        name: "name",
+                        schemaVersion: 1
+                    )),
                     coordinatorTaskListsToApplyAtOrderStagingExpanded: Optional([
                         TaskListToApplyToOrderExpanded(
                             taskListToApply: TaskListToApplyToOrder1(
