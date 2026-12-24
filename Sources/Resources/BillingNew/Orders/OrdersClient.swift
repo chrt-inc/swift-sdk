@@ -121,7 +121,7 @@ public final class OrdersClient: Sendable {
     ///
     /// - Parameter sortBy: Order lifecycle or last delivery completion timestamp used for sorting.
     /// - Parameter sortOrder: Sort order (asc or desc).
-    /// - Parameter search: Full-text search query for order short ID, off-CHRT reference ID, and AWB.
+    /// - Parameter search: Matches orders whose short ID, off-CHRT reference ID, or AWB number equals or starts with the text (3+ characters), ignoring case and punctuation. An AWB serial without the airline prefix also matches.
     /// - Parameter filterOrderIds: Filter by selected order ids
     /// - Parameter filterStatus: Filter by one or more order statuses.
     /// - Parameter filterAwbNumber: Filter by an exact order AWB number.

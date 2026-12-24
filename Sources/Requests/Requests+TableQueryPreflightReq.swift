@@ -2,7 +2,7 @@ import Foundation
 
 extension Requests {
     public struct TableQueryPreflightReq: Codable, Hashable, Sendable {
-        public let currentQuery: OrdersForProvidersQuery
+        public let currentQuery: OrdersForProvidersTableReq
         public let prompt: String
         /// IANA time zone name (e.g. `America/New_York`).
         public let timeZone: String?
@@ -10,7 +10,7 @@ extension Requests {
         public let additionalProperties: [String: JSONValue]
 
         public init(
-            currentQuery: OrdersForProvidersQuery,
+            currentQuery: OrdersForProvidersTableReq,
             prompt: String,
             timeZone: String? = nil,
             additionalProperties: [String: JSONValue] = .init()
@@ -23,7 +23,7 @@ extension Requests {
 
         public init(from decoder: Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
-            self.currentQuery = try container.decode(OrdersForProvidersQuery.self, forKey: .currentQuery)
+            self.currentQuery = try container.decode(OrdersForProvidersTableReq.self, forKey: .currentQuery)
             self.prompt = try container.decode(String.self, forKey: .prompt)
             self.timeZone = try container.decodeIfPresent(String.self, forKey: .timeZone)
             self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)

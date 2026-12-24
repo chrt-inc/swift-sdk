@@ -1,6 +1,7 @@
 import Foundation
 
-public struct OrdersForProvidersTaskRadius: Codable, Hashable, Sendable {
+/// A task matches if its location is within `radius_meters` of the center.
+public struct OrdersForProvidersGeoCircle: Codable, Hashable, Sendable {
     public let latitude: Double
     public let longitude: Double
     /// Straight-line distance on the Earth's surface, in meters.

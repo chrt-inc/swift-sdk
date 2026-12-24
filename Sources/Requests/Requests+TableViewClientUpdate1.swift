@@ -6,7 +6,7 @@ extension Requests {
         public let description: String?
         public let descriptionSetToNone: Bool?
         public let name: String?
-        public let query: OrdersForProvidersQuery?
+        public let query: OrdersForProvidersTableReq?
         /// Additional properties that are not explicitly defined in the schema
         public let additionalProperties: [String: JSONValue]
 
@@ -15,7 +15,7 @@ extension Requests {
             description: String? = nil,
             descriptionSetToNone: Bool? = nil,
             name: String? = nil,
-            query: OrdersForProvidersQuery? = nil,
+            query: OrdersForProvidersTableReq? = nil,
             additionalProperties: [String: JSONValue] = .init()
         ) {
             self.agGridColumnState = agGridColumnState
@@ -32,7 +32,7 @@ extension Requests {
             self.description = try container.decodeIfPresent(String.self, forKey: .description)
             self.descriptionSetToNone = try container.decodeIfPresent(Bool.self, forKey: .descriptionSetToNone)
             self.name = try container.decodeIfPresent(String.self, forKey: .name)
-            self.query = try container.decodeIfPresent(OrdersForProvidersQuery.self, forKey: .query)
+            self.query = try container.decodeIfPresent(OrdersForProvidersTableReq.self, forKey: .query)
             self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
         }
 

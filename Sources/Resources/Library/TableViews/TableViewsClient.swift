@@ -18,19 +18,9 @@ public final class TableViewsClient: Sendable {
     ///
     ///     _ = try await client.library.tableViews.createV1(request: .init(
     ///         name: "name",
-    ///         query: OrdersForProvidersQuery.shippingOrdersExpandedListByTaskForProviderOperatorsV1(
-    ///             OrdersForProvidersListByTaskQuery(
-    ///                 request: OrdersForProvidersListByTaskReq(
-    ///                     expand: OrderAndTaskGroupExpandedReq(
+    ///         query: OrdersForProvidersTableReq(
+    ///             expand: OrderAndTaskGroupExpandedReq(
     ///
-    ///                     ),
-    ///                     page: OrdersForProvidersPage(
-    ///
-    ///                     ),
-    ///                     taskFilter: OrdersForProvidersTaskFilter(
-    ///
-    ///                     )
-    ///                 )
     ///             )
     ///         ),
     ///         schemaVersion: 1,

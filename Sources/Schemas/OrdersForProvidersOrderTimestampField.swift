@@ -1,6 +1,6 @@
 import Foundation
 
-public enum OrdersForProvidersSortField: RawRepresentable, Codable, Hashable, CaseIterable, Sendable {
+public enum OrdersForProvidersOrderTimestampField: RawRepresentable, Codable, Hashable, CaseIterable, Sendable {
     case draftStartedAtTimestamp
     case stagedAtTimestamp
     case inProgressAtTimestamp

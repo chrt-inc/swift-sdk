@@ -7,7 +7,7 @@ public final class ShippersClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Returns distinct connected-shipper names matching the query, with the matching connection IDs. | () -> (list[ConnectionTypeaheadResult])
+    /// Returns distinct connected-shipper names matching the query, with the matching connection and identity IDs. | () -> (list[ConnectionTypeaheadResult])
     ///
     /// ```swift
     /// import Foundation

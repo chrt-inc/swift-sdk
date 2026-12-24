@@ -1,32 +1,46 @@
 import Foundation
 
-public struct OrdersForProvidersListByTaskQuery: Codable, Hashable, Sendable {
-    public let request: OrdersForProvidersListByTaskReq
+public struct OrdersForProvidersAppliedTaskEvent: Codable, Hashable, Sendable {
+    /// Exclusive end.
+    public let end: Date
+    public let event: OrdersForProvidersTaskEvent
+    /// Inclusive start.
+    public let start: Date
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
     public init(
-        request: OrdersForProvidersListByTaskReq,
+        end: Date,
+        event: OrdersForProvidersTaskEvent,
+        start: Date,
         additionalProperties: [String: JSONValue] = .init()
     ) {
-        self.request = request
+        self.end = end
+        self.event = event
+        self.start = start
         self.additionalProperties = additionalProperties
     }
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.request = try container.decode(OrdersForProvidersListByTaskReq.self, forKey: .request)
+        self.end = try container.decode(Date.self, forKey: .end)
+        self.event = try container.decode(OrdersForProvidersTaskEvent.self, forKey: .event)
+        self.start = try container.decode(Date.self, forKey: .start)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
 
     public func encode(to encoder: Encoder) throws -> Void {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try encoder.encodeAdditionalProperties(self.additionalProperties)
-        try container.encode(self.request, forKey: .request)
+        try container.encode(self.end, forKey: .end)
+        try container.encode(self.event, forKey: .event)
+        try container.encode(self.start, forKey: .start)
     }
 
     /// Keys for encoding/decoding struct properties.
     enum CodingKeys: String, CodingKey, CaseIterable {
-        case request
+        case end
+        case event
+        case start
     }
 }

@@ -195,7 +195,7 @@ public final class OperationsTaskListsClient: Sendable {
         )
     }
 
-    /// Lists OperationsTaskLists for the caller's organization with filtering, sorting, pagination, and Atlas Search. | () -> (OperationsTaskListListRes)
+    /// Lists OperationsTaskLists for the caller's organization with filtering, sorting, pagination, and MongoDB Search. | () -> (OperationsTaskListListRes)
     ///
     /// ```swift
     /// import Foundation
@@ -222,7 +222,7 @@ public final class OperationsTaskListsClient: Sendable {
     ///
     /// - Parameter sortBy: Field to sort by
     /// - Parameter sortOrder: Sort order (asc or desc)
-    /// - Parameter search: Search name and description using Atlas Search
+    /// - Parameter search: Search name and description using MongoDB Search
     /// - Parameter filterOperationsTaskListIds: Filter by selected operations task list ids
     /// - Parameter filterArchived: Filter by archived flag. None=all, True=archived only, False=unarchived only.
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.

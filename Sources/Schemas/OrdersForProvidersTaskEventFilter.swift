@@ -1,47 +1,47 @@
 import Foundation
 
 public struct OrdersForProvidersTaskEventFilter: Codable, Hashable, Sendable {
-    /// Exclusive end of the search range. If relative bounds resolve to an empty or reversed range, no tasks match.
-    public let end: OrdersForProvidersFilterTime
+    /// Exclusive end.
+    public let endOffsetSeconds: Int
     /// Match the lifecycle timestamp currently stored on the task, independent of status. Missing or cleared timestamps do not match. Does not search submissions or event history.
     public let event: OrdersForProvidersTaskEvent
-    /// Inclusive start of the search range.
-    public let start: OrdersForProvidersFilterTime
+    /// Inclusive start.
+    public let startOffsetSeconds: Int
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
     public init(
-        end: OrdersForProvidersFilterTime,
+        endOffsetSeconds: Int,
         event: OrdersForProvidersTaskEvent,
-        start: OrdersForProvidersFilterTime,
+        startOffsetSeconds: Int,
         additionalProperties: [String: JSONValue] = .init()
     ) {
-        self.end = end
+        self.endOffsetSeconds = endOffsetSeconds
         self.event = event
-        self.start = start
+        self.startOffsetSeconds = startOffsetSeconds
         self.additionalProperties = additionalProperties
     }
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.end = try container.decode(OrdersForProvidersFilterTime.self, forKey: .end)
+        self.endOffsetSeconds = try container.decode(Int.self, forKey: .endOffsetSeconds)
         self.event = try container.decode(OrdersForProvidersTaskEvent.self, forKey: .event)
-        self.start = try container.decode(OrdersForProvidersFilterTime.self, forKey: .start)
+        self.startOffsetSeconds = try container.decode(Int.self, forKey: .startOffsetSeconds)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
 
     public func encode(to encoder: Encoder) throws -> Void {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try encoder.encodeAdditionalProperties(self.additionalProperties)
-        try container.encode(self.end, forKey: .end)
+        try container.encode(self.endOffsetSeconds, forKey: .endOffsetSeconds)
         try container.encode(self.event, forKey: .event)
-        try container.encode(self.start, forKey: .start)
+        try container.encode(self.startOffsetSeconds, forKey: .startOffsetSeconds)
     }
 
     /// Keys for encoding/decoding struct properties.
     enum CodingKeys: String, CodingKey, CaseIterable {
-        case end
+        case endOffsetSeconds = "end_offset_seconds"
         case event
-        case start
+        case startOffsetSeconds = "start_offset_seconds"
     }
 }

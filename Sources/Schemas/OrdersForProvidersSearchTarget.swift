@@ -1,28 +1,25 @@
 import Foundation
 
-public enum OrdersForProvidersTaskSelector: RawRepresentable, Codable, Hashable, CaseIterable, Sendable {
-    case any
-    case firstPickup
-    case lastDelivery
+public enum OrdersForProvidersSearchTarget: RawRepresentable, Codable, Hashable, CaseIterable, Sendable {
+    case orderReferences
+    case taskLocations
     /// A value this version of the SDK does not recognize, such as one the API added later.
     case __unknown(String)
 
-    public static let allCases: [Self] = [.any, .firstPickup, .lastDelivery]
+    public static let allCases: [Self] = [.orderReferences, .taskLocations]
 
     public init(rawValue: String) {
         switch rawValue {
-        case "any": self = .any
-        case "first_pickup": self = .firstPickup
-        case "last_delivery": self = .lastDelivery
+        case "order_references": self = .orderReferences
+        case "task_locations": self = .taskLocations
         default: self = .__unknown(rawValue)
         }
     }
 
     public var rawValue: String {
         switch self {
-        case .any: return "any"
-        case .firstPickup: return "first_pickup"
-        case .lastDelivery: return "last_delivery"
+        case .orderReferences: return "order_references"
+        case .taskLocations: return "task_locations"
         case .__unknown(let rawValue): return rawValue
         }
     }

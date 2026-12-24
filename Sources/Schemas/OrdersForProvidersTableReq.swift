@@ -1,14 +1,18 @@
 import Foundation
 
-public struct OrdersForProvidersSearchByTaskReq: Codable, Hashable, Sendable {
+/// Every supplied field narrows the rows.
+///
+/// With a task location search and `task_filter`, the same visible task must
+/// match both. Order reference search can't be combined with `task_filter`.
+public struct OrdersForProvidersTableReq: Codable, Hashable, Sendable {
     public let expand: OrderAndTaskGroupExpandedReq
     public let filters: OrdersForProvidersFilters?
-    public let page: OrdersForProvidersPage
-    /// Searches the task's stop name and address.
-    public let search: String
-    /// Sort keys in priority order, then order ID as a tie-breaker. Omit or send an empty list to sort by staged time descending.
+    public let page: Int?
+    public let pageSize: Int?
+    public let search: OrdersForProvidersSearch?
+    /// Sort keys in priority order, then order ID as a tie-breaker. Omit or send an empty list to sort by staged time descending, or by best reference match first for order search (whole reference, then AWB serial, then prefix).
     public let sort: [OrdersForProvidersSort]?
-    /// If supplied, the same visible task must match the text and these predicates.
+    /// A visible task must match these predicates.
     public let taskFilter: OrdersForProvidersTaskFilter?
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
@@ -16,8 +20,9 @@ public struct OrdersForProvidersSearchByTaskReq: Codable, Hashable, Sendable {
     public init(
         expand: OrderAndTaskGroupExpandedReq,
         filters: OrdersForProvidersFilters? = nil,
-        page: OrdersForProvidersPage,
-        search: String,
+        page: Int? = nil,
+        pageSize: Int? = nil,
+        search: OrdersForProvidersSearch? = nil,
         sort: [OrdersForProvidersSort]? = nil,
         taskFilter: OrdersForProvidersTaskFilter? = nil,
         additionalProperties: [String: JSONValue] = .init()
@@ -25,6 +30,7 @@ public struct OrdersForProvidersSearchByTaskReq: Codable, Hashable, Sendable {
         self.expand = expand
         self.filters = filters
         self.page = page
+        self.pageSize = pageSize
         self.search = search
         self.sort = sort
         self.taskFilter = taskFilter
@@ -35,8 +41,9 @@ public struct OrdersForProvidersSearchByTaskReq: Codable, Hashable, Sendable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.expand = try container.decode(OrderAndTaskGroupExpandedReq.self, forKey: .expand)
         self.filters = try container.decodeIfPresent(OrdersForProvidersFilters.self, forKey: .filters)
-        self.page = try container.decode(OrdersForProvidersPage.self, forKey: .page)
-        self.search = try container.decode(String.self, forKey: .search)
+        self.page = try container.decodeIfPresent(Int.self, forKey: .page)
+        self.pageSize = try container.decodeIfPresent(Int.self, forKey: .pageSize)
+        self.search = try container.decodeIfPresent(OrdersForProvidersSearch.self, forKey: .search)
         self.sort = try container.decodeIfPresent([OrdersForProvidersSort].self, forKey: .sort)
         self.taskFilter = try container.decodeIfPresent(OrdersForProvidersTaskFilter.self, forKey: .taskFilter)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
@@ -47,8 +54,9 @@ public struct OrdersForProvidersSearchByTaskReq: Codable, Hashable, Sendable {
         try encoder.encodeAdditionalProperties(self.additionalProperties)
         try container.encode(self.expand, forKey: .expand)
         try container.encodeIfPresent(self.filters, forKey: .filters)
-        try container.encode(self.page, forKey: .page)
-        try container.encode(self.search, forKey: .search)
+        try container.encodeIfPresent(self.page, forKey: .page)
+        try container.encodeIfPresent(self.pageSize, forKey: .pageSize)
+        try container.encodeIfPresent(self.search, forKey: .search)
         try container.encodeIfPresent(self.sort, forKey: .sort)
         try container.encodeIfPresent(self.taskFilter, forKey: .taskFilter)
     }
@@ -58,6 +66,7 @@ public struct OrdersForProvidersSearchByTaskReq: Codable, Hashable, Sendable {
         case expand
         case filters
         case page
+        case pageSize = "page_size"
         case search
         case sort
         case taskFilter = "task_filter"

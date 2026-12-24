@@ -5,7 +5,7 @@ extension Requests {
         public let agGridColumnState: [TableViewAgGridColumnState1]?
         public let description: String?
         public let name: String
-        public let query: OrdersForProvidersQuery
+        public let query: OrdersForProvidersTableReq
         public let schemaVersion: Int
         public let table: TableViewTableEnum1
         /// Additional properties that are not explicitly defined in the schema
@@ -15,7 +15,7 @@ extension Requests {
             agGridColumnState: [TableViewAgGridColumnState1]? = nil,
             description: String? = nil,
             name: String,
-            query: OrdersForProvidersQuery,
+            query: OrdersForProvidersTableReq,
             schemaVersion: Int,
             table: TableViewTableEnum1,
             additionalProperties: [String: JSONValue] = .init()
@@ -34,7 +34,7 @@ extension Requests {
             self.agGridColumnState = try container.decodeIfPresent([TableViewAgGridColumnState1].self, forKey: .agGridColumnState)
             self.description = try container.decodeIfPresent(String.self, forKey: .description)
             self.name = try container.decode(String.self, forKey: .name)
-            self.query = try container.decode(OrdersForProvidersQuery.self, forKey: .query)
+            self.query = try container.decode(OrdersForProvidersTableReq.self, forKey: .query)
             self.schemaVersion = try container.decode(Int.self, forKey: .schemaVersion)
             self.table = try container.decode(TableViewTableEnum1.self, forKey: .table)
             self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)

@@ -331,7 +331,7 @@ public final class ShippingOrdersClient: Sendable {
         )
     }
 
-    /// Returns distinct label values matching the query for orders where the caller is coordinator (coordinator_labels) or executor (task_group_details.executor_labels). | () -> (list[OrderLabelTypeaheadResult])
+    /// Returns distinct label values matching the query in two blocks: coordinator_label (coordinator_labels on orders the caller coordinates) and executor_label (executor_labels on task groups the caller executes). | () -> (list[OrderLabelTypeaheadResult])
     ///
     /// ```swift
     /// import Foundation
@@ -350,7 +350,7 @@ public final class ShippingOrdersClient: Sendable {
     /// ```
     ///
     /// - Parameter query: Typeahead search query
-    /// - Parameter limit: Max results
+    /// - Parameter limit: Max results per field
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
     public func typeaheadLabelV1(query: String, limit: Int? = nil, requestOptions: RequestOptions? = nil) async throws -> [OrderLabelTypeaheadResult] {
         return try await httpClient.performRequest(

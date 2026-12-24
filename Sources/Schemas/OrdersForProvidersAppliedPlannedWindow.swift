@@ -1,18 +1,18 @@
 import Foundation
 
-public struct OrdersForProvidersPlannedWindowTimes: Codable, Hashable, Sendable {
-    /// Exclusive end of the search range.
-    public let end: OrdersForProvidersFixedTime
+public struct OrdersForProvidersAppliedPlannedWindow: Codable, Hashable, Sendable {
+    /// Exclusive end.
+    public let end: Date
     public let mode: OrdersForProvidersPlannedWindowMode
-    /// Inclusive start of the search range.
-    public let start: OrdersForProvidersFixedTime
+    /// Inclusive start.
+    public let start: Date
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
     public init(
-        end: OrdersForProvidersFixedTime,
+        end: Date,
         mode: OrdersForProvidersPlannedWindowMode,
-        start: OrdersForProvidersFixedTime,
+        start: Date,
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.end = end
@@ -23,9 +23,9 @@ public struct OrdersForProvidersPlannedWindowTimes: Codable, Hashable, Sendable 
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.end = try container.decode(OrdersForProvidersFixedTime.self, forKey: .end)
+        self.end = try container.decode(Date.self, forKey: .end)
         self.mode = try container.decode(OrdersForProvidersPlannedWindowMode.self, forKey: .mode)
-        self.start = try container.decode(OrdersForProvidersFixedTime.self, forKey: .start)
+        self.start = try container.decode(Date.self, forKey: .start)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
 

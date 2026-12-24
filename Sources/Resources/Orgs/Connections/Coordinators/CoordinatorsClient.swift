@@ -7,7 +7,7 @@ public final class CoordinatorsClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Returns distinct connected-coordinator names matching the query, with the matching connection IDs. Shippers see their coordinators; providers see coordinators for which they are executors. | () -> (list[ConnectionTypeaheadResult])
+    /// Returns distinct connected-coordinator names matching the query, with the matching connection and identity IDs. Shippers see their coordinators; providers see coordinators for which they are executors. | () -> (list[ConnectionTypeaheadResult])
     ///
     /// ```swift
     /// import Foundation

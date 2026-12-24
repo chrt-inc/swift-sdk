@@ -13,7 +13,7 @@ public struct TableView1: Codable, Hashable, Sendable {
     public let name: String
     /// Must be a string starting with `org_`
     public let orgId: String
-    public let query: OrdersForProvidersQuery
+    public let query: OrdersForProvidersTableReq
     public let schemaVersion: Int
     public let table: TableViewTableEnum1
     /// Additional properties that are not explicitly defined in the schema
@@ -29,7 +29,7 @@ public struct TableView1: Codable, Hashable, Sendable {
         lastEditedByUserId: String,
         name: String,
         orgId: String,
-        query: OrdersForProvidersQuery,
+        query: OrdersForProvidersTableReq,
         schemaVersion: Int,
         table: TableViewTableEnum1,
         additionalProperties: [String: JSONValue] = .init()
@@ -60,7 +60,7 @@ public struct TableView1: Codable, Hashable, Sendable {
         self.lastEditedByUserId = try container.decode(String.self, forKey: .lastEditedByUserId)
         self.name = try container.decode(String.self, forKey: .name)
         self.orgId = try container.decode(String.self, forKey: .orgId)
-        self.query = try container.decode(OrdersForProvidersQuery.self, forKey: .query)
+        self.query = try container.decode(OrdersForProvidersTableReq.self, forKey: .query)
         self.schemaVersion = try container.decode(Int.self, forKey: .schemaVersion)
         self.table = try container.decode(TableViewTableEnum1.self, forKey: .table)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)

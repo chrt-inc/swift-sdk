@@ -3,13 +3,13 @@ import Foundation
 /// One sort key for a lifecycle timestamp.
 public struct OrdersForProvidersSort: Codable, Hashable, Sendable {
     public let direction: SortOrderEnum?
-    public let field: OrdersForProvidersSortField?
+    public let field: OrdersForProvidersOrderTimestampField?
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
     public init(
         direction: SortOrderEnum? = nil,
-        field: OrdersForProvidersSortField? = nil,
+        field: OrdersForProvidersOrderTimestampField? = nil,
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.direction = direction
@@ -20,7 +20,7 @@ public struct OrdersForProvidersSort: Codable, Hashable, Sendable {
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.direction = try container.decodeIfPresent(SortOrderEnum.self, forKey: .direction)
-        self.field = try container.decodeIfPresent(OrdersForProvidersSortField.self, forKey: .field)
+        self.field = try container.decodeIfPresent(OrdersForProvidersOrderTimestampField.self, forKey: .field)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
 

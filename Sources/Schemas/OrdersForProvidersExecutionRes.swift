@@ -1,14 +1,14 @@
 import Foundation
 
 public struct OrdersForProvidersExecutionRes: Codable, Hashable, Sendable {
-    public let appliedTimeBounds: OrdersForProvidersExecutionTimes
+    public let appliedTimeBounds: OrdersForProvidersAppliedTimes
     public let items: [OrderExpandedForProvider]
     public let totalCount: Int
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
     public init(
-        appliedTimeBounds: OrdersForProvidersExecutionTimes,
+        appliedTimeBounds: OrdersForProvidersAppliedTimes,
         items: [OrderExpandedForProvider],
         totalCount: Int,
         additionalProperties: [String: JSONValue] = .init()
@@ -21,7 +21,7 @@ public struct OrdersForProvidersExecutionRes: Codable, Hashable, Sendable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.appliedTimeBounds = try container.decode(OrdersForProvidersExecutionTimes.self, forKey: .appliedTimeBounds)
+        self.appliedTimeBounds = try container.decode(OrdersForProvidersAppliedTimes.self, forKey: .appliedTimeBounds)
         self.items = try container.decode([OrderExpandedForProvider].self, forKey: .items)
         self.totalCount = try container.decode(Int.self, forKey: .totalCount)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)

@@ -16,6 +16,12 @@ import Chrt
                         "connection_ids": [
                           "connection_ids"
                         ],
+                        "off_chrt_org_data_ids": [
+                          "off_chrt_org_data_ids"
+                        ],
+                        "org_ids": [
+                          "org_ids"
+                        ],
                         "value": "value"
                       }
                     ]
@@ -36,6 +42,12 @@ import Chrt
                     ConnectionTypeaheadValue(
                         connectionIds: [
                             "connection_ids"
+                        ],
+                        offChrtOrgDataIds: [
+                            "off_chrt_org_data_ids"
+                        ],
+                        orgIds: [
+                            "org_ids"
                         ],
                         value: "value"
                     )

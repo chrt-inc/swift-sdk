@@ -36,7 +36,7 @@ public final class DepartmentsClient: Sendable {
         )
     }
 
-    /// Lists department configurations for the caller's organization with filtering, sorting, pagination, and Atlas Search. | () -> (DepartmentListRes)
+    /// Lists department configurations for the caller's organization with filtering, sorting, pagination, and MongoDB Search. | () -> (DepartmentListRes)
     ///
     /// ```swift
     /// import Foundation
@@ -65,7 +65,7 @@ public final class DepartmentsClient: Sendable {
     ///
     /// - Parameter sortBy: Field to sort by
     /// - Parameter sortOrder: Sort order (asc or desc)
-    /// - Parameter search: Search name and short_id using Atlas Search
+    /// - Parameter search: Search name and short_id using MongoDB Search
     /// - Parameter filterDepartmentIds: Filter by selected department ids
     /// - Parameter filterDepartmentType: Filter by department type(s)
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.

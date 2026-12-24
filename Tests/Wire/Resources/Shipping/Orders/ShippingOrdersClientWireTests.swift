@@ -295,7 +295,7 @@ import Chrt
                 #"""
                 [
                   {
-                    "type": "label",
+                    "type": "coordinator_label",
                     "values": [
                       {
                         "order_ids": [
@@ -316,7 +316,7 @@ import Chrt
         )
         let expectedResponse = [
             OrderLabelTypeaheadResult(
-                type: .label,
+                type: OrderLabelTypeaheadFieldEnum.coordinatorLabel,
                 values: [
                     OrderTypeaheadValue(
                         orderIds: [

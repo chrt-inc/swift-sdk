@@ -7612,7 +7612,7 @@ try await main()
 <dl>
 <dd>
 
-**search:** `String?` — Full-text search query for order short ID, off-CHRT reference ID, and AWB.
+**search:** `String?` — Matches orders whose short ID, off-CHRT reference ID, or AWB number equals or starts with the text (3+ characters), ignoring case and punctuation. An AWB serial without the airline prefix also matches.
     
 </dd>
 </dl>
@@ -13742,19 +13742,9 @@ private func main() async throws {
 
     _ = try await client.library.tableViews.createV1(request: .init(
         name: "name",
-        query: OrdersForProvidersQuery.shippingOrdersExpandedListByTaskForProviderOperatorsV1(
-            OrdersForProvidersListByTaskQuery(
-                request: OrdersForProvidersListByTaskReq(
-                    expand: OrderAndTaskGroupExpandedReq(
+        query: OrdersForProvidersTableReq(
+            expand: OrderAndTaskGroupExpandedReq(
 
-                    ),
-                    page: OrdersForProvidersPage(
-
-                    ),
-                    taskFilter: OrdersForProvidersTaskFilter(
-
-                    )
-                )
             )
         ),
         schemaVersion: 1,
@@ -20286,7 +20276,7 @@ try await main()
 <dl>
 <dd>
 
-Lists department configurations for the caller's organization with filtering, sorting, pagination, and Atlas Search. | () -> (DepartmentListRes)
+Lists department configurations for the caller's organization with filtering, sorting, pagination, and MongoDB Search. | () -> (DepartmentListRes)
 </dd>
 </dl>
 </dd>
@@ -20353,7 +20343,7 @@ try await main()
 <dl>
 <dd>
 
-**search:** `String?` — Search name and short_id using Atlas Search
+**search:** `String?` — Search name and short_id using MongoDB Search
     
 </dd>
 </dl>
@@ -21615,7 +21605,7 @@ try await main()
 <dl>
 <dd>
 
-Lists OperationsTaskLists for the caller's organization with filtering, sorting, pagination, and Atlas Search. | () -> (OperationsTaskListListRes)
+Lists OperationsTaskLists for the caller's organization with filtering, sorting, pagination, and MongoDB Search. | () -> (OperationsTaskListListRes)
 </dd>
 </dl>
 </dd>
@@ -21680,7 +21670,7 @@ try await main()
 <dl>
 <dd>
 
-**search:** `String?` — Search name and description using Atlas Search
+**search:** `String?` — Search name and description using MongoDB Search
     
 </dd>
 </dl>
@@ -30318,7 +30308,7 @@ try await main()
 <dl>
 <dd>
 
-Returns distinct connected-coordinator names matching the query, with the matching connection IDs. Shippers see their coordinators; providers see coordinators for which they are executors. | () -> (list[ConnectionTypeaheadResult])
+Returns distinct connected-coordinator names matching the query, with the matching connection and identity IDs. Shippers see their coordinators; providers see coordinators for which they are executors. | () -> (list[ConnectionTypeaheadResult])
 </dd>
 </dl>
 </dd>
@@ -30401,7 +30391,7 @@ try await main()
 <dl>
 <dd>
 
-Returns distinct connected-executor names matching the query, with the matching connection IDs. | () -> (list[ConnectionTypeaheadResult])
+Returns distinct connected-executor names matching the query, with the matching connection and identity IDs. | () -> (list[ConnectionTypeaheadResult])
 </dd>
 </dl>
 </dd>
@@ -30484,7 +30474,7 @@ try await main()
 <dl>
 <dd>
 
-Returns distinct connected-shipper names matching the query, with the matching connection IDs. | () -> (list[ConnectionTypeaheadResult])
+Returns distinct connected-shipper names matching the query, with the matching connection and identity IDs. | () -> (list[ConnectionTypeaheadResult])
 </dd>
 </dl>
 </dd>
@@ -36615,7 +36605,7 @@ try await main()
 <dl>
 <dd>
 
-Returns distinct label values matching the query for orders where the caller is coordinator (coordinator_labels) or executor (task_group_details.executor_labels). | () -> (list[OrderLabelTypeaheadResult])
+Returns distinct label values matching the query in two blocks: coordinator_label (coordinator_labels on orders the caller coordinates) and executor_label (executor_labels on task groups the caller executes). | () -> (list[OrderLabelTypeaheadResult])
 </dd>
 </dl>
 </dd>
@@ -36665,7 +36655,7 @@ try await main()
 <dl>
 <dd>
 
-**limit:** `Int?` — Max results
+**limit:** `Int?` — Max results per field
     
 </dd>
 </dl>
@@ -42164,88 +42154,7 @@ try await main()
 </dl>
 </details>
 
-<details><summary><code>client.shipping.orders.expanded.<a href="/Sources/Resources/Shipping/Orders/Expanded/ExpandedClient.swift">listByTaskForProviderOperatorsV1</a>(request: Requests.OrdersForProvidersListByTaskExecutionReq, requestOptions: RequestOptions?) -> OrdersForProvidersExecutionRes</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Lists visible provider orders with a task matching structured stop filters. | (OrdersForProvidersListByTaskExecutionReq) -> (OrdersForProvidersExecutionRes)
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```swift
-import Foundation
-import Chrt
-
-private func main() async throws {
-    let client = ChrtClient(token: "<token>")
-
-    _ = try await client.shipping.orders.expanded.listByTaskForProviderOperatorsV1(request: .init(
-        expand: OrderAndTaskGroupExpandedReq(
-
-        ),
-        page: OrdersForProvidersPage(
-
-        ),
-        taskFilter: OrdersForProvidersTaskFilter(
-
-        )
-    ))
-}
-
-try await main()
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**request:** `Requests.OrdersForProvidersListByTaskExecutionReq` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.shipping.orders.expanded.<a href="/Sources/Resources/Shipping/Orders/Expanded/ExpandedClient.swift">listForProviderOperatorsPreflightV1</a>(request: Requests.TableQueryPreflightReq, requestOptions: RequestOptions?) -> JSONValue</code></summary>
+<details><summary><code>client.shipping.orders.expanded.<a href="/Sources/Resources/Shipping/Orders/Expanded/ExpandedClient.swift">listForProviderOperatorsPreflightV3</a>(request: Requests.TableQueryPreflightReq, requestOptions: RequestOptions?) -> JSONValue</code></summary>
 <dl>
 <dd>
 
@@ -42278,20 +42187,10 @@ import Chrt
 private func main() async throws {
     let client = ChrtClient(token: "<token>")
 
-    _ = try await client.shipping.orders.expanded.listForProviderOperatorsPreflightV1(request: .init(
-        currentQuery: OrdersForProvidersQuery.shippingOrdersExpandedListByTaskForProviderOperatorsV1(
-            OrdersForProvidersListByTaskQuery(
-                request: OrdersForProvidersListByTaskReq(
-                    expand: OrderAndTaskGroupExpandedReq(
+    _ = try await client.shipping.orders.expanded.listForProviderOperatorsPreflightV3(request: .init(
+        currentQuery: OrdersForProvidersTableReq(
+            expand: OrderAndTaskGroupExpandedReq(
 
-                    ),
-                    page: OrdersForProvidersPage(
-
-                    ),
-                    taskFilter: OrdersForProvidersTaskFilter(
-
-                    )
-                )
             )
         ),
         prompt: "prompt"
@@ -42333,7 +42232,7 @@ try await main()
 </dl>
 </details>
 
-<details><summary><code>client.shipping.orders.expanded.<a href="/Sources/Resources/Shipping/Orders/Expanded/ExpandedClient.swift">listForProviderOperatorsV1</a>(providerRole: OrderProviderRoleFilterEnum?, filterExecutorTaskGroupStatus: [TaskGroupStatusEnum1]?, sortBy: OrderSortByEnum?, sortOrder: SortOrderEnum?, page: Int?, pageSize: Int?, search: String?, filterOrderIds: [String]?, filterStatus: [OrderStatusEnum1]?, filterServiceLine: [ServiceLineEnum]?, filterOrderClassificationByTaskGroupType: [TaskGroupTypeEnum1]?, filterAwbNumber: String?, filterHasInvoice: Bool?, filterDraftStartedAtTimestampLte: Date?, filterDraftStartedAtTimestampGte: Date?, filterStagedAtTimestampLte: Date?, filterStagedAtTimestampGte: Date?, filterInProgressAtTimestampLte: Date?, filterInProgressAtTimestampGte: Date?, filterCompletedAtTimestampLte: Date?, filterCompletedAtTimestampGte: Date?, filterLastDeliveryTaskCompletedAtTimestampLte: Date?, filterLastDeliveryTaskCompletedAtTimestampGte: Date?, filterCancelledAtTimestampLte: Date?, filterCancelledAtTimestampGte: Date?, filterExceptionAtTimestampLte: Date?, filterExceptionAtTimestampGte: Date?, filterExecutorOrgId: String?, filterExecutorDepartmentIds: [String]?, filterOffChrtExecutorOrgDataId: String?, filterCoordinatorOrgId: String?, filterShipperOrgId: String?, filterOffChrtShipperOrgDataId: String?, filterCoordinatorShipperAccountIds: [String]?, filterCoordinatorDepartmentIds: [String]?, filterCoordinatorAssignedUserIds: [String]?, filterCoordinatorLabels: [String]?, request: OrderAndTaskGroupExpandedReq, requestOptions: RequestOptions?) -> OrdersExpandedListForProviderRes</code></summary>
+<details><summary><code>client.shipping.orders.expanded.<a href="/Sources/Resources/Shipping/Orders/Expanded/ExpandedClient.swift">listForProviderOperatorsV3</a>(request: OrdersForProvidersTableReq, requestOptions: RequestOptions?) -> OrdersForProvidersExecutionRes</code></summary>
 <dl>
 <dd>
 
@@ -42345,7 +42244,7 @@ try await main()
 <dl>
 <dd>
 
-(DEPRECATED) Lists expanded orders where the caller's provider org is the coordinator, an executor, or both. Each order appears once with role-filtered task-group details. filter_status matches the order status where the caller coordinates and the caller's own task group statuses where it only executes. | (OrderAndTaskGroupExpandedReq) -> (OrdersExpandedListForProviderRes)
+Lists visible provider orders matching the filters, optional text search, and optional structured task filter. Search covers order references (short ID, off-CHRT reference ID, AWB number) or task locations (stop name, address); named entities such as shippers, executors, and labels are filters. Order reference search can't be combined with a task filter. | (OrdersForProvidersTableReq) -> (OrdersForProvidersExecutionRes)
 </dd>
 </dl>
 </dd>
@@ -42366,439 +42265,8 @@ import Chrt
 private func main() async throws {
     let client = ChrtClient(token: "<token>")
 
-    _ = try await client.shipping.orders.expanded.listForProviderOperatorsV1(
-        providerRole: .all,
-        filterExecutorTaskGroupStatus: [
-            .draft
-        ],
-        sortBy: .draftStartedAtTimestamp,
-        sortOrder: .asc,
-        page: 1,
-        pageSize: 1,
-        search: "search",
-        filterOrderIds: [
-            "filter_order_ids"
-        ],
-        filterStatus: [
-            .draft
-        ],
-        filterServiceLine: [
-            .onDemand
-        ],
-        filterOrderClassificationByTaskGroupType: [
-            .chrtGroundProvider
-        ],
-        filterAwbNumber: "filter_awb_number",
-        filterHasInvoice: true,
-        filterDraftStartedAtTimestampLte: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
-        filterDraftStartedAtTimestampGte: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
-        filterStagedAtTimestampLte: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
-        filterStagedAtTimestampGte: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
-        filterInProgressAtTimestampLte: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
-        filterInProgressAtTimestampGte: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
-        filterCompletedAtTimestampLte: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
-        filterCompletedAtTimestampGte: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
-        filterLastDeliveryTaskCompletedAtTimestampLte: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
-        filterLastDeliveryTaskCompletedAtTimestampGte: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
-        filterCancelledAtTimestampLte: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
-        filterCancelledAtTimestampGte: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
-        filterExceptionAtTimestampLte: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
-        filterExceptionAtTimestampGte: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
-        filterExecutorOrgId: "filter_executor_org_id",
-        filterExecutorDepartmentIds: [
-            "filter_executor_department_ids"
-        ],
-        filterOffChrtExecutorOrgDataId: "filter_off_chrt_executor_org_data_id",
-        filterCoordinatorOrgId: "filter_coordinator_org_id",
-        filterShipperOrgId: "filter_shipper_org_id",
-        filterOffChrtShipperOrgDataId: "filter_off_chrt_shipper_org_data_id",
-        filterCoordinatorShipperAccountIds: [
-            "filter_coordinator_shipper_account_ids"
-        ],
-        filterCoordinatorDepartmentIds: [
-            "filter_coordinator_department_ids"
-        ],
-        filterCoordinatorAssignedUserIds: [
-            "filter_coordinator_assigned_user_ids"
-        ],
-        filterCoordinatorLabels: [
-            "filter_coordinator_labels"
-        ],
-        request: OrderAndTaskGroupExpandedReq(
-
-        )
-    )
-}
-
-try await main()
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**providerRole:** `OrderProviderRoleFilterEnum?` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**filterExecutorTaskGroupStatus:** `[TaskGroupStatusEnum1]?` — Filter to orders where at least one task group executed by the caller's org has one of these statuses
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**sortBy:** `OrderSortByEnum?` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**sortOrder:** `SortOrderEnum?` — Sort order (asc or desc)
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**page:** `Int?` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**pageSize:** `Int?` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**search:** `String?` — Full-text search query (searches order short ID, off-CHRT reference ID, and AWB)
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**filterOrderIds:** `[String]?` — Filter by selected order ids
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**filterStatus:** `[OrderStatusEnum1]?` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**filterServiceLine:** `[ServiceLineEnum]?` — Filter by service line
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**filterOrderClassificationByTaskGroupType:** `[TaskGroupTypeEnum1]?` — Filter by global order classification (OBC takes precedence over flight, then ground)
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**filterAwbNumber:** `String?` — Filter by exact AWB number
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**filterHasInvoice:** `Bool?` — Filter by whether the order has any invoice
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**filterDraftStartedAtTimestampLte:** `Date?` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**filterDraftStartedAtTimestampGte:** `Date?` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**filterStagedAtTimestampLte:** `Date?` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**filterStagedAtTimestampGte:** `Date?` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**filterInProgressAtTimestampLte:** `Date?` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**filterInProgressAtTimestampGte:** `Date?` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**filterCompletedAtTimestampLte:** `Date?` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**filterCompletedAtTimestampGte:** `Date?` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**filterLastDeliveryTaskCompletedAtTimestampLte:** `Date?` — Filter by last delivery completion time, inclusive.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**filterLastDeliveryTaskCompletedAtTimestampGte:** `Date?` — Filter by last delivery completion time, inclusive.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**filterCancelledAtTimestampLte:** `Date?` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**filterCancelledAtTimestampGte:** `Date?` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**filterExceptionAtTimestampLte:** `Date?` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**filterExceptionAtTimestampGte:** `Date?` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**filterExecutorOrgId:** `String?` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**filterExecutorDepartmentIds:** `[String]?` — Filter by executor department IDs
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**filterOffChrtExecutorOrgDataId:** `String?` — Filter by off-CHRT executor org data ID
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**filterCoordinatorOrgId:** `String?` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**filterShipperOrgId:** `String?` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**filterOffChrtShipperOrgDataId:** `String?` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**filterCoordinatorShipperAccountIds:** `[String]?` — Filter by coordinator shipper account IDs
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**filterCoordinatorDepartmentIds:** `[String]?` — Filter by coordinator department IDs
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**filterCoordinatorAssignedUserIds:** `[String]?` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**filterCoordinatorLabels:** `[String]?` — Filter by all supplied coordinator labels (exact matches).
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `OrderAndTaskGroupExpandedReq` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.shipping.orders.expanded.<a href="/Sources/Resources/Shipping/Orders/Expanded/ExpandedClient.swift">listForProviderOperatorsV2</a>(request: Requests.OrdersForProvidersListExecutionReq, requestOptions: RequestOptions?) -> OrdersForProvidersExecutionRes</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Lists visible provider orders using structured order filters, with sorting, pagination, and optional expansion. | (OrdersForProvidersListExecutionReq) -> (OrdersForProvidersExecutionRes)
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```swift
-import Foundation
-import Chrt
-
-private func main() async throws {
-    let client = ChrtClient(token: "<token>")
-
-    _ = try await client.shipping.orders.expanded.listForProviderOperatorsV2(request: .init(
+    _ = try await client.shipping.orders.expanded.listForProviderOperatorsV3(request: OrdersForProvidersTableReq(
         expand: OrderAndTaskGroupExpandedReq(
-
-        ),
-        page: OrdersForProvidersPage(
 
         )
     ))
@@ -42819,7 +42287,7 @@ try await main()
 <dl>
 <dd>
 
-**request:** `Requests.OrdersForProvidersListExecutionReq` 
+**request:** `OrdersForProvidersTableReq` 
     
 </dd>
 </dl>
@@ -42961,7 +42429,7 @@ try await main()
 <dl>
 <dd>
 
-**search:** `String?` — Full-text search query (searches order short ID, off-CHRT reference ID, and AWB)
+**search:** `String?` — Matches orders whose short ID, off-CHRT reference ID, or AWB number equals or starts with the text (3+ characters), ignoring case and punctuation. An AWB serial without the airline prefix also matches.
     
 </dd>
 </dl>
@@ -43146,164 +42614,6 @@ try await main()
 <dd>
 
 **request:** `OrderAndTaskGroupExpandedReq` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.shipping.orders.expanded.<a href="/Sources/Resources/Shipping/Orders/Expanded/ExpandedClient.swift">searchByTaskForProviderOperatorsV1</a>(request: Requests.OrdersForProvidersSearchByTaskExecutionReq, requestOptions: RequestOptions?) -> OrdersForProvidersExecutionRes</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Searches stop names and addresses on visible tasks, optionally narrowed by structured stop filters. | (OrdersForProvidersSearchByTaskExecutionReq) -> (OrdersForProvidersExecutionRes)
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```swift
-import Foundation
-import Chrt
-
-private func main() async throws {
-    let client = ChrtClient(token: "<token>")
-
-    _ = try await client.shipping.orders.expanded.searchByTaskForProviderOperatorsV1(request: .init(
-        expand: OrderAndTaskGroupExpandedReq(
-
-        ),
-        page: OrdersForProvidersPage(
-
-        ),
-        search: "search"
-    ))
-}
-
-try await main()
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**request:** `Requests.OrdersForProvidersSearchByTaskExecutionReq` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.shipping.orders.expanded.<a href="/Sources/Resources/Shipping/Orders/Expanded/ExpandedClient.swift">searchForProviderOperatorsV1</a>(request: Requests.OrdersForProvidersSearchExecutionReq, requestOptions: RequestOptions?) -> OrdersForProvidersExecutionRes</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Searches order identifiers, visible labels, and shipper names. Exact references rank first unless a sort is supplied. | (OrdersForProvidersSearchExecutionReq) -> (OrdersForProvidersExecutionRes)
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```swift
-import Foundation
-import Chrt
-
-private func main() async throws {
-    let client = ChrtClient(token: "<token>")
-
-    _ = try await client.shipping.orders.expanded.searchForProviderOperatorsV1(request: .init(
-        expand: OrderAndTaskGroupExpandedReq(
-
-        ),
-        page: OrdersForProvidersPage(
-
-        ),
-        search: "search"
-    ))
-}
-
-try await main()
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**request:** `Requests.OrdersForProvidersSearchExecutionReq` 
     
 </dd>
 </dl>
