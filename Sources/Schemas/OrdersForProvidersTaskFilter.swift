@@ -1,14 +1,15 @@
 import Foundation
 
 /// All supplied predicates must match the same visible task.
+///
+/// Matches `Order1.task_details`, the order's copy of each task's action,
+/// location, and planned windows. Task status and recorded event times are not
+/// filterable here.
 public struct OrdersForProvidersTaskFilter: Codable, Hashable, Sendable {
     /// Match any listed task action.
     public let actions: [ActionsItem]?
     public let geoCircle: OrdersForProvidersGeoCircle?
     public let plannedWindow: OrdersForProvidersPlannedWindowFilter?
-    public let recordedEvent: OrdersForProvidersTaskEventFilter?
-    /// Match any listed current task status.
-    public let statuses: [TaskStatusEnum1]?
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
@@ -16,15 +17,11 @@ public struct OrdersForProvidersTaskFilter: Codable, Hashable, Sendable {
         actions: [ActionsItem]? = nil,
         geoCircle: OrdersForProvidersGeoCircle? = nil,
         plannedWindow: OrdersForProvidersPlannedWindowFilter? = nil,
-        recordedEvent: OrdersForProvidersTaskEventFilter? = nil,
-        statuses: [TaskStatusEnum1]? = nil,
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.actions = actions
         self.geoCircle = geoCircle
         self.plannedWindow = plannedWindow
-        self.recordedEvent = recordedEvent
-        self.statuses = statuses
         self.additionalProperties = additionalProperties
     }
 
@@ -33,8 +30,6 @@ public struct OrdersForProvidersTaskFilter: Codable, Hashable, Sendable {
         self.actions = try container.decodeIfPresent([ActionsItem].self, forKey: .actions)
         self.geoCircle = try container.decodeIfPresent(OrdersForProvidersGeoCircle.self, forKey: .geoCircle)
         self.plannedWindow = try container.decodeIfPresent(OrdersForProvidersPlannedWindowFilter.self, forKey: .plannedWindow)
-        self.recordedEvent = try container.decodeIfPresent(OrdersForProvidersTaskEventFilter.self, forKey: .recordedEvent)
-        self.statuses = try container.decodeIfPresent([TaskStatusEnum1].self, forKey: .statuses)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
 
@@ -44,8 +39,6 @@ public struct OrdersForProvidersTaskFilter: Codable, Hashable, Sendable {
         try container.encodeIfPresent(self.actions, forKey: .actions)
         try container.encodeIfPresent(self.geoCircle, forKey: .geoCircle)
         try container.encodeIfPresent(self.plannedWindow, forKey: .plannedWindow)
-        try container.encodeIfPresent(self.recordedEvent, forKey: .recordedEvent)
-        try container.encodeIfPresent(self.statuses, forKey: .statuses)
     }
 
     /// Keys for encoding/decoding struct properties.
@@ -53,7 +46,5 @@ public struct OrdersForProvidersTaskFilter: Codable, Hashable, Sendable {
         case actions
         case geoCircle = "geo_circle"
         case plannedWindow = "planned_window"
-        case recordedEvent = "recorded_event"
-        case statuses
     }
 }

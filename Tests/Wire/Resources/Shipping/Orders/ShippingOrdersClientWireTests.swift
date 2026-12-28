@@ -177,6 +177,129 @@ import Chrt
         try #require(response == expectedResponse)
     }
 
+    @Test func facetsListV11() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Foundation.Data(
+                #"""
+                {
+                  "coordinator_assigned_user_ids": [
+                    {
+                      "name": "name",
+                      "order_count": 1,
+                      "value": "value"
+                    }
+                  ],
+                  "coordinator_labels": [
+                    {
+                      "order_count": 1,
+                      "value": "value"
+                    }
+                  ],
+                  "executor_labels": [
+                    {
+                      "order_count": 1,
+                      "value": "value"
+                    }
+                  ],
+                  "executor_task_group_statuses": [
+                    {
+                      "order_count": 1,
+                      "value": "draft"
+                    }
+                  ],
+                  "order_classification_by_task_group_type": [
+                    {
+                      "order_count": 1,
+                      "value": "chrt_ground_provider"
+                    }
+                  ],
+                  "order_statuses": [
+                    {
+                      "order_count": 1,
+                      "value": "draft"
+                    }
+                  ],
+                  "service_lines": [
+                    {
+                      "order_count": 1,
+                      "value": "on_demand"
+                    }
+                  ],
+                  "shippers": [
+                    {
+                      "name": "name",
+                      "order_count": 1,
+                      "value": {}
+                    }
+                  ]
+                }
+                """#.utf8
+            )
+        )
+        let client = ChrtClient(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = OrdersFacetsListRes(
+            coordinatorAssignedUserIds: [
+                CoordinatorAssignedUserFacetCount(
+                    name: Optional("name"),
+                    orderCount: 1,
+                    value: "value"
+                )
+            ],
+            coordinatorLabels: [
+                LabelFacetCount(
+                    orderCount: 1,
+                    value: "value"
+                )
+            ],
+            executorLabels: [
+                LabelFacetCount(
+                    orderCount: 1,
+                    value: "value"
+                )
+            ],
+            executorTaskGroupStatuses: [
+                TaskGroupStatusFacetCount(
+                    orderCount: 1,
+                    value: TaskGroupStatusEnum1.draft
+                )
+            ],
+            orderClassificationByTaskGroupType: [
+                TaskGroupTypeFacetCount(
+                    orderCount: 1,
+                    value: TaskGroupTypeEnum1.chrtGroundProvider
+                )
+            ],
+            orderStatuses: [
+                OrderStatusFacetCount(
+                    orderCount: 1,
+                    value: OrderStatusEnum1.draft
+                )
+            ],
+            serviceLines: [
+                ServiceLineFacetCount(
+                    orderCount: 1,
+                    value: ServiceLineEnum.onDemand
+                )
+            ],
+            shippers: [
+                ShipperFacetCount(
+                    name: Optional("name"),
+                    orderCount: 1,
+                    value: OrdersForProvidersPartyRef(
+
+                    )
+                )
+            ]
+        )
+        let response = try await client.shipping.orders.facetsListV1(requestOptions: RequestOptions(additionalHeaders: stub.headers))
+        try #require(response == expectedResponse)
+    }
+
     @Test func getFeedbackV11() async throws -> Void {
         let stub = HTTPStub()
         stub.setResponse(
@@ -214,6 +337,53 @@ import Chrt
         )
         let response = try await client.shipping.orders.getFeedbackV1(
             orderId: "order_id",
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
+    @Test func searchV11() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Foundation.Data(
+                #"""
+                {
+                  "items": [
+                    {
+                      "awb_numbers": [
+                        "awb_numbers"
+                      ],
+                      "off_chrt_reference_id": "off_chrt_reference_id",
+                      "order_id": "order_id",
+                      "short_id": "1234-5678",
+                      "status": "draft"
+                    }
+                  ]
+                }
+                """#.utf8
+            )
+        )
+        let client = ChrtClient(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = OrdersSearchRes(
+            items: [
+                OrderSearchResult(
+                    awbNumbers: Optional([
+                        "awb_numbers"
+                    ]),
+                    offChrtReferenceId: Optional("off_chrt_reference_id"),
+                    orderId: "order_id",
+                    shortId: "1234-5678",
+                    status: Optional(OrderStatusEnum1.draft)
+                )
+            ]
+        )
+        let response = try await client.shipping.orders.searchV1(
+            query: "query",
+            limit: 1,
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
         )
         try #require(response == expectedResponse)
@@ -263,6 +433,116 @@ import Chrt
         try #require(response == expectedResponse)
     }
 
+    @Test func tableSuggestV11() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Foundation.Data(
+                #"""
+                {
+                  "coordinator_labels": [
+                    {
+                      "order_count": 1,
+                      "value": "value"
+                    }
+                  ],
+                  "executor_labels": [
+                    {
+                      "order_count": 1,
+                      "value": "value"
+                    }
+                  ],
+                  "flight": {
+                    "departure_end_offset_seconds": 1,
+                    "departure_start_offset_seconds": 1,
+                    "destination_iata": "destination_iata",
+                    "flight_number": "flight_number",
+                    "origin_iata": "origin_iata"
+                  },
+                  "orders": [
+                    {
+                      "awb_numbers": [
+                        "awb_numbers"
+                      ],
+                      "off_chrt_reference_id": "off_chrt_reference_id",
+                      "order_id": "order_id",
+                      "short_id": "1234-5678",
+                      "status": "draft"
+                    }
+                  ],
+                  "reference_text": "reference_text",
+                  "stops": [
+                    {
+                      "geo_circle": {
+                        "latitude": 1.1,
+                        "longitude": 1.1,
+                        "radius_meters": 1.1
+                      },
+                      "location_address": "location_address",
+                      "location_name": "location_name",
+                      "stop_count": 1
+                    }
+                  ]
+                }
+                """#.utf8
+            )
+        )
+        let client = ChrtClient(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = OrdersTableSuggestRes(
+            coordinatorLabels: [
+                LabelFacetCount(
+                    orderCount: 1,
+                    value: "value"
+                )
+            ],
+            executorLabels: [
+                LabelFacetCount(
+                    orderCount: 1,
+                    value: "value"
+                )
+            ],
+            flight: Optional(OrdersForProvidersFlightFilter(
+                departureEndOffsetSeconds: Optional(1),
+                departureStartOffsetSeconds: Optional(1),
+                destinationIata: Optional("destination_iata"),
+                flightNumber: Optional("flight_number"),
+                originIata: Optional("origin_iata")
+            )),
+            orders: [
+                OrdersTableSuggestOrder(
+                    awbNumbers: Optional([
+                        "awb_numbers"
+                    ]),
+                    offChrtReferenceId: Optional("off_chrt_reference_id"),
+                    orderId: "order_id",
+                    shortId: "1234-5678",
+                    status: Optional(OrderStatusEnum1.draft)
+                )
+            ],
+            referenceText: Optional("reference_text"),
+            stops: [
+                OrdersTableSuggestStop(
+                    geoCircle: OrdersForProvidersGeoCircle(
+                        latitude: 1.1,
+                        longitude: 1.1,
+                        radiusMeters: 1.1
+                    ),
+                    locationAddress: Optional("location_address"),
+                    locationName: Optional("location_name"),
+                    stopCount: 1
+                )
+            ]
+        )
+        let response = try await client.shipping.orders.tableSuggestV1(
+            query: "query",
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
     @Test func taskGroupOrderingV11() async throws -> Void {
         let stub = HTTPStub()
         stub.setResponse(
@@ -283,100 +563,6 @@ import Chrt
             request: .init(taskGroupIds: [
                 "task_group_ids"
             ]),
-            requestOptions: RequestOptions(additionalHeaders: stub.headers)
-        )
-        try #require(response == expectedResponse)
-    }
-
-    @Test func typeaheadLabelV11() async throws -> Void {
-        let stub = HTTPStub()
-        stub.setResponse(
-            body: Foundation.Data(
-                #"""
-                [
-                  {
-                    "type": "coordinator_label",
-                    "values": [
-                      {
-                        "order_ids": [
-                          "order_ids"
-                        ],
-                        "value": "value"
-                      }
-                    ]
-                  }
-                ]
-                """#.utf8
-            )
-        )
-        let client = ChrtClient(
-            baseURL: "https://api.fern.com",
-            token: "<token>",
-            urlSession: stub.urlSession
-        )
-        let expectedResponse = [
-            OrderLabelTypeaheadResult(
-                type: OrderLabelTypeaheadFieldEnum.coordinatorLabel,
-                values: [
-                    OrderTypeaheadValue(
-                        orderIds: [
-                            "order_ids"
-                        ],
-                        value: "value"
-                    )
-                ]
-            )
-        ]
-        let response = try await client.shipping.orders.typeaheadLabelV1(
-            query: "query",
-            limit: 1,
-            requestOptions: RequestOptions(additionalHeaders: stub.headers)
-        )
-        try #require(response == expectedResponse)
-    }
-
-    @Test func typeaheadV11() async throws -> Void {
-        let stub = HTTPStub()
-        stub.setResponse(
-            body: Foundation.Data(
-                #"""
-                [
-                  {
-                    "type": "off_chrt_reference_id",
-                    "values": [
-                      {
-                        "order_ids": [
-                          "order_ids"
-                        ],
-                        "value": "value"
-                      }
-                    ]
-                  }
-                ]
-                """#.utf8
-            )
-        )
-        let client = ChrtClient(
-            baseURL: "https://api.fern.com",
-            token: "<token>",
-            urlSession: stub.urlSession
-        )
-        let expectedResponse = [
-            OrderTypeaheadResult(
-                type: OrderTypeaheadFieldEnum.offChrtReferenceId,
-                values: [
-                    OrderTypeaheadValue(
-                        orderIds: [
-                            "order_ids"
-                        ],
-                        value: "value"
-                    )
-                ]
-            )
-        ]
-        let response = try await client.shipping.orders.typeaheadV1(
-            query: "query",
-            limit: 1,
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
         )
         try #require(response == expectedResponse)

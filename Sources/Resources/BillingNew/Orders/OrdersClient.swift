@@ -64,7 +64,7 @@ public final class OrdersClient: Sendable {
         )
     }
 
-    /// Lists coordinator orders with billing summaries and optional party-name expansion. | (OrderBillingExpandedListReq) -> (OrderBillingExpandedListRes)
+    /// Lists coordinator orders with billing summaries and optional party-name expansion. Find orders by reference through `GET /shipping/orders/search/v1` and pass the ids as `filter_order_ids`. | (OrderBillingExpandedListReq) -> (OrderBillingExpandedListRes)
     ///
     /// ```swift
     /// import Foundation
@@ -78,7 +78,6 @@ public final class OrdersClient: Sendable {
     ///         sortOrder: .asc,
     ///         page: 1,
     ///         pageSize: 1,
-    ///         search: "search",
     ///         filterOrderIds: [
     ///             "filter_order_ids"
     ///         ],
@@ -121,7 +120,6 @@ public final class OrdersClient: Sendable {
     ///
     /// - Parameter sortBy: Order lifecycle or last delivery completion timestamp used for sorting.
     /// - Parameter sortOrder: Sort order (asc or desc).
-    /// - Parameter search: Matches orders whose short ID, off-CHRT reference ID, or AWB number equals or starts with the text (3+ characters), ignoring case and punctuation. An AWB serial without the airline prefix also matches.
     /// - Parameter filterOrderIds: Filter by selected order ids
     /// - Parameter filterStatus: Filter by one or more order statuses.
     /// - Parameter filterAwbNumber: Filter by an exact order AWB number.
@@ -136,7 +134,7 @@ public final class OrdersClient: Sendable {
     /// - Parameter filterHasUninvoicedReceivables: True: orders with a receivable not on an invoice. False: orders with receivables, all on invoices (orders with none are left out).
     /// - Parameter filterHasUninvoicedPayables: True: orders with a payable not on an invoice. False: orders with payables, all on invoices (orders with none are left out).
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func listExpandedForCoordinatorOperatorsV1(sortBy: OrderBillingSortByEnum? = nil, sortOrder: SortOrderEnum? = nil, page: Int? = nil, pageSize: Int? = nil, search: String? = nil, filterOrderIds: [String]? = nil, filterStatus: [OrderStatusEnum1]? = nil, filterAwbNumber: String? = nil, filterShipperOrgId: String? = nil, filterOffChrtShipperOrgDataId: String? = nil, filterCoordinatorShipperAccountIds: [String]? = nil, filterExecutorOrgId: String? = nil, filterOffChrtExecutorOrgDataId: String? = nil, filterCoordinatorLabels: [String]? = nil, filterDraftStartedAtTimestampGte: Date? = nil, filterDraftStartedAtTimestampLte: Date? = nil, filterStagedAtTimestampGte: Date? = nil, filterStagedAtTimestampLte: Date? = nil, filterInProgressAtTimestampGte: Date? = nil, filterInProgressAtTimestampLte: Date? = nil, filterCompletedAtTimestampGte: Date? = nil, filterCompletedAtTimestampLte: Date? = nil, filterLastDeliveryTaskCompletedAtTimestampGte: Date? = nil, filterLastDeliveryTaskCompletedAtTimestampLte: Date? = nil, filterCancelledAtTimestampGte: Date? = nil, filterCancelledAtTimestampLte: Date? = nil, filterExceptionAtTimestampGte: Date? = nil, filterExceptionAtTimestampLte: Date? = nil, filterHasUninvoicedReceivables: Bool? = nil, filterHasUninvoicedPayables: Bool? = nil, request: Requests.OrderBillingExpandedListReq, requestOptions: RequestOptions? = nil) async throws -> OrderBillingExpandedListRes {
+    public func listExpandedForCoordinatorOperatorsV1(sortBy: OrderBillingSortByEnum? = nil, sortOrder: SortOrderEnum? = nil, page: Int? = nil, pageSize: Int? = nil, filterOrderIds: [String]? = nil, filterStatus: [OrderStatusEnum1]? = nil, filterAwbNumber: String? = nil, filterShipperOrgId: String? = nil, filterOffChrtShipperOrgDataId: String? = nil, filterCoordinatorShipperAccountIds: [String]? = nil, filterExecutorOrgId: String? = nil, filterOffChrtExecutorOrgDataId: String? = nil, filterCoordinatorLabels: [String]? = nil, filterDraftStartedAtTimestampGte: Date? = nil, filterDraftStartedAtTimestampLte: Date? = nil, filterStagedAtTimestampGte: Date? = nil, filterStagedAtTimestampLte: Date? = nil, filterInProgressAtTimestampGte: Date? = nil, filterInProgressAtTimestampLte: Date? = nil, filterCompletedAtTimestampGte: Date? = nil, filterCompletedAtTimestampLte: Date? = nil, filterLastDeliveryTaskCompletedAtTimestampGte: Date? = nil, filterLastDeliveryTaskCompletedAtTimestampLte: Date? = nil, filterCancelledAtTimestampGte: Date? = nil, filterCancelledAtTimestampLte: Date? = nil, filterExceptionAtTimestampGte: Date? = nil, filterExceptionAtTimestampLte: Date? = nil, filterHasUninvoicedReceivables: Bool? = nil, filterHasUninvoicedPayables: Bool? = nil, request: Requests.OrderBillingExpandedListReq, requestOptions: RequestOptions? = nil) async throws -> OrderBillingExpandedListRes {
         return try await httpClient.performRequest(
             method: .post,
             path: "/billing_new/orders/expanded/list/for_coordinator_operators/v1",
@@ -145,7 +143,6 @@ public final class OrdersClient: Sendable {
                 "sort_order": sortOrder.map { .string($0.rawValue) }, 
                 "page": page.map { .int($0) }, 
                 "page_size": pageSize.map { .int($0) }, 
-                "search": search.map { .string($0) }, 
                 "filter_order_ids": filterOrderIds.map { .stringArray($0) }, 
                 "filter_status": filterStatus.map { .unknown($0) }, 
                 "filter_awb_number": filterAwbNumber.map { .string($0) }, 

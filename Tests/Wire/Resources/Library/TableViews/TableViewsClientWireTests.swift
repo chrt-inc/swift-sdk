@@ -62,23 +62,28 @@ import Chrt
                       "coordinator_labels": [
                         "coordinator_labels"
                       ],
-                      "coordinator_org_id": "coordinator_org_id",
+                      "coordinator_org_ids": [
+                        "coordinator_org_ids"
+                      ],
                       "coordinator_shipper_account_ids": [
                         "coordinator_shipper_account_ids"
                       ],
                       "executor_department_ids": [
                         "executor_department_ids"
                       ],
+                      "executor_driver_ids": [
+                        "executor_driver_ids"
+                      ],
                       "executor_labels": [
                         "executor_labels"
                       ],
-                      "executor_org_id": "executor_org_id",
                       "executor_task_group_statuses": [
                         "draft"
                       ],
+                      "executors": [
+                        {}
+                      ],
                       "has_invoice": true,
-                      "off_chrt_executor_org_data_id": "off_chrt_executor_org_data_id",
-                      "off_chrt_shipper_org_data_id": "off_chrt_shipper_org_data_id",
                       "order_classification_by_task_group_type": [
                         "chrt_ground_provider"
                       ],
@@ -89,20 +94,19 @@ import Chrt
                         "draft"
                       ],
                       "provider_role": "coordinator",
+                      "reference_text": "reference_text",
                       "service_lines": [
                         "on_demand"
                       ],
-                      "shipper_org_id": "shipper_org_id",
+                      "shippers": [
+                        {}
+                      ],
                       "time_range": {
                         "field": "draft_started_at_timestamp"
                       }
                     },
                     "page": 1,
                     "page_size": 1,
-                    "search": {
-                      "target": "order_references",
-                      "text": "text"
-                    },
                     "sort": [
                       {}
                     ],
@@ -117,17 +121,8 @@ import Chrt
                       },
                       "planned_window": {
                         "end_offset_seconds": 1,
-                        "mode": "overlaps",
                         "start_offset_seconds": 1
-                      },
-                      "recorded_event": {
-                        "end_offset_seconds": 1,
-                        "event": "draft_started",
-                        "start_offset_seconds": 1
-                      },
-                      "statuses": [
-                        "draft"
-                      ]
+                      }
                     }
                   },
                   "schema_version": 1,
@@ -195,23 +190,30 @@ import Chrt
                     coordinatorLabels: Optional([
                         "coordinator_labels"
                     ]),
-                    coordinatorOrgId: Optional("coordinator_org_id"),
+                    coordinatorOrgIds: Optional([
+                        "coordinator_org_ids"
+                    ]),
                     coordinatorShipperAccountIds: Optional([
                         "coordinator_shipper_account_ids"
                     ]),
                     executorDepartmentIds: Optional([
                         "executor_department_ids"
                     ]),
+                    executorDriverIds: Optional([
+                        "executor_driver_ids"
+                    ]),
                     executorLabels: Optional([
                         "executor_labels"
                     ]),
-                    executorOrgId: Optional("executor_org_id"),
                     executorTaskGroupStatuses: Optional([
                         TaskGroupStatusEnum1.draft
                     ]),
+                    executors: Optional([
+                        OrdersForProvidersPartyRef(
+
+                        )
+                    ]),
                     hasInvoice: Optional(true),
-                    offChrtExecutorOrgDataId: Optional("off_chrt_executor_org_data_id"),
-                    offChrtShipperOrgDataId: Optional("off_chrt_shipper_org_data_id"),
                     orderClassificationByTaskGroupType: Optional([
                         TaskGroupTypeEnum1.chrtGroundProvider
                     ]),
@@ -222,20 +224,21 @@ import Chrt
                         OrderStatusEnum1.draft
                     ]),
                     providerRole: Optional(OrderProviderRoleEnum.coordinator),
+                    referenceText: Optional("reference_text"),
                     serviceLines: Optional([
                         ServiceLineEnum.onDemand
                     ]),
-                    shipperOrgId: Optional("shipper_org_id"),
+                    shippers: Optional([
+                        OrdersForProvidersPartyRef(
+
+                        )
+                    ]),
                     timeRange: Optional(OrdersForProvidersOrderTimeRange(
                         field: OrdersForProvidersOrderTimestampField.draftStartedAtTimestamp
                     ))
                 )),
                 page: Optional(1),
                 pageSize: Optional(1),
-                search: Optional(OrdersForProvidersSearch(
-                    target: OrdersForProvidersSearchTarget.orderReferences,
-                    text: "text"
-                )),
                 sort: Optional([
                     OrdersForProvidersSort(
 
@@ -254,17 +257,8 @@ import Chrt
                     )),
                     plannedWindow: Optional(OrdersForProvidersPlannedWindowFilter(
                         endOffsetSeconds: 1,
-                        mode: OrdersForProvidersPlannedWindowMode.overlaps,
                         startOffsetSeconds: 1
-                    )),
-                    recordedEvent: Optional(OrdersForProvidersTaskEventFilter(
-                        endOffsetSeconds: 1,
-                        event: OrdersForProvidersTaskEvent.draftStarted,
-                        startOffsetSeconds: 1
-                    )),
-                    statuses: Optional([
-                        TaskStatusEnum1.draft
-                    ])
+                    ))
                 ))
             ),
             schemaVersion: 1,
@@ -451,23 +445,28 @@ import Chrt
                       "coordinator_labels": [
                         "coordinator_labels"
                       ],
-                      "coordinator_org_id": "coordinator_org_id",
+                      "coordinator_org_ids": [
+                        "coordinator_org_ids"
+                      ],
                       "coordinator_shipper_account_ids": [
                         "coordinator_shipper_account_ids"
                       ],
                       "executor_department_ids": [
                         "executor_department_ids"
                       ],
+                      "executor_driver_ids": [
+                        "executor_driver_ids"
+                      ],
                       "executor_labels": [
                         "executor_labels"
                       ],
-                      "executor_org_id": "executor_org_id",
                       "executor_task_group_statuses": [
                         "draft"
                       ],
+                      "executors": [
+                        {}
+                      ],
                       "has_invoice": true,
-                      "off_chrt_executor_org_data_id": "off_chrt_executor_org_data_id",
-                      "off_chrt_shipper_org_data_id": "off_chrt_shipper_org_data_id",
                       "order_classification_by_task_group_type": [
                         "chrt_ground_provider"
                       ],
@@ -478,20 +477,19 @@ import Chrt
                         "draft"
                       ],
                       "provider_role": "coordinator",
+                      "reference_text": "reference_text",
                       "service_lines": [
                         "on_demand"
                       ],
-                      "shipper_org_id": "shipper_org_id",
+                      "shippers": [
+                        {}
+                      ],
                       "time_range": {
                         "field": "draft_started_at_timestamp"
                       }
                     },
                     "page": 1,
                     "page_size": 1,
-                    "search": {
-                      "target": "order_references",
-                      "text": "text"
-                    },
                     "sort": [
                       {}
                     ],
@@ -506,17 +504,8 @@ import Chrt
                       },
                       "planned_window": {
                         "end_offset_seconds": 1,
-                        "mode": "overlaps",
                         "start_offset_seconds": 1
-                      },
-                      "recorded_event": {
-                        "end_offset_seconds": 1,
-                        "event": "draft_started",
-                        "start_offset_seconds": 1
-                      },
-                      "statuses": [
-                        "draft"
-                      ]
+                      }
                     }
                   },
                   "schema_version": 1,
@@ -584,23 +573,30 @@ import Chrt
                     coordinatorLabels: Optional([
                         "coordinator_labels"
                     ]),
-                    coordinatorOrgId: Optional("coordinator_org_id"),
+                    coordinatorOrgIds: Optional([
+                        "coordinator_org_ids"
+                    ]),
                     coordinatorShipperAccountIds: Optional([
                         "coordinator_shipper_account_ids"
                     ]),
                     executorDepartmentIds: Optional([
                         "executor_department_ids"
                     ]),
+                    executorDriverIds: Optional([
+                        "executor_driver_ids"
+                    ]),
                     executorLabels: Optional([
                         "executor_labels"
                     ]),
-                    executorOrgId: Optional("executor_org_id"),
                     executorTaskGroupStatuses: Optional([
                         TaskGroupStatusEnum1.draft
                     ]),
+                    executors: Optional([
+                        OrdersForProvidersPartyRef(
+
+                        )
+                    ]),
                     hasInvoice: Optional(true),
-                    offChrtExecutorOrgDataId: Optional("off_chrt_executor_org_data_id"),
-                    offChrtShipperOrgDataId: Optional("off_chrt_shipper_org_data_id"),
                     orderClassificationByTaskGroupType: Optional([
                         TaskGroupTypeEnum1.chrtGroundProvider
                     ]),
@@ -611,20 +607,21 @@ import Chrt
                         OrderStatusEnum1.draft
                     ]),
                     providerRole: Optional(OrderProviderRoleEnum.coordinator),
+                    referenceText: Optional("reference_text"),
                     serviceLines: Optional([
                         ServiceLineEnum.onDemand
                     ]),
-                    shipperOrgId: Optional("shipper_org_id"),
+                    shippers: Optional([
+                        OrdersForProvidersPartyRef(
+
+                        )
+                    ]),
                     timeRange: Optional(OrdersForProvidersOrderTimeRange(
                         field: OrdersForProvidersOrderTimestampField.draftStartedAtTimestamp
                     ))
                 )),
                 page: Optional(1),
                 pageSize: Optional(1),
-                search: Optional(OrdersForProvidersSearch(
-                    target: OrdersForProvidersSearchTarget.orderReferences,
-                    text: "text"
-                )),
                 sort: Optional([
                     OrdersForProvidersSort(
 
@@ -643,17 +640,8 @@ import Chrt
                     )),
                     plannedWindow: Optional(OrdersForProvidersPlannedWindowFilter(
                         endOffsetSeconds: 1,
-                        mode: OrdersForProvidersPlannedWindowMode.overlaps,
                         startOffsetSeconds: 1
-                    )),
-                    recordedEvent: Optional(OrdersForProvidersTaskEventFilter(
-                        endOffsetSeconds: 1,
-                        event: OrdersForProvidersTaskEvent.draftStarted,
-                        startOffsetSeconds: 1
-                    )),
-                    statuses: Optional([
-                        TaskStatusEnum1.draft
-                    ])
+                    ))
                 ))
             ),
             schemaVersion: 1,
@@ -726,23 +714,28 @@ import Chrt
                       "coordinator_labels": [
                         "coordinator_labels"
                       ],
-                      "coordinator_org_id": "coordinator_org_id",
+                      "coordinator_org_ids": [
+                        "coordinator_org_ids"
+                      ],
                       "coordinator_shipper_account_ids": [
                         "coordinator_shipper_account_ids"
                       ],
                       "executor_department_ids": [
                         "executor_department_ids"
                       ],
+                      "executor_driver_ids": [
+                        "executor_driver_ids"
+                      ],
                       "executor_labels": [
                         "executor_labels"
                       ],
-                      "executor_org_id": "executor_org_id",
                       "executor_task_group_statuses": [
                         "draft"
                       ],
+                      "executors": [
+                        {}
+                      ],
                       "has_invoice": true,
-                      "off_chrt_executor_org_data_id": "off_chrt_executor_org_data_id",
-                      "off_chrt_shipper_org_data_id": "off_chrt_shipper_org_data_id",
                       "order_classification_by_task_group_type": [
                         "chrt_ground_provider"
                       ],
@@ -753,20 +746,19 @@ import Chrt
                         "draft"
                       ],
                       "provider_role": "coordinator",
+                      "reference_text": "reference_text",
                       "service_lines": [
                         "on_demand"
                       ],
-                      "shipper_org_id": "shipper_org_id",
+                      "shippers": [
+                        {}
+                      ],
                       "time_range": {
                         "field": "draft_started_at_timestamp"
                       }
                     },
                     "page": 1,
                     "page_size": 1,
-                    "search": {
-                      "target": "order_references",
-                      "text": "text"
-                    },
                     "sort": [
                       {}
                     ],
@@ -781,17 +773,8 @@ import Chrt
                       },
                       "planned_window": {
                         "end_offset_seconds": 1,
-                        "mode": "overlaps",
                         "start_offset_seconds": 1
-                      },
-                      "recorded_event": {
-                        "end_offset_seconds": 1,
-                        "event": "draft_started",
-                        "start_offset_seconds": 1
-                      },
-                      "statuses": [
-                        "draft"
-                      ]
+                      }
                     }
                   },
                   "schema_version": 1,
@@ -859,23 +842,30 @@ import Chrt
                     coordinatorLabels: Optional([
                         "coordinator_labels"
                     ]),
-                    coordinatorOrgId: Optional("coordinator_org_id"),
+                    coordinatorOrgIds: Optional([
+                        "coordinator_org_ids"
+                    ]),
                     coordinatorShipperAccountIds: Optional([
                         "coordinator_shipper_account_ids"
                     ]),
                     executorDepartmentIds: Optional([
                         "executor_department_ids"
                     ]),
+                    executorDriverIds: Optional([
+                        "executor_driver_ids"
+                    ]),
                     executorLabels: Optional([
                         "executor_labels"
                     ]),
-                    executorOrgId: Optional("executor_org_id"),
                     executorTaskGroupStatuses: Optional([
                         TaskGroupStatusEnum1.draft
                     ]),
+                    executors: Optional([
+                        OrdersForProvidersPartyRef(
+
+                        )
+                    ]),
                     hasInvoice: Optional(true),
-                    offChrtExecutorOrgDataId: Optional("off_chrt_executor_org_data_id"),
-                    offChrtShipperOrgDataId: Optional("off_chrt_shipper_org_data_id"),
                     orderClassificationByTaskGroupType: Optional([
                         TaskGroupTypeEnum1.chrtGroundProvider
                     ]),
@@ -886,20 +876,21 @@ import Chrt
                         OrderStatusEnum1.draft
                     ]),
                     providerRole: Optional(OrderProviderRoleEnum.coordinator),
+                    referenceText: Optional("reference_text"),
                     serviceLines: Optional([
                         ServiceLineEnum.onDemand
                     ]),
-                    shipperOrgId: Optional("shipper_org_id"),
+                    shippers: Optional([
+                        OrdersForProvidersPartyRef(
+
+                        )
+                    ]),
                     timeRange: Optional(OrdersForProvidersOrderTimeRange(
                         field: OrdersForProvidersOrderTimestampField.draftStartedAtTimestamp
                     ))
                 )),
                 page: Optional(1),
                 pageSize: Optional(1),
-                search: Optional(OrdersForProvidersSearch(
-                    target: OrdersForProvidersSearchTarget.orderReferences,
-                    text: "text"
-                )),
                 sort: Optional([
                     OrdersForProvidersSort(
 
@@ -918,17 +909,8 @@ import Chrt
                     )),
                     plannedWindow: Optional(OrdersForProvidersPlannedWindowFilter(
                         endOffsetSeconds: 1,
-                        mode: OrdersForProvidersPlannedWindowMode.overlaps,
                         startOffsetSeconds: 1
-                    )),
-                    recordedEvent: Optional(OrdersForProvidersTaskEventFilter(
-                        endOffsetSeconds: 1,
-                        event: OrdersForProvidersTaskEvent.draftStarted,
-                        startOffsetSeconds: 1
-                    )),
-                    statuses: Optional([
-                        TaskStatusEnum1.draft
-                    ])
+                    ))
                 ))
             ),
             schemaVersion: 1,

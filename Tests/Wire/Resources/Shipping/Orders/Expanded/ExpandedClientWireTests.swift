@@ -1017,13 +1017,17 @@ import Chrt
         try #require(response == expectedResponse)
     }
 
-    @Test func listForProviderOperatorsV31() async throws -> Void {
+    @Test func listForProviderOperatorsV11() async throws -> Void {
         let stub = HTTPStub()
         stub.setResponse(
             body: Foundation.Data(
                 #"""
                 {
                   "applied_time_bounds": {
+                    "flight_departure": {
+                      "end": "2024-01-15T09:30:00Z",
+                      "start": "2024-01-15T09:30:00Z"
+                    },
                     "order_time_range": {
                       "end": "2024-01-15T09:30:00Z",
                       "field": "draft_started_at_timestamp",
@@ -1031,12 +1035,6 @@ import Chrt
                     },
                     "planned_window": {
                       "end": "2024-01-15T09:30:00Z",
-                      "mode": "overlaps",
-                      "start": "2024-01-15T09:30:00Z"
-                    },
-                    "recorded_event": {
-                      "end": "2024-01-15T09:30:00Z",
-                      "event": "draft_started",
                       "start": "2024-01-15T09:30:00Z"
                     }
                   },
@@ -1188,6 +1186,10 @@ import Chrt
         )
         let expectedResponse = OrdersForProvidersExecutionRes(
             appliedTimeBounds: OrdersForProvidersAppliedTimes(
+                flightDeparture: Optional(OrdersForProvidersAppliedFlightDeparture(
+                    end: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
+                    start: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601))
+                )),
                 orderTimeRange: Optional(OrdersForProvidersAppliedOrderTimeRange(
                     end: Optional(try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)),
                     field: OrdersForProvidersOrderTimestampField.draftStartedAtTimestamp,
@@ -1195,12 +1197,6 @@ import Chrt
                 )),
                 plannedWindow: Optional(OrdersForProvidersAppliedPlannedWindow(
                     end: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
-                    mode: OrdersForProvidersPlannedWindowMode.overlaps,
-                    start: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)
-                )),
-                recordedEvent: Optional(OrdersForProvidersAppliedTaskEvent(
-                    end: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
-                    event: OrdersForProvidersTaskEvent.draftStarted,
                     start: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601)
                 ))
             ),
@@ -1344,7 +1340,7 @@ import Chrt
             ],
             totalCount: 1
         )
-        let response = try await client.shipping.orders.expanded.listForProviderOperatorsV3(
+        let response = try await client.shipping.orders.expanded.listForProviderOperatorsV1(
             request: OrdersForProvidersTableReq(
                 expand: OrderAndTaskGroupExpandedReq(
 
@@ -1611,7 +1607,6 @@ import Chrt
             sortOrder: .asc,
             page: 1,
             pageSize: 1,
-            search: "search",
             filterOrderIds: [
                 "filter_order_ids"
             ],

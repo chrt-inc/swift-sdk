@@ -225,6 +225,31 @@ public final class ShippingOrdersClient: Sendable {
         )
     }
 
+    /// Counts the caller's visible provider orders per value of each string-valued Orders table filter, most common first. Counts ignore filters; show them only while no filter is applied. | () -> (OrdersFacetsListRes)
+    ///
+    /// ```swift
+    /// import Foundation
+    /// import Chrt
+    ///
+    /// private func main() async throws {
+    ///     let client = ChrtClient(token: "<token>")
+    ///
+    ///     _ = try await client.shipping.orders.facetsListV1()
+    /// }
+    ///
+    /// try await main()
+    /// ```
+    ///
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func facetsListV1(requestOptions: RequestOptions? = nil) async throws -> OrdersFacetsListRes {
+        return try await httpClient.performRequest(
+            method: .get,
+            path: "/shipping/orders/facets/list/v1",
+            requestOptions: requestOptions,
+            responseType: OrdersFacetsListRes.self
+        )
+    }
+
     /// Evaluates a persisted order and returns non-blocking staging and advisory feedback. | () -> (OrderFeedbackRes)
     ///
     /// ```swift
@@ -247,6 +272,39 @@ public final class ShippingOrdersClient: Sendable {
             path: "/shipping/orders/feedback/v1/\(orderId)",
             requestOptions: requestOptions,
             responseType: OrderFeedbackRes.self
+        )
+    }
+
+    /// Finds visible orders whose short ID, off-CHRT reference ID, or AWB number equals or starts with the query (3+ characters), ignoring case and punctuation; an AWB serial without the airline prefix also matches. Whole references rank first. | () -> (OrdersSearchRes)
+    ///
+    /// ```swift
+    /// import Foundation
+    /// import Chrt
+    ///
+    /// private func main() async throws {
+    ///     let client = ChrtClient(token: "<token>")
+    ///
+    ///     _ = try await client.shipping.orders.searchV1(
+    ///         query: "query",
+    ///         limit: 1
+    ///     )
+    /// }
+    ///
+    /// try await main()
+    /// ```
+    ///
+    /// - Parameter query: Order reference, whole or its start
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func searchV1(query: String, limit: Int? = nil, requestOptions: RequestOptions? = nil) async throws -> OrdersSearchRes {
+        return try await httpClient.performRequest(
+            method: .get,
+            path: "/shipping/orders/search/v1",
+            queryParams: [
+                "query": .string(query), 
+                "limit": limit.map { .int($0) }
+            ],
+            requestOptions: requestOptions,
+            responseType: OrdersSearchRes.self
         )
     }
 
@@ -300,6 +358,34 @@ public final class ShippingOrdersClient: Sendable {
         )
     }
 
+    /// Suggests provider Orders table filters for typed text: orders by reference, a reference prefix, labels, a flight number, and visible stops by name or address, at most five per group. | () -> (OrdersTableSuggestRes)
+    ///
+    /// ```swift
+    /// import Foundation
+    /// import Chrt
+    ///
+    /// private func main() async throws {
+    ///     let client = ChrtClient(token: "<token>")
+    ///
+    ///     _ = try await client.shipping.orders.tableSuggestV1(query: "query")
+    /// }
+    ///
+    /// try await main()
+    /// ```
+    ///
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func tableSuggestV1(query: String, requestOptions: RequestOptions? = nil) async throws -> OrdersTableSuggestRes {
+        return try await httpClient.performRequest(
+            method: .get,
+            path: "/shipping/orders/table/suggest/v1",
+            queryParams: [
+                "query": .string(query)
+            ],
+            requestOptions: requestOptions,
+            responseType: OrdersTableSuggestRes.self
+        )
+    }
+
     /// Sets task-group ordering on an order ensuring terminal task groups precede non-terminal task groups. | (OrdersTaskGroupOrderingReq) -> (bool)
     ///
     /// ```swift
@@ -328,74 +414,6 @@ public final class ShippingOrdersClient: Sendable {
             body: request,
             requestOptions: requestOptions,
             responseType: Bool.self
-        )
-    }
-
-    /// Returns distinct label values matching the query in two blocks: coordinator_label (coordinator_labels on orders the caller coordinates) and executor_label (executor_labels on task groups the caller executes). | () -> (list[OrderLabelTypeaheadResult])
-    ///
-    /// ```swift
-    /// import Foundation
-    /// import Chrt
-    ///
-    /// private func main() async throws {
-    ///     let client = ChrtClient(token: "<token>")
-    ///
-    ///     _ = try await client.shipping.orders.typeaheadLabelV1(
-    ///         query: "query",
-    ///         limit: 1
-    ///     )
-    /// }
-    ///
-    /// try await main()
-    /// ```
-    ///
-    /// - Parameter query: Typeahead search query
-    /// - Parameter limit: Max results per field
-    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func typeaheadLabelV1(query: String, limit: Int? = nil, requestOptions: RequestOptions? = nil) async throws -> [OrderLabelTypeaheadResult] {
-        return try await httpClient.performRequest(
-            method: .get,
-            path: "/shipping/orders/typeahead/label/v1",
-            queryParams: [
-                "query": .string(query), 
-                "limit": limit.map { .int($0) }
-            ],
-            requestOptions: requestOptions,
-            responseType: [OrderLabelTypeaheadResult].self
-        )
-    }
-
-    /// Returns distinct order short ID, off-CHRT reference ID, and AWB values matching the query via case-insensitive regex. Searches visible non-draft orders and caller-created draft orders. | () -> (list[OrderTypeaheadResult])
-    ///
-    /// ```swift
-    /// import Foundation
-    /// import Chrt
-    ///
-    /// private func main() async throws {
-    ///     let client = ChrtClient(token: "<token>")
-    ///
-    ///     _ = try await client.shipping.orders.typeaheadV1(
-    ///         query: "query",
-    ///         limit: 1
-    ///     )
-    /// }
-    ///
-    /// try await main()
-    /// ```
-    ///
-    /// - Parameter query: Typeahead search query
-    /// - Parameter limit: Max results per field
-    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func typeaheadV1(query: String, limit: Int? = nil, requestOptions: RequestOptions? = nil) async throws -> [OrderTypeaheadResult] {
-        return try await httpClient.performRequest(
-            method: .get,
-            path: "/shipping/orders/typeahead/v1",
-            queryParams: [
-                "query": .string(query), 
-                "limit": limit.map { .int($0) }
-            ],
-            requestOptions: requestOptions,
-            responseType: [OrderTypeaheadResult].self
         )
     }
 

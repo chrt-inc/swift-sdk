@@ -26,6 +26,51 @@ import Chrt
         try #require(response == expectedResponse)
     }
 
+    @Test func searchV11() async throws -> Void {
+        let stub = HTTPStub()
+        stub.setResponse(
+            body: Foundation.Data(
+                #"""
+                {
+                  "items": [
+                    {
+                      "order_id": "order_id",
+                      "order_off_chrt_reference_id": "order_off_chrt_reference_id",
+                      "order_short_id": "1234-5678",
+                      "short_id": "123-456-789",
+                      "status": "draft",
+                      "task_group_id": "task_group_id"
+                    }
+                  ]
+                }
+                """#.utf8
+            )
+        )
+        let client = ChrtClient(
+            baseURL: "https://api.fern.com",
+            token: "<token>",
+            urlSession: stub.urlSession
+        )
+        let expectedResponse = TaskGroupsSearchRes(
+            items: [
+                TaskGroupSearchResult(
+                    orderId: "order_id",
+                    orderOffChrtReferenceId: Optional("order_off_chrt_reference_id"),
+                    orderShortId: "1234-5678",
+                    shortId: "123-456-789",
+                    status: TaskGroupStatusEnum1.draft,
+                    taskGroupId: "task_group_id"
+                )
+            ]
+        )
+        let response = try await client.shipping.taskGroups.searchV1(
+            query: "query",
+            limit: 1,
+            requestOptions: RequestOptions(additionalHeaders: stub.headers)
+        )
+        try #require(response == expectedResponse)
+    }
+
     @Test func startV11() async throws -> Void {
         let stub = HTTPStub()
         stub.setResponse(
@@ -76,59 +121,6 @@ import Chrt
         let response = try await client.shipping.taskGroups.getTaskMilesV1(
             taskGroupId: "task_group_id",
             measuredFrom: .firstTask,
-            requestOptions: RequestOptions(additionalHeaders: stub.headers)
-        )
-        try #require(response == expectedResponse)
-    }
-
-    @Test func typeaheadV11() async throws -> Void {
-        let stub = HTTPStub()
-        stub.setResponse(
-            body: Foundation.Data(
-                #"""
-                [
-                  {
-                    "type": "order_short_id",
-                    "values": [
-                      {
-                        "order_ids": [
-                          "order_ids"
-                        ],
-                        "task_group_ids": [
-                          "task_group_ids"
-                        ],
-                        "value": "value"
-                      }
-                    ]
-                  }
-                ]
-                """#.utf8
-            )
-        )
-        let client = ChrtClient(
-            baseURL: "https://api.fern.com",
-            token: "<token>",
-            urlSession: stub.urlSession
-        )
-        let expectedResponse = [
-            TaskGroupTypeaheadResult(
-                type: TaskGroupTypeaheadFieldEnum.orderShortId,
-                values: [
-                    TaskGroupTypeaheadValue(
-                        orderIds: [
-                            "order_ids"
-                        ],
-                        taskGroupIds: [
-                            "task_group_ids"
-                        ],
-                        value: "value"
-                    )
-                ]
-            )
-        ]
-        let response = try await client.shipping.taskGroups.typeaheadV1(
-            query: "query",
-            limit: 1,
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
         )
         try #require(response == expectedResponse)

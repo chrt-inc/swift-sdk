@@ -1336,7 +1336,6 @@ import Chrt
             sortOrder: .asc,
             page: 1,
             pageSize: 1,
-            search: "search",
             filterTaskGroupIds: [
                 "filter_task_group_ids"
             ],
@@ -1577,7 +1576,6 @@ import Chrt
             sortOrder: .asc,
             page: 1,
             pageSize: 1,
-            search: "search",
             filterTaskGroupIds: [
                 "filter_task_group_ids"
             ],

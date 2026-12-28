@@ -1,6 +1,8 @@
 import Foundation
 
 public struct OrderTaskGroupExecutorDetails1: Codable, Hashable, Sendable {
+    /// Mirrors TaskGroup1.driver_id, which remains the source of truth.
+    public let driverId: String?
     public let executorAssignedUserIds: [String]?
     public let executorDepartmentIds: [String]?
     public let executorLabels: [String]?
@@ -14,6 +16,7 @@ public struct OrderTaskGroupExecutorDetails1: Codable, Hashable, Sendable {
     public let additionalProperties: [String: JSONValue]
 
     public init(
+        driverId: String? = nil,
         executorAssignedUserIds: [String]? = nil,
         executorDepartmentIds: [String]? = nil,
         executorLabels: [String]? = nil,
@@ -24,6 +27,7 @@ public struct OrderTaskGroupExecutorDetails1: Codable, Hashable, Sendable {
         taskGroupType: TaskGroupTypeEnum1,
         additionalProperties: [String: JSONValue] = .init()
     ) {
+        self.driverId = driverId
         self.executorAssignedUserIds = executorAssignedUserIds
         self.executorDepartmentIds = executorDepartmentIds
         self.executorLabels = executorLabels
@@ -37,6 +41,7 @@ public struct OrderTaskGroupExecutorDetails1: Codable, Hashable, Sendable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.driverId = try container.decodeIfPresent(String.self, forKey: .driverId)
         self.executorAssignedUserIds = try container.decodeIfPresent([String].self, forKey: .executorAssignedUserIds)
         self.executorDepartmentIds = try container.decodeIfPresent([String].self, forKey: .executorDepartmentIds)
         self.executorLabels = try container.decodeIfPresent([String].self, forKey: .executorLabels)
@@ -51,6 +56,7 @@ public struct OrderTaskGroupExecutorDetails1: Codable, Hashable, Sendable {
     public func encode(to encoder: Encoder) throws -> Void {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try encoder.encodeAdditionalProperties(self.additionalProperties)
+        try container.encodeIfPresent(self.driverId, forKey: .driverId)
         try container.encodeIfPresent(self.executorAssignedUserIds, forKey: .executorAssignedUserIds)
         try container.encodeIfPresent(self.executorDepartmentIds, forKey: .executorDepartmentIds)
         try container.encodeIfPresent(self.executorLabels, forKey: .executorLabels)
@@ -63,6 +69,7 @@ public struct OrderTaskGroupExecutorDetails1: Codable, Hashable, Sendable {
 
     /// Keys for encoding/decoding struct properties.
     enum CodingKeys: String, CodingKey, CaseIterable {
+        case driverId = "driver_id"
         case executorAssignedUserIds = "executor_assigned_user_ids"
         case executorDepartmentIds = "executor_department_ids"
         case executorLabels = "executor_labels"

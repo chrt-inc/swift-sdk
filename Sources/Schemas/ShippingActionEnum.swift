@@ -11,8 +11,8 @@ public enum ShippingActionEnum: RawRepresentable, Codable, Hashable, CaseIterabl
     case listOrdersForShipper
     case listOrdersForProvider
     case countOrders
-    case typeaheadOrders
-    case typeaheadOrderLabels
+    case searchOrders
+    case listOrderFacets
     case createOrderDraftFromTemplate
     case extractOrderFromImage
     case updateOrderDraft
@@ -39,7 +39,7 @@ public enum ShippingActionEnum: RawRepresentable, Codable, Hashable, CaseIterabl
     case readFlightLegStatus
     case readFlightLegTrack
     case listTaskGroupsForProvider
-    case typeaheadTaskGroups
+    case searchTaskGroups
     case listTaskGroupsForDriver
     case listTaskGroupMessageThreadsForProvider
     case listTaskGroupMessageDriversForProvider
@@ -182,7 +182,7 @@ public enum ShippingActionEnum: RawRepresentable, Codable, Hashable, CaseIterabl
     /// A value this version of the SDK does not recognize, such as one the API added later.
     case __unknown(String)
 
-    public static let allCases: [Self] = [.readOrderForShipper, .readOrderForProvider, .validateOrderDraft, .readOrderFeedback, .readOrderSuggestedDepartment, .listOrderEvents, .readOrderEvent, .listOrdersForShipper, .listOrdersForProvider, .countOrders, .typeaheadOrders, .typeaheadOrderLabels, .createOrderDraftFromTemplate, .extractOrderFromImage, .updateOrderDraft, .deleteOrderDraft, .stageOrder, .updateOrderLabels, .updateOrderDepartments, .updateOrderShipperAccount, .updateOrderOffChrtReferenceId, .assignOrderOperators, .unassignOrderOperators, .addOrderStagingTaskList, .removeOrderStagingTaskList, .addTaskGroup, .setOrderTaskGroupOrdering, .addCargo, .cancelOrder, .undoCancelOrder, .readTaskGroupForProvider, .readTaskGroupForDriver, .readTaskGroupForShipper, .readTaskGroupTaskMiles, .readTaskGroupFlightLegs, .readFlightLegStatus, .readFlightLegTrack, .listTaskGroupsForProvider, .typeaheadTaskGroups, .listTaskGroupsForDriver, .listTaskGroupMessageThreadsForProvider, .listTaskGroupMessageDriversForProvider, .listTaskGroupMessageThreadsForDriver, .listTaskGroupMessageReadStates, .markTaskGroupMessagesRead, .addTask, .deleteTaskGroup, .setTaskGroupVehicleType, .setTaskGroupFlightInfo, .setTaskOrdering, .startTaskGroup, .addTaskGroupS3Object, .addTaskGroupMessage, .addTaskGroupExecutor, .removeTaskGroupExecutor, .updateTaskGroupDriver, .removeTaskGroupDriver, .listCargoOnFlightBookings, .createCargoOnFlightBooking, .listCargoOnFlightAirWaybills, .readTaskFlightInfo, .readTaskWaitTimeGeofence, .updateTaskOperations, .updateTaskComments, .updateTaskContacts, .deleteTask, .addTaskArtifact, .deleteTaskArtifact, .setTaskLocationFromContact, .stageTask, .completeTask, .attemptTask, .skipTask, .correctTaskCompletionTime, .correctTaskAttemptTime, .correctTaskSkipTime, .startTaskWaitTime, .endTaskWaitTime, .validateTaskWaitTime, .overrideTaskWaitTime, .updateTaskCustodyParties, .addTaskExecutorNote, .completeTaskArtifact, .skipTaskArtifact, .updateTaskArtifactCustodyParties, .addTaskArtifactScan, .deleteTaskArtifactScan, .addTaskArtifactS3Object, .duplicateCargo, .associateCargoWithTask, .unassociateCargoWithTask, .updateCargoDetails, .updateCargoAwbNumber, .deleteCargo, .readTaskGroupS3ObjectMetadata, .readTaskGroupS3Object, .deleteTaskGroupS3Object, .retryTaskGroupAudioTranscript, .readTaskArtifactS3ObjectMetadata, .readTaskArtifactS3Object, .deleteTaskArtifactS3Object, .setTaskArtifactS3ObjectAiImageDescription, .readCargoOnFlightBooking, .cancelCargoOnFlightBooking, .deleteCargoOnFlightBooking, .listCargoOnFlightBookingSearches, .readCargoOnFlightBookingSearch, .readCargoOnFlightAirWaybill, .createCargoOnFlightAirWaybill, .updateCargoOnFlightAirWaybill, .markCargoOnFlightAirWaybillsAccepted, .deleteCargoOnFlightAirWaybill, .listCargoOnFlightHouseAirWaybills, .readCargoOnFlightHouseAirWaybill, .createCargoOnFlightHouseAirWaybill, .updateCargoOnFlightHouseAirWaybill, .deleteCargoOnFlightHouseAirWaybill, .createOrderTemplate, .resolveOrderTemplateDate, .evaluateOrderTemplateCoreFeedback, .listOrderTemplates, .typeaheadOrderTemplates, .readOrderTemplate, .readOrderTemplateFeedback, .updateOrderTemplate, .replaceOrderTemplateCore, .deleteOrderTemplate, .archiveOrderTemplate, .unarchiveOrderTemplate, .addOrderTemplateCargo, .duplicateOrderTemplateCargo, .updateOrderTemplateCargo, .deleteOrderTemplateCargo, .reorderOrderTemplateCargos, .addOrderTemplateTaskGroup, .updateOrderTemplateTaskGroup, .deleteOrderTemplateTaskGroup, .reorderOrderTemplateTaskGroups, .addOrderTemplateTask, .updateOrderTemplateTask, .deleteOrderTemplateTask, .moveOrderTemplateTask, .reorderOrderTemplateTasks, .setOrderTemplateTaskCargoAssociations, .addOrderTemplateTaskArtifact, .updateOrderTemplateTaskArtifact, .deleteOrderTemplateTaskArtifact, .moveOrderTemplateTaskArtifact, .reorderOrderTemplateTaskArtifacts, .listOrgMembersAndDrivers, .listDrivers, .typeaheadDrivers, .createDriverForSelf, .createDriverForOrgMember, .listOrgDriverSelfReportedHoursAndMileage, .readDriverForCaller, .readDriver, .readDriverStats, .updateDriver, .clearDriverLastSeen, .setDriverAvailability, .setOperatorDriverAvailability, .setDriverAutoAssign, .archiveDriver, .unarchiveDriver, .listDriverComplianceDocuments, .createDriverComplianceDocument, .listDriverSelfReportedHoursAndMileage, .createDriverSelfReportedHoursAndMileage, .readDriverComplianceDocument, .updateDriverComplianceDocument, .addDriverComplianceDocumentS3Object, .readDriverComplianceDocumentS3ObjectMetadata, .readDriverComplianceDocumentS3Object, .deleteDriverComplianceDocumentS3Object, .readDriverSelfReportedHoursAndMileage, .updateDriverSelfReportedHoursAndMileage, .deleteDriverSelfReportedHoursAndMileage]
+    public static let allCases: [Self] = [.readOrderForShipper, .readOrderForProvider, .validateOrderDraft, .readOrderFeedback, .readOrderSuggestedDepartment, .listOrderEvents, .readOrderEvent, .listOrdersForShipper, .listOrdersForProvider, .countOrders, .searchOrders, .listOrderFacets, .createOrderDraftFromTemplate, .extractOrderFromImage, .updateOrderDraft, .deleteOrderDraft, .stageOrder, .updateOrderLabels, .updateOrderDepartments, .updateOrderShipperAccount, .updateOrderOffChrtReferenceId, .assignOrderOperators, .unassignOrderOperators, .addOrderStagingTaskList, .removeOrderStagingTaskList, .addTaskGroup, .setOrderTaskGroupOrdering, .addCargo, .cancelOrder, .undoCancelOrder, .readTaskGroupForProvider, .readTaskGroupForDriver, .readTaskGroupForShipper, .readTaskGroupTaskMiles, .readTaskGroupFlightLegs, .readFlightLegStatus, .readFlightLegTrack, .listTaskGroupsForProvider, .searchTaskGroups, .listTaskGroupsForDriver, .listTaskGroupMessageThreadsForProvider, .listTaskGroupMessageDriversForProvider, .listTaskGroupMessageThreadsForDriver, .listTaskGroupMessageReadStates, .markTaskGroupMessagesRead, .addTask, .deleteTaskGroup, .setTaskGroupVehicleType, .setTaskGroupFlightInfo, .setTaskOrdering, .startTaskGroup, .addTaskGroupS3Object, .addTaskGroupMessage, .addTaskGroupExecutor, .removeTaskGroupExecutor, .updateTaskGroupDriver, .removeTaskGroupDriver, .listCargoOnFlightBookings, .createCargoOnFlightBooking, .listCargoOnFlightAirWaybills, .readTaskFlightInfo, .readTaskWaitTimeGeofence, .updateTaskOperations, .updateTaskComments, .updateTaskContacts, .deleteTask, .addTaskArtifact, .deleteTaskArtifact, .setTaskLocationFromContact, .stageTask, .completeTask, .attemptTask, .skipTask, .correctTaskCompletionTime, .correctTaskAttemptTime, .correctTaskSkipTime, .startTaskWaitTime, .endTaskWaitTime, .validateTaskWaitTime, .overrideTaskWaitTime, .updateTaskCustodyParties, .addTaskExecutorNote, .completeTaskArtifact, .skipTaskArtifact, .updateTaskArtifactCustodyParties, .addTaskArtifactScan, .deleteTaskArtifactScan, .addTaskArtifactS3Object, .duplicateCargo, .associateCargoWithTask, .unassociateCargoWithTask, .updateCargoDetails, .updateCargoAwbNumber, .deleteCargo, .readTaskGroupS3ObjectMetadata, .readTaskGroupS3Object, .deleteTaskGroupS3Object, .retryTaskGroupAudioTranscript, .readTaskArtifactS3ObjectMetadata, .readTaskArtifactS3Object, .deleteTaskArtifactS3Object, .setTaskArtifactS3ObjectAiImageDescription, .readCargoOnFlightBooking, .cancelCargoOnFlightBooking, .deleteCargoOnFlightBooking, .listCargoOnFlightBookingSearches, .readCargoOnFlightBookingSearch, .readCargoOnFlightAirWaybill, .createCargoOnFlightAirWaybill, .updateCargoOnFlightAirWaybill, .markCargoOnFlightAirWaybillsAccepted, .deleteCargoOnFlightAirWaybill, .listCargoOnFlightHouseAirWaybills, .readCargoOnFlightHouseAirWaybill, .createCargoOnFlightHouseAirWaybill, .updateCargoOnFlightHouseAirWaybill, .deleteCargoOnFlightHouseAirWaybill, .createOrderTemplate, .resolveOrderTemplateDate, .evaluateOrderTemplateCoreFeedback, .listOrderTemplates, .typeaheadOrderTemplates, .readOrderTemplate, .readOrderTemplateFeedback, .updateOrderTemplate, .replaceOrderTemplateCore, .deleteOrderTemplate, .archiveOrderTemplate, .unarchiveOrderTemplate, .addOrderTemplateCargo, .duplicateOrderTemplateCargo, .updateOrderTemplateCargo, .deleteOrderTemplateCargo, .reorderOrderTemplateCargos, .addOrderTemplateTaskGroup, .updateOrderTemplateTaskGroup, .deleteOrderTemplateTaskGroup, .reorderOrderTemplateTaskGroups, .addOrderTemplateTask, .updateOrderTemplateTask, .deleteOrderTemplateTask, .moveOrderTemplateTask, .reorderOrderTemplateTasks, .setOrderTemplateTaskCargoAssociations, .addOrderTemplateTaskArtifact, .updateOrderTemplateTaskArtifact, .deleteOrderTemplateTaskArtifact, .moveOrderTemplateTaskArtifact, .reorderOrderTemplateTaskArtifacts, .listOrgMembersAndDrivers, .listDrivers, .typeaheadDrivers, .createDriverForSelf, .createDriverForOrgMember, .listOrgDriverSelfReportedHoursAndMileage, .readDriverForCaller, .readDriver, .readDriverStats, .updateDriver, .clearDriverLastSeen, .setDriverAvailability, .setOperatorDriverAvailability, .setDriverAutoAssign, .archiveDriver, .unarchiveDriver, .listDriverComplianceDocuments, .createDriverComplianceDocument, .listDriverSelfReportedHoursAndMileage, .createDriverSelfReportedHoursAndMileage, .readDriverComplianceDocument, .updateDriverComplianceDocument, .addDriverComplianceDocumentS3Object, .readDriverComplianceDocumentS3ObjectMetadata, .readDriverComplianceDocumentS3Object, .deleteDriverComplianceDocumentS3Object, .readDriverSelfReportedHoursAndMileage, .updateDriverSelfReportedHoursAndMileage, .deleteDriverSelfReportedHoursAndMileage]
 
     public init(rawValue: String) {
         switch rawValue {
@@ -196,8 +196,8 @@ public enum ShippingActionEnum: RawRepresentable, Codable, Hashable, CaseIterabl
         case "listOrdersForShipper": self = .listOrdersForShipper
         case "listOrdersForProvider": self = .listOrdersForProvider
         case "countOrders": self = .countOrders
-        case "typeaheadOrders": self = .typeaheadOrders
-        case "typeaheadOrderLabels": self = .typeaheadOrderLabels
+        case "searchOrders": self = .searchOrders
+        case "listOrderFacets": self = .listOrderFacets
         case "createOrderDraftFromTemplate": self = .createOrderDraftFromTemplate
         case "extractOrderFromImage": self = .extractOrderFromImage
         case "updateOrderDraft": self = .updateOrderDraft
@@ -224,7 +224,7 @@ public enum ShippingActionEnum: RawRepresentable, Codable, Hashable, CaseIterabl
         case "readFlightLegStatus": self = .readFlightLegStatus
         case "readFlightLegTrack": self = .readFlightLegTrack
         case "listTaskGroupsForProvider": self = .listTaskGroupsForProvider
-        case "typeaheadTaskGroups": self = .typeaheadTaskGroups
+        case "searchTaskGroups": self = .searchTaskGroups
         case "listTaskGroupsForDriver": self = .listTaskGroupsForDriver
         case "listTaskGroupMessageThreadsForProvider": self = .listTaskGroupMessageThreadsForProvider
         case "listTaskGroupMessageDriversForProvider": self = .listTaskGroupMessageDriversForProvider
@@ -380,8 +380,8 @@ public enum ShippingActionEnum: RawRepresentable, Codable, Hashable, CaseIterabl
         case .listOrdersForShipper: return "listOrdersForShipper"
         case .listOrdersForProvider: return "listOrdersForProvider"
         case .countOrders: return "countOrders"
-        case .typeaheadOrders: return "typeaheadOrders"
-        case .typeaheadOrderLabels: return "typeaheadOrderLabels"
+        case .searchOrders: return "searchOrders"
+        case .listOrderFacets: return "listOrderFacets"
         case .createOrderDraftFromTemplate: return "createOrderDraftFromTemplate"
         case .extractOrderFromImage: return "extractOrderFromImage"
         case .updateOrderDraft: return "updateOrderDraft"
@@ -408,7 +408,7 @@ public enum ShippingActionEnum: RawRepresentable, Codable, Hashable, CaseIterabl
         case .readFlightLegStatus: return "readFlightLegStatus"
         case .readFlightLegTrack: return "readFlightLegTrack"
         case .listTaskGroupsForProvider: return "listTaskGroupsForProvider"
-        case .typeaheadTaskGroups: return "typeaheadTaskGroups"
+        case .searchTaskGroups: return "searchTaskGroups"
         case .listTaskGroupsForDriver: return "listTaskGroupsForDriver"
         case .listTaskGroupMessageThreadsForProvider: return "listTaskGroupMessageThreadsForProvider"
         case .listTaskGroupMessageDriversForProvider: return "listTaskGroupMessageDriversForProvider"

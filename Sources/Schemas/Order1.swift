@@ -26,6 +26,7 @@ public struct Order1: Codable, Hashable, Sendable {
     /// Must be a URL-safe string of 1-64 characters. Allowed characters: A-Z, a-z, 0-9, '.', '_', '~', '-' (RFC 3986 unreserved).
     public let offChrtReferenceId: String?
     public let offChrtShipperOrgDataId: String?
+    public let offChrtShipperOrgDataIdFacetStr: String?
     public let orderClassificationByTaskGroupType: TaskGroupTypeEnum1?
     public let orderScheduleId: String?
     public let orderScheduleRunIdempotencyKey: String?
@@ -37,6 +38,7 @@ public struct Order1: Codable, Hashable, Sendable {
     public let shortId: String
     public let stagedAtTimestamp: Date?
     public let status: OrderStatusEnum1?
+    public let taskDetails: [OrderTaskDetails1]?
     public let taskGroupDetails: [OrderTaskGroupExecutorDetails1]?
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
@@ -62,6 +64,7 @@ public struct Order1: Codable, Hashable, Sendable {
         lastDeliveryTaskCompletedAtTimestamp: Date? = nil,
         offChrtReferenceId: String? = nil,
         offChrtShipperOrgDataId: String? = nil,
+        offChrtShipperOrgDataIdFacetStr: String? = nil,
         orderClassificationByTaskGroupType: TaskGroupTypeEnum1? = nil,
         orderScheduleId: String? = nil,
         orderScheduleRunIdempotencyKey: String? = nil,
@@ -72,6 +75,7 @@ public struct Order1: Codable, Hashable, Sendable {
         shortId: String,
         stagedAtTimestamp: Date? = nil,
         status: OrderStatusEnum1? = nil,
+        taskDetails: [OrderTaskDetails1]? = nil,
         taskGroupDetails: [OrderTaskGroupExecutorDetails1]? = nil,
         additionalProperties: [String: JSONValue] = .init()
     ) {
@@ -95,6 +99,7 @@ public struct Order1: Codable, Hashable, Sendable {
         self.lastDeliveryTaskCompletedAtTimestamp = lastDeliveryTaskCompletedAtTimestamp
         self.offChrtReferenceId = offChrtReferenceId
         self.offChrtShipperOrgDataId = offChrtShipperOrgDataId
+        self.offChrtShipperOrgDataIdFacetStr = offChrtShipperOrgDataIdFacetStr
         self.orderClassificationByTaskGroupType = orderClassificationByTaskGroupType
         self.orderScheduleId = orderScheduleId
         self.orderScheduleRunIdempotencyKey = orderScheduleRunIdempotencyKey
@@ -105,6 +110,7 @@ public struct Order1: Codable, Hashable, Sendable {
         self.shortId = shortId
         self.stagedAtTimestamp = stagedAtTimestamp
         self.status = status
+        self.taskDetails = taskDetails
         self.taskGroupDetails = taskGroupDetails
         self.additionalProperties = additionalProperties
     }
@@ -131,6 +137,7 @@ public struct Order1: Codable, Hashable, Sendable {
         self.lastDeliveryTaskCompletedAtTimestamp = try container.decodeIfPresent(Date.self, forKey: .lastDeliveryTaskCompletedAtTimestamp)
         self.offChrtReferenceId = try container.decodeIfPresent(String.self, forKey: .offChrtReferenceId)
         self.offChrtShipperOrgDataId = try container.decodeIfPresent(String.self, forKey: .offChrtShipperOrgDataId)
+        self.offChrtShipperOrgDataIdFacetStr = try container.decodeIfPresent(String.self, forKey: .offChrtShipperOrgDataIdFacetStr)
         self.orderClassificationByTaskGroupType = try container.decodeIfPresent(TaskGroupTypeEnum1.self, forKey: .orderClassificationByTaskGroupType)
         self.orderScheduleId = try container.decodeIfPresent(String.self, forKey: .orderScheduleId)
         self.orderScheduleRunIdempotencyKey = try container.decodeIfPresent(String.self, forKey: .orderScheduleRunIdempotencyKey)
@@ -141,6 +148,7 @@ public struct Order1: Codable, Hashable, Sendable {
         self.shortId = try container.decode(String.self, forKey: .shortId)
         self.stagedAtTimestamp = try container.decodeIfPresent(Date.self, forKey: .stagedAtTimestamp)
         self.status = try container.decodeIfPresent(OrderStatusEnum1.self, forKey: .status)
+        self.taskDetails = try container.decodeIfPresent([OrderTaskDetails1].self, forKey: .taskDetails)
         self.taskGroupDetails = try container.decodeIfPresent([OrderTaskGroupExecutorDetails1].self, forKey: .taskGroupDetails)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
@@ -168,6 +176,7 @@ public struct Order1: Codable, Hashable, Sendable {
         try container.encodeIfPresent(self.lastDeliveryTaskCompletedAtTimestamp, forKey: .lastDeliveryTaskCompletedAtTimestamp)
         try container.encodeIfPresent(self.offChrtReferenceId, forKey: .offChrtReferenceId)
         try container.encodeIfPresent(self.offChrtShipperOrgDataId, forKey: .offChrtShipperOrgDataId)
+        try container.encodeIfPresent(self.offChrtShipperOrgDataIdFacetStr, forKey: .offChrtShipperOrgDataIdFacetStr)
         try container.encodeIfPresent(self.orderClassificationByTaskGroupType, forKey: .orderClassificationByTaskGroupType)
         try container.encodeIfPresent(self.orderScheduleId, forKey: .orderScheduleId)
         try container.encodeIfPresent(self.orderScheduleRunIdempotencyKey, forKey: .orderScheduleRunIdempotencyKey)
@@ -178,6 +187,7 @@ public struct Order1: Codable, Hashable, Sendable {
         try container.encode(self.shortId, forKey: .shortId)
         try container.encodeIfPresent(self.stagedAtTimestamp, forKey: .stagedAtTimestamp)
         try container.encodeIfPresent(self.status, forKey: .status)
+        try container.encodeIfPresent(self.taskDetails, forKey: .taskDetails)
         try container.encodeIfPresent(self.taskGroupDetails, forKey: .taskGroupDetails)
     }
 
@@ -203,6 +213,7 @@ public struct Order1: Codable, Hashable, Sendable {
         case lastDeliveryTaskCompletedAtTimestamp = "last_delivery_task_completed_at_timestamp"
         case offChrtReferenceId = "off_chrt_reference_id"
         case offChrtShipperOrgDataId = "off_chrt_shipper_org_data_id"
+        case offChrtShipperOrgDataIdFacetStr = "off_chrt_shipper_org_data_id__facet_str"
         case orderClassificationByTaskGroupType = "order_classification_by_task_group_type"
         case orderScheduleId = "order_schedule_id"
         case orderScheduleRunIdempotencyKey = "order_schedule_run_idempotency_key"
@@ -213,6 +224,7 @@ public struct Order1: Codable, Hashable, Sendable {
         case shortId = "short_id"
         case stagedAtTimestamp = "staged_at_timestamp"
         case status
+        case taskDetails = "task_details"
         case taskGroupDetails = "task_group_details"
     }
 }

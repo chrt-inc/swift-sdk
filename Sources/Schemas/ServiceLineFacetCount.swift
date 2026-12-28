@@ -1,32 +1,38 @@
 import Foundation
 
-public struct TableQueryPreflightErrorEvent: Codable, Hashable, Sendable {
-    public let message: String
+public struct ServiceLineFacetCount: Codable, Hashable, Sendable {
+    public let orderCount: Int
+    public let value: ServiceLineEnum
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
     public init(
-        message: String,
+        orderCount: Int,
+        value: ServiceLineEnum,
         additionalProperties: [String: JSONValue] = .init()
     ) {
-        self.message = message
+        self.orderCount = orderCount
+        self.value = value
         self.additionalProperties = additionalProperties
     }
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.decode(String.self, forKey: .message)
+        self.orderCount = try container.decode(Int.self, forKey: .orderCount)
+        self.value = try container.decode(ServiceLineEnum.self, forKey: .value)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
 
     public func encode(to encoder: Encoder) throws -> Void {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try encoder.encodeAdditionalProperties(self.additionalProperties)
-        try container.encode(self.message, forKey: .message)
+        try container.encode(self.orderCount, forKey: .orderCount)
+        try container.encode(self.value, forKey: .value)
     }
 
     /// Keys for encoding/decoding struct properties.
     enum CodingKeys: String, CodingKey, CaseIterable {
-        case message
+        case orderCount = "order_count"
+        case value
     }
 }

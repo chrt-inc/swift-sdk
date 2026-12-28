@@ -42,6 +42,39 @@ public final class TaskGroupsClient: Sendable {
         )
     }
 
+    /// Finds task groups the caller's provider org coordinates or executes (drafts only if it created them) whose short ID, order short ID, or off-CHRT reference ID equals or starts with the query (3+ characters), ignoring case and punctuation. Whole references rank first. | () -> (TaskGroupsSearchRes)
+    ///
+    /// ```swift
+    /// import Foundation
+    /// import Chrt
+    ///
+    /// private func main() async throws {
+    ///     let client = ChrtClient(token: "<token>")
+    ///
+    ///     _ = try await client.shipping.taskGroups.searchV1(
+    ///         query: "query",
+    ///         limit: 1
+    ///     )
+    /// }
+    ///
+    /// try await main()
+    /// ```
+    ///
+    /// - Parameter query: Task group reference, whole or its start
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func searchV1(query: String, limit: Int? = nil, requestOptions: RequestOptions? = nil) async throws -> TaskGroupsSearchRes {
+        return try await httpClient.performRequest(
+            method: .get,
+            path: "/shipping/task_groups/search/v1",
+            queryParams: [
+                "query": .string(query), 
+                "limit": limit.map { .int($0) }
+            ],
+            requestOptions: requestOptions,
+            responseType: TaskGroupsSearchRes.self
+        )
+    }
+
     /// Starts a task group by transitioning it from STAGED to IN_PROGRESS and syncing related order state. | () -> (bool)
     ///
     /// ```swift
@@ -95,40 +128,6 @@ public final class TaskGroupsClient: Sendable {
             ],
             requestOptions: requestOptions,
             responseType: [TaskMilesListItem].self
-        )
-    }
-
-    /// Returns matching task group short IDs, order short IDs, and off-CHRT order references. Searches non-draft task groups where the caller's provider org is the executor or the coordinator. | () -> (list[TaskGroupTypeaheadResult])
-    ///
-    /// ```swift
-    /// import Foundation
-    /// import Chrt
-    ///
-    /// private func main() async throws {
-    ///     let client = ChrtClient(token: "<token>")
-    ///
-    ///     _ = try await client.shipping.taskGroups.typeaheadV1(
-    ///         query: "query",
-    ///         limit: 1
-    ///     )
-    /// }
-    ///
-    /// try await main()
-    /// ```
-    ///
-    /// - Parameter query: Typeahead search query
-    /// - Parameter limit: Max results per field
-    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func typeaheadV1(query: String, limit: Int? = nil, requestOptions: RequestOptions? = nil) async throws -> [TaskGroupTypeaheadResult] {
-        return try await httpClient.performRequest(
-            method: .get,
-            path: "/shipping/task_groups/typeahead/v1",
-            queryParams: [
-                "query": .string(query), 
-                "limit": limit.map { .int($0) }
-            ],
-            requestOptions: requestOptions,
-            responseType: [TaskGroupTypeaheadResult].self
         )
     }
 }
