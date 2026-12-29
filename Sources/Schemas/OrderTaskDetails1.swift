@@ -10,6 +10,7 @@ public struct OrderTaskDetails1: Codable, Hashable, Sendable {
     /// The task's location only when it is a Point, which the radius filter needs; None for no location or any other geometry.
     public let locationPoint: Point?
     public let plannedWindows: [OrderTaskDetailsPlannedWindow1]?
+    public let shortId: String
     public let taskGroupId: String
     public let taskId: String
     /// Additional properties that are not explicitly defined in the schema
@@ -22,6 +23,7 @@ public struct OrderTaskDetails1: Codable, Hashable, Sendable {
         locationName: String? = nil,
         locationPoint: Point? = nil,
         plannedWindows: [OrderTaskDetailsPlannedWindow1]? = nil,
+        shortId: String,
         taskGroupId: String,
         taskId: String,
         additionalProperties: [String: JSONValue] = .init()
@@ -32,6 +34,7 @@ public struct OrderTaskDetails1: Codable, Hashable, Sendable {
         self.locationName = locationName
         self.locationPoint = locationPoint
         self.plannedWindows = plannedWindows
+        self.shortId = shortId
         self.taskGroupId = taskGroupId
         self.taskId = taskId
         self.additionalProperties = additionalProperties
@@ -45,6 +48,7 @@ public struct OrderTaskDetails1: Codable, Hashable, Sendable {
         self.locationName = try container.decodeIfPresent(String.self, forKey: .locationName)
         self.locationPoint = try container.decodeIfPresent(Point.self, forKey: .locationPoint)
         self.plannedWindows = try container.decodeIfPresent([OrderTaskDetailsPlannedWindow1].self, forKey: .plannedWindows)
+        self.shortId = try container.decode(String.self, forKey: .shortId)
         self.taskGroupId = try container.decode(String.self, forKey: .taskGroupId)
         self.taskId = try container.decode(String.self, forKey: .taskId)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
@@ -59,6 +63,7 @@ public struct OrderTaskDetails1: Codable, Hashable, Sendable {
         try container.encodeIfPresent(self.locationName, forKey: .locationName)
         try container.encodeIfPresent(self.locationPoint, forKey: .locationPoint)
         try container.encodeIfPresent(self.plannedWindows, forKey: .plannedWindows)
+        try container.encode(self.shortId, forKey: .shortId)
         try container.encode(self.taskGroupId, forKey: .taskGroupId)
         try container.encode(self.taskId, forKey: .taskId)
     }
@@ -71,6 +76,7 @@ public struct OrderTaskDetails1: Codable, Hashable, Sendable {
         case locationName = "location_name"
         case locationPoint = "location_point"
         case plannedWindows = "planned_windows"
+        case shortId = "short_id"
         case taskGroupId = "task_group_id"
         case taskId = "task_id"
     }

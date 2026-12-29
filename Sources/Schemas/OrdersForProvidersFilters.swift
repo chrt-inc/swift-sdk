@@ -1,37 +1,47 @@
 import Foundation
 
-/// Empty lists impose no constraint; values in one list match any of them.
+/// Every supplied field narrows the rows. An empty list or `None` doesn't filter.
 ///
-/// Filters on private fields match only if the caller's organization can see
-/// the field on that order.
+/// Values in one list are OR: `order_statuses: ["staged", "in_progress"]` matches either.
+/// Fields are AND: adding `service_lines: ["routed"]` keeps only routed ones of those.
 public struct OrdersForProvidersFilters: Codable, Hashable, Sendable {
+    /// Matches orders the caller's org coordinates assigned to any of these users.
     public let coordinatorAssignedUserIds: [String]?
+    /// Matches orders the caller's org coordinates assigned to any of these departments.
     public let coordinatorDepartmentIds: [String]?
-    /// Matches any supplied label exactly, only on orders the caller's organization coordinates.
+    /// Matches orders the caller's org coordinates that have any of these labels. Exact match: `Rush` doesn't match `rush` or `Rush AM`.
     public let coordinatorLabels: [String]?
+    /// Matches orders coordinated by any of these orgs. Example: an executor passing `[Zed]` gets the orders Zed coordinates where the executor runs a task group.
     public let coordinatorOrgIds: [String]?
+    /// Matches orders the caller's org coordinates billed to any of these shipper accounts.
     public let coordinatorShipperAccountIds: [String]?
+    /// Matches a task group the caller's org executes that is assigned to any of these departments.
     public let executorDepartmentIds: [String]?
-    /// Matches any of these drivers, on a task group the caller's organization executes.
+    /// Matches a task group the caller's org executes that is assigned to any of these drivers.
     public let executorDriverIds: [String]?
-    /// Matches any supplied label exactly, on a task group the caller's organization executes.
+    /// Matches a task group the caller's org executes that has any of these labels. Exact match: `Rush` doesn't match `rush` or `Rush AM`.
     public let executorLabels: [String]?
-    /// Matches task groups executed by the caller's organization.
+    /// Matches the status of a task group the caller's org executes. Other executors' task groups never match.
     public let executorTaskGroupStatuses: [TaskGroupStatusEnum1]?
-    /// Matches an order with a task group executed by any of these parties. The caller's own organization matches its task groups on any visible order; other executors match only on orders the caller's organization coordinates.
+    /// Matches orders with a task group executed by any of these parties. The caller's own org always matches its own task groups. Another executor matches only on orders the caller's org coordinates. Example: the caller coordinates order A (leg run by Acme) and runs a leg on order B (other leg run by Acme). `executors: [Acme]` returns A only; `executors: [caller's org]` returns B.
     public let executors: [OrdersForProvidersPartyRef]?
-    /// Matches a visible task group flying this flight: any task group on an order the caller's organization coordinates, or one it executes.
+    /// Matches orders with a task group on this flight. On orders the caller's org coordinates, any task group counts. On other orders, only task groups the caller's org executes count.
     public let flight: OrdersForProvidersFlightFilter?
+    /// `true`: orders with at least one invoice. `false`: orders with none.
     public let hasInvoice: Bool?
+    /// Matches the order's one classification: OBC if any task group is OBC, else cargo-on-flight if any is, else ground.
     public let orderClassificationByTaskGroupType: [TaskGroupTypeEnum1]?
+    /// Only these orders.
     public let orderIds: [String]?
     /// Matches the order's status.
     public let orderStatuses: [OrderStatusEnum1]?
-    /// Role of the caller's organization on the order. Omit to include both roles.
+    /// `coordinator`: only orders the caller's org coordinates. `executor`: only orders where the caller's org executes a task group. Omit for both.
     public let providerRole: OrderProviderRoleEnum?
-    /// Matches an order whose short ID, off-CHRT reference ID, or AWB number equals or starts with this text (3+ characters), ignoring case and punctuation, as in `GET /shipping/orders/search/v1`. Searched on every request, so new orders match; over 1000 matching orders returns 422.
+    /// Matches orders whose short ID, off-CHRT reference ID, AWB number, or task or task group short ID equals or starts with this text. Ignores case and punctuation: `po-2026` matches `PO2026.A`, `1234567890` matches task `12345-67890`. A prefix needs 3+ characters. An executor matches only task IDs on its own task groups. More than 1000 matching orders returns 422.
     public let referenceText: String?
+    /// Matches the order's service line.
     public let serviceLines: [ServiceLineEnum]?
+    /// Matches orders the caller's org coordinates whose shipper is any of these.
     public let shippers: [OrdersForProvidersPartyRef]?
     /// Range on one order lifecycle timestamp.
     public let timeRange: OrdersForProvidersOrderTimeRange?

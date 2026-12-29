@@ -13697,8 +13697,8 @@ try await main()
 </dl>
 </details>
 
-## Library TableViews
-<details><summary><code>client.library.tableViews.<a href="/Sources/Resources/Library/TableViews/TableViewsClient.swift">createV1</a>(request: Requests.TableViewClientCreate1, requestOptions: RequestOptions?) -> TableView1</code></summary>
+## Library ProviderOrdersTableViews
+<details><summary><code>client.library.providerOrdersTableViews.<a href="/Sources/Resources/Library/ProviderOrdersTableViews/ProviderOrdersTableViewsClient.swift">createV1</a>(request: Requests.ProviderOrdersTableViewClientCreate1, requestOptions: RequestOptions?) -> ProviderOrdersTableView1</code></summary>
 <dl>
 <dd>
 
@@ -13710,7 +13710,7 @@ try await main()
 <dl>
 <dd>
 
-Saves a provider orders query and column layout for the caller's organization. | (TableViewClientCreate1) -> (TableView1)
+Saves a provider Orders table query and column layout for the caller's organization. | (ProviderOrdersTableViewClientCreate1) -> (ProviderOrdersTableView1)
 </dd>
 </dl>
 </dd>
@@ -13731,15 +13731,14 @@ import Chrt
 private func main() async throws {
     let client = ChrtClient(token: "<token>")
 
-    _ = try await client.library.tableViews.createV1(request: .init(
+    _ = try await client.library.providerOrdersTableViews.createV1(request: .init(
         name: "name",
         query: OrdersForProvidersTableReq(
             expand: OrderAndTaskGroupExpandedReq(
 
             )
         ),
-        schemaVersion: 1,
-        table: .ordersForProviderOperators
+        schemaVersion: 1
     ))
 }
 
@@ -13758,7 +13757,7 @@ try await main()
 <dl>
 <dd>
 
-**request:** `Requests.TableViewClientCreate1` 
+**request:** `Requests.ProviderOrdersTableViewClientCreate1` 
     
 </dd>
 </dl>
@@ -13778,7 +13777,7 @@ try await main()
 </dl>
 </details>
 
-<details><summary><code>client.library.tableViews.<a href="/Sources/Resources/Library/TableViews/TableViewsClient.swift">deleteV1</a>(tableViewId: String, requestOptions: RequestOptions?) -> Bool</code></summary>
+<details><summary><code>client.library.providerOrdersTableViews.<a href="/Sources/Resources/Library/ProviderOrdersTableViews/ProviderOrdersTableViewsClient.swift">deleteV1</a>(providerOrdersTableViewId: String, requestOptions: RequestOptions?) -> Bool</code></summary>
 <dl>
 <dd>
 
@@ -13790,7 +13789,7 @@ try await main()
 <dl>
 <dd>
 
-Deletes a table view created by the caller. | () -> (bool)
+Deletes a provider Orders table view created by the caller. | () -> (bool)
 </dd>
 </dl>
 </dd>
@@ -13811,7 +13810,7 @@ import Chrt
 private func main() async throws {
     let client = ChrtClient(token: "<token>")
 
-    _ = try await client.library.tableViews.deleteV1(tableViewId: "table_view_id")
+    _ = try await client.library.providerOrdersTableViews.deleteV1(providerOrdersTableViewId: "provider_orders_table_view_id")
 }
 
 try await main()
@@ -13829,7 +13828,7 @@ try await main()
 <dl>
 <dd>
 
-**tableViewId:** `String` 
+**providerOrdersTableViewId:** `String` 
     
 </dd>
 </dl>
@@ -13849,7 +13848,7 @@ try await main()
 </dl>
 </details>
 
-<details><summary><code>client.library.tableViews.<a href="/Sources/Resources/Library/TableViews/TableViewsClient.swift">listV1</a>(sortBy: TableViewSortByEnum?, sortOrder: SortOrderEnum?, page: Int?, pageSize: Int?, filterTable: [TableViewTableEnum1]?, filterCreatedByUserId: String?, filterLastEditedByUserId: String?, filterCreatedAtTimestampGte: Date?, filterCreatedAtTimestampLte: Date?, filterLastEditedAtTimestampGte: Date?, filterLastEditedAtTimestampLte: Date?, requestOptions: RequestOptions?) -> TableViewListRes</code></summary>
+<details><summary><code>client.library.providerOrdersTableViews.<a href="/Sources/Resources/Library/ProviderOrdersTableViews/ProviderOrdersTableViewsClient.swift">listV1</a>(sortBy: ProviderOrdersTableViewSortByEnum?, sortOrder: SortOrderEnum?, page: Int?, pageSize: Int?, filterCreatedByUserId: String?, filterLastEditedByUserId: String?, filterCreatedAtTimestampGte: Date?, filterCreatedAtTimestampLte: Date?, filterLastEditedAtTimestampGte: Date?, filterLastEditedAtTimestampLte: Date?, requestOptions: RequestOptions?) -> ProviderOrdersTableViewListRes</code></summary>
 <dl>
 <dd>
 
@@ -13861,7 +13860,7 @@ try await main()
 <dl>
 <dd>
 
-Lists table views for the caller's organization with filtering, sorting, and pagination. | () -> (TableViewListRes)
+Lists provider Orders table views in the caller's organization with filtering, sorting, and pagination. | () -> (ProviderOrdersTableViewListRes)
 </dd>
 </dl>
 </dd>
@@ -13882,14 +13881,11 @@ import Chrt
 private func main() async throws {
     let client = ChrtClient(token: "<token>")
 
-    _ = try await client.library.tableViews.listV1(
+    _ = try await client.library.providerOrdersTableViews.listV1(
         sortBy: .name,
         sortOrder: .asc,
         page: 1,
         pageSize: 1,
-        filterTable: [
-            .ordersForProviderOperators
-        ],
         filterCreatedByUserId: "filter_created_by_user_id",
         filterLastEditedByUserId: "filter_last_edited_by_user_id",
         filterCreatedAtTimestampGte: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
@@ -13914,7 +13910,7 @@ try await main()
 <dl>
 <dd>
 
-**sortBy:** `TableViewSortByEnum?` — Field to sort by
+**sortBy:** `ProviderOrdersTableViewSortByEnum?` — Field to sort by
     
 </dd>
 </dl>
@@ -13939,14 +13935,6 @@ try await main()
 <dd>
 
 **pageSize:** `Int?` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**filterTable:** `[TableViewTableEnum1]?` — Filter by target UI table(s)
     
 </dd>
 </dl>
@@ -14014,7 +14002,7 @@ try await main()
 </dl>
 </details>
 
-<details><summary><code>client.library.tableViews.<a href="/Sources/Resources/Library/TableViews/TableViewsClient.swift">updateV1</a>(tableViewId: String, request: Requests.TableViewClientUpdate1, requestOptions: RequestOptions?) -> TableView1</code></summary>
+<details><summary><code>client.library.providerOrdersTableViews.<a href="/Sources/Resources/Library/ProviderOrdersTableViews/ProviderOrdersTableViewsClient.swift">updateV1</a>(providerOrdersTableViewId: String, request: Requests.ProviderOrdersTableViewClientUpdate1, requestOptions: RequestOptions?) -> ProviderOrdersTableView1</code></summary>
 <dl>
 <dd>
 
@@ -14026,7 +14014,7 @@ try await main()
 <dl>
 <dd>
 
-Updates a table view created by the caller and replaces its query when provided. | (TableViewClientUpdate1) -> (TableView1)
+Updates a provider Orders table view created by the caller and replaces its query when provided. | (ProviderOrdersTableViewClientUpdate1) -> (ProviderOrdersTableView1)
 </dd>
 </dl>
 </dd>
@@ -14047,8 +14035,8 @@ import Chrt
 private func main() async throws {
     let client = ChrtClient(token: "<token>")
 
-    _ = try await client.library.tableViews.updateV1(
-        tableViewId: "table_view_id",
+    _ = try await client.library.providerOrdersTableViews.updateV1(
+        providerOrdersTableViewId: "provider_orders_table_view_id",
         request: .init()
     )
 }
@@ -14068,7 +14056,7 @@ try await main()
 <dl>
 <dd>
 
-**tableViewId:** `String` 
+**providerOrdersTableViewId:** `String` 
     
 </dd>
 </dl>
@@ -14076,7 +14064,7 @@ try await main()
 <dl>
 <dd>
 
-**request:** `Requests.TableViewClientUpdate1` 
+**request:** `Requests.ProviderOrdersTableViewClientUpdate1` 
     
 </dd>
 </dl>
@@ -14096,7 +14084,7 @@ try await main()
 </dl>
 </details>
 
-<details><summary><code>client.library.tableViews.<a href="/Sources/Resources/Library/TableViews/TableViewsClient.swift">getV1</a>(tableViewId: String, table: TableViewTableEnum1?, requestOptions: RequestOptions?) -> TableView1</code></summary>
+<details><summary><code>client.library.providerOrdersTableViews.<a href="/Sources/Resources/Library/ProviderOrdersTableViews/ProviderOrdersTableViewsClient.swift">getV1</a>(providerOrdersTableViewId: String, requestOptions: RequestOptions?) -> ProviderOrdersTableView1</code></summary>
 <dl>
 <dd>
 
@@ -14108,7 +14096,7 @@ try await main()
 <dl>
 <dd>
 
-Retrieves a table view for the caller's organization, optionally requiring it to match a UI table. | () -> (TableView1)
+Retrieves a provider Orders table view in the caller's organization. | () -> (ProviderOrdersTableView1)
 </dd>
 </dl>
 </dd>
@@ -14129,10 +14117,7 @@ import Chrt
 private func main() async throws {
     let client = ChrtClient(token: "<token>")
 
-    _ = try await client.library.tableViews.getV1(
-        tableViewId: "table_view_id",
-        table: .ordersForProviderOperators
-    )
+    _ = try await client.library.providerOrdersTableViews.getV1(providerOrdersTableViewId: "provider_orders_table_view_id")
 }
 
 try await main()
@@ -14150,15 +14135,7 @@ try await main()
 <dl>
 <dd>
 
-**tableViewId:** `String` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**table:** `TableViewTableEnum1?` — Expected UI table for the table view; returns 404 on mismatch
+**providerOrdersTableViewId:** `String` 
     
 </dd>
 </dl>
@@ -36433,7 +36410,7 @@ try await main()
 <dl>
 <dd>
 
-Finds visible orders whose short ID, off-CHRT reference ID, or AWB number equals or starts with the query (3+ characters), ignoring case and punctuation; an AWB serial without the airline prefix also matches. Whole references rank first. | () -> (OrdersSearchRes)
+Finds visible orders whose short ID, off-CHRT reference ID, AWB number, or task or task group short ID equals or starts with the query (3+ characters), ignoring case and punctuation; an AWB serial without the airline prefix also matches. An executor matches only task IDs on its own task groups. Whole references rank first. | () -> (OrdersSearchRes)
 </dd>
 </dl>
 </dd>
@@ -36657,7 +36634,7 @@ try await main()
 <dl>
 <dd>
 
-Suggests provider Orders table filters for typed text: orders by reference, a reference prefix, labels, a flight number, and visible stops by name or address, at most five per group. | () -> (OrdersTableSuggestRes)
+Suggests provider Orders table filters for typed text: orders by reference (including task and task group short IDs), a reference prefix, labels, a flight number, and visible stops by name or address, at most five per group. | () -> (OrdersTableSuggestRes)
 </dd>
 </dl>
 </dd>

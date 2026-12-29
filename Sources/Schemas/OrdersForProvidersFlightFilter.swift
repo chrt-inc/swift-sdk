@@ -1,9 +1,9 @@
 import Foundation
 
-/// Match a task group with a flight leg matching every supplied field.
+/// Matches a task group with a flight leg matching every supplied field.
 ///
-/// Supply at least one field. Over 1000 matching task groups, counted across all
-/// organizations, returns 422; narrow the departure range.
+/// Supply at least one field. More than 1000 of the caller's task groups
+/// matching returns 422; narrow the departure range.
 public struct OrdersForProvidersFlightFilter: Codable, Hashable, Sendable {
     /// Exclusive end on the scheduled departure.
     public let departureEndOffsetSeconds: Int?

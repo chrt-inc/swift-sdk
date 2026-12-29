@@ -42,7 +42,22 @@ import Chrt
                             "created_by_user_id": "created_by_user_id",
                             "draft_started_at_timestamp": "2024-01-15T09:30:00Z",
                             "schema_version": 1,
-                            "short_id": "1234-5678"
+                            "short_id": "1234-5678",
+                            "task_details": [
+                              {
+                                "short_id": "12345-67890",
+                                "task_group_id": "task_group_id",
+                                "task_id": "task_id"
+                              }
+                            ],
+                            "task_group_details": [
+                              {
+                                "status": "draft",
+                                "task_group_id": "task_group_id",
+                                "task_group_short_id": "123-456-789",
+                                "task_group_type": "chrt_ground_provider"
+                              }
+                            ]
                           },
                           "task": {
                             "_id": "_id",
@@ -137,7 +152,22 @@ import Chrt
                                 createdByUserId: "created_by_user_id",
                                 draftStartedAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
                                 schemaVersion: 1,
-                                shortId: "1234-5678"
+                                shortId: "1234-5678",
+                                taskDetails: Optional([
+                                    OrderTaskDetails1(
+                                        shortId: "12345-67890",
+                                        taskGroupId: "task_group_id",
+                                        taskId: "task_id"
+                                    )
+                                ]),
+                                taskGroupDetails: Optional([
+                                    OrderTaskGroupExecutorDetails1(
+                                        status: TaskGroupStatusEnum1.draft,
+                                        taskGroupId: "task_group_id",
+                                        taskGroupShortId: "123-456-789",
+                                        taskGroupType: TaskGroupTypeEnum1.chrtGroundProvider
+                                    )
+                                ])
                             )),
                             task: Optional(Task1(
                                 id: "_id",
@@ -326,7 +356,22 @@ import Chrt
                         "created_by_user_id": "created_by_user_id",
                         "draft_started_at_timestamp": "2024-01-15T09:30:00Z",
                         "schema_version": 1,
-                        "short_id": "1234-5678"
+                        "short_id": "1234-5678",
+                        "task_details": [
+                          {
+                            "short_id": "12345-67890",
+                            "task_group_id": "task_group_id",
+                            "task_id": "task_id"
+                          }
+                        ],
+                        "task_group_details": [
+                          {
+                            "status": "draft",
+                            "task_group_id": "task_group_id",
+                            "task_group_short_id": "123-456-789",
+                            "task_group_type": "chrt_ground_provider"
+                          }
+                        ]
                       },
                       "task": {
                         "_id": "_id",
@@ -536,7 +581,22 @@ import Chrt
                         createdByUserId: "created_by_user_id",
                         draftStartedAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
                         schemaVersion: 1,
-                        shortId: "1234-5678"
+                        shortId: "1234-5678",
+                        taskDetails: Optional([
+                            OrderTaskDetails1(
+                                shortId: "12345-67890",
+                                taskGroupId: "task_group_id",
+                                taskId: "task_id"
+                            )
+                        ]),
+                        taskGroupDetails: Optional([
+                            OrderTaskGroupExecutorDetails1(
+                                status: TaskGroupStatusEnum1.draft,
+                                taskGroupId: "task_group_id",
+                                taskGroupShortId: "123-456-789",
+                                taskGroupType: TaskGroupTypeEnum1.chrtGroundProvider
+                            )
+                        ])
                     )),
                     task: Optional(Task1(
                         id: "_id",

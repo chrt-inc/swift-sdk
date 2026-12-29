@@ -2,7 +2,7 @@ import Foundation
 import Testing
 import Chrt
 
-@Suite("TableViewsClient Wire Tests") struct TableViewsClientWireTests {
+@Suite("ProviderOrdersTableViewsClient Wire Tests") struct ProviderOrdersTableViewsClientWireTests {
     @Test func createV11() async throws -> Void {
         let stub = HTTPStub()
         stub.setResponse(
@@ -125,8 +125,7 @@ import Chrt
                       }
                     }
                   },
-                  "schema_version": 1,
-                  "table": "orders_for_provider_operators"
+                  "schema_version": 1
                 }
                 """#.utf8
             )
@@ -136,7 +135,7 @@ import Chrt
             token: "<token>",
             urlSession: stub.urlSession
         )
-        let expectedResponse = TableView1(
+        let expectedResponse = ProviderOrdersTableView1(
             id: "_id",
             agGridColumnState: Optional([
                 TableViewAgGridColumnState1(
@@ -261,10 +260,9 @@ import Chrt
                     ))
                 ))
             ),
-            schemaVersion: 1,
-            table: .ordersForProviderOperators
+            schemaVersion: 1
         )
-        let response = try await client.library.tableViews.createV1(
+        let response = try await client.library.providerOrdersTableViews.createV1(
             request: .init(
                 name: "name",
                 query: OrdersForProvidersTableReq(
@@ -272,8 +270,7 @@ import Chrt
 
                     )
                 ),
-                schemaVersion: 1,
-                table: .ordersForProviderOperators
+                schemaVersion: 1
             ),
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
         )
@@ -295,8 +292,8 @@ import Chrt
             urlSession: stub.urlSession
         )
         let expectedResponse = true
-        let response = try await client.library.tableViews.deleteV1(
-            tableViewId: "table_view_id",
+        let response = try await client.library.providerOrdersTableViews.deleteV1(
+            providerOrdersTableViewId: "provider_orders_table_view_id",
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
         )
         try #require(response == expectedResponse)
@@ -326,8 +323,7 @@ import Chrt
                       "query": {
                         "expand": {}
                       },
-                      "schema_version": 1,
-                      "table": "orders_for_provider_operators"
+                      "schema_version": 1
                     }
                   ],
                   "total_count": 1
@@ -340,9 +336,9 @@ import Chrt
             token: "<token>",
             urlSession: stub.urlSession
         )
-        let expectedResponse = TableViewListRes(
+        let expectedResponse = ProviderOrdersTableViewListRes(
             items: [
-                TableView1(
+                ProviderOrdersTableView1(
                     id: "_id",
                     agGridColumnState: Optional([
                         TableViewAgGridColumnState1(
@@ -361,20 +357,16 @@ import Chrt
 
                         )
                     ),
-                    schemaVersion: 1,
-                    table: .ordersForProviderOperators
+                    schemaVersion: 1
                 )
             ],
             totalCount: 1
         )
-        let response = try await client.library.tableViews.listV1(
+        let response = try await client.library.providerOrdersTableViews.listV1(
             sortBy: .name,
             sortOrder: .asc,
             page: 1,
             pageSize: 1,
-            filterTable: [
-                .ordersForProviderOperators
-            ],
             filterCreatedByUserId: "filter_created_by_user_id",
             filterLastEditedByUserId: "filter_last_edited_by_user_id",
             filterCreatedAtTimestampGte: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
@@ -508,8 +500,7 @@ import Chrt
                       }
                     }
                   },
-                  "schema_version": 1,
-                  "table": "orders_for_provider_operators"
+                  "schema_version": 1
                 }
                 """#.utf8
             )
@@ -519,7 +510,7 @@ import Chrt
             token: "<token>",
             urlSession: stub.urlSession
         )
-        let expectedResponse = TableView1(
+        let expectedResponse = ProviderOrdersTableView1(
             id: "_id",
             agGridColumnState: Optional([
                 TableViewAgGridColumnState1(
@@ -644,11 +635,10 @@ import Chrt
                     ))
                 ))
             ),
-            schemaVersion: 1,
-            table: .ordersForProviderOperators
+            schemaVersion: 1
         )
-        let response = try await client.library.tableViews.updateV1(
-            tableViewId: "table_view_id",
+        let response = try await client.library.providerOrdersTableViews.updateV1(
+            providerOrdersTableViewId: "provider_orders_table_view_id",
             request: .init(),
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
         )
@@ -777,8 +767,7 @@ import Chrt
                       }
                     }
                   },
-                  "schema_version": 1,
-                  "table": "orders_for_provider_operators"
+                  "schema_version": 1
                 }
                 """#.utf8
             )
@@ -788,7 +777,7 @@ import Chrt
             token: "<token>",
             urlSession: stub.urlSession
         )
-        let expectedResponse = TableView1(
+        let expectedResponse = ProviderOrdersTableView1(
             id: "_id",
             agGridColumnState: Optional([
                 TableViewAgGridColumnState1(
@@ -913,12 +902,10 @@ import Chrt
                     ))
                 ))
             ),
-            schemaVersion: 1,
-            table: .ordersForProviderOperators
+            schemaVersion: 1
         )
-        let response = try await client.library.tableViews.getV1(
-            tableViewId: "table_view_id",
-            table: .ordersForProviderOperators,
+        let response = try await client.library.providerOrdersTableViews.getV1(
+            providerOrdersTableViewId: "provider_orders_table_view_id",
             requestOptions: RequestOptions(additionalHeaders: stub.headers)
         )
         try #require(response == expectedResponse)

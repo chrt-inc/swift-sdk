@@ -1,6 +1,6 @@
 import Foundation
 
-public enum TableViewSortByEnum: RawRepresentable, Codable, Hashable, CaseIterable, Sendable {
+public enum ProviderOrdersTableViewSortByEnum: RawRepresentable, Codable, Hashable, CaseIterable, Sendable {
     case name
     case createdAtTimestamp
     case lastEditedAtTimestamp

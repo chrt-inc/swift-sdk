@@ -1,11 +1,11 @@
 import Foundation
 
 public final class LibraryClient: Sendable {
-    public let tableViews: TableViewsClient
+    public let providerOrdersTableViews: ProviderOrdersTableViewsClient
     private let httpClient: HTTPClient
 
     init(config: ClientConfig) {
-        self.tableViews = TableViewsClient(config: config)
+        self.providerOrdersTableViews = ProviderOrdersTableViewsClient(config: config)
         self.httpClient = HTTPClient(config: config)
     }
 }

@@ -1,13 +1,13 @@
 import Foundation
 
-public struct TableViewListRes: Codable, Hashable, Sendable {
-    public let items: [TableView1]
+public struct ProviderOrdersTableViewListRes: Codable, Hashable, Sendable {
+    public let items: [ProviderOrdersTableView1]
     public let totalCount: Int
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
     public init(
-        items: [TableView1],
+        items: [ProviderOrdersTableView1],
         totalCount: Int,
         additionalProperties: [String: JSONValue] = .init()
     ) {
@@ -18,7 +18,7 @@ public struct TableViewListRes: Codable, Hashable, Sendable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.items = try container.decode([TableView1].self, forKey: .items)
+        self.items = try container.decode([ProviderOrdersTableView1].self, forKey: .items)
         self.totalCount = try container.decode(Int.self, forKey: .totalCount)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }

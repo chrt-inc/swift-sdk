@@ -1,6 +1,9 @@
 import Foundation
 
-/// One party, on CHRT (`org_id`) or off CHRT (`off_chrt_org_data_id`).
+/// One party: an org on CHRT (`org_id`) or an off-CHRT org (`off_chrt_org_data_id`), never both.
+///
+/// Filters take a list of these, so one filter can mix both kinds:
+/// `[{"org_id": "org_A"}, {"off_chrt_org_data_id": "665f..."}]`.
 public struct OrdersForProvidersPartyRef: Codable, Hashable, Sendable {
     public let offChrtOrgDataId: String?
     /// Must be a string starting with `org_`

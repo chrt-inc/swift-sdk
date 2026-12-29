@@ -275,7 +275,7 @@ public final class ShippingOrdersClient: Sendable {
         )
     }
 
-    /// Finds visible orders whose short ID, off-CHRT reference ID, or AWB number equals or starts with the query (3+ characters), ignoring case and punctuation; an AWB serial without the airline prefix also matches. Whole references rank first. | () -> (OrdersSearchRes)
+    /// Finds visible orders whose short ID, off-CHRT reference ID, AWB number, or task or task group short ID equals or starts with the query (3+ characters), ignoring case and punctuation; an AWB serial without the airline prefix also matches. An executor matches only task IDs on its own task groups. Whole references rank first. | () -> (OrdersSearchRes)
     ///
     /// ```swift
     /// import Foundation
@@ -358,7 +358,7 @@ public final class ShippingOrdersClient: Sendable {
         )
     }
 
-    /// Suggests provider Orders table filters for typed text: orders by reference, a reference prefix, labels, a flight number, and visible stops by name or address, at most five per group. | () -> (OrdersTableSuggestRes)
+    /// Suggests provider Orders table filters for typed text: orders by reference (including task and task group short IDs), a reference prefix, labels, a flight number, and visible stops by name or address, at most five per group. | () -> (OrdersTableSuggestRes)
     ///
     /// ```swift
     /// import Foundation

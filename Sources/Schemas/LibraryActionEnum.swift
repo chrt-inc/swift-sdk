@@ -1,34 +1,34 @@
 import Foundation
 
 public enum LibraryActionEnum: RawRepresentable, Codable, Hashable, CaseIterable, Sendable {
-    case listTableViews
-    case createTableView
-    case readTableView
-    case updateTableView
-    case deleteTableView
+    case listProviderOrdersTableViews
+    case createProviderOrdersTableView
+    case readProviderOrdersTableView
+    case updateProviderOrdersTableView
+    case deleteProviderOrdersTableView
     /// A value this version of the SDK does not recognize, such as one the API added later.
     case __unknown(String)
 
-    public static let allCases: [Self] = [.listTableViews, .createTableView, .readTableView, .updateTableView, .deleteTableView]
+    public static let allCases: [Self] = [.listProviderOrdersTableViews, .createProviderOrdersTableView, .readProviderOrdersTableView, .updateProviderOrdersTableView, .deleteProviderOrdersTableView]
 
     public init(rawValue: String) {
         switch rawValue {
-        case "listTableViews": self = .listTableViews
-        case "createTableView": self = .createTableView
-        case "readTableView": self = .readTableView
-        case "updateTableView": self = .updateTableView
-        case "deleteTableView": self = .deleteTableView
+        case "listProviderOrdersTableViews": self = .listProviderOrdersTableViews
+        case "createProviderOrdersTableView": self = .createProviderOrdersTableView
+        case "readProviderOrdersTableView": self = .readProviderOrdersTableView
+        case "updateProviderOrdersTableView": self = .updateProviderOrdersTableView
+        case "deleteProviderOrdersTableView": self = .deleteProviderOrdersTableView
         default: self = .__unknown(rawValue)
         }
     }
 
     public var rawValue: String {
         switch self {
-        case .listTableViews: return "listTableViews"
-        case .createTableView: return "createTableView"
-        case .readTableView: return "readTableView"
-        case .updateTableView: return "updateTableView"
-        case .deleteTableView: return "deleteTableView"
+        case .listProviderOrdersTableViews: return "listProviderOrdersTableViews"
+        case .createProviderOrdersTableView: return "createProviderOrdersTableView"
+        case .readProviderOrdersTableView: return "readProviderOrdersTableView"
+        case .updateProviderOrdersTableView: return "updateProviderOrdersTableView"
+        case .deleteProviderOrdersTableView: return "deleteProviderOrdersTableView"
         case .__unknown(let rawValue): return rawValue
         }
     }

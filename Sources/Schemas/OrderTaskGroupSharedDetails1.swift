@@ -6,6 +6,7 @@ public struct OrderTaskGroupSharedDetails1: Codable, Hashable, Sendable {
     public let offChrtExecutorOrgDataId: String?
     public let status: TaskGroupStatusEnum1
     public let taskGroupId: String
+    public let taskGroupShortId: String
     public let taskGroupType: TaskGroupTypeEnum1
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
@@ -15,6 +16,7 @@ public struct OrderTaskGroupSharedDetails1: Codable, Hashable, Sendable {
         offChrtExecutorOrgDataId: String? = nil,
         status: TaskGroupStatusEnum1,
         taskGroupId: String,
+        taskGroupShortId: String,
         taskGroupType: TaskGroupTypeEnum1,
         additionalProperties: [String: JSONValue] = .init()
     ) {
@@ -22,6 +24,7 @@ public struct OrderTaskGroupSharedDetails1: Codable, Hashable, Sendable {
         self.offChrtExecutorOrgDataId = offChrtExecutorOrgDataId
         self.status = status
         self.taskGroupId = taskGroupId
+        self.taskGroupShortId = taskGroupShortId
         self.taskGroupType = taskGroupType
         self.additionalProperties = additionalProperties
     }
@@ -32,6 +35,7 @@ public struct OrderTaskGroupSharedDetails1: Codable, Hashable, Sendable {
         self.offChrtExecutorOrgDataId = try container.decodeIfPresent(String.self, forKey: .offChrtExecutorOrgDataId)
         self.status = try container.decode(TaskGroupStatusEnum1.self, forKey: .status)
         self.taskGroupId = try container.decode(String.self, forKey: .taskGroupId)
+        self.taskGroupShortId = try container.decode(String.self, forKey: .taskGroupShortId)
         self.taskGroupType = try container.decode(TaskGroupTypeEnum1.self, forKey: .taskGroupType)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
@@ -43,6 +47,7 @@ public struct OrderTaskGroupSharedDetails1: Codable, Hashable, Sendable {
         try container.encodeIfPresent(self.offChrtExecutorOrgDataId, forKey: .offChrtExecutorOrgDataId)
         try container.encode(self.status, forKey: .status)
         try container.encode(self.taskGroupId, forKey: .taskGroupId)
+        try container.encode(self.taskGroupShortId, forKey: .taskGroupShortId)
         try container.encode(self.taskGroupType, forKey: .taskGroupType)
     }
 
@@ -52,6 +57,7 @@ public struct OrderTaskGroupSharedDetails1: Codable, Hashable, Sendable {
         case offChrtExecutorOrgDataId = "off_chrt_executor_org_data_id"
         case status
         case taskGroupId = "task_group_id"
+        case taskGroupShortId = "task_group_short_id"
         case taskGroupType = "task_group_type"
     }
 }

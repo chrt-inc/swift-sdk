@@ -154,6 +154,7 @@ import Chrt
                       {
                         "status": "draft",
                         "task_group_id": "task_group_id",
+                        "task_group_short_id": "123-456-789",
                         "task_group_type": "chrt_ground_provider"
                       }
                     ]
@@ -447,6 +448,7 @@ import Chrt
                     OrderTaskGroupExecutorDetails1(
                         status: TaskGroupStatusEnum1.draft,
                         taskGroupId: "task_group_id",
+                        taskGroupShortId: "123-456-789",
                         taskGroupType: TaskGroupTypeEnum1.chrtGroundProvider
                     )
                 ])
@@ -669,6 +671,7 @@ import Chrt
                       {
                         "status": "draft",
                         "task_group_id": "task_group_id",
+                        "task_group_short_id": "123-456-789",
                         "task_group_type": "chrt_ground_provider"
                       }
                     ]
@@ -889,6 +892,7 @@ import Chrt
                     OrderTaskGroupSharedDetails1(
                         status: TaskGroupStatusEnum1.draft,
                         taskGroupId: "task_group_id",
+                        taskGroupShortId: "123-456-789",
                         taskGroupType: TaskGroupTypeEnum1.chrtGroundProvider
                     )
                 ])
@@ -1087,7 +1091,15 @@ import Chrt
                         "created_by_org_id": "created_by_org_id",
                         "draft_started_at_timestamp": "2024-01-15T09:30:00Z",
                         "schema_version": 1,
-                        "short_id": "1234-5678"
+                        "short_id": "1234-5678",
+                        "task_group_details": [
+                          {
+                            "status": "draft",
+                            "task_group_id": "task_group_id",
+                            "task_group_short_id": "123-456-789",
+                            "task_group_type": "chrt_ground_provider"
+                          }
+                        ]
                       },
                       "provider_roles": [
                         "coordinator"
@@ -1251,7 +1263,15 @@ import Chrt
                         createdByOrgId: "created_by_org_id",
                         draftStartedAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
                         schemaVersion: 1,
-                        shortId: "1234-5678"
+                        shortId: "1234-5678",
+                        taskGroupDetails: Optional([
+                            OrderTaskGroupExecutorDetails1(
+                                status: TaskGroupStatusEnum1.draft,
+                                taskGroupId: "task_group_id",
+                                taskGroupShortId: "123-456-789",
+                                taskGroupType: TaskGroupTypeEnum1.chrtGroundProvider
+                            )
+                        ])
                     ),
                     providerRoles: [
                         OrderProviderRoleEnum.coordinator
@@ -1388,7 +1408,15 @@ import Chrt
                         "created_by_user_id": "created_by_user_id",
                         "draft_started_at_timestamp": "2024-01-15T09:30:00Z",
                         "schema_version": 1,
-                        "short_id": "1234-5678"
+                        "short_id": "1234-5678",
+                        "task_group_details": [
+                          {
+                            "status": "draft",
+                            "task_group_id": "task_group_id",
+                            "task_group_short_id": "123-456-789",
+                            "task_group_type": "chrt_ground_provider"
+                          }
+                        ]
                       },
                       "shipper_org_company_name": "shipper_org_company_name",
                       "task_groups_expanded": [
@@ -1516,7 +1544,15 @@ import Chrt
                         createdByUserId: "created_by_user_id",
                         draftStartedAtTimestamp: try! Date("2024-01-15T09:30:00Z", strategy: .iso8601),
                         schemaVersion: 1,
-                        shortId: "1234-5678"
+                        shortId: "1234-5678",
+                        taskGroupDetails: Optional([
+                            OrderTaskGroupSharedDetails1(
+                                status: TaskGroupStatusEnum1.draft,
+                                taskGroupId: "task_group_id",
+                                taskGroupShortId: "123-456-789",
+                                taskGroupType: TaskGroupTypeEnum1.chrtGroundProvider
+                            )
+                        ])
                     ),
                     shipperOrgCompanyName: Optional("shipper_org_company_name"),
                     taskGroupsExpanded: Optional([

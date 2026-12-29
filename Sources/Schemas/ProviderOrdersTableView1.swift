@@ -1,6 +1,6 @@
 import Foundation
 
-public struct TableView1: Codable, Hashable, Sendable {
+public struct ProviderOrdersTableView1: Codable, Hashable, Sendable {
     public let id: String
     public let agGridColumnState: [TableViewAgGridColumnState1]?
     public let createdAtTimestamp: Date
@@ -15,7 +15,6 @@ public struct TableView1: Codable, Hashable, Sendable {
     public let orgId: String
     public let query: OrdersForProvidersTableReq
     public let schemaVersion: Int
-    public let table: TableViewTableEnum1
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
@@ -31,7 +30,6 @@ public struct TableView1: Codable, Hashable, Sendable {
         orgId: String,
         query: OrdersForProvidersTableReq,
         schemaVersion: Int,
-        table: TableViewTableEnum1,
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.id = id
@@ -45,7 +43,6 @@ public struct TableView1: Codable, Hashable, Sendable {
         self.orgId = orgId
         self.query = query
         self.schemaVersion = schemaVersion
-        self.table = table
         self.additionalProperties = additionalProperties
     }
 
@@ -62,7 +59,6 @@ public struct TableView1: Codable, Hashable, Sendable {
         self.orgId = try container.decode(String.self, forKey: .orgId)
         self.query = try container.decode(OrdersForProvidersTableReq.self, forKey: .query)
         self.schemaVersion = try container.decode(Int.self, forKey: .schemaVersion)
-        self.table = try container.decode(TableViewTableEnum1.self, forKey: .table)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
 
@@ -80,7 +76,6 @@ public struct TableView1: Codable, Hashable, Sendable {
         try container.encode(self.orgId, forKey: .orgId)
         try container.encode(self.query, forKey: .query)
         try container.encode(self.schemaVersion, forKey: .schemaVersion)
-        try container.encode(self.table, forKey: .table)
     }
 
     /// Keys for encoding/decoding struct properties.
@@ -96,6 +91,5 @@ public struct TableView1: Codable, Hashable, Sendable {
         case orgId = "org_id"
         case query
         case schemaVersion = "schema_version"
-        case table
     }
 }

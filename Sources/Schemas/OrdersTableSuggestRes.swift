@@ -7,7 +7,7 @@ public struct OrdersTableSuggestRes: Codable, Hashable, Sendable {
     public let executorLabels: [LabelFacetCount]
     /// Goes into `filters.flight`. Set when the text reads as a flight number, such as `UA 456`.
     public let flight: OrdersForProvidersFlightFilter?
-    /// Each goes into `filters.order_ids`; best reference match first.
+    /// Each goes into `filters.order_ids`; best reference match first. A reference is the order's short ID, off-CHRT reference ID, or AWB number, or a task or task group short ID on it, so an order can match on an ID it doesn't list here.
     public let orders: [OrdersTableSuggestOrder]
     /// Goes into `filters.reference_text`. Set when the text is 3+ characters and matched an order.
     public let referenceText: String?
