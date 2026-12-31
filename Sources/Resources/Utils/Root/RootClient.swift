@@ -57,31 +57,6 @@ public final class RootClient: Sendable {
         )
     }
 
-    /// Test endpoint that intentionally fails for error handling validation and monitoring purposes. | () -> (None)
-    ///
-    /// ```swift
-    /// import Foundation
-    /// import Chrt
-    ///
-    /// private func main() async throws {
-    ///     let client = ChrtClient(token: "<token>")
-    ///
-    ///     _ = try await client.utils.root.failure()
-    /// }
-    ///
-    /// try await main()
-    /// ```
-    ///
-    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func failure(requestOptions: RequestOptions? = nil) async throws -> JSONValue {
-        return try await httpClient.performRequest(
-            method: .get,
-            path: "/failure",
-            requestOptions: requestOptions,
-            responseType: JSONValue.self
-        )
-    }
-
     /// Returns a health status message used for monitoring system availability and uptime. | () -> (dict)
     ///
     /// ```swift

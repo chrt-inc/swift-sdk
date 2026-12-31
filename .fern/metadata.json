@@ -1,5 +1,5 @@
 {
-  "cliVersion": "5.254.0",
+  "cliVersion": "5.258.1",
   "generatorName": "fernapi/fern-swift-sdk",
   "generatorVersion": "0.38.1",
   "generatorConfig": {
@@ -9,10 +9,10 @@
     "nullableAsOptional": true,
     "enableForwardCompatibleEnums": true
   },
-  "originGitCommit": "348eec2ee3340a21b20dfcace8a9157d89e3ab8c",
+  "originGitCommit": "9613fa9c3c7b505f31701db3391e27f4ef7f064a",
   "originGitCommitIsDirty": false,
   "invokedBy": "ci",
-  "requestedVersion": "1.1178.0",
+  "requestedVersion": "1.1179.0",
   "ciProvider": "github",
-  "sdkVersion": "1.1178.0"
+  "sdkVersion": "1.1179.0"
 }

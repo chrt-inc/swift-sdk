@@ -96,7 +96,7 @@ public final class CxtCredsClient: Sendable {
     ///     _ = try await client.shippingIntegrations.cxt.creds.createV1(
     ///         providerOrgId: "provider_org_id",
     ///         request: .init(
-    ///             baseUrl: "base_url",
+    ///             baseUrl: "https://tenant.dispatchscience.com",
     ///             cxtAuthType: .xdUser,
     ///             password: "password",
     ///             schemaVersion: 1,

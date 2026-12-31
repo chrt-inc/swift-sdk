@@ -2,6 +2,7 @@ import Foundation
 
 extension Requests {
     public struct CxtCredsClientCreate1: Codable, Hashable, Sendable {
+        /// Per-provider https:// base URL for a courier TMS integration.
         public let baseUrl: String
         public let cxtAuthType: CxtAuthTypeEnum1
         public let cxtCustomerIds: [Int]?

@@ -97,7 +97,7 @@ public final class Ontime360CredsClient: Sendable {
     ///         providerOrgId: "provider_org_id",
     ///         request: .init(
     ///             apiKey: "api_key",
-    ///             baseUrl: "base_url",
+    ///             baseUrl: "https://tenant.dispatchscience.com",
     ///             schemaVersion: 1,
     ///             siteTimeZone: "America/New_York"
     ///         )

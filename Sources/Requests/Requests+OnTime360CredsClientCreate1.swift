@@ -3,6 +3,7 @@ import Foundation
 extension Requests {
     public struct OnTime360CredsClientCreate1: Codable, Hashable, Sendable {
         public let apiKey: String
+        /// Per-provider https:// base URL for a courier TMS integration.
         public let baseUrl: String
         public let notes: String?
         public let schemaVersion: Int
