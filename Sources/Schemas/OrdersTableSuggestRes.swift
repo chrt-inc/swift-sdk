@@ -1,9 +1,9 @@
 import Foundation
 
 public struct OrdersTableSuggestRes: Codable, Hashable, Sendable {
-    /// Each goes into `filters.coordinator_labels`; labels with a word starting with the text, most used first.
+    /// Each goes into `filters.coordinator_labels`; labels where every typed word starts a word of the label, in any order (`rush morn` and `morning rush` match `QA rush morning`), most used first.
     public let coordinatorLabels: [LabelFacetCount]
-    /// Each goes into `filters.executor_labels`; labels with a word starting with the text, most used first.
+    /// Each goes into `filters.executor_labels`; labels where every typed word starts a word of the label, in any order, most used first.
     public let executorLabels: [LabelFacetCount]
     /// Goes into `filters.flight`. Set when the text reads as a flight number, such as `UA 456`.
     public let flight: OrdersForProvidersFlightFilter?

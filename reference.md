@@ -644,7 +644,7 @@ try await main()
 <dl>
 <dd>
 
-Single onboarding entry point. Sets `org_type` in WorkOS JWT metadata (immutable once set) and idempotently creates `org_private_data` + `org_public_data` for the caller's organization. Required `name` and optional `description` and `handle` populate the public doc on first call; later updates go through PATCH /orgs/org_public_data/v1. Returns True on success (including idempotent retries), 400 on org_type conflict or handle collision. | (SetupOrgReq) -> (bool)
+Single onboarding entry point. Stores `org_type` for the caller's organization (immutable once set; the first setup wins), syncs it to WorkOS JWT metadata, and idempotently creates `org_private_data` + `org_public_data` for the caller's organization. Required `name` and optional `description` and `handle` populate the public doc on first call; later updates go through PATCH /orgs/org_public_data/v1. Returns True on success (including idempotent retries), 400 on org_type conflict or handle collision. | (SetupOrgReq) -> (bool)
 </dd>
 </dl>
 </dd>
@@ -28328,7 +28328,7 @@ try await main()
 <dl>
 <dd>
 
-Sends a WorkOS organization invitation with the admin WorkOS role. | authz: cedar=inviteAdmin | (OrgMemberInvitationCreateReq) -> (WorkOSInvitation)
+Sends a WorkOS organization invitation with the admin WorkOS role. Returns 429 if an invitation email went to this address in the last minute or 10 times in the last day. | authz: cedar=inviteAdmin | (OrgMemberInvitationCreateReq) -> (WorkOSInvitation)
 </dd>
 </dl>
 </dd>
@@ -28401,7 +28401,7 @@ try await main()
 <dl>
 <dd>
 
-Sends a WorkOS organization invitation with the driver WorkOS role. Provider organizations only. | authz: cedar=inviteDriver | (OrgMemberInvitationCreateReq) -> (WorkOSInvitation)
+Sends a WorkOS organization invitation with the driver WorkOS role. Provider organizations only. Returns 429 if an invitation email went to this address in the last minute or 10 times in the last day. | authz: cedar=inviteDriver | (OrgMemberInvitationCreateReq) -> (WorkOSInvitation)
 </dd>
 </dl>
 </dd>
@@ -28474,7 +28474,7 @@ try await main()
 <dl>
 <dd>
 
-Sends a WorkOS organization invitation with the member WorkOS role. | authz: cedar=inviteMember | (OrgMemberInvitationCreateReq) -> (WorkOSInvitation)
+Sends a WorkOS organization invitation with the member WorkOS role. Returns 429 if an invitation email went to this address in the last minute or 10 times in the last day. | authz: cedar=inviteMember | (OrgMemberInvitationCreateReq) -> (WorkOSInvitation)
 </dd>
 </dl>
 </dd>
@@ -28618,7 +28618,7 @@ try await main()
 <dl>
 <dd>
 
-Resends a pending member or driver WorkOS invitation belonging to the caller's organization; an admin or legacy-role invitation must be revoked and replaced with a new invitation. | authz: cedar=resendInvitation | () -> (WorkOSInvitation)
+Resends a pending member or driver WorkOS invitation belonging to the caller's organization; an admin or legacy-role invitation must be revoked and replaced with a new invitation. Returns 429 if an invitation email went to this address in the last minute or 10 times in the last day. | authz: cedar=resendInvitation | () -> (WorkOSInvitation)
 </dd>
 </dl>
 </dd>

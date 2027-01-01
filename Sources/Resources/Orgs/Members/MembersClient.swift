@@ -7,7 +7,7 @@ public final class MembersClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Sends a WorkOS organization invitation with the admin WorkOS role. | authz: cedar=inviteAdmin | (OrgMemberInvitationCreateReq) -> (WorkOSInvitation)
+    /// Sends a WorkOS organization invitation with the admin WorkOS role. Returns 429 if an invitation email went to this address in the last minute or 10 times in the last day. | authz: cedar=inviteAdmin | (OrgMemberInvitationCreateReq) -> (WorkOSInvitation)
     ///
     /// ```swift
     /// import Foundation
@@ -35,7 +35,7 @@ public final class MembersClient: Sendable {
         )
     }
 
-    /// Sends a WorkOS organization invitation with the driver WorkOS role. Provider organizations only. | authz: cedar=inviteDriver | (OrgMemberInvitationCreateReq) -> (WorkOSInvitation)
+    /// Sends a WorkOS organization invitation with the driver WorkOS role. Provider organizations only. Returns 429 if an invitation email went to this address in the last minute or 10 times in the last day. | authz: cedar=inviteDriver | (OrgMemberInvitationCreateReq) -> (WorkOSInvitation)
     ///
     /// ```swift
     /// import Foundation
@@ -63,7 +63,7 @@ public final class MembersClient: Sendable {
         )
     }
 
-    /// Sends a WorkOS organization invitation with the member WorkOS role. | authz: cedar=inviteMember | (OrgMemberInvitationCreateReq) -> (WorkOSInvitation)
+    /// Sends a WorkOS organization invitation with the member WorkOS role. Returns 429 if an invitation email went to this address in the last minute or 10 times in the last day. | authz: cedar=inviteMember | (OrgMemberInvitationCreateReq) -> (WorkOSInvitation)
     ///
     /// ```swift
     /// import Foundation
@@ -120,7 +120,7 @@ public final class MembersClient: Sendable {
         )
     }
 
-    /// Resends a pending member or driver WorkOS invitation belonging to the caller's organization; an admin or legacy-role invitation must be revoked and replaced with a new invitation. | authz: cedar=resendInvitation | () -> (WorkOSInvitation)
+    /// Resends a pending member or driver WorkOS invitation belonging to the caller's organization; an admin or legacy-role invitation must be revoked and replaced with a new invitation. Returns 429 if an invitation email went to this address in the last minute or 10 times in the last day. | authz: cedar=resendInvitation | () -> (WorkOSInvitation)
     ///
     /// ```swift
     /// import Foundation
