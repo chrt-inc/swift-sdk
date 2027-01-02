@@ -167,7 +167,7 @@ public final class DevicesClient: Sendable {
     /// - Parameter search: Full-text search query
     /// - Parameter orgScope: Filter by org ownership: owned, shared, or owned_and_shared
     /// - Parameter filterDeviceIds: Filter by selected device ids
-    /// - Parameter filterDeviceMacAddress: Filter by device MAC address (exact match)
+    /// - Parameter filterDeviceMacAddress: Filter by device MAC address (exact match, any case)
     /// - Parameter filterOffChrtReferenceId: Filter by off-CHRT reference ID (exact match)
     /// - Parameter filterType: Filter by device type
     /// - Parameter filterActiveCargoId: Filter by active cargo ID

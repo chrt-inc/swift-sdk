@@ -55455,7 +55455,7 @@ try await main()
 <dl>
 <dd>
 
-**filterDeviceMacAddress:** `String?` — Filter by device MAC address (exact match)
+**filterDeviceMacAddress:** `String?` — Filter by device MAC address (exact match, any case)
     
 </dd>
 </dl>

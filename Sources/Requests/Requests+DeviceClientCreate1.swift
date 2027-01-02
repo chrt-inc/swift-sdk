@@ -3,6 +3,7 @@ import Foundation
 extension Requests {
     public struct DeviceClientCreate1: Codable, Hashable, Sendable {
         public let comments: String?
+        /// Tracking device ID as the vendor reports it. Matched case-insensitively; stored uppercase.
         public let deviceMacAddress: String
         /// Must be a URL-safe string of 1-64 characters. Allowed characters: A-Z, a-z, 0-9, '.', '_', '~', '-' (RFC 3986 unreserved).
         public let offChrtReferenceId: String?

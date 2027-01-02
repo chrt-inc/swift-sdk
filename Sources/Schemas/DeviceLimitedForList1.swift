@@ -11,6 +11,7 @@ public struct DeviceLimitedForList1: Codable, Hashable, Sendable {
     public let activeSessionId: String?
     public let archived: Bool?
     public let comments: String?
+    /// Tracking device ID as the vendor reports it. Matched case-insensitively; stored uppercase.
     public let deviceMacAddress: String
     public let deviceToken: String?
     public let firstSeenAtTimestamp: Date?

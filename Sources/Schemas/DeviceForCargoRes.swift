@@ -5,6 +5,7 @@ import Foundation
 /// NOTE - excludes device_token (the webhook secret), location, and owner-only fields.
 public struct DeviceForCargoRes: Codable, Hashable, Sendable {
     public let deviceId: String
+    /// Tracking device ID as the vendor reports it. Matched case-insensitively; stored uppercase.
     public let deviceMacAddress: String
     public let isCurrentlyLinked: Bool
     public let lastSeenAtTimestamp: Date?

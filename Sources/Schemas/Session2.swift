@@ -5,6 +5,7 @@ public struct Session2: Codable, Hashable, Sendable {
     public let comments: String?
     public let createdAtTimestamp: Date
     public let deviceId: String
+    /// Tracking device ID as the vendor reports it. Matched case-insensitively; stored uppercase.
     public let deviceMacAddress: String
     public let flightLegIds: [String]?
     public let flightLoadedStatusByFlightLegId: [String: String?]?
